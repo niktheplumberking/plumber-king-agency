@@ -42,6 +42,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 {s.list && <ul>{s.list.map((l) => <li key={l}>{l}</li>)}</ul>}
               </section>
             ))}
+            <p>Rather have it done for you? See our <Link href={`/services/${g.service.slug}/`}>{g.service.label}</Link> service.</p>
           </div>
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <div className="on-blue blueprint rounded-md border-2 border-ink p-6 text-white">

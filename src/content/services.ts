@@ -16,6 +16,12 @@ export interface Service {
   includes: { title: string; body: string }[];
   forWho: string[];
   faqs: { q: string; a: string }[];
+  /** Long-form sections under "What's included" (added 2026-11-27 for search depth; plain facts, no invented results). */
+  sections?: { heading: string; body: string[]; list?: string[] }[];
+  /** How the work runs, in order. */
+  steps?: { title: string; body: string }[];
+  /** Guide slugs linked from this page (internal links between services and guides). */
+  guides?: string[];
 }
 
 export const services: Service[] = [
@@ -45,26 +51,144 @@ export const services: Service[] = [
   },
   {
     slug: "plumber-seo",
-    name: "Plumber SEO & AI Search",
-    short: "Show up when homeowners search Google, Maps, and ask AI assistants for a plumber.",
-    outcome: "Be the plumber Google shows and the one ChatGPT, Gemini and Google's AI answers recommend in your area.",
-    metaTitle: "Plumber SEO & AI Search Visibility",
+    name: "Plumber SEO",
+    short: "Show up when homeowners search Google and Maps for a plumber in your towns.",
+    outcome: "Be one of the plumbers Google shows when someone in your area needs one, on the map and in the results below it.",
+    metaTitle: "Plumber SEO Agency: Local SEO That Gets Calls",
     metaDescription:
-      "Local SEO for plumbers: Google Business Profile, service and city pages, reviews, technical SEO and AI-search (GEO/AEO) so assistants like ChatGPT recommend you.",
+      "SEO for plumbers from an agency that only works with plumbing companies: Google Business Profile, service and city pages, reviews and technical SEO. USA and Canada.",
     intro:
-      "When a pipe bursts, nobody scrolls to page two. They tap the first plumbers in the map pack, or they ask their phone. We build and tune your site and your Google presence so that you are one of the names that comes up, on Google, on Maps and in AI answers.",
+      "When a pipe bursts, nobody scrolls to page two. They tap one of the first plumbers in the map pack, or one of the top results under it. Plumber SEO is the work that gets your business into those spots for the jobs you want, in the towns you serve. We are an SEO agency for plumbers only: your website, your Google Business Profile and your reviews, tuned as one system so Google has every reason to show you.",
     includes: [
       { title: "Google Business Profile", body: "Categories, services, service area, photos and posts set up properly, because your profile is often the first thing a homeowner sees." },
       { title: "Local pages and keywords", body: "Pages built around the searches that turn into jobs in your area: 'emergency plumber near me', 'water heater replacement in [city]', and the rest." },
       { title: "Technical SEO", body: "Fast pages, clean structure, a sitemap submitted to Google and Bing Search Console, and schema markup so search engines know exactly who you are and where you work." },
-      { title: "AI search (GEO and AEO)", body: "Clear, quotable answers and structured data so AI assistants and Google's AI Overviews can understand your business and cite it." },
+      { title: "AI search (GEO and AEO)", body: "Clear, quotable answers and structured data so AI assistants and Google's AI Overviews can understand your business and cite it. See AI SEO for plumbers for the full picture." },
       { title: "Reviews and reputation", body: "A simple system to ask happy customers for Google reviews, so your star rating keeps working for you." },
       { title: "Plain-English reporting", body: "Calls, form leads, rankings and traffic, at launch and every month on an ongoing SEO plan, so you know what is working." },
     ],
-    forWho: ["Plumbers stuck below competitors on Google", "Shops paying for ads and wanting free organic calls too", "Owners who want to show up in AI search before their competitors do"],
+    sections: [
+      {
+        heading: "What a plumber SEO agency actually does",
+        body: [
+          "Google decides who to show for a search like 'water heater repair near me' by looking at three things: how relevant your business is to the job, how close you are to the person searching, and how well known and trusted you are. SEO is the work of making all three as strong as they can honestly be.",
+          "For a plumbing company that means a website with a page for every job you want more of, a Google Business Profile that is complete and active, a steady flow of genuine reviews, the same business details everywhere your company is listed, and a site that is fast and easy for Google to read. None of it is magic. Most plumbers simply never get all of it done, because they are busy running jobs.",
+        ],
+      },
+      {
+        heading: "The searches we go after",
+        body: ["Not every search is worth the same to you. We build around the ones that turn into booked jobs:"],
+        list: [
+          "Emergency searches: 'emergency plumber', 'burst pipe repair', 'plumber open now'. The homeowner calls within minutes, so you need to be visible and one tap away.",
+          "Job searches: 'tankless water heater installation', 'sewer line replacement', 'repiping'. These are your high-ticket jobs, and each one deserves its own page.",
+          "Town searches: 'plumber in [your town]'. These need real pages for the areas you actually serve, written for the people who live there.",
+          "Question searches: 'why is my water heater making noise', 'how much does it cost to replace a sewer line'. Honest answers build trust and catch homeowners before they pick a plumber.",
+        ],
+      },
+      {
+        heading: "Map pack and regular results: you need both",
+        body: [
+          "On most local plumbing searches Google shows a map with three businesses first, then the regular results. The map spots depend mostly on your Google Business Profile, your reviews and how close you are. The regular results depend mostly on your website: its pages, its content and how much other sites trust it.",
+          "That is why we work on both at once. A great profile with a weak website rarely holds a map spot, and a strong website with an empty profile misses the calls that come straight from the map.",
+        ],
+      },
+      {
+        heading: "Why SEO for plumbers is different",
+        body: [
+          "Plumbing is a service-area business: you go to the customer, so Google treats you differently from a shop with a storefront, and your service area has to be set up correctly. Demand swings with the seasons, from frozen pipes in winter to water heaters failing when the cold comes in. And homeowners are letting a stranger into their home, so license, insurance, real photos and reviews matter more than clever wording.",
+          "An agency that works with every kind of business has to relearn this on your dime. We only work with plumbing companies, so the page structure, the keywords and the trust signals are already made for how people hire a plumber.",
+        ],
+      },
+      {
+        heading: "What we will not do",
+        body: ["Some SEO tricks work for a few weeks and then cost you for years. We do not use them:"],
+        list: [
+          "No keyword stuffing, and no fake keywords in your business name. Google can suspend a profile for it.",
+          "No copy-paste city pages with only the town name swapped. Google treats those as spam.",
+          "No fake or bought reviews. Besides breaking Google's rules, the FTC can fine businesses for them.",
+          "No bought links from link farms.",
+          "No ranking guarantees. Nobody controls Google, and anyone who promises page one by a set date is not being straight with you.",
+        ],
+      },
+    ],
+    steps: [
+      { title: "1. Audit", body: "We look at your site, your Google Business Profile, your reviews and the plumbers who show up above you, and tell you plainly what is holding you back." },
+      { title: "2. Fix the foundations", body: "Speed, page titles, structure, schema markup, a sitemap in Google Search Console and Bing Webmaster Tools, and your business details made identical everywhere." },
+      { title: "3. Build the pages that bring jobs", body: "Service pages for the jobs you want most, real town pages for the areas you serve, and answers to the questions your customers ask." },
+      { title: "4. Profile and reviews", body: "Your Google Business Profile completed and kept active, plus a simple way to ask every happy customer for a review." },
+      { title: "5. Measure and improve", body: "We track calls, leads, rankings and traffic, report it in plain English, and put the next month's work where it will matter most." },
+    ],
+    guides: ["google-business-profile-for-plumbers", "how-plumbers-show-up-in-ai-search", "plumber-website-checklist"],
+    forWho: ["Plumbers stuck below competitors on Google", "Shops paying for ads and wanting free organic calls too", "Owners who want more of a specific job, like water heaters or sewer lines"],
     faqs: [
       { q: "How long until SEO works?", a: "SEO is a slow build. You can often see movement in the first months, but it depends on your market and how strong your competitors are. Anyone who promises you a top ranking by a set date is not being straight with you." },
+      { q: "Is SEO better than Google Ads for plumbers?", a: "They do different jobs. Ads can bring calls from the day they start, but they stop the day you stop paying. SEO takes months to build, and then keeps bringing calls without paying per click. Many plumbers use ads while SEO builds, then lean on SEO once it does." },
+      { q: "Do I need a Google Business Profile for SEO?", a: "For local searches, yes. The map spots at the top of most plumbing searches come from Google Business Profiles. If you do not have one, setting it up properly is one of the first things we do." },
+      { q: "Will you build pages for every town I serve?", a: "Only for towns where you really work and where we can say something real: the jobs you do there, local details, reviews from customers there. Copy-paste town pages can hurt you, so we would rather build fewer, better ones." },
       { q: "What is GEO or AEO?", a: "Generative Engine Optimization and Answer Engine Optimization: making your business easy for AI assistants (ChatGPT, Gemini, Perplexity, Google AI Overviews) to understand, trust and recommend. It builds on good SEO: clear answers, consistent business details and structured data." },
+    ],
+  },
+  {
+    slug: "ai-seo-for-plumbers",
+    name: "AI SEO for Plumbers",
+    short: "Make your plumbing company easy for ChatGPT, Gemini and Google's AI answers to recommend.",
+    outcome: "When a homeowner asks an AI assistant for a plumber in your area, give it every reason to name you.",
+    metaTitle: "AI SEO for Plumbers: Get Recommended by AI",
+    metaDescription:
+      "AI SEO (GEO and AEO) for plumbing companies: make your business easy for ChatGPT, Gemini, Perplexity and Google AI Overviews to understand, trust and recommend.",
+    intro:
+      "More homeowners now ask their phone instead of typing keywords: 'Who's a good plumber near me for a leaking water heater?' Assistants like ChatGPT, Gemini, Perplexity and Google's AI Overviews answer by pulling together what is published about local businesses. AI SEO is the work of making your plumbing company one of the clearest, most trustworthy answers they can find.",
+    includes: [
+      { title: "Your business details, identical everywhere", body: "Name, address, phone, hours and services matched across your website, Google Business Profile, Bing Places, Apple Business Connect, Yelp, Facebook and the main directories, so every source tells AI tools the same story." },
+      { title: "Answer-first pages", body: "Short, direct answers to the questions homeowners actually ask, with honest price ranges and what changes them, written so an assistant can quote them." },
+      { title: "Structured data", body: "Schema markup that spells out who you are, what you fix, where you work and how to reach you, in a format machines read without guessing." },
+      { title: "Bing and Google both covered", body: "Some AI tools lean on Bing's results as well as Google's, so we set up Bing Webmaster Tools and Bing Places alongside Google Search Console and your Google Business Profile." },
+      { title: "Reviews that say something", body: "A steady flow of genuine reviews that mention the job and the town. AI answers often summarise what customers say about you." },
+      { title: "Checks in the AI tools themselves", body: "We ask the main assistants the questions your customers ask, see who they name, and report what changes over time." },
+    ],
+    sections: [
+      {
+        heading: "What AI SEO means for a plumbing company",
+        body: [
+          "AI SEO goes by a few names: GEO (Generative Engine Optimization), AEO (Answer Engine Optimization) or AI search optimization. They all mean the same thing for you: when an assistant writes an answer about plumbers in your area, your business is one it understands well enough, and trusts enough, to mention.",
+          "It does not replace regular SEO. Assistants pull from the same places Google does: your website, your business profiles, reviews and other sites that mention you. A business that is invisible on Google is rarely the one an AI recommends. That is why AI SEO is built on top of solid plumber SEO, not instead of it.",
+        ],
+      },
+      {
+        heading: "How AI assistants pick which plumber to name",
+        body: [
+          "No AI company publishes the full recipe, so be wary of anyone who claims to know it. What is clear from how these tools work is that they lean on information they can find, cross-check and trust:",
+        ],
+        list: [
+          "Clear facts: what you do, where you work, your hours and how to reach you, stated plainly on your own site.",
+          "Consistency: the same details on your website, profiles and directories. Conflicting phone numbers or addresses make you harder to trust.",
+          "Reputation: reviews, ratings and what other sites say about you.",
+          "Direct answers: pages that answer a question in the first few lines are easier to quote than a wall of sales copy.",
+          "Access: a fast site whose important text is real text, not hidden inside images, and that does not block the crawlers AI tools use.",
+        ],
+      },
+      {
+        heading: "What we can and cannot promise",
+        body: [
+          "We cannot make ChatGPT or Google's AI name your business. Nobody can, and answers change from one question to the next. What we can do is remove every reason an assistant might have to skip you, and give it clear, consistent, trustworthy information to work with. Then we check the main assistants regularly and tell you honestly what they say.",
+          "We also skip the tricks: hundreds of near-identical AI-written pages, fake reviews, or text hidden for bots. They can get a site demoted by Google, and fake reviews can bring fines from the FTC.",
+        ],
+      },
+    ],
+    steps: [
+      { title: "1. See what AI says today", body: "We ask ChatGPT, Gemini, Perplexity and Google's AI answers the questions your customers ask, and note who gets named and what they say about you." },
+      { title: "2. Fix your business facts", body: "Your name, address, phone, hours and services made identical across your website and the profiles and directories AI tools draw from." },
+      { title: "3. Build answer-first content", body: "Service pages and question pages that answer clearly, plus schema markup that describes your business in machine-readable form." },
+      { title: "4. Grow your reputation", body: "Reviews that mention real jobs and towns, and mentions of your business on other trustworthy sites." },
+      { title: "5. Re-check and report", body: "We repeat the AI checks over time and report what changed, in plain English, alongside your Google results." },
+    ],
+    guides: ["how-plumbers-show-up-in-ai-search", "google-business-profile-for-plumbers"],
+    forWho: ["Plumbers who want to show up in AI search before their competitors do", "Shops already doing SEO that want AI answers covered too", "Owners who have asked ChatGPT for a plumber in their town and not seen their name"],
+    faqs: [
+      { q: "What is AI SEO for plumbers?", a: "It is making your plumbing company easy for AI assistants like ChatGPT, Gemini, Perplexity and Google's AI Overviews to understand, trust and recommend. It builds on regular SEO: clear answers on your site, consistent business details everywhere, genuine reviews and structured data." },
+      { q: "Is AI SEO the same as GEO and AEO?", a: "Yes, for a plumbing company they mean the same thing. GEO stands for Generative Engine Optimization and AEO for Answer Engine Optimization. Different people use different names for the same work." },
+      { q: "Can you guarantee ChatGPT will recommend my business?", a: "No, and nobody honest can. AI answers change from question to question. We make your business as easy as possible to recommend and check the main assistants regularly, so you can see what changes." },
+      { q: "Do I still need regular SEO?", a: "Yes. AI assistants draw on the same sources as search engines. A business that does not show up on Google or Bing is rarely the one an AI names, so we build AI SEO on top of solid local SEO." },
     ],
   },
   {

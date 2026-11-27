@@ -14,7 +14,8 @@ export const metadata = pageMeta({
 });
 
 export default function FaqPage() {
-  const all = [...faqs, ...services.flatMap((s) => s.faqs)];
+  // Service FAQs repeat some main questions; keep the first copy of each question.
+  const all = [...faqs, ...services.flatMap((s) => s.faqs)].filter((f, i, arr) => arr.findIndex((o) => o.q === f.q) === i);
   return (
     <>
       <PageHero photo={nick.coworkA} crumbs={[{ name: "FAQ", path: "/faq/" }]} title={<>Straight answers to <span className="accent">what plumbers ask us.</span></>} intro="If your question isn't here, ask it on a free strategy call." />

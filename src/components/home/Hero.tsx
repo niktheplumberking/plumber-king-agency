@@ -47,7 +47,7 @@ export function Hero() {
           </h1>
           {/* 3) The subline. */}
           <p data-intro="" style={intro(0.38)} className="mt-7 max-w-[36rem] text-t3 text-slate md:text-t2">
-            When a pipe bursts, homeowners call the first plumber they trust. I make sure that&apos;s you: a fast site built to convert, top spots on Google and AI search, and a call button under every thumb.
+            When a pipe bursts, homeowners call the first plumber they trust. I make sure that&apos;s you: a fast site built to convert, SEO built to climb Google and AI search, and a call button under every thumb.
           </p>
           {/* 4) The buttons. */}
           <div data-intro="" style={intro(0.48)} className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap">

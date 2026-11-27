@@ -12,11 +12,14 @@ export interface Guide {
   readMinutes: number;
   answer: string;
   sections: { heading: string; body: string[]; list?: string[] }[];
+  /** The service page this guide links to in its text (internal link, added 2026-11-27). */
+  service: { slug: string; label: string };
 }
 
 export const guides: Guide[] = [
   {
     slug: "plumber-website-checklist",
+    service: { slug: "plumber-website-design", label: "plumber website design" },
     title: "The Plumber Website Checklist: 15 Things That Decide Whether Homeowners Call",
     metaTitle: "15-Point Plumber Website Checklist",
     description: "A practical checklist for plumbing company websites: what has to be on the page for a homeowner to trust you and call, and what to fix first.",
@@ -70,6 +73,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "how-plumbers-show-up-in-ai-search",
+    service: { slug: "ai-seo-for-plumbers", label: "AI SEO for plumbers" },
     title: "How Plumbers Show Up in ChatGPT, Gemini and Google AI Overviews",
     metaTitle: "How Plumbers Show Up in AI Search",
     description: "What GEO and AEO mean for a local plumbing company, and the concrete steps that make your business easier for AI assistants to recommend.",
@@ -91,7 +95,7 @@ export const guides: Guide[] = [
         list: [
           "Consistency: the same business name, address, phone number and hours on your website, Google Business Profile, Bing Places, Yelp, Facebook and directories.",
           "Answer-first content: put short, direct answers to real customer questions on your site, such as 'How much does it cost to replace a water heater in Phoenix?' with honest ranges and what changes the price.",
-          "Structured data: Plumber or LocalBusiness schema with your services, service area and contact details, and FAQPage markup on question-and-answer content.",
+          "Structured data: Plumber or LocalBusiness schema with your services, service area and contact details, so machines do not have to guess what you do or where.",
           "Reviews: a steady flow of genuine reviews that mention the job and the town. Never buy or write them.",
           "Crawlability: a fast site, a sitemap, and no important text hidden inside images.",
         ],
@@ -106,6 +110,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "google-business-profile-for-plumbers",
+    service: { slug: "plumber-seo", label: "plumber SEO" },
     title: "Google Business Profile for Plumbers: The Setup That Gets You Into the Map Pack",
     metaTitle: "Google Business Profile for Plumbers",
     description: "How a plumbing company should set up and maintain its Google Business Profile: categories, service area, services, photos, reviews and posts.",

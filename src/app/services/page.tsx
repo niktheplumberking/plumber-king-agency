@@ -17,7 +17,7 @@ export const metadata = pageMeta({
 export default function ServicesPage() {
   return (
     <>
-      <PageHero photo={nick.ads} crumbs={[{ name: "Services", path: "/services/" }]} title={<>Everything a plumbing company needs to <span className="accent">get found, trusted and called.</span></>} intro="Three services that work as one system. Pick one or let us run all of it." />
+      <PageHero photo={nick.ads} crumbs={[{ name: "Services", path: "/services/" }]} title={<>Everything a plumbing company needs to <span className="accent">get found, trusted and called.</span></>} intro="Four services that work as one system. Pick one or let us run all of it." />
       <section className="bg-paper py-20 md:py-28">
         <div className="container-x space-y-6">
           {services.map((s, i) => (

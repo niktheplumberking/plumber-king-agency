@@ -30,7 +30,7 @@ export const services: Service[] = [
     name: "Plumber Website Design",
     short: "Custom sites built to turn a homeowner's search into a phone call.",
     outcome: "A site that makes you look like the obvious choice and makes calling you the easiest thing on the page.",
-    metaTitle: "Plumber Website Design That Gets Calls",
+    metaTitle: "Website Design for Plumbers That Gets Calls",
     metaDescription:
       "Custom plumber websites built to convert: click-to-call on every screen, service and city pages, fast load times and SEO built in. USA and Canada.",
     intro:
@@ -43,10 +43,63 @@ export const services: Service[] = [
       { title: "Fast on any phone", body: "Lightweight pages that load quickly on a cell signal, because a homeowner with water on the floor will not wait." },
       { title: "You own it", body: "Once it is paid for, the site and the content are yours." },
     ],
+    sections: [
+      {
+        heading: "What makes a plumbing website get calls",
+        body: [
+          "A homeowner looking for a plumber is usually on a phone, often stressed, and comparing two or three companies in under a minute. They want to know three things fast: do you do this job, do you work in my area, and can I trust you in my home. A website that answers those three questions in the first screen, and then makes calling you one tap away, will beat a prettier site that makes people hunt.",
+          "That is why we design plumber websites around the call, not around a template. Your phone number and a call button sit where a thumb can reach them on every page. Every page says what you do and where you do it in plain words. And the proof that you are the real deal, your license, insurance, reviews and real photos, shows up before the homeowner has a reason to leave.",
+        ],
+      },
+      {
+        heading: "The pages every plumbing website needs",
+        body: ["Most plumbing sites are one long homepage. That makes it hard for Google to send you the right searches, and hard for homeowners to find what they came for. A site that brings in jobs usually has:"],
+        list: [
+          "A homepage that says who you are, where you work and how to reach you, with your best reviews near the top.",
+          "One page for each job you want more of: water heaters, drain cleaning, sewer lines, repiping, leak detection, emergency calls. Each one answers the questions people ask before they call.",
+          "Real pages for the towns you serve, written about the work you do there, not copies with the town name swapped.",
+          "An about page with your real team, your license and insurance, and how long you have been in business.",
+          "A short contact page and quote form, plus clear emergency and after-hours details if you offer them.",
+        ],
+      },
+      {
+        heading: "Built for search from day one",
+        body: [
+          "A website that nobody finds cannot bring you calls. So SEO is built into every site we design, not added later: page titles and headings written around what homeowners actually search, a clean structure Google can read, schema markup that tells search engines your business name, services and service area, fast load times on a cell signal, and a sitemap submitted to Google Search Console.",
+          "We also write the pages so AI assistants like ChatGPT and Google's AI Overviews can understand your business: clear answers, consistent business details, and no vague filler. If you want to grow beyond the launch, our plumber SEO and AI SEO services pick up from there.",
+        ],
+      },
+      {
+        heading: "Why a plumbers-only web design agency",
+        body: [
+          "A general web design agency builds restaurant sites on Monday, law firm sites on Tuesday and your site on Wednesday. It has to learn your trade on your project. We only build websites for plumbing companies in the USA and Canada, so the page structure, the wording and the calls to action are already made for how people hire a plumber: emergencies, service areas, licenses, financing, and homeowners who want a real person to pick up the phone.",
+          "It also means we know what to leave out. Stock photos of smiling models in clean overalls, long paragraphs about your mission, and sliders nobody watches all push the call button further down the page. Your site should look like your company, because the homeowner is about to let your team into their house.",
+        ],
+      },
+      {
+        heading: "What you get, and what you own",
+        body: [
+          "Most builds take 1 to 2 weeks from start to launch, sometimes less. What slows a build down is usually waiting on logins, photos or details, so we keep what we need from you short. We write the copy for you from a strategy call, and you review and approve it before anything goes live.",
+          "Once the site is paid for, it is yours: the site and its content belong to your business. Every website comes with 3 months of support after launch, written into the contract, and there is no long-term contract by default. If you want ongoing SEO, maintenance or upgrades after that, we can agree a plan that fits you.",
+        ],
+      },
+    ],
+    steps: [
+      { title: "1. Free strategy call", body: "A free 30-minute call about your business, the jobs you want more of and the areas you serve. We look at your current site and the plumbers who show up above you." },
+      { title: "2. Plan and copy", body: "We map out the pages your site needs and write the copy for you, built around the searches that turn into jobs. You review and approve it." },
+      { title: "3. Design and build", body: "A custom design in your brand colors, built fast and mobile-first, with click-to-call, quote forms, schema markup and SEO basics in place." },
+      { title: "4. Check and launch", body: "We test every page on phones and desktops, check speed and forms, submit your sitemap to Google, and launch. Most builds take 1 to 2 weeks." },
+      { title: "5. Support after launch", body: "3 months of support after launch is in the contract: if something breaks, we fix it. Ongoing SEO and maintenance plans are available if you want to keep growing." },
+    ],
+    guides: ["plumber-website-checklist", "google-business-profile-for-plumbers", "how-plumbers-show-up-in-ai-search"],
     forWho: ["Plumbers with no website or a template site that never brings in calls", "Shops ready to move off word-of-mouth alone", "Owners who want a site that looks as good as their work"],
     faqs: [
       { q: "Do I need to write the content?", a: "No. We gather what we need on the strategy call and write the copy for you, focused on the jobs you actually want. You review and approve it." },
       { q: "Can you redesign my existing site?", a: "Yes. We start with a free audit of what you have. Sometimes a rebuild is the right call, sometimes we can improve what is there. You get an honest recommendation either way." },
+      { q: "How long does a plumbing website take to build?", a: "Usually 1 to 2 weeks from start to launch, sometimes less. Waiting on logins, photos or business details is what slows it down." },
+      { q: "How much does a plumber website cost?", a: "It depends on how many pages you need and what else is included, so we quote per project after the free strategy call. You get the scope, price and timeline in writing before any work starts." },
+      { q: "Do you work with plumbers in my city?", a: "We work with plumbing companies anywhere in the USA and Canada. Everything is done online, and your site is built around the towns you actually serve." },
+      { q: "Will my new website rank on Google?", a: "Every site is built with SEO in from the start, which gives you a strong base. Ranking for competitive searches also depends on your Google Business Profile, your reviews and ongoing work, so nobody can honestly promise a position by a set date." },
     ],
   },
   {

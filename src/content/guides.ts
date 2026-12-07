@@ -157,6 +157,7 @@ export const guides: Guide[] = [
         heading: "Make the profile work for you",
         body: [
           "List each service with a short, plain description: drain cleaning, water heater repair and replacement, leak detection, repiping, whatever you really do. Upload real photos regularly: before and after shots, your van, your team on the job. Stock photos tell the customer nothing. Use posts to share offers or recent jobs.",
+          "From the plumber audits I've done, the mistake I see most often is fake photos: stock pictures instead of the real owner, crew and vans. That's really bad for trust. Your own phone photos beat any stock image.",
         ],
       },
       {

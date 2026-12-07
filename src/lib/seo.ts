@@ -98,7 +98,7 @@ export function serviceLd(s: { name: string; description: string; path: string }
   };
 }
 
-export function articleLd(g: { title: string; description: string; path: string; published: string }) {
+export function articleLd(g: { title: string; description: string; path: string; published: string; updated?: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -107,7 +107,7 @@ export function articleLd(g: { title: string; description: string; path: string;
     url: abs(g.path),
     mainEntityOfPage: abs(g.path),
     datePublished: g.published,
-    dateModified: g.published,
+    dateModified: g.updated ?? g.published,
     author: { "@id": personId, "@type": "Person", name: founderFull },
     publisher: { "@id": orgId, "@type": "Organization", name: site.name },
     inLanguage: "en-US",

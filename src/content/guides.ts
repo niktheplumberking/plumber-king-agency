@@ -9,6 +9,8 @@ export interface Guide {
   metaTitle: string;
   description: string;
   published: string; // ISO date
+  /** Last real content update (ISO date); used for dateModified and the sitemap. */
+  updated?: string;
   readMinutes: number;
   answer: string;
   sections: { heading: string; body: string[]; list?: string[] }[];
@@ -113,12 +115,20 @@ export const guides: Guide[] = [
     service: { slug: "plumber-seo", label: "plumber SEO" },
     title: "Google Business Profile for Plumbers: The Setup That Gets You Into the Map Pack",
     metaTitle: "Google Business Profile for Plumbers",
-    description: "How a plumbing company should set up and maintain its Google Business Profile: categories, service area, services, photos, reviews and posts.",
+    description: "How a plumbing company should set up, audit and manage its Google Business Profile: categories, service area, address rules, reviews, photos and a monthly checklist.",
     published: "2026-10-14",
-    readMinutes: 5,
+    updated: "2026-12-07",
+    readMinutes: 9,
     answer:
-      "Choose 'Plumber' as your primary category, set your real service area, list each service you offer, upload genuine photos of your team, trucks and work, and keep a steady flow of honest reviews that you reply to. Keep your name, address and phone identical to your website. Google weighs relevance, distance and prominence, so a complete, active profile backed by a strong website gives you a real shot at the map pack.",
+      "Choose 'Plumber' as your primary category, set your real service area, list each service you offer, upload genuine photos of your team, trucks and work, and ask every customer for an honest review that you reply to. Keep your name, address and phone identical to your website. Google says local results depend on relevance, distance and prominence, and you can't pay for a better local ranking, so a complete, active profile backed by a strong website is what gives you a real shot at the map pack.",
     sections: [
+      {
+        heading: "How Google decides which plumbers show in the map pack",
+        body: [
+          "Google says local results are based mainly on three things. Relevance: how well your profile matches what someone searched, which is why complete categories, services and descriptions matter. Distance: how far you are from the searcher or the place they typed, which you can't change. Prominence: how well known your business is, which Google says includes things like your reviews and how many websites link to you.",
+          "Google also says there is no way to request or pay for a better local ranking. Anyone who promises you a guaranteed top-three spot in the map pack is promising something Google says can't be bought.",
+        ],
+      },
       {
         heading: "The basics that most plumbers get wrong",
         body: [],
@@ -130,16 +140,63 @@ export const guides: Guide[] = [
         ],
       },
       {
+        heading: "Address rules for plumbers who work out of a van",
+        body: [
+          "Most plumbers are what Google calls a service-area business: you go to the customer, not the other way round. Google's guidelines tell service-area businesses to hide their address, so the profile shows only the areas you serve. Google also says the service area shouldn't reach much beyond about two hours' drive from where you're based.",
+          "Don't use a mailbox or a rented virtual office you don't actually work from. Google's guidelines say those addresses aren't eligible, and profiles built on them are a common reason for failed verification or suspension. Use the real address you run the business from and keep it hidden.",
+        ],
+      },
+      {
+        heading: "Reviews: what you can and can't do",
+        body: [
+          "Reviews feed straight into prominence, so ask for them after every job. Make it easy with a direct review link or a QR code on your invoice or a follow-up text. Reply to every review, good or bad, politely and briefly.",
+          "Google's review policy is strict. You can't offer a discount, gift or anything else in exchange for a review. You can't ask only the customers you think are happy and skip the rest, and you can't discourage negative reviews. Fake reviews break Google's policy, and in the US the FTC can fine businesses for them. Ask everyone, honestly, and let the rating be what it is.",
+        ],
+      },
+      {
         heading: "Make the profile work for you",
         body: [
-          "List each service with a short description. Upload real photos regularly: before and after shots, your van, your team on the job. Use posts to share offers or recent jobs.",
-          "Ask every happy customer for a review, and make it easy with a direct link or QR code on your invoice. Reply to every review, good or bad, politely and briefly.",
+          "List each service with a short, plain description: drain cleaning, water heater repair and replacement, leak detection, repiping, whatever you really do. Upload real photos regularly: before and after shots, your van, your team on the job. Stock photos tell the customer nothing. Use posts to share offers or recent jobs.",
+        ],
+      },
+      {
+        heading: "A 10-point Google Business Profile audit for plumbers",
+        body: ["Go through these once now. Every 'no' is something to fix this week."],
+        list: [
+          "Is the business name exactly your real name, with no extra keywords?",
+          "Is the primary category Plumber, with only secondary categories that really apply?",
+          "Is your address hidden and your service area set to places you actually serve?",
+          "Do your hours match reality, including emergency hours if you offer them?",
+          "Does the phone number on the profile ring a person, and is it the same number as on your website?",
+          "Is every service you offer listed, with a short description?",
+          "Have you added real photos in the last month?",
+          "Have you replied to every review, including the bad ones?",
+          "Is there a simple review link that you send after every job?",
+          "Does the website link go to a page that shows the same name, address and phone as the profile?",
+        ],
+      },
+      {
+        heading: "Your 15-minute monthly check",
+        body: [],
+        list: [
+          "Reply to any new reviews you missed.",
+          "Add three to five new job photos.",
+          "Publish one post about a recent job or a seasonal job, like water heater checks before winter.",
+          "Check that nobody has changed your hours, phone or website link. Anyone can suggest edits to a profile, so look.",
+          "Look at the profile's performance numbers for calls and website clicks, and note them so you can see the trend.",
+        ],
+      },
+      {
+        heading: "Doing it yourself vs paying someone to manage it",
+        body: [
+          "Everything above can be done by the owner in about 15 minutes a month once the profile is set up properly. If you pay someone to manage it, they should be doing that same work, plus improving the website that the profile points to, and showing you calls and clicks every month.",
+          "Walk away from anyone who stuffs keywords into your business name, offers to buy or write reviews, sets up a profile at an address you don't work from, or guarantees a map pack position. Each of those breaks Google's rules, and you are the one who loses the profile.",
         ],
       },
       {
         heading: "Connect it to your website",
         body: [
-          "Link the profile to your homepage or a location page, and make sure that page repeats the same name, address and phone number. A strong website with service and city pages helps Google trust the profile, and the profile sends calls straight to you.",
+          "Link the profile to your homepage or a location page, and make sure that page repeats the same name, address and phone number. A strong website with clear service pages helps Google trust the profile, and the profile sends calls straight to you.",
         ],
       },
     ],

@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/about/story/", 0.6),
     page("/faq/", 0.7),
     page("/resources/", 0.7, "weekly"),
-    ...guides.map((g) => page(`/resources/${g.slug}/`, 0.6, "monthly", new Date(g.published))),
+    ...guides.map((g) => page(`/resources/${g.slug}/`, 0.6, "monthly", new Date(g.updated ?? g.published))),
     page("/contact/", 0.6),
     page("/privacy-policy/", 0.2, "yearly"),
     page("/terms-of-service/", 0.2, "yearly"),

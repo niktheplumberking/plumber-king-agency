@@ -22,11 +22,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const g = guideBySlug((await params).slug);
   if (!g) notFound();
   const path = `/resources/${g.slug}/`;
-  const date = new Date(`${g.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const date = fmt(g.published);
   return (
     <>
       <PageHero crumbs={[{ name: "Guides", path: "/resources/" }, { name: g.title.split(":")[0], path }]} title={g.title}>
-        <p className="mt-6 text-slate">By {site.founder}, {site.name} · <time dateTime={g.published}>{date}</time> · {g.readMinutes} min read</p>
+        <p className="mt-6 text-slate">By {site.founder}, {site.name} · <time dateTime={g.published}>{date}</time>{g.updated && <> · Updated <time dateTime={g.updated}>{fmt(g.updated)}</time></>} · {g.readMinutes} min read</p>
       </PageHero>
       <article className="bg-paper py-16 md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_18rem]">
@@ -61,7 +62,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <div className="container-x mt-12"><CtaButton /></div>
       </article>
       <FinalCta />
-      <JsonLd data={articleLd({ title: g.title, description: g.description, path, published: g.published })} />
+      <JsonLd data={articleLd({ title: g.title, description: g.description, path, published: g.published, updated: g.updated })} />
     </>
   );
 }

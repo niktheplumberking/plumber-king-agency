@@ -91,7 +91,7 @@ export const services: Service[] = [
       { title: "4. Check and launch", body: "We test every page on phones and desktops, check speed and forms, submit your sitemap to Google, and launch. Most builds take 1 to 2 weeks." },
       { title: "5. Support after launch", body: "3 months of support after launch is in the contract: if something breaks, we fix it. Ongoing SEO and maintenance plans are available if you want to keep growing." },
     ],
-    guides: ["plumber-website-checklist", "google-business-profile-for-plumbers", "how-plumbers-show-up-in-ai-search"],
+    guides: ["how-much-does-a-plumber-website-cost", "plumber-website-checklist", "google-business-profile-for-plumbers"],
     forWho: ["Plumbers with no website or a template site that never brings in calls", "Shops ready to move off word-of-mouth alone", "Owners who want a site that looks as good as their work"],
     faqs: [
       { q: "Do I need to write the content?", a: "No. We gather what we need on the strategy call and write the copy for you, focused on the jobs you actually want. You review and approve it." },

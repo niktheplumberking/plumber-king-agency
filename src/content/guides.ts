@@ -210,6 +210,68 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: "how-much-does-a-plumber-website-cost",
+    service: { slug: "plumber-website-design", label: "plumber website design" },
+    title: "How Much Does a Plumber Website Cost? What I Charge and Why",
+    metaTitle: "How Much Does a Plumber Website Cost?",
+    description: "What a plumbing company website costs, what pushes the price up or down, how long it takes, and the questions to ask before you pay anyone.",
+    published: "2026-12-08",
+    readMinutes: 6,
+    answer:
+      "Right now I charge plumbing companies between $1,500 and $2,500 for a custom website. The price depends on how many pages you need, whether I write all the copy, and what has to connect to the site, like quote forms or booking. The build itself takes me about 7 to 10 days. Getting found on Google takes longer: plan for at least 2 to 3 months of SEO work before you judge the results.",
+    sections: [
+      {
+        heading: "What I charge, and why I'm telling you",
+        body: [
+          "Most agencies hide their prices until you've sat through a sales call. I'd rather you know up front. As of today my plumbing websites cost between $1,500 and $2,500. I'm a new agency building my reviews and portfolio, so these prices will go up as I take on more clients.",
+          "You get the exact scope, price and timeline in writing before any work starts, so the number never changes halfway through.",
+        ],
+      },
+      {
+        heading: "What pushes the price up or down",
+        body: [],
+        list: [
+          "Number of pages: a home page plus a few service pages costs less than a site with a page for every job and every town you really serve.",
+          "Copywriting: if I write every page for you, that's more work than polishing text you already have.",
+          "Photos: real photos of you, your crew and your vans make the site. If you have them, great. If not, we plan how to get them.",
+          "Forms and connections: quote forms, booking tools, call tracking and anything else the site has to talk to.",
+          "SEO setup: page titles, schema markup, a sitemap in Google Search Console and a link to your Google Business Profile are part of every build, not an extra.",
+        ],
+      },
+      {
+        heading: "The real cost of an old or cheap website",
+        body: [
+          "The worst thing I see on plumber websites isn't a missing feature. It's owners who don't care about their site at all: they keep whatever was built years ago and leave it like that. A site like that ruins your brand. It makes a good plumbing company look cheap and unprofessional, and the homeowner calls the next plumber instead.",
+          "So the question isn't only what a new website costs. It's what the old one is costing you in calls you never get.",
+        ],
+      },
+      {
+        heading: "How long a plumber website takes",
+        body: [
+          "The build takes me about 7 to 10 days from start to launch. What slows it down is almost always waiting on logins, photos or business details, so having those ready is the fastest way to launch.",
+          "Launch is the start, not the finish. SEO work and growth take months. Plan for at least 2 to 3 months before you judge how the site is doing on Google, and be wary of anyone who promises page one by a set date.",
+        ],
+      },
+      {
+        heading: "Questions to ask before you pay anyone",
+        body: ["These are the questions I'd ask if I were the plumber. Any honest web designer should answer them plainly."],
+        list: [
+          "How soon can results start coming in, and what will you measure? Calls and form leads matter more than visitors.",
+          "What is the full price in writing, and what does it include? Ask about hosting, changes after launch and monthly fees.",
+          "Can you show me proof of your work? Live sites you built, not just screenshots.",
+          "Who owns the domain and the site? It should be you.",
+          "What happens if something breaks after launch?",
+        ],
+      },
+      {
+        heading: "My one piece of advice: don't try to save on this",
+        body: [
+          "Your online presence is how most homeowners decide who to call now. It's often the difference between a business that grows and one that stays stuck making okay money for years without reaching the owner's goals. Pick someone who will build it properly, then keep it alive. Don't buy the cheapest site and forget about it.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const guideBySlug = (slug: string) => guides.find((g) => g.slug === slug);

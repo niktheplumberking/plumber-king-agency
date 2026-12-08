@@ -8,7 +8,7 @@
 export const faqs: { q: string; a: string }[] = [
   {
     q: "How much does a plumber website cost?",
-    a: "It depends on how many services and service areas you need and whether you want SEO and lead follow-up on top. We quote after a free strategy call, once we know what you actually need, so you are not paying for pages that will never bring in a job.",
+    a: "It depends on how many services and service areas you need and whether you want SEO and lead follow-up on top. We quote after a free strategy call, once we know what you actually need, so you are not paying for pages that will never bring in a job. We're taking on a small number of plumbing companies right now on a pay-after-results deal: you don't pay for the build until the site starts bringing in new customer calls.",
   },
   {
     q: "How long does it take to build a plumber website?",

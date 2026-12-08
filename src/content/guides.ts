@@ -219,13 +219,14 @@ export const guides: Guide[] = [
     published: "2026-12-08",
     readMinutes: 6,
     answer:
-      "It depends on the project. The price of a plumber website comes down to how many pages you need, who writes the copy, and what has to connect to the site, like quote forms or booking, so I quote each one on a short call once I know what you need. The build itself takes me about 7 to 10 days. Getting found on Google takes longer: plan for at least 2 to 3 months of SEO work before you judge the results.",
+      "It depends on the project. The price of a plumber website comes down to how many pages you need, who writes the copy, and what has to connect to the site, like quote forms or booking, so I quote each one on a short call once I know what you need. I'm taking on a small number of plumbing companies right now on a pay-after-results deal: you don't pay for the build until the site starts bringing in new customer calls. The build itself takes me about 7 to 10 days. Getting found on Google takes longer: plan for at least 2 to 3 months of SEO work before you judge the results.",
     sections: [
       {
         heading: "Why there's no price list",
         body: [
           "Two plumbing companies rarely need the same website. A one-truck shop that wants more drain jobs needs something different from a team that wants water heater and repipe work across five towns. A fixed price list would make one of them overpay.",
           "So the price is set per project on a short call, after I know what you want the site to bring in. You get the exact scope, price and timeline in writing before any work starts, so the number never changes halfway through.",
+          "I'm taking on a small number of plumbing companies right now on a pay-after-results deal: you don't pay for the build until the site starts bringing in new customer calls. We agree in writing what counts as a call before anything starts.",
         ],
       },
       {

@@ -80,7 +80,8 @@ export const guides: Guide[] = [
     metaTitle: "How Plumbers Show Up in AI Search",
     description: "What GEO and AEO mean for a local plumbing company, and the concrete steps that make your business easier for AI assistants to recommend.",
     published: "2026-10-14",
-    readMinutes: 5,
+    updated: "2026-12-08",
+    readMinutes: 6,
     answer:
       "AI assistants recommend plumbers they can clearly identify and trust from what is published about them. To improve your chances, keep your business name, address and phone identical everywhere, answer common plumbing questions plainly on your own site, collect genuine reviews, and add structured data (schema) that spells out your services and service area. Nobody can promise an AI will name you, but these steps make you a much easier business to recommend.",
     sections: [
@@ -100,6 +101,13 @@ export const guides: Guide[] = [
           "Structured data: Plumber or LocalBusiness schema with your services, service area and contact details, so machines do not have to guess what you do or where.",
           "Reviews: a steady flow of genuine reviews that mention the job and the town. Never buy or write them.",
           "Crawlability: a fast site, a sitemap, and no important text hidden inside images.",
+        ],
+      },
+      {
+        heading: "Why doesn't ChatGPT mention my plumbing company when I ask for plumbers in my city?",
+        body: [
+          "Usually because the AI can't find enough clear, consistent information about your business to trust it over the plumbers it does name. It builds its answer from websites, business profiles, directories and reviews, so if your site is thin, your details differ from place to place, or you have few reviews, it picks someone else.",
+          "Check three things first. Search your business name and see if your name, address and phone match everywhere. Read your own website and see if it plainly says which services you offer in which towns. Then look at the plumbers the AI did name: they usually have more reviews and more pages that answer real customer questions. The five steps above close those gaps. Nobody can force an AI to name you, but you can make yourself the easy choice.",
         ],
       },
       {
@@ -188,7 +196,7 @@ export const guides: Guide[] = [
         ],
       },
       {
-        heading: "Doing it yourself vs paying someone to manage it",
+        heading: "What should Google Business Profile management for a plumbing company include?",
         body: [
           "Everything above can be done by the owner in about 15 minutes a month once the profile is set up properly. If you pay someone to manage it, they should be doing that same work, plus improving the website that the profile points to, and showing you calls and clicks every month.",
           "Walk away from anyone who stuffs keywords into your business name, offers to buy or write reviews, sets up a profile at an address you don't work from, or guarantees a map pack position. Each of those breaks Google's rules, and you are the one who loses the profile.",

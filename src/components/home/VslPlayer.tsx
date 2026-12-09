@@ -42,11 +42,11 @@ export function VslPlayer() {
     <div ref={box} className="vsl-frame">
       <div aria-hidden className="vsl-bg" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={COVER.src} srcSet={COVER.srcSet} sizes="(min-width: 1024px) 40vw, 92vw" alt={on ? "" : "Nick Bennett at his desk, about to talk you through how he gets plumbers booked"} width={1920} height={1080} fetchPriority="high" decoding="async"
+      <img src={COVER.src} srcSet={COVER.srcSet} sizes="(min-width: 1024px) 40vw, 92vw" alt={on ? "" : "Nick Sukunda at his desk, about to talk you through how he gets plumbers booked"} width={1920} height={1080} fetchPriority="high" decoding="async"
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${playing ? "opacity-0" : "opacity-100"}`} />
       {on ? (
         <video ref={video} src={src} poster={COVER.src} controls playsInline preload="auto" onPlaying={() => setPlaying(true)}
-          aria-label="Nick Bennett: how I get plumbers booked" className="absolute inset-0 h-full w-full bg-ink object-cover" />
+          aria-label="Nick Sukunda: how I get plumbers booked" className="absolute inset-0 h-full w-full bg-ink object-cover" />
       ) : (
         <button type="button" onClick={start} aria-label="WARNING: Watch ONLY if you want INCREASED REVENUE. Play video: how I get plumbers booked" className="vsl-start absolute inset-0 cursor-pointer">
           <span className="vsl-play" aria-hidden><Play className="h-9 w-9 translate-x-0.5 fill-current" /></span>

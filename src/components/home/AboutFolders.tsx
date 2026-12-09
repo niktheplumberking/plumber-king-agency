@@ -8,7 +8,7 @@ import { FolderSlot } from "./FolderSlot";
 
 /**
  * "Meet Nick", rebuilt 2026-10-18 (Nick): three glass folders after the 21st.dev "Glass Folder Cards" component.
- * Each folder is one page about Nick Bennett: about me, portfolio, my story. Hover leans the glass, a click opens the
+ * Each folder is one page about Nick Sukunda: about me, portfolio, my story. Hover leans the glass, a click opens the
  * folder and fans its files (each file links into that page), and the link under each folder opens the page itself.
  */
 /** `noPictures`: plain pink folders, for pages other than home (Nick 2026-10-20: every picture appears once on the site). */

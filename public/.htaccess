@@ -15,6 +15,8 @@ AddType video/mp4 .mp4
   # /index.html and /folder/index.html -> the clean address, so the homepage has one URL (SEO fix 11).
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
   RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301,NC]
+  # Founder renamed Nick Bennett -> Nick Sukunda (Nick, 2026-12-09): the old founder page keeps its links and ranking.
+  RewriteRule ^about/nick-bennett/?$ https://plumberkingagency.com/about/nick-sukunda/ [L,R=301,NC]
   # /about -> /about/ (folders hold index.html)
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^(.*[^/])$ /$1/ [L,R=301]

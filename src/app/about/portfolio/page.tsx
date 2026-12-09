@@ -9,8 +9,8 @@ import { founderFull, projects, nick } from "@/content/about";
 import { abs, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Nick Bennett Web Design Portfolio",
-  description: "Web design portfolio of Nick Bennett: MindXBridge brand and website, CourtHub padel store in Dubai, RIZM Technologies, Health Steps and e-commerce brands.",
+  title: "Nick Sukunda Web Design Portfolio",
+  description: "Web design portfolio of Nick Sukunda: MindXBridge brand and website, CourtHub padel store in Dubai, RIZM Technologies, Health Steps and e-commerce brands.",
   path: "/about/portfolio/",
 });
 
@@ -54,7 +54,7 @@ export default function PortfolioPage() {
       </section>
 
       <FinalCta />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Portfolio of Nick Bennett", url: abs("/about/portfolio/"), about: { "@type": "Person", name: founderFull }, hasPart: projects.map((p) => ({ "@type": "CreativeWork", name: p.name, description: p.what, ...(p.url ? { url: p.url } : {}) })) }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Portfolio of Nick Sukunda", url: abs("/about/portfolio/"), about: { "@type": "Person", name: founderFull }, hasPart: projects.map((p) => ({ "@type": "CreativeWork", name: p.name, description: p.what, ...(p.url ? { url: p.url } : {}) })) }} />
     </>
   );
 }

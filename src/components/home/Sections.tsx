@@ -47,7 +47,7 @@ export function ProblemSplit() {
           <div data-compare>
             <Compare value={value} onValueChange={setValue}
               before={<Shot src="/work/ridgeline-before.webp" label="Typical plumber website" />}
-              after={<Shot src="/work/ridgeline-after.webp" label="Rebuilt plumber website" />} />
+              after={<Shot src="/work/first-choice-after.webp" label="Rebuilt plumber website" />} />
           </div>
           <Reveal className="relative z-10 mt-8 rounded-xl border-2 border-ink/15 bg-white p-6 shadow-[6px_6px_0_rgb(20_20_20/0.12)] lg:absolute ps-card-l lg:mt-0 lg:w-[22rem] lg:-rotate-2">
             <h3 className="display text-t2 text-slate uppercase">Random plumbing agency</h3>

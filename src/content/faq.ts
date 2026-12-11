@@ -56,7 +56,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What happens on the free strategy call?",
-    a: "It is a free 30-minute call. We look at your website, your Google presence and your competitors, and tell you straight what would get you more calls. If we are a good fit, you get a proposal with the scope, price and timeline.",
+    a: "It is a free 15-minute call. We look at your website, your Google presence and your competitors, and tell you straight what would get you more calls. If we are a good fit, you get a proposal with the scope, price and timeline.",
   },
   {
     q: "What do you need from me?",

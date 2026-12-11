@@ -85,7 +85,7 @@ export const services: Service[] = [
       },
     ],
     steps: [
-      { title: "1. Free strategy call", body: "A free 30-minute call about your business, the jobs you want more of and the areas you serve. We look at your current site and the plumbers who show up above you." },
+      { title: "1. Free strategy call", body: "A free 15-minute call about your business, the jobs you want more of and the areas you serve. We look at your current site and the plumbers who show up above you." },
       { title: "2. Plan and copy", body: "We map out the pages your site needs and write the copy for you, built around the searches that turn into jobs. You review and approve it." },
       { title: "3. Design and build", body: "A custom design in your brand colors, built fast and mobile-first, with click-to-call, quote forms, schema markup and SEO basics in place." },
       { title: "4. Check and launch", body: "We test every page on phones and desktops, check speed and forms, submit your sitemap to Google, and launch. Most builds take 1 to 2 weeks." },

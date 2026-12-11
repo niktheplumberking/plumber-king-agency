@@ -13,7 +13,7 @@ const word = [
 
 /**
  * Closing call to action, rebuilt 2026-10-17 (Nick: "make it as easy as possible to take the next step"). Two clear
- * paths side by side, after the 21st.dev "Contact 01" (shadcnspace) layout: pick a time on Calendly, or send the
+ * paths side by side, after the 21st.dev "Contact 01" (shadcnspace) layout: pick a time on Cal.com, or send the
  * two-step form. Under them, the promises we stand behind, and a personal note from Nick, so the visitor knows who
  * answers.
  * Nick 2026-10-20: title centred with "ringing?" 1.15x on its own row; his photo and one-line note sit just above the
@@ -35,7 +35,7 @@ export function FinalCta({ kind = "strategy-call" }: { kind?: "strategy-call" | 
         <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
           <Reveal className="fc-card fc-call">
             <span className="fc-tag"><CalendarCheck className="h-4 w-4" aria-hidden />Fastest</span>
-            <p className="display fc-h">Pick a time for a free 30-minute strategy call.</p>
+            <p className="display fc-h">Pick a time for a free 15-minute strategy call.</p>
             <ul className="mt-6 space-y-3">
               {["A straight answer on what's holding your site back", "What your top local competitors are doing", "Clear next steps for your business"].map((t) => (
                 <li key={t} className="flex gap-3 text-t3"><Check className="mt-1 h-5 w-5 shrink-0 text-ribbon" aria-hidden />{t}</li>

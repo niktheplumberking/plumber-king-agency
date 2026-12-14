@@ -15,7 +15,7 @@ export const metadata = pageMeta({
 export default function AboutPage() {
   return (
     <>
-      <PageHero photo={nick.sketch} crumbs={[{ name: "About Nick", path: "/about/" }]} title={<>Built for plumbers, <span className="accent">by someone in your corner.</span></>} intro={<p>{site.name} is a {site.legalEntity} company serving plumbing businesses across the USA and Canada.</p>} />
+      <PageHero photo={nick.realAbout} crumbs={[{ name: "About Nick", path: "/about/" }]} title={<>Built for plumbers, <span className="accent">by someone in your corner.</span></>} intro={<p>{site.name} is a {site.legalEntity} company serving plumbing businesses across the USA and Canada.</p>} />
       <AboutFolders noPictures />
       {site.assets.banner && (
         <section className="bg-paper pb-24" aria-label="The Plumber King crew">

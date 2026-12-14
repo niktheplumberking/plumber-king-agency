@@ -26,7 +26,7 @@ const what = [
 export default function NickPage() {
   return (
     <>
-      <PageHero photo={nick.shelves} crumbs={[{ name: "About", path: "/about/" }, { name: founderFull, path: "/about/nick-sukunda/" }]} title={<>Hi, I&apos;m {founderFull}. <span className="accent">I build websites for plumbers.</span></>} intro={<p>I&apos;m the founder of {site.name} and the person you talk to, from the first call to launch day and after.</p>}>
+      <PageHero photo={nick.realFounder} crumbs={[{ name: "About", path: "/about/" }, { name: founderFull, path: "/about/nick-sukunda/" }]} title={<>Hi, I&apos;m {founderFull}. <span className="accent">I build websites for plumbers.</span></>} intro={<p>I&apos;m the founder of {site.name} and the person you talk to, from the first call to launch day and after.</p>}>
         <AboutTabs current="me" />
       </PageHero>
 

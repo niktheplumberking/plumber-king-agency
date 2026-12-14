@@ -273,6 +273,96 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: "plumber-seo-keywords",
+    service: { slug: "plumber-seo", label: "plumber SEO" },
+    title: "Plumber SEO Keywords: The Searches That Turn Into Booked Jobs",
+    metaTitle: "Plumber SEO Keywords That Bring In Jobs",
+    description: "The plumbing keywords homeowners actually search, with real US search volumes, which ones turn into jobs, and how to match each one to a page on your site.",
+    published: "2026-12-14",
+    readMinutes: 7,
+    answer:
+      "The best plumber SEO keywords are a job plus a place: 'water heater repair in [your town]', 'drain cleaning near me', 'emergency plumber [your town]'. They have buying intent, so the person searching needs a plumber today. Give each money-making job its own page, mention the towns you really serve, and keep your Google Business Profile services list matched to those same jobs. Broad words like 'plumbing' get searched a lot but rarely turn into a call.",
+    sections: [
+      {
+        heading: "Where these numbers come from",
+        body: [
+          "Every number in this guide is the average monthly search volume across the whole United States, pulled from Google Ads data (through DataForSEO) in December 2026. Your town is a small slice of that. Treat the numbers as a guide to what people want most, not as how many calls you will get.",
+          "Google also groups very close searches together, so 'plumber near me' and 'plumbers near me' both show about 1 million a month. That's one big bucket, not two million different people.",
+        ],
+      },
+      {
+        heading: "The keywords that bring in emergency calls",
+        body: ["These searches come from someone with water on the floor. They call the first plumber they trust, so these are worth the most per click."],
+        list: [
+          "plumber near me / plumbers near me: about 1,000,000 a month (grouped).",
+          "emergency plumber near me: about 165,000 a month. Advertisers pay around $79 a click for it on Google Ads.",
+          "emergency plumber: about 90,500 a month.",
+          "24 hour plumber: about 9,900 a month, at around $84 a click, one of the most expensive searches on this list.",
+          "burst pipe repair: about 1,900 a month, much higher in a cold snap.",
+        ],
+      },
+      {
+        heading: "The keywords for your best-paying jobs",
+        body: ["These are planned jobs with a big ticket. Each deserves its own page that explains the job, shows your work and has a clear way to call."],
+        list: [
+          "water heater repair: about 90,500 a month.",
+          "water heater replacement: about 40,500 a month.",
+          "water heater installation and tankless water heater installation: about 33,100 a month each.",
+          "sewer line repair: about 22,200 a month. sewer line replacement: about 4,400.",
+          "hydro jetting: about 14,800 a month. sewer camera inspection: about 8,100.",
+          "leak detection: about 14,800 a month. slab leak repair: about 3,600.",
+          "repipe: about 3,600 a month, but advertisers pay close to $90 a click, which tells you how much each job is worth.",
+        ],
+      },
+      {
+        heading: "The everyday jobs that keep the vans busy",
+        list: [
+          "drain cleaning near me: about 135,000 a month. drain cleaning: about 110,000.",
+          "water softener installation: about 40,500 a month.",
+          "garbage disposal installation, sump pump installation and toilet repair: about 14,800 a month each.",
+          "backflow testing: about 12,100 a month. In many towns it's required every year, so it brings repeat customers.",
+          "gas line repair: about 3,600 a month.",
+        ],
+        body: ["Smaller tickets, but steady, and a good first job often turns into a customer for life."],
+      },
+      {
+        heading: "Questions homeowners type before they call",
+        body: [
+          "Some searches are questions, not jobs: 'clogged drain' (about 6,600 a month), 'low water pressure' (about 5,400), 'frozen pipes' (about 8,100), 'how much does a plumber cost' (about 1,600). These people are trying to work out whether they need you.",
+          "A short, honest answer on your site, with a clear 'when to call a plumber' line at the end, can rank for these and turns some readers into calls. These answers are also what AI assistants like ChatGPT and Google's AI Overviews quote when someone asks them for help.",
+        ],
+      },
+      {
+        heading: "How to match keywords to pages",
+        body: ["Google ranks pages, not websites. The simple rule: one main job per page, and one page per job."],
+        list: [
+          "Make a page for each money-making job: water heater repair, drain cleaning, sewer line repair, leak detection and so on. Put the job name in the page title, the main heading and the first sentence.",
+          "Mention the towns you really serve on those pages, with real detail: the neighborhoods, the older homes, the problems you see there.",
+          "Only build a separate town page if you can write something genuinely useful about that town. A page that just swaps the city name looks like spam to Google and helps nobody.",
+          "Keep your Google Business Profile services list matched to the same jobs, and link each one to its page.",
+          "Don't build two pages for the same keyword. They compete with each other and both rank worse.",
+        ],
+      },
+      {
+        heading: "Keywords that waste your time",
+        list: [
+          "Single words like 'plumbing' or 'plumber': huge numbers, but you can't tell what the person wants, and national brands own them.",
+          "DIY searches like 'how to fix a running toilet': many of these people want to do it themselves. Answer the question if you like, but don't expect calls from it.",
+          "Jobs you don't want: if you hate small toilet jobs, don't build your site around them.",
+          "Towns you don't really serve: Google mostly shows local businesses close to the searcher, so pages for far-away cities rarely rank.",
+        ],
+        body: [],
+      },
+      {
+        heading: "How to find your own keywords for free",
+        body: [
+          "Start with Google Search Console. It shows the exact searches your site already appears for and where you rank. Then type your main jobs into Google and look at the 'People also ask' box and the searches at the bottom of the page: that's what real homeowners type. Google's Keyword Planner (inside a Google Ads account) gives you volumes for your own area.",
+          "Then write the pages. A keyword list on its own does nothing. The plumbers who win are the ones whose pages actually answer what each search wants.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const guideBySlug = (slug: string) => guides.find((g) => g.slug === slug);

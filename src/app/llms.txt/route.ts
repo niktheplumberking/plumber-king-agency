@@ -3,6 +3,7 @@ import { services } from "@/content/services";
 import { guides } from "@/content/guides";
 import { faqs } from "@/content/faq";
 import { abs } from "@/lib/seo";
+import { founderFull } from "@/content/about";
 
 export const dynamic = "force-static";
 
@@ -13,7 +14,7 @@ export function GET() {
     "",
     `> ${site.description}`,
     "",
-    `${site.name} is owned by ${site.legalEntity}. It works only with plumbing companies, in the USA and Canada. Contact: ${site.email}. Founder: ${site.founder}.`,
+    `${site.name} is owned by ${site.legalEntity}. It works only with plumbing companies, in the USA and Canada. Contact: ${site.email}. Founder: ${founderFull}, ${abs("/about/nick-sukunda/")}.`,
     "",
     "## Services",
     "",

@@ -108,9 +108,9 @@ export const services: Service[] = [
     name: "Plumber SEO",
     short: "Show up when homeowners search Google and Maps for a plumber in your towns.",
     outcome: "Be one of the plumbers Google shows when someone in your area needs one, on the map and in the results below it.",
-    metaTitle: "Plumber SEO Agency: Local SEO That Gets Calls",
+    metaTitle: "Plumber SEO Agency That Gets You Calls",
     metaDescription:
-      "SEO for plumbers from an agency that only works with plumbing companies: Google Business Profile, service and city pages, reviews and technical SEO. USA and Canada.",
+      "SEO for plumbers by an agency that only works with plumbing companies: Google Business Profile, service and city pages, reviews and technical SEO.",
     intro:
       "When a pipe bursts, nobody scrolls to page two. They tap one of the first plumbers in the map pack, or one of the top results under it. Plumber SEO is the work that gets your business into those spots for the jobs you want, in the towns you serve. We are an SEO agency for plumbers only: your website, your Google Business Profile and your reviews, tuned as one system so Google has every reason to show you.",
     includes: [

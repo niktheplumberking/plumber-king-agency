@@ -40,6 +40,12 @@ export const site = {
     facebook: "https://www.facebook.com/profile.php?id=61595692701094",
     linkedin: "",
   } as Record<"instagram" | "facebook" | "linkedin", string>,
+  /** Company listings (verified live 8 Dec 2026). Used only in the Organization schema sameAs, never shown as social icons. */
+  listings: [
+    "https://clutch.co/profile/plumber-king-agency",
+    "https://www.designrush.com/agency/profile/plumber-king-agency",
+    "https://www.crunchbase.com/organization/plumber-king-agency",
+  ],
   /** Strategy-call booking page. Source: Nick, 2026-10-14. */
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || "https://cal.com/plumberkingagency/15min",
   /** Lead form target. Default: public/lead.php, which emails each lead to `email` from Hostinger (PHP mail). */

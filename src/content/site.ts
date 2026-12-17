@@ -40,7 +40,8 @@ export const site = {
   social: {
     instagram: "https://www.instagram.com/nick.bennettx/",
     facebook: "https://www.facebook.com/profile.php?id=61595692701094",
-    linkedin: "",
+    /** Nick's personal LinkedIn (set up 17 Dec 2026). Footer icon + Person sameAs only; swap to the company page once it exists. */
+    linkedin: "https://www.linkedin.com/in/nicksukunda/",
   } as Record<"instagram" | "facebook" | "linkedin", string>,
   /** Company listings (verified live 8 Dec 2026). Used only in the Organization schema sameAs, never shown as social icons. */
   listings: [

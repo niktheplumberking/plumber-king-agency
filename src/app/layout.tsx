@@ -67,6 +67,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Safety net: if the page's scripts never start (RevealObserver adds pk-ready), drop the class after 5 s so
             nothing waits hidden for an animation that will never run. */}
         <script dangerouslySetInnerHTML={{ __html: "(function(d){d.classList.add('js');setTimeout(function(){if(!d.classList.contains('pk-ready'))d.classList.remove('js')},5000)})(document.documentElement)" }} />
+        {/* Google tag for Google Analytics 4 (Nick yes 16 Dec 2026; account "Plumber King Agency", stream 16571583099).
+            Snippet as Google gives it. The listener sends one "contact_click" event for phone, email and booking links
+            (cal.com), the actions that mean a lead; enhanced measurement already records page views and outbound clicks. */}
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${site.googleTagId}`} />
+        <script dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';var t=h.indexOf('tel:')===0?'phone':h.indexOf('mailto:')===0?'email':h.indexOf('cal.com')>-1?'booking':'';if(t)gtag('event','contact_click',{link_type:t,link_url:h});},true);" }} />
       </head>
       <body>
         <Header />

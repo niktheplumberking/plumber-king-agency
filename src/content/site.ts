@@ -35,6 +35,8 @@ export const site = {
     "Plumber King Agency builds fast, conversion-focused websites, local SEO and AI-search visibility for plumbing companies in the USA and Canada, so homeowners find you, trust you and call you.",
   founderQuote: "If your phone ain't ringing, I haven't done my job.",
   /** Source: Nick, 2026-10-16. LinkedIn: Nick sends the link within 7 days; an empty value hides its icon. */
+  /** Google tag (GA4) for plumberkingagency.com, Nick's Google login, made 16-17 Dec 2026. */
+  googleTagId: "GTM-MHSFXXTB",
   social: {
     instagram: "https://www.instagram.com/nick.bennettx/",
     facebook: "https://www.facebook.com/profile.php?id=61595692701094",

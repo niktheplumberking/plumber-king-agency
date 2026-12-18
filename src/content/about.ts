@@ -45,65 +45,6 @@ export const nickSrc = (p: NickPhoto) => `/nick/${p.key}-${p.w}.webp`;
 export const nickSrcSet = (p: NickPhoto) => `/nick/${p.key}-${p.s}.webp ${p.s}w, /nick/${p.key}-${p.w}.webp ${p.w}w`;
 
 
-export type Project = {
-  id: string;
-  name: string;
-  kind: string;
-  where?: string;
-  what: string;
-  did: string[];
-  image?: { src: string; small: string; alt: string; h: number };
-  /** The project's live website. 2026-10-22: mindxbridge.com and courthub.ae opened and matched our screenshots. */
-  url?: string;
-};
-
-/** Portfolio, in the order Nick listed it. */
-export const projects: Project[] = [
-  {
-    id: "mindxbridge",
-    name: "MindXBridge",
-    kind: "Research incubator · brand and website",
-    where: "Ireland and Saudi Arabia",
-    what: "A research incubator and publication pipeline for students, clinicians and early-career researchers, run with universities in Ireland and Saudi Arabia. The business has brought in around $150,000 so far.",
-    did: ["Built the complete brand", "Designed and built the website", "Helped grow the business"],
-    image: { src: "/work/portfolio/mindxbridge-1200.webp", small: "/work/portfolio/mindxbridge-600.webp", alt: "The MindXBridge homepage: Your Complete Research Incubator and Publication Pipeline, with a glowing blue brain", h: 675 },
-    url: "https://mindxbridge.com/",
-  },
-  {
-    id: "courthub",
-    name: "CourtHub",
-    kind: "Padel e-commerce · Dubai, UAE",
-    where: "United Arab Emirates",
-    what: "Court Hub Group builds padel courts and sells rackets and gear in the UAE. Their online store runs in English and Arabic and takes card payments in dirhams. We helped them grow their online sales.",
-    image: { src: "/work/portfolio/courthub-1200.webp", small: "/work/portfolio/courthub-600.webp", alt: "The CourtHub homepage: Experience Padel Elevated, with a featured NOX padel racket", h: 750 },
-    did: ["Designed and built the online store", "English and Arabic versions", "Online checkout, product admin and Instagram product import"],
-    url: "https://courthub.ae/",
-  },
-  {
-    id: "rizm",
-    name: "RIZM Technologies",
-    kind: "App development partner · website",
-    what: "RIZM builds mobile apps and software. They are our partner for app development, and we helped grow their presence online.",
-    image: { src: "/work/portfolio/rizm-1200.webp", small: "/work/portfolio/rizm-600.webp", alt: "The RIZM homepage: Your digital transformation partner, with a glass cube graphic", h: 750 },
-    did: ["Built their website and digital presence"],
-  },
-  {
-    id: "health-steps",
-    name: "Health Steps",
-    kind: "Gym membership app · with RIZM",
-    where: "Saudi Arabia",
-    what: "A gym membership app used across Saudi Arabia, from a multi-billion-dollar company.",
-    did: ["Worked on the app together with RIZM", "Helped with its growth"],
-  },
-  {
-    id: "ecommerce",
-    name: "E-commerce and clothing brands",
-    kind: "Online stores · fashion and retail",
-    what: "Before plumbing, I spent years building online stores for clothing brands and e-commerce companies.",
-    did: ["Store design and build", "Product pages that sell", "Brand look and feel"],
-  },
-];
-
 export type Folder = {
   id: "me" | "work" | "story";
   label: string;
@@ -133,17 +74,17 @@ export const folders: Folder[] = [
   {
     id: "work",
     label: "Portfolio",
-    meta: "5 projects",
-    href: "/about/portfolio/",
-    linkText: "See my portfolio",
-    blurb: "Brands, websites and apps I have built.",
+    meta: "6 projects",
+    href: "/work/",
+    linkText: "See my work",
+    blurb: "Plumber websites and live client sites I have built.",
     // Nick's own screenshot of the MindXBridge hero (batch 3). No sheet repeats a portfolio-page picture (one use per picture).
     image: "/work/portfolio/mindxbridge-folder.webp",
     files: [
-      { name: "E-commerce", meta: "Stores", href: "/about/portfolio/#ecommerce" },
-      { name: "CourtHub", meta: "Dubai", href: "/about/portfolio/#courthub" },
-      { name: "RIZM", meta: "Partner", href: "/about/portfolio/#rizm" },
-      { name: "MindXBridge", meta: "Brand + site", href: "/about/portfolio/#mindxbridge" },
+      { name: "Plumbing By Paul", meta: "Florida", href: "/work/plumbing-by-paul/" },
+      { name: "1st Choice", meta: "East LA", href: "/work/1st-choice-plumbing/" },
+      { name: "CourtHub", meta: "Dubai", href: "/work/courthub/" },
+      { name: "MindXBridge", meta: "Brand + site", href: "/work/mindxbridge/" },
     ],
   },
   {

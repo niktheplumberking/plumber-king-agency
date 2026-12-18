@@ -71,6 +71,7 @@ export const showPlaceholders = process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "1
 
 export const nav = [
   { href: "/services/", label: "Services" },
+  { href: "/work/", label: "Work" },
   { href: "/process/", label: "Process" },
   { href: "/about/", label: "About Nick" },
   { href: "/resources/", label: "Guides" },

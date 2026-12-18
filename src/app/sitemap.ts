@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/content/services";
 import { guides } from "@/content/guides";
+import { cases } from "@/content/work";
 import { abs } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -12,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const changed: Record<string, string> = {
     "/": "2026-11-27", "/services/": "2026-11-27", "/services/plumber-website-design/": "2026-10-17", "/services/plumber-seo/": "2026-11-27", "/services/ai-seo-for-plumbers/": "2026-11-27",
     "/services/plumber-lead-generation/": "2026-10-23", "/free-website-audit/": "2026-10-20", "/process/": "2026-10-23", "/about/": "2026-10-23",
-    "/about/nick-sukunda/": "2026-10-20", "/about/portfolio/": "2026-10-22", "/about/story/": "2026-10-23", "/faq/": "2026-11-27",
+    "/about/nick-sukunda/": "2026-12-18", "/work/": "2026-12-18", "/about/story/": "2026-10-23", "/faq/": "2026-11-27",
     "/resources/": "2026-10-23", "/contact/": "2026-10-20", "/privacy-policy/": "2026-10-17", "/terms-of-service/": "2026-10-17",
   };
   const page = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "monthly", lastModified = new Date(changed[path] ?? "2026-10-14")) => ({ url: abs(path), lastModified, changeFrequency, priority });
@@ -24,7 +25,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/process/", 0.7),
     page("/about/", 0.7),
     page("/about/nick-sukunda/", 0.7),
-    page("/about/portfolio/", 0.7),
+    page("/work/", 0.8),
+    ...cases.map((c) => page(`/work/${c.slug}/`, 0.7, "monthly", new Date("2026-12-18"))),
     page("/about/story/", 0.6),
     page("/faq/", 0.7),
     page("/resources/", 0.7, "weekly"),

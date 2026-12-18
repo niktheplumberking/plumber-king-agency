@@ -64,7 +64,8 @@ export function personLd() {
     jobTitle: "Founder and web designer",
     worksFor: { "@id": orgId },
     url: abs("/about/nick-sukunda/"),
-    knowsAbout: ["Plumber website design", "Web design", "E-commerce websites", "Branding", "Local SEO for plumbers"],
+    knowsAbout: ["Plumber website design", "Web design", "E-commerce websites", "Branding", "Local SEO for plumbers", "Search engine optimization", "Generative engine optimization", "Google Business Profile"],
+    knowsLanguage: ["en", "sr", "it", "de", "es"],
     sameAs: Object.values(site.social).filter(Boolean),
     ...(site.assets.founderPhoto ? { image: abs(site.assets.founderPhoto) } : {}),
   };

@@ -37,7 +37,7 @@ export function Footer() {
           </div>
         </div>
         <FooterCol title="Services" className="lg:col-span-3" links={[...services.map((s) => ({ href: `/services/${s.slug}/`, label: s.name })), { href: "/free-website-audit/", label: "Free website audit" }]} />
-        <FooterCol title="Company" className="lg:col-span-2" links={[{ href: "/about/", label: "About Nick" }, { href: "/process/", label: "Our process" }, { href: "/faq/", label: "FAQ" }, { href: "/contact/", label: "Contact" }]} />
+        <FooterCol title="Company" className="lg:col-span-2" links={[{ href: "/about/", label: "About Nick" }, { href: "/work/", label: "Work" }, { href: "/process/", label: "Our process" }, { href: "/faq/", label: "FAQ" }, { href: "/contact/", label: "Contact" }]} />
         <FooterCol title="Guides" className="lg:col-span-3" links={guides.map((g) => ({ href: `/resources/${g.slug}/`, label: g.title.split(":")[0] }))} />
       </div>
       {/* Oversized wordmark, like a sign on the shop wall: full width, slanted, white with KING in deep pink (Nick 2026-10-17). */}

@@ -1,0 +1,46 @@
+# Knowledge intake: how new tools and lessons get into the SOPs (self-update rule)
+
+v1.0, 19 Dec 2026. Rule from Nick (19 Dec 2026): every new tool, video, reel or idea he gives is folded into the
+SOPs the same day, so quality only goes up and he never has to repeat himself.
+
+## The rule (every thread, both projects)
+1. **Same day.** When Nick shares a reel, tool, guide or lesson, the thread that receives it:
+   - studies it fully (transcript, DM-locked resources fetched first; no verdict before all info is in),
+   - writes the verdict (use / park / skip, with the reason) in the research notes,
+   - if "use": edits the SOP phase it belongs to (`00-client-lifecycle.md`, `04-seo-sop.md`, `02a-homepage-cro-sop.md`)
+     **and** `tool-routing.md`, in the same commit,
+   - adds one row to the log below.
+2. **Install = test.** A tool is only listed in `tool-routing.md` after a live test in this environment worked.
+   Until then it is "installed, not tested".
+3. **Nick decides installs and money.** Anything that needs his account, a purchase or a public post = one yes/no.
+4. **Reflect after every client phase** (`templates/reflection.md`), and turn each lesson into an SOP edit + a log row.
+5. **One source of truth.** These files in `docs/sop/` win. Project memory only points here and holds private facts
+   (prices, client details, Nick's in-house rules). If memory and an SOP disagree, fix the older one the same day.
+6. **Monthly check (first Monday).** Re-read `tool-routing.md` and this log: anything listed but not used in a month
+   is either used or removed. Rebuild the graphify map.
+
+## Knowledge log (newest first)
+
+| Date | Input from Nick | Verdict | Folded into |
+|---|---|---|---|
+| 19 Dec 2026 | "One SOP system for every client" | Use | This folder (lifecycle SOP, intake rule, tool routing, templates) |
+| 16 Dec 2026 | claude-seo v3 + plumberking-site-playbook | Use (live audit ran, score 73/100 on our site) | Phase 2 QA + Phase 3 in lifecycle; `tool-routing.md`. NOTE: on SEO branch only, not on main yet |
+| 16 Dec 2026 | 6 AI-tool reels + plugin guide: last30days, humanizer, instagram-agent, HyperFrames, ui-ux-pro-max, reanimate, RTK, gstack, mattpocock-skills | Use (loaded via `.claude/settings.json`); gstack + mattpocock installed but off | `tool-routing.md`, `docs/content/HANDOFF-content-tools.md` |
+| 16 Dec 2026 | TrendRadar, Hypit | Skip (Chinese platforms only / AI actors clash with real-person rule) | `tool-routing.md` (not used) |
+| 16 Dec 2026 | OpenShorts, Postiz | Waiting on Nick's pick | `tool-routing.md` |
+| 16 Dec 2026 | ChatGPT fan-out method (AI search visibility) | Use | Phase 3/4 (AI visibility check), `tool-routing.md` |
+| 16 Dec 2026 | Sellbird (cold email) | Use, own thread | `tool-routing.md` |
+| 14 Dec 2026 | Same-name social profiles as backlinks reel | Skip new socials (mostly nofollow; IG + FB already link) | Phase 3 note (socials = entity signal, not ranking power) |
+| 8 Dec 2026 | GSC long-question regex (8+ word queries, CTR <1%, H2 word for word) | Use | Phase 4 step 2 |
+| 8 Dec 2026 | Competitor backlink gap (Claude compares link lists) | Use via OpenSEO | Phase 3 off-page, Phase 4 step 4 |
+| 8 Dec 2026 | Information-gain interview per article | Use | Phase 4 step 3 |
+| 8 Dec 2026 | "Next year" guides, short answer-first LinkedIn articles | Use | Phase 4 step 3 |
+| 8 Dec 2026 | Do-follow backlink lists | Partly (legit business profiles only) | Phase 3 off-page |
+| 8 Dec 2026 | Cloudflare "search for agents", Zenodo papers, 20 Gamma decks, Reddit, autopilot landing pages | Skip (DNS rule, reputation/spam risk) | Not used |
+| 8 Dec 2026 | OpenSEO (paid Base plan, MCP) | Use | Phase 1 research, Phase 2 keyword map, Phase 3-4 |
+| 30 Nov 2026 | Weekly SEO round on our own site | Use | Phase 4 loop |
+| 17 Nov 2026 | pka-site-craft method (how United/Paul quality was reached) | Use | Phase 2 step 2 |
+| Nov 2026 | graphify (shared map of all files) | Use, but map is structure-only and goes stale | Rule 6 (monthly rebuild); `tool-routing.md` |
+
+Older inputs (Oct-Nov 2026: Ed's site formula, Hormozi content, IG content system) live in `02a-homepage-cro-sop.md`
+and project memory.

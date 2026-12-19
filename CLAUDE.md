@@ -1,7 +1,9 @@
 # Plumber King Agency repo: read first
 
 Before ANY client work (research, sales prep, design, build, SEO, content for a client, closing):
-1. Read `docs/sop/00-client-lifecycle.md` and follow the phase you are in. Same loop for every client.
+1. Open the client's checklist copy (`/mnt/project-files/plumber-king-agency/clients/<slug>/checklist.md`; new client =
+   copy `docs/sop/05-master-checklist.md` there first). Work the first unticked line, tick it only with proof, never skip
+   a line without Nick's yes, never pass a 🔒 gate. The how for each line: `docs/sop/00-client-lifecycle.md` + the file it names.
 2. Read `docs/sop/tool-routing.md` and use the best tool listed for the job, without waiting to be told.
 3. Self-update rule (`docs/sop/knowledge-intake.md`): when Nick shares a new tool, reel, video or lesson, fold it into
    the SOP + tool routing the same day and add a log row. After every client phase, fill a reflection and update the SOP.

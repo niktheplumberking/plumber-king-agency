@@ -14,7 +14,7 @@
 Each rule below is tagged with how sure we are:
 
 - **[ED]**: seen on both of Ed's sites (advancedheating.info and heatlord.com, both built by "The Plumber Agency"). Fact: both homepages use the same 14 blocks in the same order.
-- **[EZP]**: added or changed while building the Easy BreeZy design (25–26 Oct 2026).
+- **[EZP]**: added or changed while building the first full prospect design (25–26 Oct 2026).
 - **[NICK]**: a rule Nick gave directly.
 - **[CRO]**: common conversion advice I am inferring from general knowledge. **None of this has been tested on our own traffic yet.** We have no conversion numbers, so these rules are a starting point, not proof.
 
@@ -88,7 +88,7 @@ Must contain, top to bottom:
 - **Planned-work plumber** (water heaters, remodels, repiping): "Book online / Get a quote" is the main button, phone is second.
 - Decide from their own site: what they lead with, their hours, their services list.
 
-Never: a slogan as the H1 ("You dial, we go the extra mile"), stock photos, three equal buttons, or a job-application button in the hero. [EZP: these were Easy BreeZy's old mistakes]
+Never: a slogan as the H1 ("You dial, we go the extra mile"), stock photos, three equal buttons, or a job-application button in the hero. [EZP: real mistakes seen on a prospect's old site]
 
 ### Block 03B: Owner photo ladder [NICK]
 
@@ -107,7 +107,7 @@ The hero always shows a full, finished photo of a person. Pick the first one tha
 ### Block 04: Quote / booking form card
 - White card that overlaps the bottom of the hero (desktop) or sits right under it (mobile). [ED]
 - Fields: Name, Phone, Email, ZIP/Postcode, "How can we help?", one button.
-- Under the button: the real price rule if they have one (e.g. "$47 service fee · $57 diagnostic fee waived if you go ahead"). [EZP]
+- Under the button: the real price rule if they have one (e.g. "<service fee> · <diagnostic fee> waived if you go ahead", exactly as on their site). [EZP]
 - Heading: "Book your plumber today" or "Get your free quote", **but only say "free" if it is free.**
 - Keep two forms on the page: this one and the one in block 11. [NICK, 26 Oct]
 
@@ -171,7 +171,7 @@ The hero always shows a full, finished photo of a person. Pick the first one tha
 4. **Every section follows the same pattern**: small eyebrow with brand icons → big uppercase heading in 2 colours → 2-line intro → content. [ED]
 5. **Light and dark sections alternate** so the page has rhythm. [ED]
 6. **One accent colour** does the highlighting (headline words, buttons, icons). [ED]
-7. **A brand divider motif** between some sections (flames for heating, hazard stripes for Heat Lord, a water wave for Easy BreeZy). [ED][EZP]
+7. **A brand divider motif** between some sections (flames for heating, hazard stripes for Heat Lord, a water wave for a plumber). [ED][EZP]
 8. **Real photos only**: owner, team, vans, jobs. No stock. The only AI person allowed is the labelled stand-in from the owner photo ladder (block 03B). [ED][NICK]
 9. **Main button contrast**: white text on the accent colour must pass 4.5:1. If the brand colour is too light, use a darker shade of it. [EZP]
 10. **No invented facts**: no fake ratings, badges, guarantees, prices or years. Anything unconfirmed shows as "[count]" or goes in the "check before live" list. [NICK]
@@ -284,23 +284,14 @@ Nick has a lot of freedom to design and post concepts, but not total freedom, be
 
 ## 11. Font register: never reuse a font [NICK, 26 Oct 2026]
 
-**Rule:** every design uses a heading font AND a body font that no earlier design in the Plumber King designs Figma file has used. It must also LOOK different: not the same style group as the last designs (Nick's review: Paul's Fraunces and Paradise's DM Serif Display are different files but both read as "the same serif").
+**Rule:** every design uses a heading font AND a body font that no earlier design in the Plumber King designs Figma file has used. It must also LOOK different: not the same style group as the last designs (Nick's review: two different serif files still read as "the same serif").
 
 Before picking fonts: read this register, pick from an unused style group, then add your row here in the same session.
 
-| Design (Figma page) | Heading font | Body font | Extra | Style group used |
-|---|---|---|---|---|
-| Easy BreeZy Plumbing | Bricolage Grotesque (ExtraBold) (v2 26 Oct; was Bebas Neue) | Lexend (was Open Sans) | Yellowtail (owner signature only) | characterful grotesk |
-| Smart Plumbing Solutions | Archivo (Black/ExtraBold) | Inter | Barlow Condensed (eyebrows), Mrs Saint Delafield (owner signature only, 26 Oct) | heavy wide grotesk |
-| Plumbing by Paul | Unbounded (wide rounded display, v2 26 Oct) | Karla | Mr Dafoe (owner signature only) | wide geometric display |
-| Paradise Plumbing | Zilla Slab (SemiBold) | Hanken Grotesk | Kaushan Script (moodboard signature only) | slab serif (switched from DM Serif Display + Figtree, 26 Oct) |
-| C & H Plumbing (26 Oct 2026) | Sora (ExtraBold/Bold) | Manrope | Caveat ("Your photo goes here" stickers only) | geometric sans |
-| United Plumbing (4 Nov 2026) | Big Shoulders Display (Black/ExtraBold) | IBM Plex Sans | Doto (dot-matrix LED accents) | condensed sans |
-| Plumbing by Paul LIVE SITE rebrand (12 Nov 2026, "Sunshine City") | Tilt Warp (sign-painter display) | Rubik | none | soft sign-painter display (replaces Paul Figma v2 Unbounded + Karla) |
+The register itself (which design used which fonts) names clients, so it lives in the private project files:
+`plumber-king-agency/sop/font-register.md`. Read it there and add your row there.
 
-Reserved (26 Oct) so the two redos don't collide: **Paul → Unbounded (wide rounded display) + Karla**; **Paradise → Zilla Slab (slab serif) + Hanken Grotesk**. Update the rows when done.
-
-Style groups still free: geometric sans (Outfit; Sora taken by C & H 26 Oct), techy grotesk (Space Grotesk), condensed sans (Oswald, Anton, Teko, Big Shoulders Display, Saira Condensed; note Bebas Neue is retired with Easy BreeZy v1, so condensed caps now reads close to an old design), characterful grotesk (Syne), slab (Roboto Slab, Arvo). Taken 26 Oct by Easy BreeZy v2: Bricolage Grotesque, Lexend, Yellowtail. Never use Urbanist (Plumber King's own brand font). All of these were checked as available in Figma on 26 Oct 2026.
+Style groups still free: geometric sans (Outfit), techy grotesk (Space Grotesk), condensed sans (Oswald, Anton, Teko, Big Shoulders Display, Saira Condensed; note Bebas Neue is retired, so condensed caps now reads close to an old design), characterful grotesk (Syne), slab (Roboto Slab, Arvo). Check the private register for fonts already taken. Never use Urbanist (Plumber King's own brand font). All of these were checked as available in Figma on 26 Oct 2026.
 
 ---
 
@@ -345,10 +336,10 @@ Mobile (seen on OC, SD, CH, UP)
 ## 13. Hard rules added 26 Oct 2026 [NICK]
 
 1. **Areas we cover = a real Google Maps screenshot.** Open Google Maps on their service area, screenshot, place it as an image. Never generate it, never draw it, never use OpenStreetMap. Name the layer "map (Google Maps screenshot, <date>)". If the cloud browser can't load Google Maps, take it on Nick's PC through Remote Control.
-2. **Ratings = the real Google numbers.** Read the stars and review count from the client's Google profile and write them everywhere a rating shows (hero chip, review widget, footer). Date them in the layer name. If Google blocks the cloud browser, read them in Nick's PC browser through Remote Control (worked 26 Oct 2026 for Smart Plumbing: 4.9, 115 reviews). Never leave "[count]" in a finished design.
+2. **Ratings = the real Google numbers.** Read the stars and review count from the client's Google profile and write them everywhere a rating shows (hero chip, review widget, footer). Date them in the layer name. If Google blocks the cloud browser, read them in Nick's PC browser through Remote Control (worked 26 Oct 2026). Never leave "[count]" in a finished design.
 3. **Nothing covers a face.** Badges, stickers and chips go on a layer BEHIND the person cut-out, or beside them. Check the screenshot.
 4. **Fonts never repeat** across designs, and must look different too (section 11).
 5. **No text overlaps** other text, photos or lines. Process lines pass through the numbers.
 6. **Never say something can't be done without testing it live first**, using every route including Remote Control on Nick's PC.
-7. **Every design page gets 3 content blocks** (Nick, 26 Oct 2026, for his content videos; style from the reel instagram.com/p/DeyfWguCIs2): **01 Old vs New Sitemap** (pill lists; old = their real current homepage sections, new = ours with NEW tags and a "X blocks → Y blocks" note), **02 Brand Moodboard** (logo tile, real photos only, "Aa" font tile, their real tagline + owner signature tile, real Google rating tile, icon tile), **03 Colors & Fonts** (big heading-font "Aa" left, body font below, 4 brand colours with HEX + CMYK right). Each 1320 wide; copy the layout from Plumbing by Paul (frames 112:1528 / 112:1621 / 112:1721) and restyle to the client's fonts and colours. Position on the page doesn't matter.
+7. **Every design page gets 3 content blocks** (Nick, 26 Oct 2026, for his content videos; style from the reel instagram.com/p/DeyfWguCIs2): **01 Old vs New Sitemap** (pill lists; old = their real current homepage sections, new = ours with NEW tags and a "X blocks → Y blocks" note), **02 Brand Moodboard** (logo tile, real photos only, "Aa" font tile, their real tagline + owner signature tile, real Google rating tile, icon tile), **03 Colors & Fonts** (big heading-font "Aa" left, body font below, 4 brand colours with HEX + CMYK right). Each 1320 wide; copy the layout from the reference frames listed in the private `plumber-king-agency/sop/font-register.md` and restyle to the client's fonts and colours. Position on the page doesn't matter.
 

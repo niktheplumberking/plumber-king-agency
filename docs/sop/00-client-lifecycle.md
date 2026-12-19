@@ -1,8 +1,9 @@
 # The Client Lifecycle SOP (one loop, every client, every time)
 
-Plumber King Agency (a Bennett & Co LLC company). v1.0, 19 Dec 2026. Owner: Nick. Kept current by Claude (see `knowledge-intake.md`).
+Plumber King Agency (a Bennett & Co LLC company). v2.0, 19 Dec 2026. Owner: Nick. Kept current by Claude (see `knowledge-intake.md`).
 
 **The law:** every client goes through the same 6 phases, in the same order, with the same gates.
+**The working tool is `05-master-checklist.md`:** copy it per client and tick it line by line with proof. This file explains the how.
 No phase is skipped, no phase is "done" until its done-check passed, and every phase uses the newest
 tools listed in `tool-routing.md`. If a phase changes, it changes here first, then on the next client.
 
@@ -10,14 +11,14 @@ This repo is public: no prices, no client private facts, no logins here. Client 
 private project memory and project files.
 
 ```
-1 DATA + ONBOARDING -> 2 DESIGN + BUILD -> 3 SEO SETUP -> 4 SEO MAINTENANCE -> 5 CLOSE + REFERRAL -> 6 REFLECT
-       (gate: signed)     (gate: Figma OK,     (gate: setup        (monthly loop        (gate: Nick         (always, then
-                           then "yes upload")   checklist 100%)     until client stops)  approves asks)      update SOPs)
+1 ONBOARDING -> 2 DESIGN -> 3 DEVELOPMENT -> 4 SEO (4A setup, 4B weekly loop) -> 5 HANDOFF -> 6 REFLECT + REVIEW
+ (gate: signed)  (gate: Nick   (gate: "yes upload",  (gate: setup 100%; loop runs      (gate: Nick     (after every
+                  OKs Figma)    live check passed)    until the client stops)           OKs the asks)   phase)
 ```
 
 ---
 
-## Phase 1. Data collection + onboarding
+## Phase 1. Onboarding (data collection + sign-up)
 
 **Goal:** know everything about the business before designing, and ask the client each thing only once.
 
@@ -43,9 +44,9 @@ private project memory and project files.
 
 ---
 
-## Phase 2. Design + development (SEO, CRO, GEO built in from day one)
+## Phase 2. Design
 
-**Goal:** a site that looks like nothing else in the client's town, books calls, and is built to rank and be quoted by AI.
+**Goal:** a design that looks like nothing else in the client's town and is planned to rank and convert.
 
 **Steps**
 1. **Keyword + page map first** (before design): main service x town keywords, the questions people ask
@@ -56,26 +57,38 @@ private project memory and project files.
 3. **Design in Figma, section by section**: 21st.dev references first for every section, Nick's design rules
    (see "Design rules" below), homepage per `02a-homepage-cro-sop.md`, desktop 1440 + mobile 390.
 4. **Independent review** (a second agent or `jev-judge`), fix, then **Nick approves the Figma**. Never build before that.
-5. **Build**: Next.js or Astro static export, GSAP + Lenis motion (controlled, ease-in-out, no pops), loader,
+
+**Gate:** Nick approves the Figma in words.
+
+---
+
+## Phase 3. Development (SEO, CRO, GEO built in from the first commit)
+
+**Goal:** the approved design, built to book calls, rank and be quoted by AI.
+
+**Steps**
+1. **Build**: Next.js or Astro static export, GSAP + Lenis motion (controlled, ease-in-out, no pops), loader,
    real photos (AI photos only where Nick approved each one).
-6. **Built-in SEO/GEO from the first commit**: unique title + meta per page, one H1, clean URLs, LocalBusiness/Plumber +
+2. **Built-in SEO/GEO from the first commit**: unique title + meta per page, one H1, clean URLs, LocalBusiness/Plumber +
    Service + FAQ + Breadcrumb schema with real data only, sitemap, robots, canonical, og:image, alt text,
    answer-first FAQ blocks (questions word for word), `llms.txt`, AI bots allowed, fast pages (LCP under 2.5 s).
-7. **Built-in CRO**: phone + form one tap away on every screen, real reviews on the page, owner photo, trust badges,
+3. **Built-in CRO**: phone + form one tap away on every screen, real reviews on the page, owner photo, trust badges,
    one primary action per section.
-8. **Footer credit** "Website by Plumber King Agency" (branded anchor, rel=nofollow), told to the client first.
-9. **QA**: build passes, browser check desktop + mobile, console clean, accessibility (WCAG 2.2 AA), `pka-seo` audit
-   on the preview, every fact traced to the intake sheet.
-10. **Launch**: only after Nick says "yes upload" in words. Live hosting = Hostinger, Vercel = previews only.
+4. **Footer credit** "Website by Plumber King Agency" (branded anchor, rel=nofollow), told to the client first.
+5. **QA**: build passes, browser check desktop + mobile, console clean, accessibility (WCAG 2.2 AA), `pka-seo` audit + OpenSEO
+   site audit on the preview, every fact traced to the intake sheet.
+6. **Launch**: only after Nick says "yes upload" in words. Live hosting = Hostinger, Vercel = previews only.
     After upload: byte-check files, test forms, 301s from old URLs.
 
-**Gate:** Figma approved by Nick, then QA passed, then explicit "yes upload".
+**Gate:** QA passed, then explicit "yes upload".
 
 **Done-check:** live URL checked by script (status 200, schema valid, sitemap reachable), not by our own word.
 
 ---
 
-## Phase 3. SEO setup (finish everything once, properly)
+## Phase 4. SEO
+
+### 4A. Setup (finish everything once, properly)
 
 **Goal:** every account, listing and signal Google and AI engines need, connected and verified.
 
@@ -97,14 +110,14 @@ Minimum checklist, all must be ticked:
 
 ---
 
-## Phase 4. SEO maintenance (the monthly loop, until the client stops)
+### 4B. Maintenance (the weekly loop, until the client stops)
 
 **Goal:** climb steadily, measured every week, never spam.
 
 Detail: **`04-seo-sop.md`**. The loop, every week:
 1. **Measure**: GSC (clicks, impressions, position, new queries), GBP, Bing; compare with last week and baseline.
-2. **Pick the work from data**: long questions people already search (8+ word queries, CTR under 1%), pages at
-   position 8-15, queries with impressions but no page.
+2. **Pick the work from data**: long questions people already search (6+ word queries, CTR under 1%), pages at
+   position 5-20 with 50+ impressions, queries with impressions but no page (exact rules: `04-seo-sop.md` 4B).
 3. **Ship one useful thing**: one article/guide a week answering real audience questions (information gain: add what
    ranking pages miss, with a real detail from the client), or a deeper service page. Quality over volume.
 4. **Off-page**: one legit backlink or citation action, review requests (ask every customer the same way, never only
@@ -115,11 +128,13 @@ Detail: **`04-seo-sop.md`**. The loop, every week:
 
 ---
 
-## Phase 5. Closing: referral + video testimonial
+## Phase 5. Handoff: clean handover, proof, referral
 
-**Goal:** turn a result into proof and the next client.
+**Goal:** the client owns everything, and a result turns into proof and the next client.
 
 1. **Trigger**: first real result (calls booked, ranking win, client says thanks) or the end of the engagement.
+   **Handover pack**: every login and listing the client owns, hosting, how to reach us; client is primary owner of
+   domain, GBP, GSC, GA4 and socials, we are only manager.
 2. **Ask for a video testimonial** (script of 3 questions: before, what changed, would you recommend). Nick alone decides
    the content and whether it is posted.
 3. **Ask for a referral**: "who else do you know who runs a plumbing company?" Same words every time.
@@ -131,7 +146,7 @@ Detail: **`04-seo-sop.md`**. The loop, every week:
 
 ---
 
-## Phase 6. Reflect + improve (after every phase, and at the end of every client)
+## Phase 6. Reflect + review (after every phase, and at the end of every client)
 
 **Goal:** the next client is always better than the last one.
 
@@ -147,7 +162,7 @@ Detail: **`04-seo-sop.md`**. The loop, every week:
 - **Facts only**: no invented reviews, numbers, badges or quotes. Unknown = labelled placeholder + open-questions list.
 - **Label every claim** to Nick: fact / inferring / don't know. Nothing is "done" without an independent check.
 - **Client systems**: work on a copy first (duplicate theme, branch, preview), the client approves, then publish.
-  Never touch DNS/MX records unless the client asks.
+  Never touch DNS/MX records unless the client asks or OKs it (e.g. a GSC TXT record; else use the HTML-file method).
 - **Money and launch** always need a human yes. Ask one yes/no, then do the rest.
 - **Newest tools**: before each phase, read `tool-routing.md`. If a better tool was added, use it.
 

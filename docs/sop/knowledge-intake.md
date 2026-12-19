@@ -37,7 +37,7 @@ SOPs the same day, so quality only goes up and he never has to repeat himself.
 | 8 Dec 2026 | "Next year" guides, short answer-first LinkedIn articles | Use | Phase 4 step 3 |
 | 8 Dec 2026 | Do-follow backlink lists | Partly (legit business profiles only) | Phase 3 off-page |
 | 8 Dec 2026 | Cloudflare "search for agents", Zenodo papers, 20 Gamma decks, Reddit, autopilot landing pages | Skip (DNS rule, reputation/spam risk) | Not used |
-| 8 Dec 2026 | OpenSEO ($10/mo Base, MCP) | Use | Phase 1 research, Phase 2 keyword map, Phase 3-4 |
+| 8 Dec 2026 | OpenSEO (paid Base plan, MCP) | Use | Phase 1 research, Phase 2 keyword map, Phase 3-4 |
 | 30 Nov 2026 | Weekly SEO round on our own site | Use | Phase 4 loop |
 | 17 Nov 2026 | pka-site-craft method (how United/Paul quality was reached) | Use | Phase 2 step 2 |
 | Nov 2026 | graphify (shared map of all files) | Use, but map is structure-only and goes stale | Rule 6 (monthly rebuild); `tool-routing.md` |

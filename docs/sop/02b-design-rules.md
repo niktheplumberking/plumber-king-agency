@@ -1,0 +1,67 @@
+# Design rules: what Nick praised and what he called lazy (read before every design)
+
+Plumber King Agency. v1.0, 19 Dec 2026. Owner: Nick. Kept current by Claude.
+Built from Nick's reviews of every client design, Nov to Dec 2026. Every new review adds or sharpens a rule here the
+same day (`knowledge-intake.md` log row). Client-specific detail stays in private project memory; this file holds the rule.
+Used by checklist lines DS-02 to DS-10 (`05-master-checklist.md`). Homepage block order: `02a-homepage-cro-sop.md`.
+
+## The bar
+Every section must pass Nick's "wow" eye test. "Built in 10 seconds" or "built in half an hour" means it failed.
+The end of the page gets the same effort as the hero. Treat every section as if it were the first one.
+
+## Method, every section, every page (start from a blank section)
+1. Decide first: layout, details, button or not, reviews or not, photos or not, background (flat colour with a
+   NON-horizontal divider into the next section, or a photo with gradient/blur, animation, shadow).
+2. Pull candidates from 21st.dev FIRST for that section type, plus Dribbble, Awwwards and Pinterest. Reusing a layout from
+   another client's site is fine with a twist; never repeat a layout within one site.
+3. Break the eye pattern: put things where people don't expect them. Shaped, cut-corner or tilted images, not plain rectangles.
+4. Plan CRO (proof, reviews, results where they persuade), motion (GSAP + parallax) and SEO (titles, alt text) per section.
+5. Each section tells its own story and leads into the next one.
+
+## Hero
+- A dramatic, serious background plus a REAL photo of the boss or crew, with plenty of trust badges (desktop: centred).
+- One clear message. H1 = trade + town, can be two colours. The form may straddle the hero edge.
+- Mobile: owner photo big and centred, drop the trust badges, a clean transition into section 2, nothing overlapping.
+- Logo stamp: logo only, no extra outline shape around it.
+
+## Banned (each one has been corrected more than once)
+- H2 top-left + subtitle top-right + a grid of cards below. Repeated left-title/right-subtitle + box grids in every section.
+- Plain pale sections with a centred heading + white cards/bars in a row (typical lazy Process / FAQ / Contact).
+- Generic eyebrow labels with a red dot, tiny "01/02/03" labels everywhere, hints like "scroll to shuffle".
+- Photo collages and stacked photo grids. (A few tilted, natural-looking photos are fine.)
+- Plain horizontal divider lines. Use wave/flow shapes or the client's own motif.
+- Flat one-colour background + phone mockup left + title/subtitle/button right.
+- Yellow notes or annotations on the design. Open questions go in a separate list for Nick and the client.
+- Plain boxes and arrows, transitions that are too simple.
+
+## What works (praised)
+- A full design language per client: colour play, an owned motif (e.g. a water drop, three strips, a hex nut, a stamp),
+  wavy dividers with a thin accent line, nothing repeating.
+- Rich details across section seams: in-between elements that overlap two sections. A wavy strip must overlap the
+  seam so it reads as a transition, and the next section's background must never show above or behind the strip.
+- A giant footer wordmark, words allowed to bleed off screen or offset (one word right, one left).
+- Real proof on the page: a quote wall from real video reviews, an infinite review ticker, a real Google Maps area screenshot.
+- Big centred section headings, alternating light and dark sections, a full-bleed map, an emergency/24h element.
+- CTA banners in the headline font, all caps, the same across the site. A "call the family" CTA needs a family photo.
+- An FAQ that looks like an FAQ.
+- Showcase pages (our work, reviews) get their own hero.
+
+## Eye hierarchy
+1 = primary: title + hero visual. 2 = nav, subtitle, buttons. 3 = small details, used sparingly.
+
+## Motion and interaction (built sites)
+- Every motion is CONTROLLED: one continuous ease-in-out from 0 to 100%. Never pops, snaps or half-stops.
+- Objects follow physical logic (a sign hangs on two straight cables, tags hang from a pipe, no unlabelled icons).
+- Add interaction (tear-off strips, a play button) and idle life, never at the cost of reading.
+
+## Grid and finish
+- Header items align to the grid edges, left and right. Paired buttons are the same height.
+- No text overlaps text, photos or lines. Decorative stamps never cover text. Nothing covers a face.
+- Every page gets full content (many sections, unique layouts), including privacy, terms and thank-you pages.
+- Mobile QA (no overlap, touching or bad breaks) before any build.
+
+## Redesigns of an existing site
+- Stay true to the old site's copy and structure; upgrade the design, don't invent content.
+
+## Changelog
+- v1.0, 19 Dec 2026: moved from private memory logs (praise log, section method) into the SOP so every session reads it.

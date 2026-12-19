@@ -37,7 +37,7 @@ here AND in its detail file, in the same commit, and gets a changelog line at th
 - [ ] DS-01 Keyword + page map BEFORE design: service x town keywords, real questions, one page per real service/area (`04` 4A.2)
 - [ ] DS-02 Brand audit + direction: owned objects, one owned motif, 3 directions, pick one (client's brand, never ours)
 - [ ] DS-03 21st.dev references found for every section before drawing it
-- [ ] DS-04 Homepage in Figma per `02a` (desktop 1440 + mobile 390), Nick's design rules (`00` Design rules)
+- [ ] DS-04 Homepage in Figma per `02a` (desktop 1440 + mobile 390), every rule in `02b-design-rules.md` (banned list checked)
 - [ ] DS-05 Inner pages in Figma (desktop + mobile), no two sections with the same layout
 - [ ] DS-06 Every AI photo listed for Nick; real photos used wherever they exist
 - [ ] DS-07 `02a` hard rules passed: real Google Maps screenshot, real dated Google rating, nothing covers a face, 3 content blocks on the design page (`02a` §13)
@@ -109,6 +109,7 @@ Every quarter: [ ] SEO-Q1 refresh top 5 pages · [ ] SEO-Q2 prune/merge dead pag
 
 ## Phase 6. Reflect + review (after EVERY phase, and at the very end)
 - [ ] RF-01 Reflection filled (`templates/reflection.md`): what worked, what broke, what Nick praised or called lazy, what was slow
+- [ ] RF-01b Every praise or "lazy" from Nick added to `02b-design-rules.md` as a rule (same day), client detail in private memory
 - [ ] RF-02 Each lesson turned into a change in this checklist + its detail SOP, same day, with a `knowledge-intake.md` log row
 - [ ] RF-03 Any lesson that needs Nick's decision asked as one yes/no
 - [ ] RF-04 New tools from Nick since the last phase checked in `tool-routing.md` and used in the next phase
@@ -117,4 +118,4 @@ Every quarter: [ ] SEO-Q1 refresh top 5 pages · [ ] SEO-Q2 prune/merge dead pag
 ---
 
 ## Changelog
-- v1.0, 19 Dec 2026: first version, then a second-opinion review added ON-11 (old-site baseline), DS-07..09 (02a hard rules + QA), DV-00 (copy first), DV-09b (native review), duplicate-listing check, DNS rule. Nick asked for the whole SOP as one checklist by phase, ticked one by one, the same every time.
+- v1.0, 19 Dec 2026: first version, then `02b` design rules + RF-01b, and a second-opinion review added ON-11 (old-site baseline), DS-07..09 (02a hard rules + QA), DV-00 (copy first), DV-09b (native review), duplicate-listing check, DNS rule. Nick asked for the whole SOP as one checklist by phase, ticked one by one, the same every time.

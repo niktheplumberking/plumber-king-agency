@@ -25,6 +25,8 @@ Public repo: process only. Client numbers, logins and prices stay in private pro
 
 ### 3.1 Baseline (before touching anything)
 - [ ] `claude-seo` full audit of the current site (or the preview): score + issue list saved as `audit-<date>`.
+- [ ] Second audit with a different tool: OpenSEO `run_site_audit` (crawl + Lighthouse speed). Fix anything either tool flags;
+      where they disagree, check the page by hand.
 - [ ] Search Console numbers if a property exists: clicks, impressions, position, indexed pages (16 months).
 - [ ] OpenSEO: domain overview + backlinks overview for the client and 3 real competitors (those on page 1 for the main keyword).
 - [ ] Save the baseline with a date. Every later report compares to it.
@@ -150,7 +152,7 @@ Next to add (one per week, in the agency's own weekly round): Sortlist, Upcity, 
 
 ### Every month
 - Plain-words report to the client: what we did, what moved (numbers vs baseline), what's next. No jargon, no promises.
-- Re-run the `claude-seo` audit; fix new issues.
+- Re-run the `claude-seo` audit and OpenSEO `run_site_audit`; fix new issues.
 - AI visibility check: ask ChatGPT/Perplexity/Google AI Mode the client's top 5 questions; note who is cited and which pages they pulled
   (the pages they pull are the targets for links and mentions).
 - Re-check GBP: photos, posts, Q&A, reviews answered.
@@ -167,4 +169,4 @@ If a change is proven on one client, edit this file (bump the version, one line 
 
 ## Changelog
 - v1.0, 19 Dec 2026: first version, from plumberkingagency.com weekly rounds (Nov-Dec) and the Saudi client build (Dec).
-- v1.1, 19 Dec 2026: 3.7 now a fixed, ordered citation list (Tiers 1-4, US + Canada); new 3.8 for our own agency listings (Clutch, DesignRush, GoodFirms, Crunchbase...). Nick asked for exactly the same steps every time.
+- v1.1, 19 Dec 2026: 3.7 now a fixed, ordered citation list (Tiers 1-4, US + Canada); new 3.8 for our own agency listings (Clutch, DesignRush, GoodFirms, Crunchbase...). Nick asked for exactly the same steps every time. OpenSEO site audit added as second audit (3.1 + monthly).

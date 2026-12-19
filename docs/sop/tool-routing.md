@@ -7,7 +7,7 @@ always pick the best tool yourself; never wait for Nick to name a skill. New too
 ## By lifecycle phase
 | Phase | Job | Tool |
 |---|---|---|
-| 1 Data | Business + competitor research | OpenSEO MCP (SERP, local results, domain overview), claude-seo competitor pages, web search |
+| 1 Data | Business + competitor research | OpenSEO MCP (SERP, local results, domain overview), `pka-seo` competitor pages, web search |
 | 1 Data | Real customer wording, trends | `/last30days` (Reddit, web; IG/TikTok via ScrapeCreators, small balance) |
 | 2 Design | Section references | 21st.dev MCP first, then Dribbble/Awwwards |
 | 2 Design | Styles, palettes, fonts | ui-ux-pro-max |
@@ -16,7 +16,7 @@ always pick the best tool yourself; never wait for Nick to name a skill. New too
 | 2 Build | Code + motion | Next.js/Astro static, GSAP + Lenis |
 | 2 Build | Images/video | Higgsfield (ask before more than 30 credits; few AI photos, each approved) |
 | 2 QA | Yes/no gates, second opinion | jev-judge (max 5 calls per task), a second agent |
-| 2-4 SEO | Full audit, schema, GEO checks | claude-seo (vendored plugin + plumberking-site-playbook) |
+| 2-4 SEO | Full audit, schema, GEO checks | `pka-seo` (the claude-seo toolkit, renamed because "claude-" names are reserved; vendored plugin) + plumberking-site-playbook. Not loaded until PR 6 merges |
 | 2-4 SEO | Keywords, rank tracking, backlinks, GSC data | OpenSEO MCP |
 | 3-4 SEO | AI search visibility | ChatGPT fan-out method, OpenSEO AI visibility (paid per check: ask first) |
 | 3 Setup | GSC, Bing, GBP, Hostinger, listings | Claude in Chrome in Nick's browser (Nick types passwords himself) |

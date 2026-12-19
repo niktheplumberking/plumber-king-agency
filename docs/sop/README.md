@@ -5,9 +5,10 @@ This repo is public: process only. Prices, client facts and in-house sales rules
 
 | File | What it is |
 |---|---|
-| `00-client-lifecycle.md` | The 6-phase loop every client goes through (start here) |
-| `02a-homepage-cro-sop.md` | Phase 2 detail: high-converting plumber homepage (v1.3, Oct 2026) |
-| `04-seo-sop.md` | Phase 3 + 4 detail: SEO setup and maintenance (owned by the SEO thread) |
+| `05-master-checklist.md` | **The tick list.** Copy per client, tick line by line with proof (start here) |
+| `00-client-lifecycle.md` | The 6-phase loop explained: goal, steps, gates |
+| `02a-homepage-cro-sop.md` | Phase 2-3 detail: high-converting plumber homepage (v1.3, Oct 2026) |
+| `04-seo-sop.md` | Phase 4 detail: SEO setup and maintenance (owned by the SEO thread) |
 | `seo-game-plan.md` | The one-page SEO game plan Nick says out loud (owned by the SEO thread) |
 | `tool-routing.md` | Which tool for which job, by phase |
 | `knowledge-intake.md` | Self-update rule + log of every tool/reel/lesson and where it went |

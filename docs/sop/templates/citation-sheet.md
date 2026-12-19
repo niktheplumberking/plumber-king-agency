@@ -1,6 +1,6 @@
 # Citation sheet: <client>
 
-Copy into the client's private project folder (not this public repo). One row per listing, in the order of 04-seo-sop.md 3.7.
+Copy into the client's private project folder (not this public repo). One row per listing, in the order of 04-seo-sop.md 4A.7.
 
 Master NAP (copy exactly from Google Business Profile):
 - Name:

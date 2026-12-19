@@ -1,4 +1,28 @@
 {
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/rtk-setup.sh",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/rtk-rewrite.sh"
+          }
+        ]
+      }
+    ]
+  },
   "enabledPlugins": {
     "last30days@last30days-skill": true,
     "humanizer@humanizer": true,
@@ -6,8 +30,7 @@
     "hyperframes@hyperframes": true,
     "ui-ux-pro-max@ui-ux-pro-max-skill": true,
     "gstack@gstack": false,
-    "mattpocock-skills@mattpocock": false,
-    "claude-seo@pka-local": true
+    "mattpocock-skills@mattpocock": false
   },
   "extraKnownMarketplaces": {
     "last30days-skill": {
@@ -51,36 +74,6 @@
         "source": "github",
         "repo": "mattpocock/skills"
       }
-    },
-    "pka-local": {
-      "source": {
-        "source": "directory",
-        "path": "./plugins"
-      }
     }
-  },
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/rtk-setup.sh",
-            "timeout": 60
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/rtk-rewrite.sh"
-          }
-        ]
-      }
-    ]
   }
 }

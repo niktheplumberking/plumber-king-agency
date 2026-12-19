@@ -24,7 +24,7 @@ private project memory and project files.
 **Steps**
 1. **Research before any call** (Claude): website, Google Business Profile (rating + count, dated), reviews, licence
    lookup, socials, domain owner/registrar, services and towns, logo, real photos, competitors in the same town
-   (`OpenSEO` SERP + local results, `claude-seo` competitor pages). Red flags in one line each (not a plumber, no licence,
+   (`OpenSEO` SERP + local results, `pka-seo` competitor pages). Red flags in one line each (not a plumber, no licence,
    bad reviews). Nick decides if the call happens.
 2. **Design before the call:** a homepage concept in Figma so the call is "yes, start" not "let me think".
    (Rule: never a sales call without a finished design.)
@@ -64,7 +64,7 @@ private project memory and project files.
 7. **Built-in CRO**: phone + form one tap away on every screen, real reviews on the page, owner photo, trust badges,
    one primary action per section.
 8. **Footer credit** "Website by Plumber King Agency" (branded anchor, rel=nofollow), told to the client first.
-9. **QA**: build passes, browser check desktop + mobile, console clean, accessibility (WCAG 2.2 AA), `claude-seo` audit
+9. **QA**: build passes, browser check desktop + mobile, console clean, accessibility (WCAG 2.2 AA), `pka-seo` audit
    on the preview, every fact traced to the intake sheet.
 10. **Launch**: only after Nick says "yes upload" in words. Live hosting = Hostinger, Vercel = previews only.
     After upload: byte-check files, test forms, 301s from old URLs.

@@ -14,7 +14,7 @@ Public repo: process only. Client numbers, logins and prices stay in private pro
    (from Nick for our sites, from the owner for theirs). Theme/template edits happen in a copy first, owner approves, then publish.
 4. **Log every live change** in the client change log: date, what, before value, how to roll back, proof (tool output or screenshot).
 5. **Never promise rankings or dates.** Promise the work and the reporting.
-6. **Best tool for each job** (`tool-routing.md`): claude-seo for audits, OpenSEO for real search data, GSC + Bing for
+6. **Best tool for each job** (`tool-routing.md`): `pka-seo` (claude-seo toolkit) for audits, OpenSEO for real search data, GSC + Bing for
    first-party data, Chrome for anything with a screen. Never a "basic" free checker when a better tool is connected.
 7. **Second opinion before anything public** in a language we don't speak natively: a native reviewer (or the owner) checks
    every page, title and meta.
@@ -24,7 +24,7 @@ Public repo: process only. Client numbers, logins and prices stay in private pro
 ## PHASE 3: SEO setup (once, fully, in this order)
 
 ### 3.1 Baseline (before touching anything)
-- [ ] `claude-seo` full audit of the current site (or the preview): score + issue list saved as `audit-<date>`.
+- [ ] `pka-seo` full audit of the current site (or the preview): score + issue list saved as `audit-<date>`.
 - [ ] Second audit with a different tool: OpenSEO `run_site_audit` (crawl + Lighthouse speed). Fix anything either tool flags;
       where they disagree, check the page by hand.
 - [ ] Search Console numbers if a property exists: clicks, impressions, position, indexed pages (16 months).
@@ -152,7 +152,7 @@ Next to add (one per week, in the agency's own weekly round): Sortlist, Upcity, 
 
 ### Every month
 - Plain-words report to the client: what we did, what moved (numbers vs baseline), what's next. No jargon, no promises.
-- Re-run the `claude-seo` audit and OpenSEO `run_site_audit`; fix new issues.
+- Re-run the `pka-seo` audit and OpenSEO `run_site_audit`; fix new issues.
 - AI visibility check: ask ChatGPT/Perplexity/Google AI Mode the client's top 5 questions; note who is cited and which pages they pulled
   (the pages they pull are the targets for links and mentions).
 - Re-check GBP: photos, posts, Q&A, reviews answered.

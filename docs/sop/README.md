@@ -11,7 +11,7 @@ This repo is public: process only. Prices, client facts and in-house sales rules
 | `seo-game-plan.md` | The one-page SEO game plan Nick says out loud (owned by the SEO thread) |
 | `tool-routing.md` | Which tool for which job, by phase |
 | `knowledge-intake.md` | Self-update rule + log of every tool/reel/lesson and where it went |
-| `templates/` | Client intake sheet, reflection sheet |
+| `templates/` | Client intake sheet, reflection sheet, citation sheet |
 | `audit-2026-12-19.md` | Honest audit of what existed before this SOP set |
 
 Private companions (project files, WFACT 3.0 project): `plumber-king-agency/sop/one-call-close-sop.md` (sales call

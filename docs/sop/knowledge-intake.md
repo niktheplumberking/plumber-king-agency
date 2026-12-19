@@ -23,6 +23,7 @@ SOPs the same day, so quality only goes up and he never has to repeat himself.
 
 | Date | Input from Nick | Verdict | Folded into |
 |---|---|---|---|
+| 19 Dec 2026 | "Do we follow the same in-depth strategy every time, incl. uploads to Crunchbase, DesignRush etc.?" | Gap found: citations step had no fixed list | `04-seo-sop.md` v1.1 (3.7 ordered citation list, 3.8 agency listings), `templates/citation-sheet.md` |
 | 19 Dec 2026 | "One SOP system for every client" | Use | This folder (lifecycle SOP, intake rule, tool routing, templates) |
 | 16 Dec 2026 | claude-seo v3 + plumberking-site-playbook | Use (live audit ran, score 73/100 on our site) | Phase 2 QA + Phase 3 in lifecycle; `tool-routing.md`. NOTE: on SEO branch only, not on main yet |
 | 16 Dec 2026 | 6 AI-tool reels + plugin guide: last30days, humanizer, instagram-agent, HyperFrames, ui-ux-pro-max, reanimate, RTK, gstack, mattpocock-skills | Use (loaded via `.claude/settings.json`); gstack + mattpocock installed but off | `tool-routing.md`, `docs/content/HANDOFF-content-tools.md` |

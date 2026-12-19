@@ -166,7 +166,5 @@ Detail: **`04-seo-sop.md`**. The loop, every week:
 - **Money and launch** always need a human yes. Ask one yes/no, then do the rest.
 - **Newest tools**: before each phase, read `tool-routing.md`. If a better tool was added, use it.
 
-## Design rules (summary; full logs in project memory)
-Real boss/crew hero photo + trust badges; no photo collages; banned layout = heading top-left + subtitle top-right +
-card grid; no red-dot eyebrows; no plain horizontal dividers (wave/flow shapes); shaped images; every section its own
-idea; end of page gets the same effort as the hero; motion always controlled.
+## Design rules
+Full list (praised, banned, method, motion): **`02b-design-rules.md`**. Read it before every design; add to it after every review.

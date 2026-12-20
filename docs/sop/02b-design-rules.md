@@ -19,6 +19,8 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 5. Each section tells its own story and leads into the next one.
 
 ## Hero
+- References first (21st.dev MCP, Pinterest, real agency sites), then build from them. Never design a hero from memory.
+- Real photos of a person are always properly centred: face on the vertical centre line, never cut at the head.
 - A dramatic, serious background plus a REAL photo of the boss or crew, with plenty of trust badges (desktop: centred).
 - One clear message. H1 = trade + town, can be two colours. The form may straddle the hero edge.
 - Mobile: owner photo big and centred, drop the trust badges, a clean transition into section 2, nothing overlapping.
@@ -33,6 +35,8 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 - Flat one-colour background + phone mockup left + title/subtitle/button right.
 - Yellow notes or annotations on the design. Open questions go in a separate list for Nick and the client.
 - Plain boxes and arrows, transitions that are too simple.
+- Pages built from left/right content-split sections (text on one side, a box, photo or list on the other), one after another. Every section needs its own layout idea (centred, full-bleed, ticker, timeline, index in big type).
+- Inner-page heroes weaker than the homepage hero (a light strip with a photo on the right). Every page hero is as serious as the homepage one.
 
 ## What works (praised)
 - A full design language per client: colour play, an owned motif (e.g. a water drop, three strips, a hex nut, a stamp),
@@ -64,4 +68,5 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 - Stay true to the old site's copy and structure; upgrade the design, don't invent content.
 
 ## Changelog
+- v1.1, 20 Dec 2026: no left/right-split pages; inner heroes as serious as the home hero; references first; photos centred.
 - v1.0, 19 Dec 2026: moved from private memory logs (praise log, section method) into the SOP so every session reads it.

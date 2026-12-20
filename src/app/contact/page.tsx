@@ -15,13 +15,15 @@ export default function ContactPage() {
   return (
     <>
       <PageHero photo={stage.contact} word="Contact" facts={[["Call length","15 minutes"],["You talk to","Nick, the founder"]]} crumbs={[{ name: "Contact", path: "/contact/" }]} title={<>Let&apos;s get your <span className="accent">phone ringing.</span></>} intro="Tell us a little about your business. Nick will reply personally to set up your free strategy call." />
-      <section className="bg-paper py-20 md:py-28">
-        <div className="container-x grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
-          <div className="rounded-md border-2 border-ink bg-white p-6 md:p-10"><LeadForm tone="light" /></div>
-          <div className="space-y-6">
-            <div><h2 className="text-t2 font-bold">Prefer email?</h2><a href={`mailto:${site.email}`} className="tap txt-link mt-3 inline-flex items-center gap-2 text-t3 font-semibold"><Mail className="h-5 w-5" aria-hidden />{site.email}</a></div>
-            <div><h2 className="text-t2 font-bold">Where we work</h2><p className="mt-3 flex items-center gap-2 text-t3 text-slate"><MapPin className="h-5 w-5" aria-hidden />Serving USA &amp; Canada</p></div>
-          </div>
+      {/* One centred column (Nick 19 Dec 2026: no form-left / info-right split). */}
+      <section className="bg-paper py-16 md:py-24" aria-labelledby="form-h">
+        <div className="mx-auto max-w-3xl px-5">
+          <h2 id="form-h" className="display text-center text-t1">Send the <span className="accent">details</span></h2>
+          <p className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center text-t3 text-slate">
+            <a href={`mailto:${site.email}`} className="tap txt-link inline-flex items-center gap-2 font-semibold"><Mail className="h-5 w-5" aria-hidden />{site.email}</a>
+            <span className="inline-flex items-center gap-2"><MapPin className="h-5 w-5" aria-hidden />Serving USA &amp; Canada</span>
+          </p>
+          <div className="ct-sheet mt-10"><LeadForm tone="light" /></div>
         </div>
       </section>
     </>

@@ -17,19 +17,29 @@ export default function ResourcesPage() {
   return (
     <>
       <PageHero photo={stage.guides} word="Guides" crumbs={[{ name: "Guides", path: "/resources/" }]} title={<>Straight-talking guides for <span className="accent">plumbing business owners.</span></>} intro="No fluff. What works online for plumbers, and what to fix first." />
-      <section className="bg-paper py-20 md:py-28">
-        <ul className="container-x grid gap-6 md:grid-cols-2">
-          {guides.map((g, i) => (
-            <Reveal as="li" key={g.slug} off={i === 0} delay={(i % 2) * 0.08} className={i === 0 ? "md:col-span-2" : ""}>
-              <Link href={`/resources/${g.slug}/`} className={`group flex h-full flex-col rounded-md p-8 transition-all duration-300 hover:-translate-y-1 md:p-10 ${i === 0 ? "on-blue blueprint border-2 border-ink text-white" : "border-2 border-ink bg-white hover:shadow-[6px_6px_0_var(--color-royal)]"}`}>
-                <h2 className={`font-bold ${i === 0 ? "max-w-3xl text-t2" : "text-t2"}`}>{g.title}</h2>
-                <p className={`mt-4 max-w-2xl ${i === 0 ? "text-white/90" : "text-slate"}`}>{g.description}</p>
-                <span className={`mt-4 flex items-center gap-2 text-t3 ${i === 0 ? "text-white/90" : "text-slate"}`}><Clock className="h-4 w-4" aria-hidden />{g.readMinutes} min read</span>
-                <span className={`mt-auto inline-flex items-center gap-2 pt-6 font-semibold ${i === 0 ? "text-white" : "text-royal"}`}>Read the guide<ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden /></span>
-              </Link>
-            </Reveal>
+      {/* A magazine cover for the newest guide, then a centred contents list (Nick 19 Dec 2026: no card grid). */}
+      <section className="bg-paper py-16 md:py-24" aria-label="All guides">
+        <div className="container-x">
+          {guides.slice(0, 1).map((g) => (
+            <Link key={g.slug} href={`/resources/${g.slug}/`} className="gd-cover group">
+              <span className="text-t3 font-bold text-ribbon">Start here · {g.readMinutes} min read</span>
+              <h2 className="display mt-4">{g.title}</h2>
+              <p className="mx-auto mt-5 max-w-[56ch] text-t3 text-white/75 md:text-t2">{g.description}</p>
+              <span className="mt-8 inline-flex items-center gap-2 font-bold">Read the guide<ArrowRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-1" aria-hidden /></span>
+            </Link>
           ))}
-        </ul>
+          <ol className="gd-list mx-auto mt-16 max-w-4xl">
+            {guides.slice(1).map((g, i) => (
+              <Reveal as="li" key={g.slug} delay={(i % 3) * 0.05}>
+                <Link href={`/resources/${g.slug}/`} className="gd-row group">
+                  <h2 className="display">{g.title}</h2>
+                  <p className="mx-auto mt-3 max-w-[60ch] text-t3 text-slate">{g.description}</p>
+                  <span className="mt-3 inline-flex items-center gap-2 text-t3 font-semibold text-slate"><Clock className="h-4 w-4" aria-hidden />{g.readMinutes} min read<ArrowRight className="h-4 w-4 text-ribbon-deep transition-transform duration-500 group-hover:translate-x-1" aria-hidden /></span>
+                </Link>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
       </section>
       <FinalCta />
     </>

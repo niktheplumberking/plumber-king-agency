@@ -1,4 +1,3 @@
-import { Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { stage } from "@/content/stage";
 import { LeadForm } from "@/components/LeadForm";
@@ -17,13 +16,16 @@ export default function AuditPage() {
   return (
     <>
       <PageHero photo={stage.audit} word="Audit" facts={[["Done by","Nick, by hand"],["You get","A clear fix list"]]} crumbs={[{ name: "Free website audit", path: "/free-website-audit/" }]} title={<>Find out what your website is <span className="accent">costing you.</span></>} intro="Send us your site. Nick will review it personally and tell you straight what's holding it back." />
-      <section className="bg-paper py-20 md:py-28">
-        <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <div>
-            <h2 className="text-t2 font-bold">What we look at</h2>
-            <ul className="mt-6 space-y-4">{checks.map((c) => (<li key={c} className="flex gap-3 text-t3 text-slate"><Check className="mt-1 h-5 w-5 shrink-0 text-ribbon" aria-hidden />{c}</li>))}</ul>
-          </div>
-          <div className="rounded-md border-2 border-ink bg-white p-6 md:p-10"><LeadForm kind="website-audit" tone="light" /></div>
+      {/* The six checks as one run-in sentence in big type, then the form, all on one centre line (Nick 19 Dec 2026). */}
+      <section className="bg-paper py-16 md:py-24" aria-labelledby="checks-h">
+        <div className="mx-auto max-w-5xl px-5 text-center">
+          <h2 id="checks-h" className="text-t3 font-bold text-slate">What I look at, by hand</h2>
+          <ol className="au-run mt-6">
+            {checks.map((c, i) => <li key={c}><span className="au-n" aria-hidden>{i + 1}</span>{c}</li>)}
+          </ol>
+        </div>
+        <div className="mx-auto mt-16 max-w-3xl px-5">
+          <div className="ct-sheet"><LeadForm kind="website-audit" tone="light" /></div>
         </div>
       </section>
       <WebsiteGrader plain />

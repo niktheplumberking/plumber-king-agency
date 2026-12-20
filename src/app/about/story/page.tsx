@@ -48,17 +48,22 @@ export default function StoryPage() {
       <PageHero photo={stage.story} word="Story" crumbs={[{ name: "About", path: "/about/" }, { name: "My story", path: "/about/story/" }]} title={<>My story, and <span className="accent">where I&apos;m taking it.</span></>} intro={<p>{founderFull} on how he got into web design and what he wants to build for the plumbing community.</p>}>
         <AboutTabs current="story" />
       </PageHero>
-      <article className="bg-paper py-20 md:py-28">
-        <div className="container-x max-w-4xl space-y-16">
-          {chapters.map((c, i) => (
-            <Reveal as="section" key={c.id} className="relative">
-              <span id={c.id} className="absolute -top-28" aria-hidden />
-              <p className="xg-num">0{i + 1}</p>
-              <h2 className="display mt-2 text-t1">{c.h}</h2>
-              <div className="mt-5 space-y-4 text-t3 text-slate">{c.p.map((t) => <p key={t}>{t}</p>)}</div>
-            </Reveal>
-          ))}
-        </div>
+      {/* Three chapters as full-width bands, light, dark, light, with wave seams and a giant chapter numeral behind
+          each heading (Nick 19 Dec 2026: no plain stacked text blocks). */}
+      <article>
+        {chapters.map((c, i) => {
+          const dark = i % 2 === 1;
+          return (
+            <section key={c.id} id={c.id} className={`st-ch scroll-mt-28 py-20 md:py-28 ${dark ? "wave-top bg-ink text-white" : i > 0 ? "wave-top from-ink bg-paper" : "bg-paper"}`} aria-labelledby={`${c.id}-h`}>
+              <Reveal className="relative mx-auto max-w-3xl px-5 text-center">
+                <span className="st-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+                <p className={`relative text-t3 font-bold ${dark ? "text-ribbon" : "text-ribbon-deep"}`}>Chapter {i + 1}</p>
+                <h2 id={`${c.id}-h`} className="display relative mt-3 text-t1">{c.h}</h2>
+                <div className={`relative mt-8 space-y-5 text-t3 md:text-t2 md:leading-relaxed ${dark ? "text-white/75" : "text-slate"}`}>{c.p.map((t) => <p key={t}>{t}</p>)}</div>
+              </Reveal>
+            </section>
+          );
+        })}
       </article>
       <FinalCta />
     </>

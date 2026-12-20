@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/PageHero";
+import { stage } from "@/content/stage";
 import { AboutTabs } from "@/components/AboutTabs";
 import { FinalCta } from "@/components/FinalCta";
 import { Reveal } from "@/components/Reveal";
@@ -44,7 +45,7 @@ const chapters = [
 export default function StoryPage() {
   return (
     <>
-      <PageHero photo={nick.realStory} crumbs={[{ name: "About", path: "/about/" }, { name: "My story", path: "/about/story/" }]} title={<>My story, and <span className="accent">where I&apos;m taking it.</span></>} intro={<p>{founderFull} on how he got into web design and what he wants to build for the plumbing community.</p>}>
+      <PageHero photo={stage.story} word="Story" crumbs={[{ name: "About", path: "/about/" }, { name: "My story", path: "/about/story/" }]} title={<>My story, and <span className="accent">where I&apos;m taking it.</span></>} intro={<p>{founderFull} on how he got into web design and what he wants to build for the plumbing community.</p>}>
         <AboutTabs current="story" />
       </PageHero>
       <article className="bg-paper py-20 md:py-28">

@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/PageHero";
+import { stage } from "@/content/stage";
 import { nick } from "@/content/about";
 import { ProcessTimeline } from "@/components/home/Showcase";
 import { FinalCta } from "@/components/FinalCta";
@@ -13,7 +14,7 @@ export const metadata = pageMeta({
 export default function ProcessPage() {
   return (
     <>
-      <PageHero crumbs={[{ name: "Process", path: "/process/" }]} title={<>From first call to a phone that <span className="accent">keeps ringing.</span></>} intro="No mystery, no disappearing agency. Here's exactly what happens, step by step." />
+      <PageHero photo={stage.process} word="Process" crumbs={[{ name: "Process", path: "/process/" }]} title={<>From first call to a phone that <span className="accent">keeps ringing.</span></>} intro="No mystery, no disappearing agency. Here's exactly what happens, step by step." />
       <ProcessTimeline eager photo={nick.deskBack} />
       <FinalCta />
     </>

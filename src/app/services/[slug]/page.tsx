@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { serviceBySlug, services } from "@/content/services";
 import { guideBySlug } from "@/content/guides";
 import { PageHero } from "@/components/PageHero";
+import { stage } from "@/content/stage";
 import { Reveal } from "@/components/Reveal";
 import { CtaButton } from "@/components/CtaButton";
 import { FaqList } from "@/components/Faq";
@@ -31,7 +32,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const related = (s.guides ?? []).map(guideBySlug).filter((g) => g !== undefined);
   return (
     <>
-      <PageHero crumbs={[{ name: "Services", path: "/services/" }, { name: s.name, path: `/services/${s.slug}/` }]} title={s.name} intro={<p>{s.outcome}</p>}>
+      <PageHero photo={stage.service} word="Service" crumbs={[{ name: "Services", path: "/services/" }, { name: s.name, path: `/services/${s.slug}/` }]} title={s.name} intro={<p>{s.outcome}</p>}>
         <CtaButton className="mt-9" />
       </PageHero>
       <section className="bg-paper py-20 md:py-28">

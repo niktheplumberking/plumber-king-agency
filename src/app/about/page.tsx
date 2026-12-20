@@ -1,5 +1,5 @@
 import { PageHero } from "@/components/PageHero";
-import { nick } from "@/content/about";
+import { stage } from "@/content/stage";
 import { AboutFolders } from "@/components/home/AboutFolders";
 import { FinalCta } from "@/components/FinalCta";
 import { JsonLd } from "@/components/JsonLd";
@@ -15,7 +15,7 @@ export const metadata = pageMeta({
 export default function AboutPage() {
   return (
     <>
-      <PageHero photo={nick.realAbout} crumbs={[{ name: "About Nick", path: "/about/" }]} title={<>Built for plumbers, <span className="accent">by someone in your corner.</span></>} intro={<p>{site.name} is a {site.legalEntity} company serving plumbing businesses across the USA and Canada.</p>} />
+      <PageHero photo={stage.about} word="About" facts={[["Founded","2026"],["Built for","Plumbers only"]]} crumbs={[{ name: "About Nick", path: "/about/" }]} title={<>Built for plumbers, <span className="accent">by someone in your corner.</span></>} intro={<p>{site.name} is a {site.legalEntity} company serving plumbing businesses across the USA and Canada.</p>} />
       <AboutFolders noPictures />
       {site.assets.banner && (
         <section className="bg-paper pb-24" aria-label="The Plumber King crew">

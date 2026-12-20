@@ -49,6 +49,7 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 - CTA banners in the headline font, all caps, the same across the site. A "call the family" CTA needs a family photo.
 - An FAQ that looks like an FAQ.
 - Showcase pages (our work, reviews) get their own hero.
+- Inner-page heroes: a dark, serious panel, the real person's photo centred in an arch, a giant page word behind, listing badges along the bottom. Below it: big centred type, pipe timelines, a ticker, a fanned stack of real builds, dark/light bands joined by waves.
 
 ## Eye hierarchy
 1 = primary: title + hero visual. 2 = nav, subtitle, buttons. 3 = small details, used sparingly.

@@ -30,7 +30,7 @@ export const services: Service[] = [
     name: "Plumber Website Design",
     short: "Custom sites built to turn a homeowner's search into a phone call.",
     outcome: "A site that makes you look like the obvious choice and makes calling you the easiest thing on the page.",
-    metaTitle: "Website Design for Plumbers That Gets Calls",
+    metaTitle: "Plumber Website Design That Gets Calls",
     metaDescription:
       "Custom plumber websites built to convert: click-to-call on every screen, service and city pages, fast load times and SEO built in. USA and Canada.",
     intro:
@@ -188,7 +188,7 @@ export const services: Service[] = [
     name: "AI SEO for Plumbers",
     short: "Make your plumbing company easy for ChatGPT, Gemini and Google's AI answers to recommend.",
     outcome: "When a homeowner asks an AI assistant for a plumber in your area, give it every reason to name you.",
-    metaTitle: "AI SEO for Plumbers: Get Recommended by AI",
+    metaTitle: "AI SEO for Plumbers: Get Recommended",
     metaDescription:
       "AI SEO (GEO and AEO) for plumbing companies: make your business easy for ChatGPT, Gemini, Perplexity and Google AI Overviews to understand, trust and recommend.",
     intro:

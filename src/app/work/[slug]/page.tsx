@@ -19,8 +19,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const c = caseBySlug((await params).slug);
   if (!c) return {};
-  const kind = c.status === "concept" ? "Concept website" : "Website";
-  return pageMeta({ title: `${c.name}: ${kind} Case Study`, description: c.summary, path: `/work/${c.slug}/` });
+  const kind = c.status === "concept" ? "Concept Site" : "Case Study";
+  return pageMeta({ title: `${c.name}: ${kind}`, description: c.summary, path: `/work/${c.slug}/` });
 }
 
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {

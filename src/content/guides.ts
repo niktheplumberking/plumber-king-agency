@@ -123,7 +123,7 @@ export const guides: Guide[] = [
     service: { slug: "plumber-seo", label: "plumber SEO" },
     title: "Google Business Profile for Plumbers: The Setup That Gets You Into the Map Pack",
     metaTitle: "Google Business Profile for Plumbers",
-    description: "How a plumbing company should set up, audit and manage its Google Business Profile: categories, service area, address rules, reviews, photos and a monthly checklist.",
+    description: "How a plumbing company should set up, audit and manage its Google Business Profile: categories, service area, address rules, reviews and a monthly check.",
     published: "2026-10-14",
     updated: "2026-12-07",
     readMinutes: 9,
@@ -277,7 +277,7 @@ export const guides: Guide[] = [
     slug: "plumber-seo-keywords",
     service: { slug: "plumber-seo", label: "plumber SEO" },
     title: "Plumber SEO Keywords: The Searches That Turn Into Booked Jobs",
-    metaTitle: "Plumber SEO Keywords That Bring In Jobs",
+    metaTitle: "Plumber SEO Keywords That Bring Jobs",
     description: "The plumbing keywords homeowners actually search, with real US search volumes, which ones turn into jobs, and how to match each one to a page on your site.",
     published: "2026-12-14",
     readMinutes: 7,
@@ -359,6 +359,127 @@ export const guides: Guide[] = [
         body: [
           "Start with Google Search Console. It shows the exact searches your site already appears for and where you rank. Then type your main jobs into Google and look at the 'People also ask' box and the searches at the bottom of the page: that's what real homeowners type. Google's Keyword Planner (inside a Google Ads account) gives you volumes for your own area.",
           "Then write the pages. A keyword list on its own does nothing. The plumbers who win are the ones whose pages actually answer what each search wants.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "best-plumbing-websites",
+    service: { slug: "plumber-website-design", label: "plumber website design" },
+    title: "Best Plumbing Websites: 10 Real Examples and What Each One Gets Right",
+    metaTitle: "Best Plumbing Websites: 10 Real Examples",
+    description: "Ten real plumbing company websites we checked on a phone, what each one does well, and the simple patterns you can copy to get more calls from your own site.",
+    published: "2026-12-21",
+    readMinutes: 8,
+    answer:
+      "The best plumbing websites make three things obvious on the first phone screen: what the company fixes and where, how to call or book right now, and why a stranger should trust them (real reviews, real people, a licence). Looks matter less than that. Of the 11 plumber sites we checked on a phone in December 2026, 10 had a tap-to-call button on the first screen, and the strongest ones also showed their Google review count, a photo of the actual crew or owners, and a separate route for emergencies.",
+    sections: [
+      {
+        heading: "How we picked and checked these sites",
+        body: [
+          "We opened each homepage on a phone-sized screen (390 pixels wide, the size of a normal iPhone) on 21 December 2026, because most people looking for a plumber are on their phone. For each one we noted what shows on the first screen before any scrolling: the phone number, the buttons, the headline, and any reviews or photos.",
+          "These are real, working plumbing companies across the US, from one-town family shops to national franchises. We have no connection to any of them, and none of them are our clients. Sites change often, so what you see today may differ from what we saw.",
+          "One site we tested sent us to a 'confirm you are human' check before showing anything. Many real customers would leave at that point, so we left it out. If you use a security service on your site, make sure it isn't blocking normal visitors.",
+        ],
+      },
+      {
+        heading: "1. Coast Plumbing, Heating & Air (Fountain Valley, CA)",
+        body: [
+          "The clearest emergency setup we found. The first screen has a 'Request Service' button for planned work and a separate red button with the phone number, plus a '24/7 Emergency Service Available Now' line. Just below sit five stars, '4.9 Stars' and a count of 670 Google reviews.",
+          "What to copy: give planned jobs and emergencies two different buttons. Someone with a burst pipe should never have to fill in a form.",
+        ],
+      },
+      {
+        heading: "2. Choice Plumbing Orlando (Orlando, FL)",
+        body: [
+          "This homepage packs the most proof into the first screen of any site we checked: the year they started, 'licensed and local' in the headline, their state licence numbers, their Google rating and review count (4.7 stars from 1,761 reviews), and a sticky bar at the bottom with 'Call now' and 'Book now'. The page is also very long (over 6,000 words) and links to a page for each job.",
+          "What to copy: a call-and-book bar that stays at the bottom of the phone screen while people scroll. What to watch: a first screen this full can feel crowded, so test it on a real phone.",
+        ],
+      },
+      {
+        heading: "3. Howze Plumbing (Keller, TX)",
+        body: [
+          "The first screen shows the two owners, each with their name on a tag, next to the 'Schedule now' button and the phone number. The page title says exactly what they are and where: 'Keller, TX Plumbers | Local, Same-Day Service'.",
+          "What to copy: put real faces and real names near the call button. A plumber walks into someone's home, and people want to know who is coming.",
+        ],
+      },
+      {
+        heading: "4. A Better Plumber (Maryland)",
+        body: [
+          "Three ways to act before any scrolling: 'Book online', a tap-to-call number and 'Schedule now', with a 'Read our reviews' badge. Below that is a photo of the whole crew together. It also mentions financing, which matters for big jobs like water heaters and repipes.",
+          "What to copy: if you offer financing, say so on the homepage. A big job feels very different when the customer knows they can spread the cost.",
+        ],
+      },
+      {
+        heading: "5. The Aussie Plumber (Phoenix, AZ)",
+        body: [
+          "A strong brand that is easy to remember: the whole team in uniform in front of a branded van, '5.0' stars with 1,191 reviews, 'Available 24 hours' and a big yellow call button. Even their pay-later offer is branded ('Aussie Up'), which gives the site a personality the plain ones don't have.",
+          "What to copy: a clear personality makes you memorable. It works because the basics (reviews, phone, hours) are still right there.",
+        ],
+      },
+      {
+        heading: "6. Water Heater Pros (Sacramento, CA)",
+        body: [
+          "A specialist site, and it shows. The headline says 'Water heater repair and installation in Sacramento, CA', then 'Enjoy hot water tonight!', followed by a 'What's going on with your hot water?' picker with choices like 'No hot water' and 'Replace my water heater'. The opening hours and a current rebate offer sit in the top bar.",
+          "What to copy: let people pick their problem instead of reading a menu. If one job makes most of your money, it's fine to lead with it.",
+        ],
+      },
+      {
+        heading: "7. Proven Plumbing & Air (North Austin, TX)",
+        body: [
+          "The headline is the customer's problem, not a slogan: 'Got a leak or HVAC issues?'. The call button with the number is the first thing on the page, and the site mentions over 3,100 Google reviews.",
+          "What to copy: write your headline in the words a worried homeowner would use.",
+        ],
+      },
+      {
+        heading: "8. Dupps Plumbing (Indian Hill, OH area)",
+        body: [
+          "Above the logo it shows '4.8' stars with 400 ratings and reviews, and the menu lists real jobs (drain cleaning, camera inspection, hydro jetting, sewer line repair, water heaters), so people can go straight to the job they need. The first screen says 'Since 1987', 'Upfront pricing' and 'Non-commissioned plumbers'.",
+          "One problem we saw: a large cookie banner covered much of the first phone screen, and we couldn't see the phone number until it was closed. If you need a cookie banner, keep it small on phones.",
+        ],
+      },
+      {
+        heading: "9. Benjamin Franklin Plumbing (national franchise)",
+        body: [
+          "A franchise site has a different job: send you to your local branch. The first screen is their famous promise ('Punctual plumbers!'), a ZIP code box, a 'Call us 24/7' button and 'Book now'. Further down, the page shows their Google review count.",
+          "What to copy: one memorable promise you can actually keep. 'Punctual' is easy to understand and easy to check.",
+        ],
+      },
+      {
+        heading: "10. Roto-Rooter (national)",
+        body: [
+          "The headline leans on history ('The plumbing experts you've trusted for over 90 years'), with a large toll-free number, 'Call us now!', a location finder and Schedule and Call buttons in the header.",
+          "What to copy: if you've been around a long time, say how long. Years in business is a simple trust signal a local shop can use too, without being a giant.",
+        ],
+      },
+      {
+        heading: "The patterns the best plumbing websites share",
+        body: ["Put the ten side by side and the same few things keep showing up. None of them need a big budget."],
+        list: [
+          "A tap-to-call button on the first phone screen. 10 of the 11 sites we checked had one, so a site without it is behind.",
+          "A second button for booking or requesting service, for people who don't want to call.",
+          "The job and the town in the headline or page title, so both Google and the customer know they're in the right place.",
+          "Proof up top: a star rating and a real review count, the years in business, a licence number.",
+          "Real people: the owner or crew, not stock photos. Customers can usually tell, and stock photos make the site feel like a template.",
+          "A clear emergency route, if you take emergency calls: '24/7' spelled out and a phone button.",
+          "A page for each main job (water heaters, drains, sewer lines, leaks), linked from the menu.",
+        ],
+      },
+      {
+        heading: "Common mistakes we saw",
+        list: [
+          "Cookie banners or chat pop-ups covering the phone number on mobile.",
+          "Security checks that block real visitors before the page loads.",
+          "A phone icon with no number next to it. Many people want to see the number before they tap.",
+          "Slogans in the headline instead of the job and the town.",
+        ],
+        body: [],
+      },
+      {
+        heading: "How to check your own plumbing website in five minutes",
+        body: [
+          "Open your site on your phone, in a private window so you see what a new visitor sees. Without scrolling, can you see what you do, where you work, your phone number as a tappable button, and at least one reason to trust you? Tap the number: does it ring your phone? Then search your main job and town on Google and compare your first screen with the top three plumbers you see.",
+          "If you want a second pair of eyes, our website audit goes through the same checks for your site, and you can see the plumbing sites we've built ourselves on our work page.",
         ],
       },
     ],

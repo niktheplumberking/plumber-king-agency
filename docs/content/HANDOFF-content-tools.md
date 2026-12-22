@@ -8,12 +8,13 @@ Missing one? `docs/sop/tool-routing.md` "Is the tool loaded?".
 | Job | Tool |
 |---|---|
 | Trend / niche research (Reddit, web, Instagram, TikTok) | `/last30days`. IG + TikTok data come from ScrapeCreators via env var `SCRAPECREATORS_API_KEY` (saved in the PLUMBER cloud environment; 1 credit per request, small balance, keep scans small). |
-| Reel scripts, hooks, captions, IG plan/audit/profile, DMs | instagram-agent `ig-*` skills, written in Nick's own voice (his voice persona note) |
+| Reel scripts, hooks, post descriptions, edits | pk-brain `pka-video-scripts`, `pka-post-descriptions`, `pka-video-edit` lead; `ig-*` are helpers |
+| IG plan, audit, profile, comments, DMs | instagram-agent `ig-*` skills, in Nick's own voice (pk-brain `rules/nick-voice-persona.md`) |
 | Final pass on any copy | humanizer / ig-human |
 | Edit reels: cuts, captions, B-roll, titles | HyperFrames (`npx hyperframes`; run `telemetry disable` first; `measure cuts|look|events --map` to copy a reference edit). ffmpeg for simple cuts. |
 | Copy a motion from a site or clip | `/reanimate` (needs Bun; downloads Chromium on first run) |
 | Styles, palettes, fonts | ui-ux-pro-max |
-| Token saver | RTK (installed by the SessionStart hook; `rtk gain` shows savings) |
+| Token saver | RTK (`rtk gain` shows savings; its hook installs it only in sessions where this is the only repo) |
 Off by default (heavy): gstack, mattpocock-skills. Turn on only for code work.
 
 ## Script rules that always apply

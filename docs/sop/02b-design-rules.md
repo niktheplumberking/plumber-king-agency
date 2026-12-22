@@ -1,6 +1,6 @@
 # Design rules: what Nick praised and what he called lazy (read before every design)
 
-Plumber King Agency. v1.0, 19 Dec 2026. Owner: Nick. Kept current by Claude.
+Plumber King Agency. v1.2, 22 Dec 2026. Owner: Nick. Kept current by Claude.
 Built from Nick's reviews of every client design, Nov to Dec 2026. Every new review adds or sharpens a rule here the
 same day (`knowledge-intake.md` log row). Client-specific detail stays in private project memory; this file holds the rule.
 Used by checklist lines DS-02 to DS-10 (`05-master-checklist.md`). Homepage block order: `02a-homepage-cro-sop.md`.
@@ -27,7 +27,7 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 
 ## Hero
 - References first (21st.dev MCP, Pinterest, real agency sites), then build from them. Never design a hero from memory.
-- Real photos of a person are always properly centred: face on the vertical centre line, never cut at the head.
+- Real photos of a person are always properly centred: face centred inside its own frame or crop (the frame may sit anywhere), never cut at the head.
 - A dramatic, serious background plus a REAL photo of the boss or crew, with plenty of trust badges (desktop: centred).
 - One clear message. H1 = trade + town, can be two colours. The form may straddle the hero edge.
 - Mobile: owner photo big and centred, drop the trust badges, a clean transition into section 2, nothing overlapping.
@@ -64,7 +64,7 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 ## Motion and interaction (built sites)
 - Every motion is CONTROLLED: one continuous ease-in-out from 0 to 100%. Never pops, snaps or half-stops.
 - Objects follow physical logic (a sign hangs on two straight cables, tags hang from a pipe, no unlabelled icons).
-- Entrances are seen, but a fast scroll never shows an empty section. Movement goes on a photo's wrapper, never on the photo itself.
+- Entrances are seen, but a fast scroll never shows an empty section. Entrance moves go on the photo's wrapper; parallax inside the frame stays on the image (Nick, 18 Nov). One writer per CSS property.
 - Layouts scale above 1440 px; test at 2K.
 - Add interaction (tear-off strips, a play button) and idle life, never at the cost of reading.
 
@@ -73,7 +73,7 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 - No text overlaps text, photos or lines. Decorative stamps never cover text. Nothing covers a face.
 - Every page gets full content (many sections, unique layouts), including privacy, terms and thank-you pages.
 - Mobile QA (no overlap, touching or bad breaks) before any build. Re-check overlaps after resizing any frame.
-- Only the newest version stays visible in the Figma file.
+- One Figma page per company (Nick, 17 Nov): a redo is rebuilt on the same page; never a second or "old" page.
 
 ## Redesigns of an existing site
 - Stay true to the old site's copy and structure; upgrade the design, don't invent content.

@@ -4,8 +4,9 @@ Both Claude projects (WFACT 3.0 and PLUMBER KING AGENCY) read these files. They 
 This repo is public: process only. Prices, client facts and in-house sales rules stay in private project memory.
 
 ## Which rule wins
-1. Nick's words in the current thread.
-2. A safety or approval gate in any file: the stricter one stays.
+1. Safety and approval gates: the stricter one stays. Only Nick's explicit words for that exact gate ("yes upload", Figma approval) open it;
+   a general yes does not.
+2. Nick's words in the current thread.
 3. These files: `02b` on look, `02a` on homepage content, `04` on SEO, `05` on order and proof.
 4. Skills: `pka-client-site`, `pka-site-craft`, then `plumberking-site-playbook`. Reel scripts, edits and descriptions: the `pka-*` content skills lead.
 5. Memory notes (facts and state).
@@ -15,8 +16,8 @@ If two of Nick's rules clash and dates don't settle it, ask him one yes/no and d
 
 ## Our own agency site (this repo)
 - Author name on pages, bylines and listings: **Nick Sukunda**. Company: Bennett & Co LLC.
-- No agency prices on the site or any public page (Nick, 8 Dec 2026).
-- The live site is built from branch `claude/project-thread-vosfd8`, which is ahead of `main`. Never build or upload from `main`
+- No agency prices on the site or any public page (Nick, 8 Dec 2026). Exception: directory rate fields he approved (9 Dec).
+- As of 22 Dec 2026 the live site is built from branch `claude/project-thread-vosfd8`, which is ahead of `main` (delete this line once merged). Never build or upload from `main`
   until that branch is merged: it would roll the live site back.
 
 ## Files

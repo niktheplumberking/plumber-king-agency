@@ -1,6 +1,6 @@
 # The Client Lifecycle SOP (one loop, every client, every time)
 
-Plumber King Agency (a Bennett & Co LLC company). v2.0, 19 Dec 2026. Owner: Nick. Kept current by Claude (see `knowledge-intake.md`).
+Plumber King Agency (a Bennett & Co LLC company). v2.1, 22 Dec 2026. Owner: Nick. Kept current by Claude (see `knowledge-intake.md`).
 
 **The law:** every client goes through the same 6 phases, in the same order, with the same gates.
 **The working tool is `05-master-checklist.md`:** copy it per client and tick it line by line with proof. This file explains the how.
@@ -33,8 +33,8 @@ private project memory and project files.
    (Rule: never a sales call without a finished design.) What it must pass: checklist ON-04.
 4. **The call** follows the one-call close script (private copy in project files, `plumber-king-agency/sop/one-call-close-sop.md`).
    Outcome is either signed + must-haves collected, or a clear no.
-5. **After the call, same day:** real e-signature contract (never "reply I agree"), access requests sent
-   (domain/registrar, hosting, Google account for GSC/GBP, socials), one short after-call form with only what is missing.
+5. **After the call, same day:** real e-signature contract (never "reply I agree"; sent only on Nick's OK, registered
+   company names on it), access requests sent (domain/registrar, hosting, Google account for GSC/GBP, socials; note expiry dates), one short after-call form with only what is missing.
 6. **Open the client file:** `clients/<client-slug>/` in this repo for code; facts + change log in project files
    `plumber-king-agency/clients/<client-slug>/` (private).
 
@@ -52,7 +52,8 @@ private project memory and project files.
 1. **Keyword + page map first** (before design): main service x town keywords, the questions people ask
    (People Also Ask, `OpenSEO` keyword research, `/last30days` for real wording), one page per real service and
    real service area. No thin city pages without local proof (doorway risk).
-2. **Brand audit + direction** (`pka-site-craft` skill method): owned objects, one owned motif, 3 directions, pick one.
+2. **Brand audit + direction** (`pka-site-craft` skill method): owned objects, one owned motif, 3 directions, pick one. Two early
+   stops (from `pka-client-site`): Nick sees the wireframe + component map, then picks the direction.
    Client's own brand, never ours.
 3. **Design in Figma, section by section**: 21st.dev references first for every section, Nick's design rules
    (see "Design rules" below), homepage per `02a-homepage-cro-sop.md`, desktop 1440 + mobile 390.
@@ -75,9 +76,9 @@ private project memory and project files.
 3. **Built-in CRO**: phone + form one tap away on every screen, real reviews on the page, owner photo, trust badges,
    one primary action per section.
 4. **Footer credit** "Website by Plumber King Agency" (branded anchor, rel=nofollow), told to the client first.
-5. **QA**: build passes, browser check desktop + mobile, console clean, accessibility (WCAG 2.2 AA), `pka-seo` audit + OpenSEO
+5. **QA**: build passes, browser check desktop + mobile, console clean, accessibility (WCAG 2.2 AA), `apple-website-checklist`, `pka-seo` audit + OpenSEO
    site audit on the preview, every fact traced to the intake sheet.
-6. **Launch**: only after Nick says "yes upload" in words. Live hosting = Hostinger, Vercel = previews only.
+6. **Launch**: code committed and pushed first, old files backed up; only after Nick says "yes upload" in words. Live hosting = Hostinger, Vercel = previews only.
     After upload: byte-check files, test forms, 301s from old URLs.
 
 **Gate:** QA passed, then explicit "yes upload".
@@ -159,7 +160,7 @@ Detail: **`04-seo-sop.md`**. The loop, every week:
 
 ## Rules that apply in every phase
 
-- **Facts only**: no invented reviews, numbers, badges or quotes. Unknown = labelled placeholder + open-questions list.
+- **Facts only**: no invented reviews, numbers, badges or quotes. Unknown = leave the claim out and put the question on the open-questions list; a stand-in photo or text is labelled as one.
 - **Label every claim** to Nick: fact / inferring / don't know. Nothing is "done" without an independent check.
 - **Client systems**: work on a copy first (duplicate theme, branch, preview), the client approves, then publish.
   Never touch DNS/MX records unless the client asks or OKs it (e.g. a GSC TXT record; else use the HTML-file method).

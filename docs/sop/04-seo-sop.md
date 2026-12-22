@@ -1,6 +1,6 @@
 # SEO SOP: setup + maintenance (Phase 4 of the client lifecycle: 4A setup, 4B maintenance)
 
-Plumber King Agency. v1.2, 19 Dec 2026. Owner: Nick. Kept current by Claude.
+Plumber King Agency. v1.3, 22 Dec 2026. Owner: Nick. Kept current by Claude.
 Parent: `00-client-lifecycle.md`. This file wins on SEO detail. Spoken version: `seo-game-plan.md`.
 Built from what we actually ran on plumberkingagency.com (Nov-Dec 2026) and a Saudi Arabic/English client (Dec 2026).
 Public repo: process only. Client numbers, logins and prices stay in private project files.
@@ -25,7 +25,7 @@ Public repo: process only. Client numbers, logins and prices stay in private pro
 
 ### 4A.1 Baseline (before touching anything: done in Phase 1 as checklist ON-11 on the OLD site, repeated after launch as SEO-01)
 - [ ] `pka-seo` full audit of the current site (or the preview): score + issue list saved as `audit-<date>`.
-- [ ] Second audit with a different tool: OpenSEO `run_site_audit` with `runLighthouse: true` and `maxPages` above the site's page count
+- [ ] Second audit with a different tool: OpenSEO `run_site_audit` with `runLighthouse: true` and `maxPages` above the site's page count (Lighthouse only samples up to 10 pages; check the other key page types in PageSpeed)
       (defaults: no Lighthouse, 50 pages). Record pages crawled vs pages in the sitemap. Fix anything either tool flags;
       where they disagree, check the page by hand.
 - [ ] Search Console numbers if a property exists: clicks, impressions, position, indexed pages (16 months).
@@ -62,7 +62,7 @@ Public repo: process only. Client numbers, logins and prices stay in private pro
       `alternateName` for the spellings people actually type.
 - [ ] Service pages: Service. Things with a price and a buy button: Product with price, image, description
       (check the platform's theme doesn't output the wrong type). No AggregateRating or Review markup about the client on the client's own site
-      (Google does not allow self-serving or imported ratings); show the real rating as visible text with a link to the source.
+      (Google shows no stars for a business rating itself, and says not to copy ratings from other sites); show the real rating as visible text with a link to the source.
 - [ ] FAQPage on real FAQ blocks, BreadcrumbList with item names, Article on guides (author, date, dateModified).
 - [ ] Validate every page type with the Schema.org validator (0 errors), plus Google's Rich Results Test for the types it supports.
       FAQPage stays for machines to read; it no longer gives a Google rich result, so never promise one. Then watch Search Console's rich result reports.
@@ -83,7 +83,7 @@ Citations = listings that show the business name, address and phone (NAP). Do th
 Before each one: search the site for an old or duplicate listing of the client first; claim and fix it, never create a second one.
 Log every listing in the client's citation sheet (`templates/citation-sheet.md`: site, URL, login owner, date, NAP checked = yes). The client owns the logins.
 
-If a site does not accept businesses in the client's country, write `N/A` + proof on the line; that counts as ticked.
+If a site does not accept businesses in the client's country, write `N/A (not offered in <country>)` + proof on that site's row in the citation sheet. Show Nick all N/A rows in one yes/no before SEO-18; the checklist line is ticked when every other site on it is live.
 
 **Tier 1: maps and the big platforms (setup week, all of them)**
 1. Google Business Profile (done in 4A.6, the master copy every other listing must match)
@@ -125,7 +125,7 @@ These are directories for agencies, so they belong to our own SEO, not a plumber
 1. Google Business Profile (agency) + Bing Places
 2. Clutch (ask every finished client for a Clutch review in Phase 5 Handoff)
 3. DesignRush
-4. GoodFirms (apply as the registered LLC, not as a freelancer; they reject freelancer-looking profiles). Parked 11 Dec 2026: they ask for a team
+4. GoodFirms (apply as the registered LLC, not as a freelancer; they reject freelancer-looking profiles). Parked 11 Dec 2026, see private notes
 5. Crunchbase (company profile + logo)
 6. LinkedIn company page + founder profile linked both ways
 7. Facebook page, Instagram, TikTok, YouTube: each links to the site, all listed in schema `sameAs`
@@ -174,7 +174,7 @@ After each weekly round, answer in the client log: what worked, what didn't, one
 If a change is proven on one client, edit this file (bump the version, one line in the changelog below) and apply it to every client.
 
 ## Changelog
-- v1.3, 22 Dec 2026: tool settings that make the second audit complete, search crawlers named, schema validation that can actually pass, no self-serving rating markup.
 - v1.0, 19 Dec 2026: first version, from plumberkingagency.com weekly rounds (Nov-Dec) and the Saudi client build (Dec).
 - v1.1, 19 Dec 2026: 3.7 now a fixed, ordered citation list (Tiers 1-4, US + Canada); new 3.8 for our own agency listings (Clutch, DesignRush, GoodFirms, Crunchbase...). Nick asked for exactly the same steps every time. OpenSEO site audit added as second audit (3.1 + monthly).
 - v1.2, 19 Dec 2026: renumbered to the new lifecycle (Phase 4 = SEO; setup = 4A.1-4A.8, maintenance = 4B). Steps unchanged. Tick list: `05-master-checklist.md`.
+- v1.3, 22 Dec 2026: settings so the second audit crawls every page, search crawlers named, schema validation that can actually pass, no self-serving rating markup, N/A rows on the citation sheet.

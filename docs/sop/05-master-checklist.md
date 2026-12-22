@@ -1,6 +1,6 @@
 # Master client checklist (the one we tick, every client, every time)
 
-Plumber King Agency. v1.0, 19 Dec 2026. Owner: Nick. Kept current by Claude.
+Plumber King Agency. v1.1, 22 Dec 2026. Owner: Nick. Kept current by Claude.
 This is the working tool. The "how" for each line lives in the file named after it
 (`00` = `00-client-lifecycle.md`, `02a` = homepage CRO SOP, `04` = `04-seo-sop.md`). If a step changes, it changes
 here AND in its detail file, in the same commit, and gets a changelog line at the bottom.
@@ -24,7 +24,7 @@ here AND in its detail file, in the same commit, and gets a changelog line at th
 - [ ] ON-02 Competitor scan: 3 real page-1 competitors in the same town (OpenSEO SERP + local results, `pka-seo` competitor pages)
 - [ ] ON-03 Red flags in one line each (not a plumber, no licence, bad reviews); Nick decides if the call happens
 - [ ] ON-05 Pre-filled intake sheet (`templates/client-intake.md`), a source next to every fact (comes before ON-04: the design needs these facts)
-- [ ] ON-04 Homepage concept in Figma BEFORE the call (desktop 1440 + mobile 390; never a sales call without a finished design). First do the homepage-only part of DS-01 (main keyword + town), DS-02 (brand audit, motif, direction) and DS-03 (references); then pass the `02b` banned list, `02a` §8 and one independent review. Phase 2 extends this work, it does not restart it
+- [ ] ON-04 Homepage concept in Figma BEFORE the call (desktop 1440 + mobile 390; never a sales call without a finished design). First do the homepage-only part of DS-01 (main keyword + town), DS-02 (brand audit, motif, direction) and DS-03 (references) without the two early stops, which are for the full site; then pass the `02b` banned list, `02a` §8 and one independent review. Phase 2 extends this work, it does not restart it
 - [ ] ON-06 The call, by the private one-call close script; outcome = signed or a clear no
 - [ ] ON-07 Same day: real e-signature contract sent and signed (never "reply I agree"); it is sent only on Nick's OK. The names on it match the registered company names
 - [ ] ON-08 Access requests sent: domain/registrar, hosting, Google account (GSC + GBP), socials. Write down when the domain and hosting expire and who renews them
@@ -35,7 +35,7 @@ here AND in its detail file, in the same commit, and gets a changelog line at th
 
 ## Phase 2. Design
 - [ ] DS-01 Keyword + page map BEFORE design: service x town keywords, real questions, one page per real service/area (`04` 4A.2)
-- [ ] DS-02 Brand audit + direction: owned objects, one owned motif, 3 directions, pick one (client's brand, never ours). Skill `pka-client-site` has two early stops here (Nick sees wireframe + component map, then picks the direction); keep them unless Nick drops them
+- [ ] DS-02 Brand audit + direction: owned objects, one owned motif, 3 directions, pick one (client's brand, never ours). Two early stops for the full site (skill `pka-client-site`): Nick sees the wireframe + component map (do DS-03 first for the map), then picks the direction. Keep both unless Nick drops them
 - [ ] DS-03 21st.dev references found for every section before drawing it
 - [ ] DS-04 Homepage in Figma per `02a` (desktop 1440 + mobile 390), every rule in `02b-design-rules.md` (banned list checked)
 - [ ] DS-05 Inner pages in Figma (desktop + mobile), no two sections with the same layout (allowed repeats: `02b` Method 2)
@@ -56,7 +56,7 @@ here AND in its detail file, in the same commit, and gets a changelog line at th
 - [ ] DV-06 Footer credit "Website by Plumber King Agency" (branded, rel=nofollow), client told first
 - [ ] DV-07 QA: build passes, browser check 1440 + 390, console clean, WCAG 2.2 AA, LCP under 2.5 s on mobile; `apple-website-checklist` run: 0 blocker, 0 major, or accepted by Nick
 - [ ] DV-08 Audits on the preview: `pka-seo` audit + OpenSEO `run_site_audit` (settings in `04` 4A.1); every flag fixed or answered
-- [ ] DV-09 Fact check: every claim on the site traced to the intake sheet; placeholders labelled
+- [ ] DV-09 Fact check: every claim on the site traced to the intake sheet; stand-ins labelled, no open blanks left
 - [ ] DV-09b Other-language site: a native reviewer (or the owner) checked every page, title and meta (`04` rule 7)
 - [ ] DV-10 Site code committed and pushed first (a preview with no code in the repo can be lost), then preview link to Nick (Vercel = preview only)
 - [ ] DV-11 🔒 GATE: Nick says "yes upload" in words

@@ -1,6 +1,6 @@
 ---
 name: plumberking-site-playbook
-description: PlumberKing agency playbook for building local-service business websites (plumbers, HVAC, roofers, electricians, trades) that convert AND look award-level. Use when planning, designing or building any client website - it sets the must-have local/conversion elements, SEO/GEO/AEO basics, the client's motion level (1 calm / 2 standard / 3 showcase) and the premium layer (21st.dev components, GSAP, Lenis, 3D). Works together with apple-design (accessibility rules) and apple-website-checklist (QA).
+description: PlumberKing agency playbook for building plumber websites that convert AND look award-level. Use when planning, designing or building any client website - it sets the must-have local/conversion elements, SEO/GEO/AEO basics, the client's motion level (1 calm / 2 standard / 3 showcase) and the premium layer (21st.dev components, GSAP, Lenis, 3D). Works together with apple-design (accessibility rules) and apple-website-checklist (QA).
 metadata:
   version: "1.0.0"
 ---

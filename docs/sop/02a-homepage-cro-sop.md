@@ -47,8 +47,8 @@ Collect all of these from the client's real website, Google profile and socials.
 | Service area towns | service-area page, footer | ask client |
 | Services list (with real job photos for each) | services pages, gallery | use real job photos only |
 | Licences, insurance, bonding, certifications | About / certifications page | only show what is written somewhere |
-| Google rating + review count | Google Business Profile, checked live on the day | show "[count]" until checked |
-| Facebook rating + review count | Facebook page | show "[count]" until checked |
+| Google rating + review count | Google Business Profile, checked live on the day | read it before designing; if you can't, leave the number out |
+| Facebook rating + review count | Facebook page | same |
 | 3+ real review quotes, word for word, with name + town | reviews page, Google | quote word for word; mark any cut with "…" |
 | Prices or fees they publish (service fee, diagnostic fee, coupons) | homepage, specials page | don't say "free quote" unless they really offer one |
 | Real FAQs | FAQ page | write new ones from their real facts only |
@@ -175,7 +175,7 @@ The hero always shows a full, finished photo of a person. Pick the first one tha
 7. **A brand divider motif** between some sections (flames for heating, hazard stripes for Heat Lord, a water wave for a plumber). [ED][EZP]
 8. **Real photos only**: owner, team, vans, jobs. No stock. The only AI person allowed is the labelled stand-in from the owner photo ladder (block 03B). [ED][NICK]
 9. **Main button contrast**: white text on the accent colour must pass 4.5:1. If the brand colour is too light, use a darker shade of it. [EZP]
-10. **No invented facts**: no fake ratings, badges, guarantees, prices or years. Anything unconfirmed is left out of the design and goes on the "check before live" list. [NICK]
+10. **No invented facts**: no fake ratings, badges, guarantees, prices or years. [NICK] Never show an unconfirmed fact as real: design the section as it will look, without the claim, and put the open question on the "check before live" list, not on the design.
 11. **US clients: US spelling** (license, neighbors, color). UK clients: UK spelling. [EZP]
 
 ---
@@ -188,7 +188,8 @@ Checked on Ed's two sites at phone size (390 px) on 26 Oct 2026.
 
 - Width 390 px, 20 px side padding.
 - Header: logo + phone button + menu button.
-- Hero order: H1 (3 short lines) → one-line intro with the area → rating chip → call button + second button → owner photo big and centred → clean transition into section 2. No trust badges in the mobile hero (they go in the next section). Nothing overlaps. [NICK, 20 Nov 2026]
+- Hero: owner photo big and centred, no trust badges, a clean call-button transition into section 2, nothing overlaps. [NICK, 20 Nov 2026, as his direction, not a rigid rule]
+- Usual hero order [inferred]: H1 (3 short lines) → one-line intro with the area → rating chip (allowed, it is not a trust badge) → call button + second button → owner photo. Badges move to the next section.
 - Form fields stack one per row.
 - Reviews: one card at a time with arrows.
 - Services: one card per row, full width.

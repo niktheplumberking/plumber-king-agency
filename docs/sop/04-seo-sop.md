@@ -25,7 +25,8 @@ Public repo: process only. Client numbers, logins and prices stay in private pro
 
 ### 4A.1 Baseline (before touching anything: done in Phase 1 as checklist ON-11 on the OLD site, repeated after launch as SEO-01)
 - [ ] `pka-seo` full audit of the current site (or the preview): score + issue list saved as `audit-<date>`.
-- [ ] Second audit with a different tool: OpenSEO `run_site_audit` (crawl + Lighthouse speed). Fix anything either tool flags;
+- [ ] Second audit with a different tool: OpenSEO `run_site_audit` with `runLighthouse: true` and `maxPages` above the site's page count
+      (defaults: no Lighthouse, 50 pages). Record pages crawled vs pages in the sitemap. Fix anything either tool flags;
       where they disagree, check the page by hand.
 - [ ] Search Console numbers if a property exists: clicks, impressions, position, indexed pages (16 months).
 - [ ] OpenSEO: domain overview + backlinks overview for the client and 3 real competitors (those on page 1 for the main keyword).
@@ -41,7 +42,7 @@ Public repo: process only. Client numbers, logins and prices stay in private pro
 
 ### 4A.3 Technical
 - [ ] HTTPS, one canonical host (www or not, 301 the other), real 404s, no soft 404s.
-- [ ] robots.txt allows Google, Bing and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) unless the client says no.
+- [ ] robots.txt allows Google, Bing and AI crawlers (search: OAI-SearchBot, Claude-SearchBot, PerplexityBot; training: GPTBot, ClaudeBot, Google-Extended) unless the client says no.
 - [ ] XML sitemap with only indexable 200 URLs; split by type on big sites.
 - [ ] Canonicals correct; language versions with hreflang (e.g. ar/en) and both directions.
 - [ ] JavaScript-only sites: confirm the HTML has the content (curl it). If not, fix server rendering first; nothing else matters until then.
@@ -60,9 +61,11 @@ Public repo: process only. Client numbers, logins and prices stay in private pro
 - [ ] Organization/LocalBusiness (or the right subtype, e.g. Plumber): name, logo, address, phone, hours, `sameAs` for every profile,
       `alternateName` for the spellings people actually type.
 - [ ] Service pages: Service. Things with a price and a buy button: Product with price, image, description
-      (check the platform's theme doesn't output the wrong type). Reviews/ratings only if real and on the page.
+      (check the platform's theme doesn't output the wrong type). No AggregateRating or Review markup about the client on the client's own site
+      (Google does not allow self-serving or imported ratings); show the real rating as visible text with a link to the source.
 - [ ] FAQPage on real FAQ blocks, BreadcrumbList with item names, Article on guides (author, date, dateModified).
-- [ ] Validate with Google's Rich Results Test; then watch Search Console's rich result reports.
+- [ ] Validate every page type with the Schema.org validator (0 errors), plus Google's Rich Results Test for the types it supports.
+      FAQPage stays for machines to read; it no longer gives a Google rich result, so never promise one. Then watch Search Console's rich result reports.
 
 ### 4A.6 Accounts and listings
 - [ ] Google Search Console: domain property (needs a DNS TXT record: only with the client's OK) or URL-prefix property (HTML file). Submit sitemap.
@@ -80,10 +83,12 @@ Citations = listings that show the business name, address and phone (NAP). Do th
 Before each one: search the site for an old or duplicate listing of the client first; claim and fix it, never create a second one.
 Log every listing in the client's citation sheet (`templates/citation-sheet.md`: site, URL, login owner, date, NAP checked = yes). The client owns the logins.
 
+If a site does not accept businesses in the client's country, write `N/A` + proof on the line; that counts as ticked.
+
 **Tier 1: maps and the big platforms (setup week, all of them)**
 1. Google Business Profile (done in 4A.6, the master copy every other listing must match)
 2. Bing Places (import from GBP)
-3. Apple Business Connect (Apple Maps, Siri)
+3. Apple Business, formerly Apple Business Connect (Apple Maps, Siri)
 4. Facebook business page
 5. Yelp for Business
 6. Nextdoor business page
@@ -120,7 +125,7 @@ These are directories for agencies, so they belong to our own SEO, not a plumber
 1. Google Business Profile (agency) + Bing Places
 2. Clutch (ask every finished client for a Clutch review in Phase 5 Handoff)
 3. DesignRush
-4. GoodFirms (apply as the registered LLC, not as a freelancer; they reject freelancer-looking profiles)
+4. GoodFirms (apply as the registered LLC, not as a freelancer; they reject freelancer-looking profiles). Parked 11 Dec 2026: they ask for a team
 5. Crunchbase (company profile + logo)
 6. LinkedIn company page + founder profile linked both ways
 7. Facebook page, Instagram, TikTok, YouTube: each links to the site, all listed in schema `sameAs`
@@ -155,7 +160,7 @@ Next to add (one per week, in the agency's own weekly round): Sortlist, Upcity, 
 - Re-run the `pka-seo` audit and OpenSEO `run_site_audit`; fix new issues.
 - AI visibility check: ask ChatGPT/Perplexity/Google AI Mode the client's top 5 questions; note who is cited and which pages they pulled
   (the pages they pull are the targets for links and mentions).
-- Re-check GBP: photos, posts, Q&A, reviews answered.
+- Re-check GBP: photos, posts, Q&A if Google still shows it, reviews answered.
 
 ### Every quarter
 - Refresh the top 5 pages (new facts, dateModified), prune or merge pages with no impressions after 6 months.
@@ -169,6 +174,7 @@ After each weekly round, answer in the client log: what worked, what didn't, one
 If a change is proven on one client, edit this file (bump the version, one line in the changelog below) and apply it to every client.
 
 ## Changelog
+- v1.3, 22 Dec 2026: tool settings that make the second audit complete, search crawlers named, schema validation that can actually pass, no self-serving rating markup.
 - v1.0, 19 Dec 2026: first version, from plumberkingagency.com weekly rounds (Nov-Dec) and the Saudi client build (Dec).
 - v1.1, 19 Dec 2026: 3.7 now a fixed, ordered citation list (Tiers 1-4, US + Canada); new 3.8 for our own agency listings (Clutch, DesignRush, GoodFirms, Crunchbase...). Nick asked for exactly the same steps every time. OpenSEO site audit added as second audit (3.1 + monthly).
 - v1.2, 19 Dec 2026: renumbered to the new lifecycle (Phase 4 = SEO; setup = 4A.1-4A.8, maintenance = 4B). Steps unchanged. Tick list: `05-master-checklist.md`.

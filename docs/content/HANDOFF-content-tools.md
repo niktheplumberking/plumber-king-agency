@@ -3,7 +3,8 @@
 Read this before any reel script, edit or trend research for the Plumber King Agency IG
 or Nick's personal brand. This repo is PUBLIC: no prices, client details or private notes here.
 
-## Tools that load from this repo (`.claude/settings.json`)
+## Tools for content work
+Missing one? `docs/sop/tool-routing.md` "Is the tool loaded?".
 | Job | Tool |
 |---|---|
 | Trend / niche research (Reddit, web, Instagram, TikTok) | `/last30days`. IG + TikTok data come from ScrapeCreators via env var `SCRAPECREATORS_API_KEY` (saved in the PLUMBER cloud environment; 1 credit per request, small balance, keep scans small). |
@@ -17,10 +18,10 @@ Off by default (heavy): gstack, mattpocock-skills. Turn on only for code work.
 
 ## Script rules that always apply
 - Never the word "free" in IG copy, captions or DMs.
-- 3 formats, never mixed: AUDIT = screen recording of a real plumber site, one flaw a plumber feels costs him customers (15-25 s). EDUCATIONAL = talking head (30-40 s, ~65-80 words). B-ROLL = camera on a tripod filming Nick doing one real task, voiceover recorded separately.
-- Every script gets its own HOOK line on top (visual + on-screen text + first spoken line). Never open two scripts with the same word.
+- Formats, hooks, lengths, delivery and editing: repo pk-brain skills `pka-video-scripts`, `pka-video-edit`, `pka-post-descriptions`. They hold Nick's newest rules (8 formats, no on-screen hook text) and win over this file and every tool default. If pk-brain is not in the session, say so before writing.
+- Never open two scripts with the same word.
 - Write in Nick's spoken voice, not AI voice. Check the count against 14 videos/week before a batch.
-- Deliver scripts as one organized doc (number, company or topic, site, script). Never plain text dumps in chat.
+- Never plain text script dumps in chat; delivery place is in `pka-video-scripts`.
 - Post descriptions: never a transcript of the video. One problem line, then the steps the video does not say.
 
 ## Trend scan, 16 Dec 2026 (ScrapeCreators, 9 requests)

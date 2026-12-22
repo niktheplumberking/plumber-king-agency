@@ -27,10 +27,10 @@ private project memory and project files.
    lookup, socials, domain owner/registrar, services and towns, logo, real photos, competitors in the same town
    (`OpenSEO` SERP + local results, `pka-seo` competitor pages). Red flags in one line each (not a plumber, no licence,
    bad reviews). Nick decides if the call happens.
-2. **Design before the call:** a homepage concept in Figma so the call is "yes, start" not "let me think".
-   (Rule: never a sales call without a finished design.)
-3. **Pre-filled must-have sheet** (`templates/client-intake.md`): everything research found, so on the call the client
-   only confirms or corrects.
+2. **Pre-filled must-have sheet** (`templates/client-intake.md`): everything research found, so the design uses real facts and
+   on the call the client only confirms or corrects.
+3. **Design before the call:** a homepage concept in Figma so the call is "yes, start" not "let me think".
+   (Rule: never a sales call without a finished design.) What it must pass: checklist ON-04.
 4. **The call** follows the one-call close script (private copy in project files, `plumber-king-agency/sop/one-call-close-sop.md`).
    Outcome is either signed + must-haves collected, or a clear no.
 5. **After the call, same day:** real e-signature contract (never "reply I agree"), access requests sent

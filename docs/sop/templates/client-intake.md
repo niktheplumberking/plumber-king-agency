@@ -32,6 +32,8 @@ Every line needs a source (URL, call, client message) and a date. Unknown = "?" 
 - Calls per month now / wanted:
 - Jobs they want more of / less of:
 - Competitors they worry about:
+- Main goal (calls / forms / bookings):
+- Motion level (1 calm / 2 standard / 3 showcase), chosen with the client:
 
 ## SEO starting point (filled by Claude)
 - Current GSC / GBP numbers (date):

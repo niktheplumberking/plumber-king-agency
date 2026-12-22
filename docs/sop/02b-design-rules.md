@@ -7,18 +7,27 @@ Used by checklist lines DS-02 to DS-10 (`05-master-checklist.md`). Homepage bloc
 
 ## The bar
 Every section must pass Nick's "wow" eye test. "Built in 10 seconds" or "built in half an hour" means it failed.
+Too empty fails too: a section needs supporting objects, not one lonely block.
 The end of the page gets the same effort as the hero. Treat every section as if it were the first one.
+**Say the ambition out loud.** Claude keeps visuals simple unless the request asks for more, so every design or build brief
+(also to a helper agent) names the wow idea of each section and says: "make the visuals richer; simple is a fail here".
+
+**Which file wins:** on LOOK this file beats `02a-homepage-cro-sop.md`; 02a decides which blocks exist and what they say.
 
 ## Method, every section, every page (start from a blank section)
 1. Decide first: layout, details, button or not, reviews or not, photos or not, background (flat colour with a
    NON-horizontal divider into the next section, or a photo with gradient/blur, animation, shadow).
 2. Pull candidates from 21st.dev FIRST for that section type, plus Dribbble, Awwwards and Pinterest. Reusing a layout from
    another client's site is fine with a twist; never repeat a layout within one site.
+   Allowed repeats: header, footer, utility bar and the final CTA.
 3. Break the eye pattern: put things where people don't expect them. Shaped, cut-corner or tilted images, not plain rectangles.
 4. Plan CRO (proof, reviews, results where they persuade), motion (GSAP + parallax) and SEO (titles, alt text) per section.
 5. Each section tells its own story and leads into the next one.
+6. Proof sections show proof (stars, counts, platform marks, real photos), never text only.
 
 ## Hero
+- References first (21st.dev MCP, Pinterest, real agency sites), then build from them. Never design a hero from memory.
+- Real photos of a person are always properly centred: face on the vertical centre line, never cut at the head.
 - A dramatic, serious background plus a REAL photo of the boss or crew, with plenty of trust badges (desktop: centred).
 - One clear message. H1 = trade + town, can be two colours. The form may straddle the hero edge.
 - Mobile: owner photo big and centred, drop the trust badges, a clean transition into section 2, nothing overlapping.
@@ -33,6 +42,8 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 - Flat one-colour background + phone mockup left + title/subtitle/button right.
 - Yellow notes or annotations on the design. Open questions go in a separate list for Nick and the client.
 - Plain boxes and arrows, transitions that are too simple.
+- Pages built from left/right content-split sections (text on one side, a box, photo or list on the other), one after another. Every section needs its own layout idea (centred, full-bleed, ticker, timeline, index in big type).
+- Inner-page heroes weaker than the homepage hero (a light strip with a photo on the right). Every page hero is as serious as the homepage one.
 
 ## What works (praised)
 - A full design language per client: colour play, an owned motif (e.g. a water drop, three strips, a hex nut, a stamp),
@@ -45,6 +56,7 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 - CTA banners in the headline font, all caps, the same across the site. A "call the family" CTA needs a family photo.
 - An FAQ that looks like an FAQ.
 - Showcase pages (our work, reviews) get their own hero.
+- Inner-page heroes: a dark, serious panel, the real person's photo centred in an arch, a giant page word behind, listing badges along the bottom. Below it: big centred type, pipe timelines, a ticker, a fanned stack of real builds, dark/light bands joined by waves.
 
 ## Eye hierarchy
 1 = primary: title + hero visual. 2 = nav, subtitle, buttons. 3 = small details, used sparingly.
@@ -52,16 +64,21 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 ## Motion and interaction (built sites)
 - Every motion is CONTROLLED: one continuous ease-in-out from 0 to 100%. Never pops, snaps or half-stops.
 - Objects follow physical logic (a sign hangs on two straight cables, tags hang from a pipe, no unlabelled icons).
+- Entrances are seen, but a fast scroll never shows an empty section. Movement goes on a photo's wrapper, never on the photo itself.
+- Layouts scale above 1440 px; test at 2K.
 - Add interaction (tear-off strips, a play button) and idle life, never at the cost of reading.
 
 ## Grid and finish
 - Header items align to the grid edges, left and right. Paired buttons are the same height.
 - No text overlaps text, photos or lines. Decorative stamps never cover text. Nothing covers a face.
 - Every page gets full content (many sections, unique layouts), including privacy, terms and thank-you pages.
-- Mobile QA (no overlap, touching or bad breaks) before any build.
+- Mobile QA (no overlap, touching or bad breaks) before any build. Re-check overlaps after resizing any frame.
+- Only the newest version stays visible in the Figma file.
 
 ## Redesigns of an existing site
 - Stay true to the old site's copy and structure; upgrade the design, don't invent content.
 
 ## Changelog
+- v1.2, 22 Dec 2026: 02b wins over 02a on look; ambition named in every brief; allowed repeats listed; proof shown, not told.
+- v1.1, 20 Dec 2026: no left/right-split pages; inner heroes as serious as the home hero; references first; photos centred.
 - v1.0, 19 Dec 2026: moved from private memory logs (praise log, section method) into the SOP so every session reads it.

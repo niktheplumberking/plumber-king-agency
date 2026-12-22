@@ -24,7 +24,7 @@ here AND in its detail file, in the same commit, and gets a changelog line at th
 - [ ] ON-02 Competitor scan: 3 real page-1 competitors in the same town (OpenSEO SERP + local results, `pka-seo` competitor pages)
 - [ ] ON-03 Red flags in one line each (not a plumber, no licence, bad reviews); Nick decides if the call happens
 - [ ] ON-05 Pre-filled intake sheet (`templates/client-intake.md`), a source next to every fact (comes before ON-04: the design needs these facts)
-- [ ] ON-04 Homepage concept in Figma BEFORE the call (desktop 1440 + mobile 390; never a sales call without a finished design). First do the homepage-only part of DS-01 (main keyword + town), DS-02 (brand audit, motif, direction) and DS-03 (references) without the two early stops, which are for the full site; then pass the `02b` banned list, `02a` §8 and one independent review. Phase 2 extends this work, it does not restart it
+- [ ] ON-04 Homepage concept in Figma BEFORE the call (desktop 1440 + mobile 390; never a sales call without a finished design). First do the homepage-only part of DS-01 (main keyword + town), DS-02 (brand audit, motif, direction) and DS-03 (references); the stops in skill `pka-client-site` stay; then pass the `02b` banned list, `02a` §8 and one independent review. Phase 2 extends this work, it does not restart it
 - [ ] ON-06 The call, by the private one-call close script; outcome = signed or a clear no
 - [ ] ON-07 Same day: real e-signature contract sent and signed (never "reply I agree"); it is sent only on Nick's OK. The names on it match the registered company names
 - [ ] ON-08 Access requests sent: domain/registrar, hosting, Google account (GSC + GBP), socials. Write down when the domain and hosting expire and who renews them
@@ -35,7 +35,7 @@ here AND in its detail file, in the same commit, and gets a changelog line at th
 
 ## Phase 2. Design
 - [ ] DS-01 Keyword + page map BEFORE design: service x town keywords, real questions, one page per real service/area (`04` 4A.2)
-- [ ] DS-02 Brand audit + direction: owned objects, one owned motif, 3 directions, pick one (client's brand, never ours). Two early stops for the full site (skill `pka-client-site`): Nick sees the wireframe + component map (do DS-03 first for the map), then picks the direction. Keep both unless Nick drops them
+- [ ] DS-02 Brand audit + direction: owned objects, one owned motif, 3 directions, pick one (client's brand, never ours). Two early stops (skill `pka-client-site`): Nick sees the wireframe + component map (do DS-03 first for the map), then picks the direction. Keep both unless Nick drops them
 - [ ] DS-03 21st.dev references found for every section before drawing it
 - [ ] DS-04 Homepage in Figma per `02a` (desktop 1440 + mobile 390), every rule in `02b-design-rules.md` (banned list checked)
 - [ ] DS-05 Inner pages in Figma (desktop + mobile), no two sections with the same layout (allowed repeats: `02b` Method 2)

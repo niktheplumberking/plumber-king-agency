@@ -25,6 +25,7 @@ If two of Nick's rules clash and dates don't settle it, ask him one yes/no and d
 |---|---|
 | `05-master-checklist.md` | **The tick list.** Copy per client, tick line by line with proof (start here) |
 | `00-client-lifecycle.md` | The 6-phase loop explained: goal, steps, gates |
+| `stages/` | One contract per phase: which file to load, what comes out, what checks it (ICM structure, 22 Dec 2026) |
 | `02a-homepage-cro-sop.md` | Phase 2-3 detail: high-converting plumber homepage (v1.4) |
 | `02b-design-rules.md` | Phase 2-3 detail: every design rule Nick taught (praised, banned, method, motion) |
 | `04-seo-sop.md` | Phase 4 detail: SEO setup and maintenance (owned by the SEO thread) |

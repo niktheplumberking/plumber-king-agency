@@ -43,6 +43,7 @@ from its `SKILL.md` in `~/.claude/plugins/cache/`:
 | any | Reels: cuts, captions, B-roll | HyperFrames (`npx hyperframes`, run `telemetry disable`), ffmpeg |
 | any | Find anything in our files | `rg`/grep first; graphify map (`graphify query "<question>"`) only where the command is installed |
 | any | Save tokens | RTK, only in a session that has this repo alone (hooks do not run in sessions with several repos) |
+| any | Structure a folder, repo or knowledge base | skill `icm-architect` in repo `pk-brain` |
 | outreach | Cold email | Sellbird (own thread) |
 
 ## Installed but off (heavy, about 6 KB of context each)

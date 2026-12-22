@@ -1,6 +1,6 @@
 ---
 name: plumberking-site-playbook
-description: PlumberKing agency playbook for building local-service business websites (plumbers, HVAC, roofers, electricians, trades) that convert AND look award-level. Use when planning, designing or building any client website - it sets the must-have local/conversion elements, SEO/GEO/AEO basics, the client's motion level (1 calm / 2 standard / 3 showcase) and the premium layer (21st.dev components, GSAP, Lenis, 3D). Works together with apple-design (accessibility rules) and apple-website-checklist (QA).
+description: PlumberKing agency playbook for building plumber websites that convert AND look award-level. Use when planning, designing or building any client website - it sets the must-have local/conversion elements, SEO/GEO/AEO basics, the client's motion level (1 calm / 2 standard / 3 showcase) and the premium layer (21st.dev components, GSAP, Lenis, 3D). Works together with apple-design (accessibility rules) and apple-website-checklist (QA).
 metadata:
   version: "1.0.0"
 ---
@@ -8,6 +8,8 @@ metadata:
 # PlumberKing site playbook
 
 The goal is sites that **get the phone ringing first** and **look award-level second**, with no trade-off between the two. Premium motion sits on top of a conversion-first structure and never replaces it.
+
+Plumbers only (flag anyone else). `docs/sop/` in repo plumber-king-agency wins over this playbook, then skill `pka-client-site`; this is the checklist underneath them.
 
 ## How the rule sets fit together
 - **This playbook:** what a local-service site must contain, the motion level, and the premium layer.
@@ -18,7 +20,7 @@ The goal is sites that **get the phone ringing first** and **look award-level se
 If something here seems to clash with `apple-design`, keep the effect and make it accessible. For example, keep the marquee and add a pause button. Don't drop the rule.
 
 ## 1. Before building: fill in the brief
-Every site starts with these answers, written in the project's `docs/brief.md`. If an answer is missing, ask; never invent it.
+Every site starts with these answers, written in the client's PRIVATE intake sheet (copy of `docs/sop/templates/client-intake.md` in the client's private folder), never in a public repo. If an answer is missing, ask; never invent it.
 - **Business facts:** name, owner name(s), trade, and services ranked by profit.
 - **Where they work:** service area (cities and neighbourhoods), plus address or service-area-business status.
 - **Contact:** phone, hours, and whether they offer emergency/24-7 service.
@@ -44,8 +46,8 @@ Every site starts with these answers, written in the project's `docs/brief.md`. 
 - **Owner story:** an About section with face, name and why they started. People hire people.
 
 **SEO / GEO / AEO basics**
-- **Schema:** JSON-LD `Plumber` (or the matching `LocalBusiness` subtype) with NAP, area served, hours, rating, `sameAs`.
-- **Pages:** one page per core service, plus a service-area page per major city. Each needs real, unique content; no thin doorway pages.
+- **Schema:** JSON-LD `Plumber` (or the matching `LocalBusiness` subtype) with NAP, area served, hours, `sameAs`. No rating markup (`docs/sop/04-seo-sop.md` 4A.5).
+- **Pages:** one page per core service, plus a town page only where there is local proof (`docs/sop/04-seo-sop.md` rule 2); no thin doorway pages.
 - **Meta:** unique title and meta description per page, plus `og:image`, sitemap, robots and canonical.
 - **AEO/GEO:** an FAQ section answering real customer questions (FAQPage schema where it fits), clear factual sentences AI engines can quote, and optionally `llms.txt`.
 - **NAP:** identical everywhere (site, Google Business Profile, directories).
@@ -54,7 +56,7 @@ Every site starts with these answers, written in the project's `docs/brief.md`. 
 ## 3. Copy rules
 - Speak to a homeowner with a problem. Short sentences, benefits first, local words (neighbourhoods, landmarks).
 - No invented facts, numbers, awards, guarantees or logos. Placeholders must be visibly labelled and gone by launch.
-- Buttons start with a verb: "Call now", "Get my free quote".
+- Buttons start with a verb: "Call now", "Get my quote".
 
 ## 4. Motion levels (choose per client in the brief)
 | Level | Feel | Typical use | What's allowed |
@@ -72,7 +74,7 @@ Every site starts with these answers, written in the project's `docs/brief.md`. 
 - Performance budget wins over effects. If an effect pushes mobile LCP past 2.5s, simplify it.
 
 ## 5. Premium layer (how we get "two levels above")
-- **21st.dev MCP:** search for interactive components (hero sections, testimonials, feature grids, animated text, backgrounds) with `mcp__21st__search`, then fetch the code. Treat it as raw material:
+- **21st.dev MCP:** search for interactive components (hero sections, testimonials, feature grids, animated text, backgrounds) with `mcp__21st_dev__find`, then call `find` with a result's `id` for the code. Treat it as raw material:
   - restyle it to the brand;
   - make it accessible (labels, keyboard, reduced motion);
   - remove hotlinked or demo images;
@@ -91,4 +93,4 @@ Every site starts with these answers, written in the project's `docs/brief.md`. 
 ## 6. Done means
 1. The checklist in section 2 is complete for this site.
 2. The `apple-website-checklist` full pass is done: 0 BLOCKER and 0 MAJOR failures, or each one explicitly accepted by Nick.
-3. After launch, log what worked (conversion, speed, client feedback) in the project's `docs/lessons.md`. After 15–20 projects these become our design database.
+3. After launch, log what worked (conversion, speed, client feedback) in the reflection sheet (`docs/sop/templates/reflection.md`, private copy) and as a rule via `docs/sop/knowledge-intake.md`.

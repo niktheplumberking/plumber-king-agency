@@ -1,11 +1,10 @@
 # SOP: Building a High-Converting Homepage for a Plumber
 
 **Owner:** Plumber King Agency (owned by Bennett & Co LLC)
-**Version:** 1.3, 26 Oct 2026 (v1.3 adds: rule 7 in section 13, the 3 content blocks; assets column optional. v1.2 adds: lessons from Ed's 8 sites in section 12, the hard rules in section 13, the font register in section 11). v1.1 = Nick's answers to the 9 weak spots.
+**Version:** 1.4, 22 Dec 2026 (v1.4: 02b wins on look; scope, fonts, mobile hero and caption wording brought up to date. v1.3 adds: rule 7 in section 13, the 3 content blocks; assets column optional. v1.2 adds: lessons from Ed's 8 sites in section 12, the hard rules in section 13, the font register in section 11). v1.1 = Nick's answers to the 9 weak spots.
 **Use it for:** every free-work and before-and-after design, and every paid client homepage.
-**Scope right now [NICK]:** homepages only. The goal is to book at least 1 client. Town pages, service pages and speed get their own SOPs later.
+**Scope:** the homepage. A concept for a prospect = homepage only. A signed client = the full site: inner pages follow `05-master-checklist.md` DS-05 and `02b-design-rules.md`, SEO follows `04-seo-sop.md`, speed is DV-07 (LCP under 2.5 s on mobile).
 **Update rule [NICK]:** we update this SOP as we get real clients and real results.
-**Later:** this becomes a Claude skill and a standing rule for the project.
 
 ---
 
@@ -48,8 +47,8 @@ Collect all of these from the client's real website, Google profile and socials.
 | Service area towns | service-area page, footer | ask client |
 | Services list (with real job photos for each) | services pages, gallery | use real job photos only |
 | Licences, insurance, bonding, certifications | About / certifications page | only show what is written somewhere |
-| Google rating + review count | Google Business Profile, checked live on the day | show "[count]" until checked |
-| Facebook rating + review count | Facebook page | show "[count]" until checked |
+| Google rating + review count | Google Business Profile, checked live on the day | read it before designing; if you can't, leave the number out |
+| Facebook rating + review count | Facebook page | same |
 | 3+ real review quotes, word for word, with name + town | reviews page, Google | quote word for word; mark any cut with "…" |
 | Prices or fees they publish (service fee, diagnostic fee, coupons) | homepage, specials page | don't say "free quote" unless they really offer one |
 | Real FAQs | FAQ page | write new ones from their real facts only |
@@ -62,6 +61,8 @@ Collect all of these from the client's real website, Google profile and socials.
 ## 3. The 14-block homepage formula [ED]
 
 Same order every time. The look can change (see section 6); the order and the job of each block do not.
+
+**Which file wins:** this file decides which blocks exist, their order and what each must say. `02b-design-rules.md` decides the LOOK (layout, eyebrows, cards, numbering, mobile hero) and wins wherever the two differ. Card and step counts below are amounts of content, not a layout: "8–11 cards" means 8–11 services shown, in a layout that passes 02b.
 
 ### Block 01: Top bar
 - Thin dark strip above the header.
@@ -168,13 +169,13 @@ The hero always shows a full, finished photo of a person. Pick the first one tha
 1. **Phone number on every screen**: top bar, header, hero, contact, areas, footer, and a sticky call bar on mobile. [ED][NICK][EZP]
 2. **The owner's face and first name everywhere**: hero, about, why-us, contact heading. Homeowners hire a person, not a logo. [ED]
 3. **Trade + town** in the H1, in section headings, and in the page title tag. [ED]
-4. **Every section follows the same pattern**: small eyebrow with brand icons → big uppercase heading in 2 colours → 2-line intro → content. [ED]
+4. **Every section does the same job, never in the same layout**: a clear heading, short support text, proof or content, one action. An eyebrow is optional, uses the client's own motif, and does not appear on every section. Layout follows `02b-design-rules.md`. [NICK, Nov-Dec 2026; replaces Ed's fixed pattern]
 5. **Light and dark sections alternate** so the page has rhythm. [ED]
 6. **One accent colour** does the highlighting (headline words, buttons, icons). [ED]
 7. **A brand divider motif** between some sections (flames for heating, hazard stripes for Heat Lord, a water wave for a plumber). [ED][EZP]
 8. **Real photos only**: owner, team, vans, jobs. No stock. The only AI person allowed is the labelled stand-in from the owner photo ladder (block 03B). [ED][NICK]
 9. **Main button contrast**: white text on the accent colour must pass 4.5:1. If the brand colour is too light, use a darker shade of it. [EZP]
-10. **No invented facts**: no fake ratings, badges, guarantees, prices or years. Anything unconfirmed shows as "[count]" or goes in the "check before live" list. [NICK]
+10. **No invented facts**: no fake ratings, badges, guarantees, prices or years. [NICK] Never show an unconfirmed fact as real: design the section as it will look, without the claim, and put the open question on the "check before live" list, not on the design.
 11. **US clients: US spelling** (license, neighbors, color). UK clients: UK spelling. [EZP]
 
 ---
@@ -187,7 +188,8 @@ Checked on Ed's two sites at phone size (390 px) on 26 Oct 2026.
 
 - Width 390 px, 20 px side padding.
 - Header: logo + phone button + menu button.
-- Hero order: review chip → eyebrow → H1 (3 short lines) → area line → intro → full-width buttons stacked → trust icons as a list → owner photo with name tag **under** the text.
+- Hero: owner photo big and centred, no trust badges, a clean call-button transition into section 2, nothing overlaps. [NICK, 20 Nov 2026, as his direction, not a rigid rule]
+- Usual hero order [inferred]: H1 (3 short lines) → one-line intro with the area → rating chip (allowed, it is not a trust badge) → call button + second button → owner photo. Badges move to the next section.
 - Form fields stack one per row.
 - Reviews: one card at a time with arrows.
 - Services: one card per row, full width.
@@ -243,7 +245,7 @@ Keep a log per design of what was used, so the next one picks differently.
 - [ ] Fonts checked against the register (section 11) and the new row added.
 - [ ] Process line passes THROUGH the step numbers/circles; no text overlaps anything.
 - [ ] Every quote word for word; cuts marked with "…".
-- [ ] Every photo is the client's own; none used twice in the same block.
+- [ ] Every photo is the client's own (a generated stand-in only by the owner photo ladder); none used twice on the same page.
 - [ ] Hero person follows the photo ladder; if it is a generated person, the "Your photo goes here" sticker is inside the frame on desktop and mobile.
 - [ ] Hero type (emergency vs planned work) matches what the business leads with.
 - [ ] No "free" unless it's free; prices match their site.
@@ -265,8 +267,8 @@ Keep a log per design of what was used, so the next one picks differently.
 | 4 | Owner photos | Owner photo ladder (block 03B). Real owner, family or team photo: no sticker. Only a generated stand-in gets the "Your photo goes here" sticker. Nick will try to send sites that already show the owner. |
 | 5 | Live review widget | Yes, design reviews to look like a live Google widget where it fits (static in Figma). |
 | 6 | Emergency vs booked hero | Yes, pick the hero type per business (block 03). |
-| 7 | SEO beyond the homepage | Later. Homepages only until we book at least 1 client. |
-| 8 | Speed | Not relevant for Figma designs. Add a speed budget when we build real sites. |
+| 7 | SEO beyond the homepage | Superseded 19 Dec 2026: see Scope at the top. |
+| 8 | Speed | Not relevant for Figma designs. Real builds: LCP under 2.5 s on mobile (checklist DV-07). |
 | 9 | Legal | See section 10. |
 
 ---
@@ -275,23 +277,23 @@ Keep a log per design of what was used, so the next one picks differently.
 
 Nick has a lot of freedom to design and post concepts, but not total freedom, because the designs use another business's name, logo, photos and reviews. To keep it safe and honest:
 
-- Never say or imply they are a client unless they signed. Captions say "free redesign" or "concept", not "my client". [CRO, inferred]
+- Never say or imply they are a client unless they signed. Captions say "concept redesign, not client work". Never "my client", and never the word "free" in Instagram copy (Nick, Dec 2026). [CRO, inferred]
 - A stand-in person always carries the "Your photo goes here" sticker, so nobody thinks a fake person is the real owner. [NICK]
 - Never change their reviews or ratings, and never add claims they don't make.
 - If a business asks for a post to come down, take it down.
 
 ---
 
-## 11. Font register: never reuse a font [NICK, 26 Oct 2026]
+## 11. Fonts and the font register [NICK, 26 Oct 2026; rule replaced 23 Nov 2026]
 
-**Rule:** every design uses a heading font AND a body font that no earlier design in the Plumber King designs Figma file has used. It must also LOOK different: not the same style group as the last designs (Nick's review: two different serif files still read as "the same serif").
+**Rule (Nick, 23 Nov 2026):** if the client has his own fonts (logo, van, site, flyers), ALWAYS use them. If he has none, use premium fonts that no earlier client used and that also LOOK different (not the same style group: two different serif files still read as "the same serif"). Rows for clients who use their own fonts are records only; they never block another client.
 
-Before picking fonts: read this register, pick from an unused style group, then add your row here in the same session.
+Before picking fonts for a client who has none: read this register, pick from an unused style group, then add your row here in the same session.
 
 The register itself (which design used which fonts) names clients, so it lives in the private project files:
 `plumber-king-agency/sop/font-register.md`. Read it there and add your row there.
 
-Style groups still free: geometric sans (Outfit), techy grotesk (Space Grotesk), condensed sans (Oswald, Anton, Teko, Big Shoulders Display, Saira Condensed; note Bebas Neue is retired, so condensed caps now reads close to an old design), characterful grotesk (Syne), slab (Roboto Slab, Arvo). Check the private register for fonts already taken. Never use Urbanist (Plumber King's own brand font). All of these were checked as available in Figma on 26 Oct 2026.
+Free style groups: work them out from the private register on the day. Never use Urbanist (Plumber King's own brand font).
 
 ---
 
@@ -311,7 +313,7 @@ Craft that reads as "premium"
 5. Each face has one job (headings, eyebrows, buttons, numbers). Note: Ed himself REUSES fonts (Montserrat on both OC and CH). We don't: section 11. (AH, HL, OC, SD)
 6. One bespoke divider motif (wave, pipe, drip, angle) reused 3+ times down the page. (AH flame border, OC red swoosh, SD wave)
 7. Angled or clipped panels and photo corners. (AH header, CH top bar, OC photo frames, UP band edge)
-8. Framed eyebrows: small label above each heading, in a pill, box, with rules or icons each side. (AH, HL, UP, SD mono)
+8. Framed eyebrows: small label above each heading, in a pill, box, with rules or icons each side (Ed's habit; for ours see 02b). (AH, HL, UP, SD mono)
 9. Badges stuck onto photos ("Gas Safe", "15 yrs") — but never over a face (section 13). (AH, CH, UP)
 10. Owner signature under the About text, and 3–4 stat tiles (years, jobs, reviews). (signature SD; stat tiles CH)
 11. Process: numbered circles joined by a connector line that runs THROUGH the circles, not beside them. (AH, UP, SD, OC)
@@ -328,7 +330,7 @@ Trust and closing
 
 Mobile (seen on OC, SD, CH, UP)
 20. Drop the top bar; header = logo + call pill + menu, sticky on OC and CH (SD is not sticky).
-21. Order in the hero: headline → copy → review chips → call button → owner photo → form.
+21. Ed's order in the hero (ours is section 5): headline → copy → review chips → call button → owner photo → form.
 22. Note: Ed has no sticky bottom call bar. Ours is our own addition; keep it, but test it never covers content.
 
 ---
@@ -338,7 +340,7 @@ Mobile (seen on OC, SD, CH, UP)
 1. **Areas we cover = a real Google Maps screenshot.** Open Google Maps on their service area, screenshot, place it as an image. Never generate it, never draw it, never use OpenStreetMap. Name the layer "map (Google Maps screenshot, <date>)". If the cloud browser can't load Google Maps, take it on Nick's PC through Remote Control.
 2. **Ratings = the real Google numbers.** Read the stars and review count from the client's Google profile and write them everywhere a rating shows (hero chip, review widget, footer). Date them in the layer name. If Google blocks the cloud browser, read them in Nick's PC browser through Remote Control (worked 26 Oct 2026). Never leave "[count]" in a finished design.
 3. **Nothing covers a face.** Badges, stickers and chips go on a layer BEHIND the person cut-out, or beside them. Check the screenshot.
-4. **Fonts never repeat** across designs, and must look different too (section 11).
+4. **Fonts:** the client's own if he has them; otherwise premium fonts no earlier client used, that look different too (section 11).
 5. **No text overlaps** other text, photos or lines. Process lines pass through the numbers.
 6. **Never say something can't be done without testing it live first**, using every route including Remote Control on Nick's PC.
 7. **Every design page gets 3 content blocks** (Nick, 26 Oct 2026, for his content videos; style from the reel instagram.com/p/DeyfWguCIs2): **01 Old vs New Sitemap** (pill lists; old = their real current homepage sections, new = ours with NEW tags and a "X blocks → Y blocks" note), **02 Brand Moodboard** (logo tile, real photos only, "Aa" font tile, their real tagline + owner signature tile, real Google rating tile, icon tile), **03 Colors & Fonts** (big heading-font "Aa" left, body font below, 4 brand colours with HEX + CMYK right). Each 1320 wide; copy the layout from the reference frames listed in the private `plumber-king-agency/sop/font-register.md` and restyle to the client's fonts and colours. Position on the page doesn't matter.

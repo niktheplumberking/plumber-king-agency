@@ -8,11 +8,11 @@ Master NAP (copy exactly from Google Business Profile):
 - Phone:
 - Website:
 
-| # | Site | Listing URL | Status (claimed / created / fixed / skipped + why) | Login owner | NAP checked | Date |
+| # | Site | Listing URL | Status (claimed / created / fixed / N/A + proof / skipped + why) | Login owner | NAP checked | Date |
 |---|------|-------------|------------------------------------------------------|-------------|-------------|------|
 | 1 | Google Business Profile | | | client | | |
 | 2 | Bing Places | | | client | | |
-| 3 | Apple Business Connect | | | client | | |
+| 3 | Apple Business | | | client | | |
 | 4 | Facebook | | | client | | |
 | 5 | Yelp | | | client | | |
 | 6 | Nextdoor | | | client | | |

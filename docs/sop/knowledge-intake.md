@@ -25,6 +25,7 @@ Phase numbers in rows before 19 Dec v2 use the old numbering (2 = design + build
 
 | Date | Input from Nick | Verdict | Folded into |
 |---|---|---|---|
+| 22 Dec 2026 | "Review all my SOPs and the whole Claude setup with the new Opus and fix what you see fit" | Use | Clashing rules settled by date, dead tool names and steps that could not be run fixed in `02a` `02b` `04` `05` `00` `tool-routing.md`; "Which rule wins" order in `README.md` |
 | 19 Dec 2026 | "Hero sections of the pages are terrible... stop placing left right content in sections and calling that a page... reference first, then build... my pictures always centred" | Use | `02b-design-rules.md` v1.1 (banned split pages + weak inner heroes; references first; photos centred) |
 | 19 Dec 2026 | "Save what I teach you as we work, for long-run success" | Use | Design praise/lazy log + section method moved from private memory into `02b-design-rules.md`; checklist RF-01b makes every review a rule the same day |
 | 19 Dec 2026 | "Break the whole SOP into one checklist by phase, check 1 by 1, always the same steps" | Use | New `05-master-checklist.md` (copied per client, tick = proof); lifecycle v2.0 renumbered to Nick's 6 phases; CLAUDE.md now requires the client checklist |

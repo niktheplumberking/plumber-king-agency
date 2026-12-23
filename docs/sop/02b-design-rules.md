@@ -38,7 +38,7 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 - Plain pale sections with a centred heading + white cards/bars in a row (typical lazy Process / FAQ / Contact).
 - Generic eyebrow labels with a red dot, tiny "01/02/03" labels everywhere, hints like "scroll to shuffle".
 - Photo collages and stacked photo grids. (A few tilted, natural-looking photos are fine.)
-- Plain horizontal divider lines. Use wave/flow shapes or the client's own motif.
+- Drawn horizontal divider lines (a plain rule between sections; a normal straight section edge is allowed, see "Transition"). Use wave/flow shapes or the client's own motif.
 - Flat one-colour background + phone mockup left + title/subtitle/button right.
 - Yellow notes or annotations on the design. Open questions go in a separate list for Nick and the client.
 - Plain boxes and arrows, transitions that are too simple.
@@ -48,9 +48,11 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 ## What works (praised)
 - A full design language per client: colour play, an owned motif (e.g. a water drop, three strips, a hex nut, a stamp),
   wavy dividers with a thin accent line, nothing repeating.
-- **No visible straight horizontal line between two sections, ever, on desktop or phone (Nick, 23 Dec 2026).** The picture
-  or colour of one section runs into the shape of the next one (floor that continues, paint that becomes the sky, a fade
-  into night). A flat colour strip under a picture is a fail: let the picture itself run on. Check all joins before Nick sees it.
+- **Transition from one section to another: two options (Nick, 23 Dec 2026).** (a) A designed transition, his favourite and
+  our default: shapes and smooth joins, where the picture or colour of one section runs into the next one (floor that
+  continues, paint that becomes the sky, a fade into night). In this option no straight horizontal line may stay visible;
+  a flat colour strip under a picture is a fail. (b) A normal straight edge between two sections. That is fine too, it
+  does not have to be (a) 100% of the time, and then this rule does not apply. Pick per join, on purpose.
 - Rich details across section seams: in-between elements that overlap two sections. A wavy strip must overlap the
   seam so it reads as a transition, and the next section's background must never show above or behind the strip.
 - A giant footer wordmark, words allowed to bleed off screen or offset (one word right, one left).

@@ -1,6 +1,6 @@
 # Design rules: what Nick praised and what he called lazy (read before every design)
 
-Plumber King Agency. v1.3, 23 Dec 2026. Owner: Nick. Kept current by Claude.
+Plumber King Agency. v1.4, 23 Dec 2026. Owner: Nick. Kept current by Claude.
 Built from Nick's reviews of every client design, Nov to Dec 2026. Every new review adds or sharpens a rule here the
 same day (`knowledge-intake.md` log row). Client-specific detail stays in private project memory; this file holds the rule.
 Used by checklist lines DS-02 to DS-10 (`05-master-checklist.md`). Homepage block order: `02a-homepage-cro-sop.md`.

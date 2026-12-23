@@ -68,6 +68,8 @@ The end of the page gets the same effort as the hero. Treat every section as if 
   continues, paint that becomes the sky, a fade into night). In this option no straight horizontal line may stay visible;
   a flat colour strip under a picture is a fail. (b) A normal straight edge between two sections. That is fine too, it
   does not have to be (a) 100% of the time, and then this rule does not apply. Pick per join, on purpose.
+  When Nick criticises or calms a section, keep its join: he means the section, never the transition (Nick, 23 Dec 2026).
+  Build the join from the goods or trade of that page (combed adhesive, tiles, boards, drips), away from text and buttons.
 - Rich details across section seams: in-between elements that overlap two sections. A wavy strip must overlap the
   seam so it reads as a transition, and the next section's background must never show above or behind the strip.
 - A giant footer wordmark, words allowed to bleed off screen or offset (one word right, one left).

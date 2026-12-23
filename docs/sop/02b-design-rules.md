@@ -15,10 +15,15 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 **Which file wins:** on LOOK this file beats `02a-homepage-cro-sop.md`; 02a decides which blocks exist and what they say.
 
 ## Balance: a real website, not a world (Nick, 23 Dec 2026)
-- Big scenes and objects that act as the interface are the highlight, not the whole site. On inner pages use one or two per
-  page. The other sections are NORMAL: understood in a second, familiar to local visitors, with real photos, clear lists,
+- The target is a HYBRID site: immersive sections (big scenes, objects that act as the interface) mixed with standard content
+  sections, with fewer immersive than standard. Inner page = immersive hero plus one more. Random objects and scenes that do
+  not explain the section make the site look AI built: leave them out. The other sections are NORMAL: understood in a second, familiar to local visitors, with real photos, clear lists,
   a clear button. Too much innovation breaks every pattern people know, tires the eye and does not convert.
 - Normal does not mean lazy: the Banned list below still applies (no left/right boxes, no card grids, no divider lines).
+  Every normal section also needs a reference, a real photo or a real layout idea; flat colour plus text, section after
+  section, was rejected. Joins between two normal sections get the same care as the big scenes.
+- All pages of one site have the same balance. No strong first pages and thin later ones.
+- A long guide or article is never one text block: split it into steps, bring it in slowly, let the reader try something.
 - An object must make sense for what it shows. Fail example: a garage door that opens onto a Google map.
 - A map is shown whole and cleanly framed, never with half a label or half a button at the edge.
 - Reviews appear several times across the site and on every inner page, each time in another form (one big quote, a rating
@@ -94,6 +99,7 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 - Stay true to the old site's copy and structure; upgrade the design, don't invent content.
 
 ## Changelog
+- v1.4, 23 Dec 2026: hybrid site, one scene besides the hero, same level on every page, guides split into steps.
 - v1.3, 23 Dec 2026: balance of scenes and normal sections; objects must make sense; maps whole; more reviews, many forms.
 - v1.2, 22 Dec 2026: 02b wins over 02a on look; ambition named in every brief; allowed repeats listed; proof shown, not told.
 - v1.1, 20 Dec 2026: no left/right-split pages; inner heroes as serious as the home hero; references first; photos centred.

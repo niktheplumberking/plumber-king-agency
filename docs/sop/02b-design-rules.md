@@ -48,6 +48,9 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 ## What works (praised)
 - A full design language per client: colour play, an owned motif (e.g. a water drop, three strips, a hex nut, a stamp),
   wavy dividers with a thin accent line, nothing repeating.
+- **No visible straight horizontal line between two sections, ever, on desktop or phone (Nick, 23 Dec 2026).** The picture
+  or colour of one section runs into the shape of the next one (floor that continues, paint that becomes the sky, a fade
+  into night). A flat colour strip under a picture is a fail: let the picture itself run on. Check all joins before Nick sees it.
 - Rich details across section seams: in-between elements that overlap two sections. A wavy strip must overlap the
   seam so it reads as a transition, and the next section's background must never show above or behind the strip.
 - A giant footer wordmark, words allowed to bleed off screen or offset (one word right, one left).

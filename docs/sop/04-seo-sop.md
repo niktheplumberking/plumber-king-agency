@@ -1,6 +1,6 @@
 # SEO SOP: setup + maintenance (Phase 4 of the client lifecycle: 4A setup, 4B maintenance)
 
-Plumber King Agency. v1.3, 22 Dec 2026. Owner: Nick. Kept current by Claude.
+Plumber King Agency. v1.4, 24 Dec 2026. Owner: Nick. Kept current by Claude.
 Parent: `00-client-lifecycle.md`. This file wins on SEO detail. Spoken version: `seo-game-plan.md`.
 Built from what we actually ran on plumberkingagency.com (Nov-Dec 2026) and a Saudi Arabic/English client (Dec 2026).
 Public repo: process only. Client numbers, logins and prices stay in private project files.
@@ -10,6 +10,12 @@ Public repo: process only. Client numbers, logins and prices stay in private pro
    we can link. Never invent reviews, team members, results or statistics. Label every report line fact / inferring / don't know.
 2. **Useful pages, not many pages.** One page per real service, real area and real question. No one-page-per-keyword,
    no city pages without local proof, no AI bulk content. Google punishes scaled thin content, not AI writing.
+   **Penalty safety (Nick, 24 Dec 2026, every client: no domain may ever get banned or flagged):**
+   - At most 1-2 new articles a week per site, never a batch on one day. Improve existing pages before adding new ones.
+   - Every article has something only the client has (a real case, their numbers, their experience).
+   - A real expert's name is on it, and that person reads it before it goes live.
+   - Never copy or scrape another site's text. No near-copy pages per keyword or city.
+   - Check Search Console > Manual actions and Security issues in every weekly round. Anything there = stop publishing, tell Nick the same day.
 3. **Client's live site changes need a yes.** Prepare everything, then upload only after an explicit "yes upload"
    (from Nick for our sites, from the owner for theirs). Theme/template edits happen in a copy first, owner approves, then publish.
 4. **Log every live change** in the client change log: date, what, before value, how to roll back, proof (tool output or screenshot).
@@ -141,7 +147,7 @@ Next to add (one per week, in the agency's own weekly round): Sortlist, Upcity, 
 
 ### Every week (same day, ~2 hours of agent work)
 1. **Measure** (GSC + Bing + GBP): last 7 days vs previous 7 and vs baseline. Clicks, impressions, position, top new queries,
-   indexed count. Write 3 lines: what moved, why (inferring), what's next.
+   indexed count, Manual actions + Security issues (must say no issues). Write 3 lines: what moved, why (inferring), what's next.
 2. **Find the work in the data:**
    - Long questions: queries of 6+ words with impressions and CTR under 1% (GSC regex `^(\S+\s){5,}\S+$`).
    - Striking distance: pages at position 5-20 with 50+ impressions (OpenSEO `get_search_opportunities`).
@@ -178,3 +184,4 @@ If a change is proven on one client, edit this file (bump the version, one line 
 - v1.1, 19 Dec 2026: 3.7 now a fixed, ordered citation list (Tiers 1-4, US + Canada); new 3.8 for our own agency listings (Clutch, DesignRush, GoodFirms, Crunchbase...). Nick asked for exactly the same steps every time. OpenSEO site audit added as second audit (3.1 + monthly).
 - v1.2, 19 Dec 2026: renumbered to the new lifecycle (Phase 4 = SEO; setup = 4A.1-4A.8, maintenance = 4B). Steps unchanged. Tick list: `05-master-checklist.md`.
 - v1.3, 22 Dec 2026: settings so the second audit crawls every page, search crawlers named, schema validation that can actually pass, no self-serving rating markup, N/A rows on the citation sheet.
+- v1.4, 24 Dec 2026: rule 2 gets the penalty safety limits (pace, owner input, expert reads first, weekly manual-actions check).

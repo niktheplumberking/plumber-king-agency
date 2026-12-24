@@ -1,6 +1,6 @@
 # Design rules: what Nick praised and what he called lazy (read before every design)
 
-Plumber King Agency. v1.3, 23 Dec 2026. Owner: Nick. Kept current by Claude.
+Plumber King Agency. v1.5, 24 Dec 2026. Owner: Nick. Kept current by Claude.
 Built from Nick's reviews of every client design, Nov to Dec 2026. Every new review adds or sharpens a rule here the
 same day (`knowledge-intake.md` log row). Client-specific detail stays in private project memory; this file holds the rule.
 Used by checklist lines DS-02 to DS-10 (`05-master-checklist.md`). Homepage block order: `02a-homepage-cro-sop.md`.
@@ -15,19 +15,39 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 **Which file wins:** on LOOK this file beats `02a-homepage-cro-sop.md`; 02a decides which blocks exist and what they say.
 
 ## Balance: a real website, not a world (Nick, 23 Dec 2026)
-- Big scenes and objects that act as the interface are the highlight, not the whole site. On inner pages use one or two per
-  page. The other sections are NORMAL: understood in a second, familiar to local visitors, with real photos, clear lists,
+- The target is a HYBRID site: immersive sections (big scenes, objects that act as the interface) mixed with standard content
+  sections, with fewer immersive than standard. Inner page = immersive hero plus one more. Random objects and scenes that do
+  not explain the section make the site look AI built: leave them out. The other sections are NORMAL: understood in a second, familiar to local visitors, with real photos, clear lists,
   a clear button. Too much innovation breaks every pattern people know, tires the eye and does not convert.
 - Normal does not mean lazy: the Banned list below still applies (no left/right boxes, no card grids, no divider lines).
+  Every normal section also needs a reference, a real photo or a real layout idea; flat colour plus text, section after
+  section, was rejected. Joins between two normal sections get the same care as the big scenes.
+- All pages of one site have the same balance. No strong first pages and thin later ones.
+- A long guide or article is never one text block: split it into steps, bring it in slowly, let the reader try something.
 - An object must make sense for what it shows. Fail example: a garage door that opens onto a Google map.
 - A map is shown whole and cleanly framed, never with half a label or half a button at the edge.
 - Reviews appear several times across the site and on every inner page, each time in another form (one big quote, a rating
   with stars, a moving band, a short line by a button). Here and there, not in every section. Only real reviews, word for word.
 
+## Reference round: the start of every project (Nick, 24 Dec)
+Nick: "when planning and starting the project, we should always revisit these websites and extract as much data/design
+ideas as possible, and work from there."
+1. When: during idea research, before the wireframe, the direction or any frame. Every new project, every time, also a
+   homepage concept before a call. Old finds from another client don't count as the round.
+2. Where, all of them: 21st.dev first, then Pinterest, Dribbble, Land-book, Awwwards, then MotionSites as an extra shelf.
+   How to open each one: `tool-routing.md`, row "Reference round".
+3. Search the trade AND outside it (the client's owned object, the mood, one section type at a time: hero, reviews, footer).
+   Plumber results alone look like every other plumber site.
+4. Take as many ideas as you can: layout, section joins, type, colour, image treatment, motion. Each kept one gets a link
+   and one "what to take" line in the component map. Then work from that list.
+5. Take ideas and structure, re-skinned to the client's brand; never a whole design 1:1, nor its pictures or text. Code comes
+   only from 21st.dev. Everything still passes the banned list below.
+6. A site that would not open is written down as "not opened", with the reason. Never pretend it was checked.
+
 ## Method, every section, every page (start from a blank section)
 1. Decide first: layout, details, button or not, reviews or not, photos or not, background (flat colour with a
    NON-horizontal divider into the next section, or a photo with gradient/blur, animation, shadow).
-2. Pull candidates from 21st.dev FIRST for that section type, plus Dribbble, Awwwards and Pinterest. Reusing a layout from
+2. Pull candidates from 21st.dev FIRST for that section type, plus the finds of the reference round above. Reusing a layout from
    another client's site is fine with a twist; never repeat a layout within one site.
    Allowed repeats: header, footer, utility bar and the final CTA.
 3. Break the eye pattern: put things where people don't expect them. Shaped, cut-corner or tilted images, not plain rectangles.
@@ -36,7 +56,7 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 6. Proof sections show proof (stars, counts, platform marks, real photos), never text only.
 
 ## Hero
-- References first (21st.dev MCP, Pinterest, real agency sites), then build from them. Never design a hero from memory.
+- References first (the reference round above, plus real agency sites), then build from them. Never design a hero from memory.
 - Real photos of a person are always properly centred: face centred inside its own frame or crop (the frame may sit anywhere), never cut at the head.
 - A dramatic, serious background plus a REAL photo of the boss or crew, with plenty of trust badges (desktop: centred).
 - One clear message. H1 = trade + town, can be two colours. The form may straddle the hero edge.
@@ -63,6 +83,8 @@ The end of the page gets the same effort as the hero. Treat every section as if 
   continues, paint that becomes the sky, a fade into night). In this option no straight horizontal line may stay visible;
   a flat colour strip under a picture is a fail. (b) A normal straight edge between two sections. That is fine too, it
   does not have to be (a) 100% of the time, and then this rule does not apply. Pick per join, on purpose.
+  When Nick criticises or calms a section, keep its join: he means the section, never the transition (Nick, 23 Dec 2026).
+  Build the join from the goods or trade of that page (combed adhesive, tiles, boards, drips), away from text and buttons.
 - Rich details across section seams: in-between elements that overlap two sections. A wavy strip must overlap the
   seam so it reads as a transition, and the next section's background must never show above or behind the strip.
 - A giant footer wordmark, words allowed to bleed off screen or offset (one word right, one left).
@@ -94,6 +116,8 @@ The end of the page gets the same effort as the hero. Treat every section as if 
 - Stay true to the old site's copy and structure; upgrade the design, don't invent content.
 
 ## Changelog
+- v1.5, 24 Dec 2026: reference round at the start of every project, fixed list of sites.
+- v1.4, 23 Dec 2026: hybrid site, one scene besides the hero, same level on every page, guides split into steps.
 - v1.3, 23 Dec 2026: balance of scenes and normal sections; objects must make sense; maps whole; more reviews, many forms.
 - v1.2, 22 Dec 2026: 02b wins over 02a on look; ambition named in every brief; allowed repeats listed; proof shown, not told.
 - v1.1, 20 Dec 2026: no left/right-split pages; inner heroes as serious as the home hero; references first; photos centred.

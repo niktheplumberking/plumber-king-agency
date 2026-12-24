@@ -36,7 +36,7 @@ here AND in its detail file, in the same commit, and gets a changelog line at th
 ## Phase 2. Design
 - [ ] DS-01 Keyword + page map BEFORE design: service x town keywords, real questions, one page per real service/area (`04` 4A.2)
 - [ ] DS-02 Brand audit + direction: owned objects, one owned motif, 3 directions, pick one (client's brand, never ours). Two early stops (skill `pka-client-site`): Nick sees the wireframe + component map (do DS-03 first for the map), then picks the direction. Keep both unless Nick drops them
-- [ ] DS-03 21st.dev references found for every section before drawing it
+- [ ] DS-03 Reference round done at the start (`02b` "Reference round": 21st.dev, Pinterest, Dribbble, Land-book, Awwwards, MotionSites; finds logged with links, unopened sites named), then 21st.dev references found for every section before drawing it
 - [ ] DS-04 Homepage in Figma per `02a` (desktop 1440 + mobile 390), every rule in `02b-design-rules.md` (banned list checked)
 - [ ] DS-05 Inner pages in Figma (desktop + mobile), no two sections with the same layout (allowed repeats: `02b` Method 2)
 - [ ] DS-06 Every AI photo listed for Nick; real photos used wherever they exist
@@ -86,7 +86,7 @@ here AND in its detail file, in the same commit, and gets a changelog line at th
 
 ### 4B. Maintenance (repeat every week until the client stops; copy this block per week)
 Week of: ____
-- [ ] SEO-W1 Measure: GSC + Bing + GBP, 7 days vs previous 7 vs baseline, 3 lines (what moved, why, next)
+- [ ] SEO-W1 Measure: GSC + Bing + GBP, 7 days vs previous 7 vs baseline, 3 lines (what moved, why, next); Manual actions + Security issues = none
 - [ ] SEO-W2 Find the work: long questions, striking distance (5-20), 0-click impressions, queries with no page, not-indexed pages
 - [ ] SEO-W3 Ship one useful thing (article answering a real question, deeper service page, or tool); client/Nick yes before upload
 - [ ] SEO-W4 Submit every new/changed URL: GSC, Bing, IndexNow
@@ -118,5 +118,6 @@ Every quarter: [ ] SEO-Q1 refresh top 5 pages · [ ] SEO-Q2 prune/merge dead pag
 ---
 
 ## Changelog
+- v1.2, 24 Dec 2026: DS-03 starts with the reference round on a fixed list of sites. IDs unchanged.
 - v1.1, 22 Dec 2026: intake before the concept design (ON-05 before ON-04), early design stops named, checks that can really be run (DV-07, DV-08, SEO-05). IDs unchanged, so existing copies stay valid.
 - v1.0, 19 Dec 2026: first version, then `02b` design rules + RF-01b, and a second-opinion review added ON-11 (old-site baseline), DS-07..09 (02a hard rules + QA), DV-00 (copy first), DV-09b (native review), duplicate-listing check, DNS rule. Nick asked for the whole SOP as one checklist by phase, ticked one by one, the same every time.

@@ -1,8 +1,10 @@
 # Tool routing: which tool for which job (read before client, SEO, design or content work)
 
-v1.1, 22 Dec 2026 (moved here from project memory so both projects read the same list). Rule from Nick (16 Dec 2026):
+v1.3, 24 Dec 2026 (moved here from project memory so both projects read the same list). Rule from Nick (16 Dec 2026):
 always pick the best tool yourself; never wait for Nick to name a skill. New tools are added only after a live test
 (`knowledge-intake.md`). Anything needing Nick's account or money = one yes/no.
+Quality not there yet, or Nick unhappy with it: search for a better skill or tool without being asked (`find-skills` in repo `pk-brain`) and
+put the suggestion in the first lines of the message. Install only after his yes. Full rule: `pk-brain` `_shared/rules.md`.
 
 ## Is the tool loaded?
 `.claude/settings.json` does not reliably load plugins in a session with several repos (tested 22 Dec 2026: 5 of 6 were missing).
@@ -26,11 +28,13 @@ from its `SKILL.md` in `~/.claude/plugins/cache/`:
 | 1 Onboarding | Business + competitor research | OpenSEO MCP (SERP, local results, domain overview), `pka-seo` competitor pages, web search |
 | 1 Onboarding | Real customer wording, trends | `/last30days` (Reddit, web; IG/TikTok via ScrapeCreators, small balance) |
 | 2-3 Design + build | Method, behaviour rules, final QA | `pka-client-site`, `pka-site-craft`, `apple-design`, `apple-website-checklist` in repo `pk-brain`, `.claude/skills/<name>/SKILL.md`. Not listed as skills? Read the files. Ignore pk-brain's old copy of the homepage SOP; `02a` here is the current one. Repo not in the session? Say so before designing |
-| 2 Design | Section references | 21st.dev MCP first: `mcp__21st_dev__find` with one section type per search (e.g. "plumber pricing section"; `type: component` for library blocks), then `find` with the result's `id` for the code; then Dribbble/Awwwards |
+| 2 Design | Section references | 21st.dev MCP first: `mcp__21st_dev__find` with one section type per search (e.g. "plumber pricing section"; `type: component` for library blocks), then `find` with the result's `id` for the code; then the finds of the reference round |
+| 1-2 Idea research, start of every project | Reference round (rule: `02b` "Reference round") | Tested 24 Dec 2026. Pinterest, Land-book, Awwwards, Dribbble: Claude in Chrome in Nick's browser (Pinterest is signed in there). Without his Chrome: Dribbble opens in the cloud browser, Pinterest shows a sign-in box over the results, Land-book has a robot check and Awwwards failed. Never click through a robot check. Close the tabs after |
+| 1-2 Idea research, start of every project | Extra shelf after the sites above | MotionSites MCP: `find_designs`, `search_prompts`, then `get_prompt` (20 opens a day). Good for footers, scroll-motion ideas, inner heroes with a centred person. Only ideas: no templates, videos, page plans or its code, and never its prompt text or code in a public repo (its terms) |
 | 2 Design | Styles, palettes, fonts | ui-ux-pro-max |
 | 2 Design | Figma frames | Figma MCP: `create_session` first, load the figma-use guidance, then `use_figma`; set the current page every call |
 | 2 Design | Copy a motion from a site or clip | `/reanimate` (needs Bun) |
-| 3 Development | Code + motion | Next.js/Astro static, GSAP + Lenis; `mcp__21st_dev__check` on the UI files afterwards |
+| 3 Development | Code + motion | Next.js/Astro static, GSAP + Lenis: always when a site needs motion, set up from the tested kit in skill `gsap-lenis` (repo `pk-brain`); `mcp__21st_dev__check` on the UI files afterwards |
 | 3 Development | Images/video | Higgsfield (ask before more than 30 credits; few AI photos, each approved) |
 | 2-3 QA | Yes/no gates, second opinion | jev-judge (max 5 calls per task), a second agent |
 | 3-4 SEO | Full audit, schema, GEO checks | `pka-seo` (the claude-seo toolkit, renamed because "claude-" names are reserved) + plumberking-site-playbook; second audit: OpenSEO `run_site_audit` (settings: `04` 4A.1). Installed in every PLUMBER session |

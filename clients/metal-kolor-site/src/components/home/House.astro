@@ -1,5 +1,117 @@
 ---
-// 2 House
+// 2 House: one house, one address. It grows brick by brick with the scroll (src/scripts/house.ts); without motion it is finished.
+import Pic from '../kit/Pic.astro'; import Btn from '../kit/Btn.astro';
+import { SHOW } from '../../data/site';
+// Order of the phone list, roof to ground. p = point desktop, m = point phone (centre), l = leader line, from the label to the point.
+const ROWS = [
+  { k: 'boja', n: 'Boja', h: '/toniranje-boja/', t: 'Na kraju ono što se vidi: nijansa.', p: [985, 778], m: [291, 447], at: [1204, 764, 170], l: 'M1196 778H985' },
+  { k: 'vrata', n: 'Vrata', h: '/sobna-vrata-ruma/', t: 'Ugrađuju se tek kad <br>prođu prljavi radovi.', p: [800, 836], m: [224, 468], at: [1204, 882, 190], l: 'M1196 896H800V836' },
+  { k: 'suva', n: 'Suva gradnja', h: '/gips-ploce-i-suva-gradnja/', t: 'Profili, ploče, ravan zid.', p: [975, 1028], m: [287, 537], at: [1152, 1014, 208], l: 'M1144 1028H975' },
+  { k: 'oluci', n: 'Oluci', h: '/oluci-i-limovi-ruma/', t: 'Kiša ide u oluk, a ne niz novu fasadu.', p: [1168, 662], m: [357, 405], at: [1204, 632, 170], l: 'M1196 662H1168' },
+  { k: 'fasada', n: 'Fasada', h: '/materijal-za-fasadu/', t: 'Lepak, mrežica, podloga, završni sloj. Tim&nbsp;redom.', p: [610, 896], m: [155, 489], at: [80, 882, 210], l: 'M290 896H610' },
+  { k: 'stiropor', n: 'Stiropor', h: '/fasadni-stiropor/', t: 'Kuća dobija kaput.', p: [516, 716], m: [121, 424], at: [80, 702, 200], l: 'M226 716H516' },
+  { k: 'hidro', n: 'Hidroizolacija', h: '/hidroizolacija/', t: 'Voda ne sme do zida. Zaštita ide pre nego što se rupa zatrpa.', p: [1140, 1221], m: [347, 607], at: [1040, 1336, 320], l: 'M1140 1326V1246', bare: true, on: SHOW.hidroizolacija },
+  { k: 'iskop', n: 'Iskop', h: '/bager-usluge-ruma/', t: 'Prvo se kopa. Temelji, kanali, <br>ravnanje terena.', p: [236, 1186], m: [22, 594], at: [80, 1336, 300], l: 'M236 1326V1196', bare: true, on: SHOW.bager },
+].filter((r) => r.on !== false);
+const OPEN = 'fasada', r = (n: number) => `${+(n / 10).toFixed(2)}rem`;
+const brick = (x: number, y: number, w: number, b: number, q: number) => `M${x} ${b}V${y + q}Q${x} ${y} ${x + q} ${y}H${x + w - q}Q${x + w} ${y} ${x + w} ${y + q}V${b}Z`;
+const D = [[0, 1509, 96], [96, 1493, 120], [216, 1504, 120], [336, 1502, 70], [406, 1503, 70], [476, 1509, 96], [572, 1497, 120], [692, 1488, 120], [812, 1491, 70], [882, 1484, 70], [952, 1517, 120], [1072, 1503, 96], [1168, 1505, 70], [1238, 1523, 70], [1308, 1514, 120], [1428, 1494, 70]].map(([x, y, w]) => brick(x, y, w, 1562, 10)).join('');
+const M = [[0, 1258, 46], [46, 1250, 58], [104, 1255, 58], [162, 1254, 34], [196, 1255, 34], [230, 1258, 46], [276, 1252, 58], [334, 1247, 58]].map(([x, y, w]) => brick(x, y, w, 1288, 6)).join('');
 ---
-<section class="sec s" id="house"><div class="stage"></div></section>
-<style>.s{height:128.6rem}@media(min-width:1000px){.s{height:156.0rem}}</style>
+<section class="sec house" id="kuca" aria-labelledby="kuca-h">
+  <div class="stage" data-house>
+    <h2 class="t" id="kuca-h" data-reveal="1" data-fx="lines">Jedna kuća.<br />Jedna adresa <br class="only-m" />za materijal.</h2>
+    <p class="lead" data-reveal="2" data-fx="fade">Krenite od zemlje i idite naviše. Kod svake faze piše šta kod nas možete da nađete.</p>
+    <div class="track"><div class="stick"><div class="frame" data-frame>
+    <Pic d="a_cut" m="a_cut" mw={520} alt="Presek kuće: iskop i temelji, hidroizolacija, stiropor i fasada, suva gradnja, sobna vrata, okrečen zid, krov i oluci" class="photo" data-photo />
+    <i class="top"></i><i class="side only-d"></i>
+    <svg class="lines only-d" viewBox="0 0 1440 1560" fill="none" aria-hidden="true">
+      {ROWS.map((o) => <g data-line={o.k}>{!o.bare && <path pathLength="1" d={o.l} stroke="#fff" stroke-width="6" stroke-opacity=".8" />}<path class="ink" pathLength="1" d={o.l} stroke="#1E2128" stroke-width="2.5" /></g>)}
+    </svg>
+    <ul class="list" data-list>
+      {ROWS.map((o) => (
+        <li data-k={o.k} class:list={['row', { open: o.k === OPEN }]} style={`--l:${r(o.at[0])};--t:${r(o.at[1])};--w:${r(o.at[2])};--o:${o.bare ? r(o.p[0] - o.at[0]) : o.at[0] < 720 ? '100%' : '0'} ${o.k === 'oluci' ? '3rem' : o.bare ? '-1rem' : '1.4rem'}`}>
+          <i class="bg"></i>
+          <button type="button" class="tg" aria-expanded={o.k === OPEN ? 'true' : 'false'} aria-controls={`k-${o.k}`} aria-labelledby={`n-${o.k}`}></button>
+          <a class="nm" href={o.h}><span id={`n-${o.k}`}>{o.n}</span> <span class="ar" aria-hidden="true">→</span></a>
+          <p id={`k-${o.k}`} set:html={o.t} />
+        </li>
+      ))}
+    </ul>
+    {ROWS.map((o) => <button type="button" tabindex="-1" aria-hidden="true" data-pt={o.k} class:list={['pt', { on: o.k === OPEN }]} style={`--x:${r(o.p[0])};--y:${r(o.p[1])};--mx:${r(o.m[0])};--my:${r(o.m[1])}`}><i></i></button>)}
+    </div></div></div>
+    <svg class="ground only-d" viewBox="0 0 1440 1560" aria-hidden="true"><path fill="#BFE0F5" d={D} /></svg>
+    <svg class="ground only-m" viewBox="0 0 390 1286" aria-hidden="true"><path id="kuca-c" fill="#BFE0F5" d={M} /><use href="#kuca-c" x="-392" /><use href="#kuca-c" x="392" /></svg>
+    <Btn href="/katalog/" class="cat">Ceo katalog</Btn>
+  </div>
+</section>
+<script>
+  import { house } from '../../scripts/house';
+  house();
+</script>
+<style>
+.house{background:var(--sky);height:128.6rem}
+.stage{height:100%;-webkit-tap-highlight-color:transparent}
+.t{position:absolute;left:1rem;top:5.6rem;width:37rem;font-size:4.4rem}
+.lead{position:absolute;left:2rem;top:20.6rem;width:35rem;font-size:1.7rem;color:var(--text);text-align:center}
+.photo{position:absolute;left:-6.5rem;top:28rem;width:52rem;height:39rem}
+.top{position:absolute;left:50%;top:28rem;width:100vw;margin-left:-50vw;height:4rem;background:linear-gradient(var(--sky),rgba(232,242,251,0))}
+.lines,.ground{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;pointer-events:none}
+/* one frame for all that belongs to the photo; on phones it is not there */
+.track,.stick,.frame{display:contents}
+/* phone: the list opens in place */
+.list{position:absolute;left:1.2rem;top:66.2rem;width:36.6rem;background:#fff;border-radius:.8rem;overflow:hidden}
+.row{position:relative;height:5.2rem;overflow:hidden}
+.row.open{height:11.2rem}
+.bg{position:absolute;inset:0 0 auto;height:11.2rem;background:var(--btn);opacity:0;transition:opacity .4s var(--ease)}
+.open .bg{opacity:1}
+.tg{position:absolute;inset:0;z-index:2;display:none}.js .tg{display:block}
+.tg:focus-visible,.nm:focus-visible{outline-offset:-.4rem}
+.nm{position:absolute;left:1.6rem;top:1rem;right:1.6rem;font:900 2.3rem/3.2rem var(--head);font-stretch:112%;transition:color .4s var(--ease)}
+.nm::after{content:'';position:absolute;inset:-1rem -1.6rem;z-index:1}
+.open .nm{color:#fff;top:1.2rem}.open .nm::after{bottom:-6.8rem;z-index:3}
+.open .nm:focus-visible{outline-color:#fff}
+.ar{position:absolute;right:0;top:0;font:500 2.2rem/3.2rem var(--head);opacity:0;transition:opacity .3s var(--ease)}
+.nm::before{content:'+' / '';position:absolute;right:0;top:0;font:700 2.2rem/3.2rem var(--head);color:var(--btn);transition:opacity .3s var(--ease)}
+.open .ar{opacity:1}.open .nm::before{opacity:0}
+.row p{position:absolute;left:1.6rem;top:4.8rem;width:33rem;font-size:1.6rem;line-height:1.4;color:#fff;opacity:0;visibility:hidden}
+.row :global(br){display:none}
+.open p{opacity:1;visibility:visible}
+/* the points: 44 px to tap, the dot grows when it is the chosen one */
+.pt{position:absolute;left:var(--mx);top:var(--my);width:4.4rem;height:4.4rem;margin:-2.2rem}
+.pt i{position:absolute;left:50%;top:50%;width:2.6rem;height:2.6rem;margin:-1.3rem;border-radius:50%;background:var(--btn);border:.3rem solid #fff;transform:scale(.692);transition:transform .45s var(--out)}
+.pt.on i{transform:none}
+.cat{position:absolute;left:2rem;top:116.2rem;width:35rem;height:5.6rem;font-size:1.7rem}
+/* tablet: the photo is narrower than the window, its sides melt into the sky */
+@media(min-width:520px) and (max-width:999px){.photo :global(img){-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 91%,transparent)}}
+@media(min-width:1000px){
+.house{height:156rem}
+/* Frame = section coordinates down to 1316, just under the soil. While the house grows the frame sticks to the window's bottom
+   edge (plain CSS, so it cannot shake) and house.ts only sets how high the bricks are and --s, the size that fits the window. */
+.track{display:flex;align-items:flex-end;position:absolute;left:0;top:33rem;width:100%;height:98.6rem;pointer-events:none}
+.stick{display:block;position:relative;width:100%;height:10rem}.grow .stick{position:sticky;bottom:0}
+.frame{display:block;position:absolute;left:0;bottom:0;width:100%;height:131.6rem;transform-origin:50% 100%;transform:scale(var(--s,1))}
+.side{position:absolute;right:0;top:100rem;width:16rem;height:39.7rem;background:linear-gradient(90deg,rgba(232,242,251,0),var(--sky));opacity:var(--e,0)}
+.pt,.row{pointer-events:auto}
+.t{left:8rem;top:9.6rem;width:128rem;font-size:8.8rem}
+.lead{left:27rem;top:29.2rem;width:90rem;font-size:2rem}
+.photo{left:0;top:31.6rem;width:144rem;height:108rem}.top{top:31.6rem;height:9rem}
+.list{position:static;background:none;overflow:visible}
+.row,.row.open{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:auto;overflow:visible;transform:scale(var(--c,1));transform-origin:var(--o)}
+.bg,.tg,.js .tg{display:none}
+.nm,.open .nm{position:relative;display:block;left:0;top:0;right:auto;font-size:2.6rem;line-height:1.1;letter-spacing:-.05rem;color:var(--ink);white-space:nowrap}
+.nm::before{content:none}.nm::after,.open .nm::after{inset:-.8rem 0 -5.4rem;z-index:1}
+.nm:focus-visible,.open .nm:focus-visible{outline-color:var(--blue);outline-offset:.4rem}
+.ar{position:static;font:500 2.6rem/1.1 var(--head);color:var(--btn);opacity:1;display:inline-block;transition:transform .35s var(--ease)}
+.row p{position:static;width:auto;margin-top:.54rem;color:var(--text);opacity:1;visibility:visible}
+.row :global(br){display:inline}
+.pt{left:var(--x);top:var(--y)}
+.pt i{width:2.15rem;height:2.15rem;margin:-1.075rem;border-width:.35rem;transform:none;scale:var(--c,1)}
+.pt i::after{content:'';position:absolute;inset:-.35rem;border-radius:50%;box-shadow:0 0 0 .8rem rgba(18,95,180,.28);opacity:0;transition:opacity .35s var(--ease)}
+.pt.hot i{transform:scale(1.35)}.pt.hot i::after{opacity:1}
+.lines path{stroke-width:calc(6px*var(--c,1))}.lines .ink{stroke-width:calc(2.5px*var(--c,1))}
+.ink{transition:stroke .35s var(--ease)}.hot .ink{stroke:var(--btn)}
+.row .nm{transition:color .35s var(--ease)}.row.hot .nm{color:var(--btn)}.row.hot .ar{transform:translateX(.5rem)}
+.cat{left:60rem;top:134.6rem;width:24rem;height:6rem;font-size:1.8rem}
+}
+</style>

@@ -55,9 +55,12 @@ function play(el: HTMLElement, delay = 0) {
   el.dataset.shown = '';
   if (name === 'lines' && !el.querySelector('a, button, input, [data-enter], [data-reveal]')) {
     // Split now, not at page load, so it fits the current width. Back to normal text when done.
+    // A <br> hidden at this width must not break the line, so it leaves for the time of the move.
+    const html = el.innerHTML;
+    el.querySelectorAll('br').forEach((b) => { if (getComputedStyle(b).display === 'none') b.remove(); });
     const split = SplitText.create(el, { type: 'lines', mask: 'lines' });
     gsap.fromTo(split.lines, { yPercent: 110 },
-      { yPercent: 0, duration: 0.9, delay, stagger: 0.1, ease: 'power3.out', immediateRender: true, onComplete: () => split.revert() });
+      { yPercent: 0, duration: 0.9, delay, stagger: 0.1, ease: 'power3.out', immediateRender: true, onComplete: () => { split.revert(); el.innerHTML = html; } });
     return;
   }
   const { from, to } = effect(name === 'lines' ? 'up' : name);

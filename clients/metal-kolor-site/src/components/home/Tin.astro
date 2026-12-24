@@ -1,5 +1,49 @@
 ---
-// 6 Tin
+// 6 Tin: an open paint tin from above. Four layers that add up to the approved photo:
+//   paint (still, with its light) > swirl (the streaks, the only thing that turns) > stick (still) > text.
+import Pic from '../kit/Pic.astro'; import Btn from '../kit/Btn.astro';
 ---
-<section class="sec s" id="tin"><div class="stage"></div></section>
-<style>.s{height:84.0rem}@media(min-width:1000px){.s{height:120.0rem}}</style>
+<section class="sec s on-dark" id="toniranje" aria-labelledby="tin-h">
+  <div class="stage">
+    <Pic m="tin-paint-tab" mw={640} alt="" class="paint tab" aria-hidden="true" />
+    <Pic d="tin-paint" m="tin-paint-m" alt="Otvorena kanta plave boje odozgo, sa drvenim štapićem za mešanje" class="paint one" />
+    <div class="swirl" aria-hidden="true"><div class="turn" data-turn><Pic d="tin-swirl" m="tin-swirl" w={812} mw={529} q={48} alt="" class="fit" /></div></div>
+    <Pic d="tin-stick" m="tin-stick" w={285} mw={186} alt="" class="stick" />
+    <h2 class="h" id="tin-h" data-reveal="1" data-fx="fade">Nijansa se <br class="pm" />bira <br class="pd" />uživo, <br class="pm" />a ne <br class="pd" />na <br class="pm" />ekranu.</h2>
+    <p class="lead" data-reveal="2" data-fx="fade">Dođite, otvorite pravu ton kartu <br class="pm" />i&nbsp;držite je uz ono što farbate. <br class="pm" />Boju toniramo u&nbsp;radnji.</p>
+    <div class="btns" data-reveal="3" data-fx="fade"><Btn href="/toniranje-boja/" kind="w" class="b">Toniranje boja</Btn><Btn href="/ton-karta-maxima/" kind="p" class="b two">Ton karta</Btn></div>
+  </div>
+</section>
+<script>import '../../scripts/tin';</script>
+<style>
+.s{background:#52534E;height:84rem;color:#fff}
+.stage{height:100%}
+.paint{position:absolute;left:0;top:0;width:39rem;height:84rem}
+.tab{display:none;left:-12.5rem;width:64rem}
+.swirl{position:absolute;left:0;top:0;width:39rem;height:84rem;-webkit-mask:radial-gradient(20rem 24rem at 19.5rem 38.5rem,rgba(0,0,0,.2) 76%,#000 100%);mask:radial-gradient(20rem 24rem at 19.5rem 38.5rem,rgba(0,0,0,.2) 76%,#000 100%)}
+.turn{position:absolute;left:-6.833rem;top:15.222rem;width:52.926rem;height:52.926rem;border-radius:50%}
+.turn.go{will-change:transform}
+.fit{width:100%;height:100%}
+.stick{position:absolute;left:26.99rem;top:12.68rem;width:18.576rem;height:22.813rem;pointer-events:none}
+.h{position:absolute;left:1rem;top:21.4rem;width:37rem;font-size:4.7rem;line-height:1}
+.lead{position:absolute;left:3rem;top:43.4rem;width:33rem;font-size:1.7rem;text-align:center}
+.btns{position:absolute;left:4.5rem;top:53rem;width:30rem}
+.b{display:flex;width:100%;height:5.6rem;font-size:1.7rem}.b+.b{margin-top:1rem}
+.pd{display:none}
+@media(max-width:999px){.two{background:#fff;color:var(--ink)}}
+@media(max-width:999px) and (hover:hover){.two:hover{background:var(--pale)}}
+/* tablets: the floor goes on to the window's edges */
+@media(min-width:640px) and (max-width:999px){.tab{display:block}.one{display:none}.swirl{left:-12.5rem;width:64rem;-webkit-mask-position:0 0;-webkit-mask-image:radial-gradient(20rem 24rem at 32rem 38.5rem,rgba(0,0,0,.2) 76%,#000 100%);mask-image:radial-gradient(20rem 24rem at 32rem 38.5rem,rgba(0,0,0,.2) 76%,#000 100%)}.turn{left:5.667rem}}
+@media(min-width:1000px){
+.s{background:#3A3A38;height:120rem}
+.paint,.swirl{width:144rem;height:120rem}
+.swirl{-webkit-mask-image:radial-gradient(36.5rem 29rem at 72rem 57rem,rgba(0,0,0,.2) 76%,#000 100%);mask-image:radial-gradient(36.5rem 29rem at 72rem 57rem,rgba(0,0,0,.2) 76%,#000 100%)}
+.turn{left:31.6rem;top:16.867rem;width:81.2rem;height:81.2rem}
+.stick{left:83.467rem;top:13rem;width:28.533rem;height:35rem}
+.h{left:30rem;top:40.4rem;width:84rem;font-size:7.6rem}
+.lead{left:44rem;top:65.6rem;width:56rem;font-size:2rem}
+.btns{left:50rem;top:74.2rem;width:44.2rem;display:flex;gap:1.4rem}
+.b{width:21.4rem;height:6rem;font-size:1.8rem}.b+.b{margin:0}
+.pm{display:none}.pd{display:inline}
+}
+</style>

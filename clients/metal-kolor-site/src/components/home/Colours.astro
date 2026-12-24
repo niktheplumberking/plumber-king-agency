@@ -1,5 +1,121 @@
 ---
-// 3 Colours
+// 3 Colours: a real picker. The photo is recoloured in src/scripts/colours.ts with the maths of the approved picture.
+import Pic from '../kit/Pic.astro'; import Btn from '../kit/Btn.astro';
+import white from '../../assets/home/colours-white.webp'; import masks from '../../assets/home/colours-masks.webp';
+import dusk from '../../assets/home/colours-dusk.webp'; import lit from '../../assets/home/colours-lit.webp';
+import sleeve from '../../assets/home/colours-sleeve.webp'; import handle from '../../assets/home/colours-handle.webp';
+const SHADES = [['Kreda', '#F4F1E8'], ['Pesak', '#E4CFA6'], ['Glina', '#C79A74'], ['Žito', '#E9BE5F'], ['Terakota', '#C96F4C'], ['Cigla', '#9C4A36'],
+  ['Kadulja', '#A9BD9C'], ['Maslina', '#7D8552'], ['Magla', '#C9D2DA'], ['Nebo', '#8CC4E6'], ['Grafit', '#5A616C'], ['Antracit', '#343A44']];
+const PARTS = [['fasada', 'Fasada', 'Terakota', '#C96F4C'], ['sokla', 'Sokla', 'Grafit', '#5A616C'], ['stolarija', 'Stolarija', 'Kreda', '#F4F1E8']];
+const urls = `--dusk:url(${dusk.src});--lit:url(${lit.src});--sleeve:url(${sleeve.src});--handle:url(${handle.src})`;
 ---
-<section class="sec s" id="colours"><div class="stage"></div></section>
-<style>.s{height:117.0rem}@media(min-width:1000px){.s{height:142.0rem}}</style>
+<section class="sec colours" id="boje" aria-labelledby="boje-h" data-colours data-white={white.src} data-masks={masks.src} data-pre={[dusk, lit, sleeve, handle].map((f) => f.src).join(' ')} style={urls}>
+  <i class="sky"></i>
+  <div class="stage">
+    <div class="box" data-box><Pic d="a_fac" m="a_fac" mw={720} alt="Ulična kuća sa crvenim crepom: fasada, sokla i stolarija u izabranim nijansama" class="fac" /><canvas data-paint width="1080" height="828" aria-hidden="true"></canvas></div>
+    <i class="ft"></i><i class="fb"></i><i class="floor"></i>
+    <div class="dusk" aria-hidden="true"><i class="dsky"></i><i class="dbox"></i></div>
+    <div class="box lit" aria-hidden="true"><i></i></div>
+
+    <h2 class="t" id="boje-h" data-reveal="1">Kako bi vaša kuća <br class="only-m" />izgledala?</h2>
+    <p class="lead" data-reveal="2">Izaberite boju za fasadu, soklu i stolariju. Pogledajte je po danu i predveče.</p>
+    <div class="time" role="group" aria-label="Svetlo na slici" data-reveal="3" data-fx="fade"><i class="pill"></i>
+      <button type="button" data-light="dan" aria-pressed="true">Dan</button><button type="button" data-light="vece" aria-pressed="false">Predveče</button></div>
+
+    <div class="who" data-reveal="2" data-fx="fade">
+      <svg class="lines only-d" viewBox="0 0 1440 1420" fill="none" aria-hidden="true">
+        {['M300 540H390', 'M300 904H390', 'M1140 540H934'].map((d) => <g><path d={d} stroke="#fff" stroke-width="6" stroke-opacity=".8" /><path d={d} stroke="#1E2128" stroke-width="2.5" /></g>)}
+        {[[390, 540], [390, 904], [934, 540]].map(([x, y]) => <circle cx={x} cy={y} r="9" fill="#125FB4" stroke="#fff" stroke-width="3.5" />)}
+      </svg>
+      <div role="group" aria-label="Deo kuće">
+        {PARTS.map(([k, n, s, c], i) => <button type="button" class:list={['part', k]} data-part={k} aria-pressed={i === 0 ? 'true' : 'false'}><i class="sw" style={`background:${c}`}></i><b>{n}</b><span data-name>{s}</span></button>)}
+      </div>
+    </div>
+    <div class="roller" data-roller aria-hidden="true"><i></i></div>
+  </div>
+  <div class="fan" data-fan role="radiogroup" aria-label="Nijansa: Fasada"><div class="rotor" data-rotor>
+    {SHADES.map(([n, c], i) => <div class="arm" style={`--i:${i};--c:${c}`} data-arm><button type="button" role="radio" class="strip" data-shade={c} aria-checked={n === 'Terakota' ? 'true' : 'false'} tabindex={n === 'Terakota' ? 0 : -1}><span>{n}</span><i class="col"></i><i class="dot"></i></button></div>)}
+  </div></div>
+  <i class="fz"></i>
+  <div class="stage low">
+    <p class="note">Ovo su primeri nijansi, a&nbsp;ne ton karta <br class="only-m" />proizvođača. Nijansa na ekranu odstupa. <br class="only-m" />Proverite uzorak u&nbsp;farbari.</p>
+    <Btn kind="w" class="take" data-take>Ponesite izbor u radnju</Btn>
+    <Btn kind="o" href="/ton-karta-maxima/" class="how">Kako radi ton karta</Btn>
+    <p class="sr" aria-live="polite" data-say></p>
+  </div>
+</section>
+<script>
+  import { colours } from '../../scripts/colours';
+  colours();
+</script>
+<style>
+.colours{background:var(--ink);height:117rem;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.stage{height:100%}.low{position:absolute;left:50%;top:0;margin-left:-19.5rem;pointer-events:none;z-index:4}.low>*{pointer-events:auto}
+.sky{position:absolute;inset:0 0 auto;height:32rem;background:linear-gradient(#BFE0F5,#DDEAF5 60%)}
+.box{position:absolute;left:-16.4rem;top:24.4rem;width:72rem;height:40.5rem}
+.fac{position:absolute;inset:0}
+canvas{position:absolute;left:25%;top:21.4815%;width:50%;height:68.1481%}
+.ft,.fb,.floor{position:absolute;left:50%;width:100vw;margin-left:-50vw}
+.ft{top:24.4rem;height:7rem;background:linear-gradient(#DDEAF5,rgba(221,234,245,0))}
+.fb{top:58.9rem;height:5.8rem;background:linear-gradient(rgba(30,33,40,0),var(--ink))}
+.floor{top:64.4rem;height:5rem;background:var(--ink)}
+/* evening: one layer that darkens and warms the light, one with the lit windows */
+.dusk{position:absolute;inset:0;mix-blend-mode:multiply}
+.dusk,.lit{opacity:0;transition:opacity 1.1s var(--ease);pointer-events:none}
+.eve .dusk,.eve .lit{opacity:1}
+.dsky{position:absolute;left:50%;top:0;width:100vw;margin-left:-50vw;height:24.45rem;background:linear-gradient(rgb(75%,71%,87%),rgb(86%,80%,90%))}
+.dbox{position:absolute;left:-16.4rem;top:24.4rem;width:72rem;height:40.5rem}.lit i{position:absolute;left:0;top:29.6296%;width:100%;height:56.7901%}
+.near .dbox{background:var(--dusk) 0 0/100% 100%}.near .lit i{background:var(--lit) 0 0/100% 100%}
+.t{position:absolute;left:1rem;top:4.8rem;width:37rem;font-size:3.8rem}
+.lead{position:absolute;left:2rem;top:13.6rem;width:35rem;font-size:1.7rem;color:var(--text);text-align:center}
+.time{position:absolute;left:8.5rem;top:20.4rem;width:22rem;height:4.8rem;border-radius:2.4rem;background:#fff;padding:.2rem;display:flex}
+.time button{position:relative;flex:1;border-radius:2.2rem;font:700 1.6rem/4.4rem var(--head);transition:color .45s var(--ease)}
+.time button[aria-pressed=true]{color:#fff}
+.pill{position:absolute;left:.2rem;top:.2rem;width:10.8rem;height:4.4rem;border-radius:2.2rem;background:var(--btn);transition:transform .45s var(--ease)}
+.eve .pill{transform:translateX(100%)}
+.who{position:absolute;left:0;top:66.4rem;width:100%;height:4.8rem;pointer-events:none}.who button{pointer-events:auto}
+.part{position:absolute;top:0;width:11.8rem;height:4.8rem;border-radius:.6rem;background:#fff;text-align:left}
+.part.fasada{left:1.2rem}.part.sokla{left:13.6rem}.part.stolarija{left:26rem}
+.part::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .3rem var(--blue);opacity:0;transition:opacity .3s var(--ease)}
+.part[aria-pressed=true]::after{opacity:1}
+.sw{position:absolute;left:.9rem;top:1.3rem;width:2.2rem;height:2.2rem;border-radius:.3rem;border:1px solid #9FB2C6;transition:background-color .5s var(--ease)}
+.part b{position:absolute;left:3.7rem;top:0;font:700 1.5rem/4.8rem var(--head)}.part span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.colours :focus-visible{outline-color:var(--blue)}.low :focus-visible{outline-color:#fff}
+/* the roller rides on the photo: its own size comes from the script */
+.roller{position:absolute;left:0;top:0;width:15.3rem;height:13.19rem;background:var(--handle) 0 0/100% 100%;transform-origin:0 0;display:none;pointer-events:none;z-index:2;filter:drop-shadow(0 .5rem .7rem rgba(20,22,27,.38))}
+.roller i{position:absolute;inset:0;background:var(--sleeve) 0 0/100% 100% var(--c);background-blend-mode:multiply;-webkit-mask:var(--sleeve) 0 0/100% 100%;mask:var(--sleeve) 0 0/100% 100%}
+.roller.go{display:block}.eve .roller{filter:brightness(.72) drop-shadow(0 .5rem .7rem rgba(20,22,27,.38))}
+/* the colour card: every strip turns around one screw */
+.fan{--w:9.2rem;--r:60rem;--mid:5;position:absolute;left:0;top:72.4rem;width:100%;height:19rem;overflow:clip;touch-action:pan-y;z-index:3}
+.rotor{position:absolute;left:50%;top:65.2rem;width:0;height:0}
+.arm{position:absolute;left:calc(var(--w)/-2);top:calc(var(--r)*-1);width:var(--w);height:calc(var(--r) + 4.4rem);transform-origin:50% var(--r);transform:rotate(calc((var(--i) - var(--mid))*8deg));pointer-events:none}
+.strip{position:absolute;inset:0;background:#fff;border-radius:.8rem;box-shadow:0 .6rem 1.8rem rgba(0,0,0,.35);text-align:left;pointer-events:auto;transition:transform .5s var(--out);-webkit-user-select:none;user-select:none}
+.strip span{position:absolute;left:1rem;top:.8rem;font:800 1.6rem/2.2rem var(--head);color:var(--ink)}
+.col{position:absolute;left:.7rem;right:.7rem;top:3.8rem;bottom:0;border-radius:.4rem;background:var(--c)}
+.dot{position:absolute;left:50%;top:5.4rem;width:2.4rem;height:2.4rem;margin-left:-1.2rem;border-radius:50%;background:var(--ink)}
+.strip[aria-checked=true]{transform:translateY(var(--up,-4.4rem))}
+.strip:focus-visible{outline:.3rem solid var(--blue);outline-offset:-.3rem;border-radius:.8rem}
+.fz{position:absolute;left:0;top:84.4rem;width:100%;height:7.2rem;background:linear-gradient(rgba(30,33,40,0),var(--ink));pointer-events:none;z-index:3}
+.note{position:absolute;left:2rem;top:93.8rem;width:35rem;font-size:1.4rem;color:var(--mute);text-align:center}
+.take,.how{position:absolute;left:2rem;width:35rem;height:5.6rem;padding:0;font-size:1.7rem}.take{top:101.4rem}.how{top:107.8rem}
+@media(hover:hover){.strip:not([aria-checked=true]):hover{transform:translateY(-1rem)}.part{transition:box-shadow .35s var(--ease)}.part:hover{box-shadow:0 .8rem 1.8rem rgba(4,24,47,.28)}}
+@media(min-width:1000px){
+.colours{height:142rem}.low{margin-left:-72rem}
+.sky{height:52rem;background:linear-gradient(#BFE0F5,#DDEAF5 42%,#E2E9F3)}
+.box,.dbox{left:0;top:21rem;width:144rem;height:81rem}
+.ft{top:21rem;height:13rem}.fb{top:91.6rem;height:10.6rem;background:linear-gradient(rgba(30,33,40,0),rgba(30,33,40,.8) 70%,var(--ink))}.floor{top:101.6rem;height:40rem}
+.dsky{height:21.05rem}
+.t{left:12rem;top:4rem;width:120rem;font-size:7.2rem}.lead{left:27rem;top:12.4rem;width:90rem;font-size:2rem}
+.time{left:60rem;top:17.2rem;width:24rem;height:5.2rem;border-radius:2.6rem;padding:.4rem}.pill{left:.4rem;top:.4rem;width:11.6rem}
+.who{top:50.6rem;height:43.2rem}.lines{position:absolute;left:0;top:-50.6rem;width:100%}
+.part{width:22rem;height:6.8rem;box-shadow:inset 0 0 0 1px var(--mute)}.part::after{box-shadow:inset 0 0 0 .3rem var(--btn)}
+.part.fasada{left:8rem}.part.sokla{left:8rem;top:36.4rem}.part.stolarija{left:114rem}
+.sw{left:1.2rem;top:1.2rem;width:4.4rem;height:4.4rem;border-radius:.4rem;border-color:var(--mute)}
+.part b{left:6.8rem;top:1.1rem;font:800 1.7rem/1.3 var(--head)}.part span{left:6.8rem;top:3.4rem;width:auto;height:auto;clip-path:none;font-size:1.5rem;line-height:1.3;color:var(--text)}
+.roller{width:30.6rem;height:26.39rem}
+.fan{--w:12.4rem;--r:74rem;--mid:5.5;top:100rem;height:42rem;touch-action:auto}.rotor{top:82.6rem}.arm:nth-child(10){--up:-2.2rem}
+.fz{top:127rem;height:15rem;background:linear-gradient(rgba(30,33,40,0),var(--ink) 80%)}
+.note{left:8rem;top:106rem;width:23.6rem;font-size:1.5rem;line-height:1.5;text-align:left}
+.take,.how{left:112rem;width:24rem;font-size:1.6rem}.take{top:106rem}.how{top:112.8rem;height:4.8rem;font-size:1.5rem}
+}
+</style>

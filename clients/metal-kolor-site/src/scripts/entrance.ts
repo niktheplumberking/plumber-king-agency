@@ -81,7 +81,7 @@ export function entrance(cover: HTMLElement | null): gsap.core.Timeline {
   }, [], end + 0.5);
   if (!desk) gsap.set([...lead, ...rate], { opacity: 0 });
   // The helper stands lower behind the pallets until the visitor scrolls (desktop).
-  const man = $$('[data-man]');
+  const man = $$('.hero [data-man]');
   if (desk) gsap.set(man, { y: 4.6 * rem });
   if ((window as any).__hold) { (window as any).__intro = tl; tl.pause(); } // for scripts/intro.cjs
   return tl;
@@ -89,7 +89,7 @@ export function entrance(cover: HTMLElement | null): gsap.core.Timeline {
 
 /** What waits for the first scroll: the helper steps up and waves; on phones the text and rating under the door. */
 function onScroll(desk: boolean, rem: number, later: HTMLElement[]) {
-  const man = $$('[data-man]')[0], pic = man?.querySelector('.mp');
+  const man = $$('.hero [data-man]')[0], pic = man?.querySelector('.mp');
   const wave = { keyframes: [{ rotation: -3.5, duration: 0.25 }, { rotation: 3, duration: 0.25 }, { rotation: -2, duration: 0.25 }, { rotation: 0, duration: 0.25 }], ease: 'sine.inOut' };
   if (man && pic) ScrollTrigger.create({
     trigger: man, start: 'top 72%', once: true,

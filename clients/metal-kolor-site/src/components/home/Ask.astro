@@ -1,5 +1,105 @@
 ---
-// 14 Ask
+// 14 The enquiry form on a freshly painted wall. The form works from the first moment; the roller only finishes the wall (scripts/askform.ts).
+// Sending: PUBLIC_FORM_ENDPOINT. Without it the form says plainly that nothing was sent.
+import Pic from '../kit/Pic.astro'; import Btn from '../kit/Btn.astro'; import Stars from '../kit/Stars.astro';
+import { SITE, SHOW } from '../../data/site';
+const TO: string = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const tape = [
+  { c: 'only-d t1', vb: '0 0 300 78', d: 'M1.7 0.0L3.8 7.8L2.6 15.6L4.2 23.3L4.4 31.1L0.5 38.9L0.1 46.7L5.9 54.4L1.8 62.2L1.6 70.0L293.0 70.0L296.7 62.2L294.1 54.4L296.7 46.7L295.5 38.9L298.9 31.1L295.6 23.3L293.9 15.6L296.3 7.8L294.8 0.0Z' },
+  { c: 'only-d t2', vb: '0 0 312 52', d: 'M4.4 0.0L5.2 4.9L5.6 9.8L6.6 14.7L5.2 19.6L6.5 24.4L0.2 29.3L3.3 34.2L6.6 39.1L4.5 44.0L305.7 44.0L311.2 39.1L308.7 34.2L310.3 29.3L308.2 24.4L308.0 19.6L311.9 14.7L310.5 9.8L310.0 4.9L305.6 0.0Z' },
+  { c: 'only-m t3', vb: '0 0 334 82', d: 'M1.7 0.0L3.8 8.2L2.6 16.4L4.2 24.7L4.4 32.9L0.5 41.1L0.1 49.3L5.9 57.6L1.8 65.8L1.6 74.0L327.0 74.0L330.7 65.8L328.1 57.6L330.7 49.3L329.5 41.1L332.9 32.9L329.6 24.7L327.9 16.4L330.3 8.2L328.8 0.0Z' },
+];
 ---
-<section class="sec s" id="ask"><div class="stage"></div></section>
-<style>.s{height:98.0rem}@media(min-width:1000px){.s{height:104.0rem}}</style>
+<section class="sec s on-dark" id="upit" aria-labelledby="upit-h" data-ask>
+  <div class="wall" aria-hidden="true">
+    <Pic m="ask-bare-m" d="ask-wall-d" w={1440} mw={390} alt="" class="fill" q={70} />
+    <Pic m="wall-m" mw={390} alt="" class="fill blue only-m" data-blue />
+    <div class="work only-d">
+      <Pic d="ask-paint-1" w={336} alt="" class="p" data-p1 /><Pic d="ask-paint-2" w={336} alt="" class="p" data-p2 />
+      <div class="rd" data-roller><Pic d="ask-roller-d" w={441} alt="" class="fill" /></div>
+    </div>
+  </div>
+  <svg width="0" height="0" class="abs" aria-hidden="true"><linearGradient id="tapeg" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".28" /><stop offset=".5" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#04182F" stop-opacity=".1" /></linearGradient></svg>
+  <div class="stage">
+    <div class="on" data-on>
+      <h2 id="upit-h">Recite nam <br class="only-m-i" />šta radite.</h2>
+      <p class="lead">Napišite šta vam treba ili nas pozovite. Javljamo se u radno vreme.</p>
+      <form action={TO || undefined} method={TO ? 'post' : 'dialog'} data-form data-to={TO} aria-labelledby="upit-h">
+        <div class="f f1"><label for="u-ime">Ime</label><input id="u-ime" name="ime" type="text" autocomplete="name" autocapitalize="words" placeholder="Vaše ime" required maxlength="80" aria-describedby="e-ime" /><p class="err" id="e-ime" data-err></p></div>
+        <div class="f f2"><label for="u-tel">Telefon</label><input id="u-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="Broj na koji da se javimo" required maxlength="30" aria-describedby="e-tel" /><p class="err" id="e-tel" data-err></p></div>
+        <div class="f f3"><label for="u-msg">Šta vam treba?</label><textarea id="u-msg" name="poruka" placeholder="Npr. stiropor, lepak i mrežica" data-long="Npr. stiropor, lepak i mrežica za 100 m²" required maxlength="3000" aria-describedby="e-msg" data-ask-msg data-lenis-prevent></textarea><p class="err" id="e-msg" data-err></p></div>
+        <div class="hp" aria-hidden="true"><label for="u-web">Ne popunjavajte ovo polje</label><input id="u-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        <Btn kind="w" type="submit" class="go" data-go>Pošaljite upit</Btn>
+        <p class="note" data-note>Podatke koristimo samo da odgovorimo na vaš upit. <a href="/politika-privatnosti/">Politika privatnosti<span class="only-d-i">.</span></a></p>
+        <p class="say" role="status" aria-live="polite" data-say></p>
+        {!TO && <noscript><p class="say full">Ovo je probna verzija sajta, upit još ne stiže u radnju. Pozovite {SITE.phone}.</p></noscript>}
+      </form>
+      <a class="num" href={SITE.tel} data-ev="call">{SITE.phone}</a>
+      <div class="two"><Btn href={SITE.tel} kind="w" data-ev="call">Pozovite</Btn>{SHOW.viber && <Btn href={SITE.viber} kind="o" data-ev="viber"><span class="only-d-i">Pišite na </span>Viber</Btn>}</div>
+    </div>
+    <figure class="tape">
+      {tape.map((t) => <svg class={t.c} viewBox={t.vb} aria-hidden="true"><path fill="#1E2128" opacity=".22" transform="translate(2 5)" d={t.d} /><path fill="#58B7E6" d={t.d} /><path fill="url(#tapeg)" d={t.d} /></svg>)}
+      <blockquote>„Super saradnja“</blockquote><figcaption><Stars n={5} class="st" />Joca Joca, 8. 9. 2025. · Google</figcaption>
+    </figure>
+    <Pic m="ask-roller-m" mw={430} alt="" class="rm only-m" data-roller-m aria-hidden="true" />
+  </div>
+  <svg class="roof only-d" viewBox="0 0 1440 1040" fill="none" aria-hidden="true"><path d="M0 1000L720 880L1440 1000V1040H0Z" fill="#14161B" /><path d="M-60 1010L720 880L1500 1010" stroke="#D9DEE6" stroke-width="26" /><path d="M-60 1033L720 903L1500 1033" stroke="#2FA3DC" stroke-width="7" /></svg>
+  <svg class="roof only-m" viewBox="0 0 390 980" fill="none" aria-hidden="true"><path d="M-405 1063.800L195 910L795 1063.800V1100H-405Z" fill="#14161B" /><path d="M-405 1059.700L195 909L795 1059.700" stroke="#D9DEE6" stroke-width="14" /><path d="M-405 1072.700L195 922L795 1072.700" stroke="#2FA3DC" stroke-width="4" /></svg>
+</section>
+<style>
+.s{height:98rem;background:var(--deep);color:#fff}.stage{height:100%}
+.wall{position:absolute;left:0;top:0;width:100%;height:96rem;overflow:clip}
+.fill{position:absolute;inset:0;width:100%;height:100%}.fill :global(img){object-fit:fill}
+.only-m-i{display:inline}.only-d-i{display:none}
+.on{position:absolute;inset:0}.on>*,form>*{position:absolute}form{inset:0;pointer-events:none}form>*{pointer-events:auto}
+h2{left:1rem;top:6.4rem;width:37rem;font-size:5rem}
+.lead{left:3rem;top:17.6rem;width:33rem;font-size:1.7rem;text-align:center}
+.f{left:2.4rem;width:34.2rem}.f1{top:24rem}.f2{top:33rem}.f3{top:42rem}
+label{display:block;font:700 1.5rem/1.4 var(--head);height:2.6rem}
+input,textarea{display:block;width:100%;height:5.4rem;background:#fff;color:var(--ink);border:.2rem solid #fff;border-radius:.6rem;padding:0 1.6rem;font:500 1.7rem/2.4rem var(--head);appearance:none;margin:0;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+textarea{height:9.6rem;padding:1.4rem 1.6rem;resize:none;overscroll-behavior:contain}
+::placeholder{color:#5B6472;opacity:1}
+input:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 .3rem rgba(255,255,255,.9),0 0 0 .6rem var(--btn-d)}
+[aria-invalid=true]{border-color:#C4392C;box-shadow:0 0 0 .2rem #FFD27A}
+.err{position:absolute;right:0;top:0;font:700 1.4rem/2.1rem var(--head);color:#FFD27A;text-align:right}
+.hp{left:-999rem!important;width:1px;height:1px;overflow:hidden}
+.go{left:2.4rem;top:56rem;width:34.2rem;height:5.6rem;font-size:1.7rem}.go[aria-disabled=true]{background:var(--pale);cursor:progress}
+.note{left:.5rem;top:62.6rem;width:38rem;font-size:1.4rem;line-height:1.4;text-align:center;white-space:nowrap}
+.note a{display:block;width:32.6rem;margin:0 auto;font-weight:600;line-height:4.4rem;text-decoration:underline;text-underline-offset:.15em}
+.say{scroll-margin:9rem 0;left:2.4rem;top:62.4rem;width:34.2rem;min-height:5.8rem;border-radius:.6rem;background:#fff;color:var(--ink);font:700 1.4rem/2rem var(--head);padding:.9rem 1rem;text-align:center;display:grid;place-items:center}
+form>noscript{display:contents}.say.full{position:absolute}.say:empty{padding:0;min-height:0;background:none}form:has(.say:not(:empty)) .note{visibility:hidden}
+.num{left:1rem;top:68.2rem;width:37rem;font:900 4.2rem/1.2 var(--head);font-stretch:110%;letter-spacing:-.1rem;text-align:center;white-space:nowrap}
+.two{left:2.4rem;top:74.4rem;width:34.2rem;display:flex;gap:1.2rem}.two>:global(*){flex:1;height:5.6rem;padding:0;font-size:1.7rem}
+.tape{position:absolute;left:2.8rem;top:82rem;width:33.4rem;height:7.4rem;transform:rotate(-2deg);color:var(--ink)}
+.tape svg:not(.st){position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible}
+blockquote{position:absolute;left:0;top:.3rem;width:100%;font:400 2.8rem/4.2rem var(--hand);text-align:center}
+figcaption{position:absolute;left:2.4rem;top:4.3rem;font:700 1.4rem/2.4rem var(--head);white-space:nowrap;padding-left:8.8rem}
+figcaption .st{position:absolute;left:0;top:.6rem;width:8rem;height:1.3rem}figcaption :global(.st path){fill:var(--ink)}
+.roof{position:absolute;left:0;top:0;width:39rem;height:98rem;left:calc(50% - 19.5rem);overflow:visible;pointer-events:none}
+/* phone roller: only while it works */
+.rm{position:absolute;left:50%;top:0;width:max(44.8rem,114vw);margin-left:calc(max(44.8rem,114vw) * -.485);aspect-ratio:804/919;visibility:hidden;pointer-events:none}
+@media(min-width:1000px){
+.s{height:104rem}.wall{height:101rem;width:144rem}
+.only-m-i{display:none}.only-d-i{display:inline}
+.work{position:absolute;inset:0}.work>*{position:absolute}
+.p{left:94.08rem;top:24.63rem;width:33.61rem;height:46.92rem}.p :global(img){object-fit:fill}
+.rd{left:87.43rem;top:58.24rem;width:44.09rem;height:40.77rem}
+h2{left:13rem;top:13.4rem;width:90rem;font-size:6.8rem}
+.lead{left:13rem;top:22.2rem;width:90rem;font-size:2.1rem}
+.f1,.f2{top:26.8rem}.f1{left:23rem}.f2{left:58.8rem}.f3{left:23rem;top:37rem;width:70rem}
+input{height:5.8rem}textarea{height:11.2rem}
+.err{font-size:1.5rem}
+.go{left:23rem;top:53.2rem;width:70rem;height:6.2rem;font-size:2rem}
+.note{left:23rem;top:60.4rem;width:70rem;line-height:1.45}.note a{display:inline;font-weight:500;line-height:inherit}
+.say{scroll-margin:9rem 0;left:23rem;top:60.4rem;width:70rem;min-height:4.4rem;font-size:1.5rem}
+.num{left:26rem;top:64.6rem;width:64rem;font-size:9.2rem;line-height:1.1;font-stretch:112%;letter-spacing:-.3rem}
+.two{left:34.5rem;top:76.2rem;width:47rem;gap:1.4rem}.two>:global(*){font-size:1.8rem}
+.tape{left:0;top:0;width:0;height:0;transform:none}
+.tape svg.t1{left:106rem;top:6rem;width:30rem;transform:rotate(-3deg);transform-origin:15rem 3.5rem}.tape svg.t2{left:104.6rem;top:13.8rem;width:31.2rem;transform:rotate(1.5deg);transform-origin:15.6rem 2.2rem}
+blockquote{left:106rem;top:6rem;width:30rem;height:7rem;font-size:3.4rem;line-height:7.4rem;transform:rotate(-3deg)}
+figcaption{left:104.6rem;top:13.8rem;width:31.2rem;height:4.4rem;line-height:4.4rem;padding-left:10.4rem;transform:rotate(1.5deg)}figcaption .st{left:1.6rem;top:1.5rem}
+.roof{left:0;width:144rem;height:104rem}
+}
+@media(hover:hover){.num{transition:color .3s var(--ease)}.num:hover{color:var(--pale)}.note a:hover{color:var(--light)}}
+</style>
+<script>import '../../scripts/askform';</script>

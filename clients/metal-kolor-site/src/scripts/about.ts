@@ -1,0 +1,24 @@
+/** The counter (section 10): the roof is drawn from both eaves to the ridge, the photo moves a little inside its frame. */
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CustomEase } from 'gsap/CustomEase';
+import { ready } from './site';
+
+const sec = document.querySelector<HTMLElement>('#o-nama')!;
+ready.then(() => {
+  if (!document.documentElement.classList.contains('motion')) return;
+  gsap.registerPlugin(CustomEase);
+  const wide = matchMedia('(min-width:1000px)').matches, rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const roof = [...sec.querySelectorAll<SVGPathElement>('[data-roof]')].filter((p) => p.closest('svg')!.getClientRects().length);
+  const tl = gsap.timeline({ paused: true });
+  // One path, drawn from both ends, so the ridge stays one clean corner.
+  roof.forEach((p, i) => {
+    const L = p.getTotalLength(), o = { v: 0 }, set = () => { const a = (L / 2) * o.v; p.style.strokeDasharray = o.v >= 1 ? '' : `${a} ${L - 2 * a} ${a} 0`; };
+    set(); tl.to(o, { v: 1, duration: 1.15, ease: CustomEase.create('io', '0.65,0,0.35,1'), onUpdate: set }, i * 0.16);
+  });
+  ScrollTrigger.create({ trigger: sec.querySelector('[data-view]'), start: 'clamp(top 80%)', once: true, onEnter: () => tl.play() });
+  // The room left above and below the picture is small on purpose: nothing but wood and white may show at its edges.
+  gsap.fromTo(sec.querySelector('.move'), { y: () => (wide ? -3.6 : -1.3) * rem() }, {
+    y: () => (wide ? 3 : 0.6) * rem(), ease: 'none', scrollTrigger: { trigger: sec.querySelector('[data-view]'), start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
+  });
+});

@@ -3,7 +3,7 @@ import '../styles/global.css'; import '../styles/motion.css';
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { store, abs } from '../lib';
-import Sprite from '../components/kit/Sprite.astro'; import Door from '../components/global/Door.astro'; import Header from '../components/global/Header.astro'; import Footer from '../components/global/Footer.astro';
+import Sprite from '../components/kit/Sprite.astro'; import Door from '../components/global/Door.astro'; import Header from '../components/global/Header.astro'; import Footer from '../components/global/Footer.astro'; import StickyBar from '../components/global/StickyBar.astro';
 interface Props { title: string; description: string; noindex?: boolean; jsonld?: object[]; home?: boolean }
 const { title, description, noindex, jsonld = [], home } = Astro.props;
 const site = Astro.site!;
@@ -48,6 +48,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [store(site, ogUrl, 
   <Header />
   <main id="sadrzaj" tabindex="-1"><slot /></main>
   <Footer />
+  <StickyBar />
   {home && <Door />}
   <script>import '../scripts/open'; import '../scripts/site';</script>
 </body>

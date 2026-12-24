@@ -1,5 +1,111 @@
 ---
-// 10 About
+// 10 About: the shop's counter under the roof. Things lie on the wood; the ones you can use lift a little under the hand.
+import Pic from '../kit/Pic.astro'; import Art from '../kit/Art.astro'; import Btn from '../kit/Btn.astro'; import Logo from '../kit/Logo.astro'; import Stars from '../kit/Stars.astro';
+import { SITE } from '../../data/site';
+const TINTS = ['#F4F1E8', '#E4CFA6', '#E9BE5F', '#C96F4C', '#A9BD9C', '#C9D2DA', '#8CC4E6', '#5A616C']; // phone shows four of them
 ---
-<section class="sec s" id="about"><div class="stage"></div></section>
-<style>.s{height:135.0rem}@media(min-width:1000px){.s{height:151.0rem}}</style>
+<section class="sec s" id="o-nama" aria-labelledby="o-nama-h">
+  <div class="view" data-view><div class="move"><Pic d="about-counter-d" m="counter-m" alt="Prodavac za pultom farbare Metal Kolor, iza njega police sa bojama i alatom" class="photo" /></div></div>
+  <svg class="roof only-d" viewBox="0 0 1440 700" fill="none" aria-hidden="true"><path fill="#fff" d="M0 0H1440V630L720 450L0 630Z" /><path data-roof stroke="#D9DEE6" stroke-width="30" d="M-20 636L720 451L1460 636" /><path data-roof stroke="#2FA3DC" stroke-width="8" d="M-20 662L720 477L1460 662" /></svg>
+  <svg class="roof only-m" viewBox="0 0 390 460" fill="none" aria-hidden="true"><path fill="#fff" d="M-235 0H625V446.300L195 336L-235 446.300Z" /><path data-roof stroke="#D9DEE6" stroke-width="14" d="M-235 443L195 335L625 443" /><path data-roof stroke="#2FA3DC" stroke-width="4" d="M-235 456L195 348L625 456" /></svg>
+  <i class="fade"></i><i class="wood"></i>
+  <Art d="about-grain-d" class="grain" />
+  <div class="stage">
+    <h2 class="h" id="o-nama-h" data-reveal="1" data-fx="clip">Farbara izgrađena <br class="only-m" />na <br class="only-d" />poverenju <br class="only-m" />svojih kupaca.</h2>
+    <div class="meet" data-reveal="2"><Btn href="/o-nama/">Upoznajte nas</Btn></div>
+
+    <a class="thing bcard" href={SITE.tel} data-ev="call"><i class="sh"></i><span class="up"><Logo class="lg" /><b>{SITE.phone}</b><span class="ca">Pozovite nas<span class="only-m-i"> →</span></span></span></a>
+    <figure class="book">
+      <i class="bsh"></i><Pic d="book" m="book-m" w={680} mw={378} alt="" class="paper" /><Pic m="book" mw={694} alt="" class="paper full" />
+      <Stars n={5} class="st" />
+      <blockquote><span class="l">„Jedna od najbolje snabdevenih farbara u okolini, cene i usluge top!! 💪🏻</span>{' '}<span class="r">Vlasnik radnje kao i njegovi radnici su uvek na visini zadatka, zaista sve pohvale od ABL PARKETA! Svaka preporuka za ovo <span class="nw">mesto!! 👏🏻👏🏻🇷🇸“</span></span></blockquote>
+      <figcaption><span class="who"><b>Bojan Bojan</b><span class="only-m-i">, </span><time datetime="2025-01-06">6. 1. 2025.</time></span><span class="src">Google recenzija, <br class="only-d" />prebačeno u latinicu</span></figcaption>
+    </figure>
+    <a class="thing tints" href="/ton-karta-maxima/"><i class="sh"></i><span class="up"><span class="sw" aria-hidden="true">{TINTS.map((c, i) => <i style={`background:${c}`} class:list={{ d: ![2, 3, 6, 7].includes(i) }}></i>)}</span><b>Ton karta →</b></span></a>
+    <a class="thing pen" href="/o-nama/"><i class="sh"></i><span class="up">
+      <svg class="only-d" viewBox="-22 0 426 48" aria-hidden="true"><path fill="#125FB4" d="M0 0H330V48H0z" /><path fill="#4C8FDB" d="M0 0H330V14H0z" /><path fill="#C3CAD6" d="M-22 0H0V48H-22z" /><path d="M330 0L404 24L330 48Z" fill="#F0D2A4" /><path d="M378 15.600L404 24L378 32.400Z" fill="#1E2128" /></svg>
+      <svg class="only-m" viewBox="-16 0 304 44" aria-hidden="true"><path fill="#125FB4" d="M0 0H230V44H0z" /><path fill="#4C8FDB" d="M0 0H230V12H0z" /><path fill="#C3CAD6" d="M-16 0H0V44H-16z" /><path d="M230 0L288 22L230 44Z" fill="#F0D2A4" /><path d="M268 14.400L288 22L268 29.600Z" fill="#1E2128" /></svg>
+      <b><span class="only-d-i">Ko smo mi: </span>O nama →</b></span></a>
+  </div>
+</section>
+<script>import '../../scripts/about';</script>
+<style>
+.s{height:135rem;background:#fff}
+.stage{height:100%}
+.only-d-i{display:none}.nw{white-space:nowrap}
+.view{position:absolute;left:0;top:33rem;width:100%;height:41.4rem;overflow:clip}
+.move,.photo{width:100%;height:100%}
+.roof{position:absolute;left:50%;top:0;width:39rem;margin-left:-19.5rem;height:auto;overflow:visible;pointer-events:none}
+.fade,.wood{position:absolute;left:0;width:100%;pointer-events:none}
+.fade{top:66.8rem;height:7.6rem;background:linear-gradient(rgba(185,129,72,0),rgba(185,129,72,.12) 25%,rgba(185,129,72,.5) 50%,rgba(185,129,72,.88) 75%,#B98148)}
+.wood{top:74.3rem;height:61.1rem;background:linear-gradient(#B98148,#DDAE78)}
+.grain{position:absolute;left:0;top:103rem;width:144rem;height:48rem;pointer-events:none}
+.h{position:absolute;left:.6rem;top:6.6rem;width:37.8rem;font-size:3.7rem;white-space:nowrap}
+.meet{position:absolute;left:4.5rem;top:21rem;width:30rem;height:7.2rem}.meet :global(.btn){width:100%;height:100%;font-size:2.2rem}
+
+/* .thing keeps its place and turn; only .up moves, its shadow (.sh) stays on the wood */
+.thing{position:absolute;display:block;transform-origin:0 0;color:var(--ink)}
+.up{position:absolute;inset:0;border-radius:.5rem;transition:transform .45s var(--out)}
+.sh{position:absolute;inset:0;border-radius:.5rem;background:#000;opacity:.3;transition:transform .45s var(--out),opacity .45s var(--out)}
+.bcard .up,.tints .up{background:#fff;overflow:hidden}
+.bcard{left:1.8rem;top:77.6rem;width:17.2rem;height:10.4rem;transform:rotate(-4deg)}
+.bcard .up::after{content:'';position:absolute;left:0;right:0;bottom:0;height:.9rem;background:var(--btn)}
+.bcard .sh,.tints .sh{translate:.3rem .5rem}
+.lg{position:absolute;left:1.4rem;top:1rem;width:8rem}
+.bcard b{position:absolute;left:1.4rem;top:4.2rem;font:900 1.8rem/1.3 var(--head);font-stretch:108%;white-space:nowrap}
+.ca{position:absolute;left:1.4rem;top:6.6rem;font-size:1.4rem;font-weight:600;color:var(--btn)}
+.tints{left:21.2rem;top:76.4rem;width:16rem;height:11.2rem;transform:rotate(3deg)}
+.sw{position:absolute;left:.8rem;top:.8rem;display:grid;grid-template-columns:repeat(4,3.3rem);gap:.4rem}.sw i{height:5.4rem}.sw .d{display:none}
+.tints b{position:absolute;left:1rem;top:7rem;font:900 1.8rem/1.45 var(--head);font-stretch:108%;white-space:nowrap}
+.pen{left:6.6rem;top:128.4rem;width:23rem;height:4.4rem;transform:rotate(-1deg)}
+.pen .sh{translate:.3rem .6rem;border-radius:.3rem;opacity:.28}
+.pen svg{position:absolute;left:-1.6rem;top:0;width:30.4rem;height:4.4rem}
+.pen b{position:absolute;left:0;top:0;width:23rem;font:800 1.7rem/4.8rem var(--head);color:#fff;text-align:center;white-space:nowrap}
+.pen::after{content:'';position:absolute;inset:-.4rem -5.8rem -.4rem -1.6rem}
+
+.book{position:absolute;left:0;top:89.8rem;width:37.8rem;height:34.8rem}
+.book>*{position:absolute}
+.bsh{left:-1.8rem;top:32.6rem;width:41.5rem;height:4rem;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.3) 60%,transparent)}
+.paper{inset:0}.full{display:none}
+.st{left:5.8rem;top:3rem;font-size:1.8rem}
+blockquote{left:5.8rem;top:5.8rem;width:27.4rem;font:400 1.85rem/1.33 var(--hand);color:#17396B}
+figcaption{left:5.8rem;top:27.2rem;width:27.4rem}
+.who{display:block;font:800 1.6rem/1.3 var(--head)}.who b{font-weight:800}
+.src{display:block;margin-top:.12rem;font:500 1.4rem/1.3 var(--head);color:var(--text);white-space:nowrap}
+@media(max-width:999px){.st{width:10.5rem}}
+@media(min-width:640px) and (max-width:999px){.paper{display:none}.full{display:block;left:auto;width:69.4rem}} /* tablet: the left page runs out of the window too */
+@media(min-width:1000px){
+.s{height:151rem}
+.only-d-i{display:inline}.only-m-i{display:none}
+.view{top:41.3rem;height:64.8rem}
+.roof{left:0;width:100%;margin:0}
+.fade{top:88.4rem;height:14.6rem}.wood{top:102.9rem;height:48.1rem}
+.h{left:10rem;top:10.4rem;width:124rem;font-size:7.2rem}
+.meet{left:52rem;top:28.6rem;width:40rem;height:8.4rem}.meet :global(.btn){font-size:2.6rem}
+.up,.sh{border-radius:.6rem}
+.bcard{left:4.6rem;top:111rem;width:31rem;height:15rem}.bcard .up::after{height:1.4rem}
+.bcard .sh,.tints .sh{translate:.5rem .8rem}
+.lg{left:2rem;top:1.4rem;width:13rem}
+.bcard b{left:2rem;top:6.6rem;font-size:2.8rem;line-height:1.2;font-stretch:112%}
+.ca{left:2rem;top:10rem;font-size:1.5rem;color:var(--text)}
+.tints{left:110rem;top:107rem;width:27rem;height:18rem;transform:rotate(4deg)}
+.sw{left:1rem;top:1rem;grid-template-columns:repeat(4,5.8rem);gap:.6rem .5rem}.sw i{height:5rem}.sw .d{display:block}
+.tints b{left:1.2rem;top:12.8rem;font-size:2.2rem;line-height:4.4rem;font-stretch:112%}
+.pen{left:54rem;top:142rem;width:33rem;height:4.8rem;transform:rotate(2deg)}.pen .sh{translate:.4rem 1rem;border-radius:.4rem}
+.pen svg{left:-2.2rem;width:42.6rem;height:4.8rem}.pen b{left:2.8rem;width:28rem;font-size:1.8rem;line-height:5.4rem;text-align:left}.pen::after{inset:0 -7.4rem 0 -2.2rem}
+.book{left:38.6rem;top:105rem;width:68rem;height:34.1rem;transform:rotate(-1.5deg)}
+.bsh{left:-3.4rem;top:29.3rem;width:74.8rem;height:7rem;transform:rotate(1.5deg);background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,.275) 60%,transparent)}
+.st{left:6.2rem;top:4.4rem;width:12.5rem;font-size:2.2rem}
+blockquote,figcaption{inset:0;width:auto}
+blockquote>span,.who,.src{position:absolute}
+.l{left:6.2rem;top:8.2rem;width:25.6rem;font-size:2.4rem;line-height:1.36}
+.r{left:36.6rem;top:3.8rem;width:26.2rem;font-size:1.95rem;line-height:1.36}
+.src{left:6.2rem;top:26.7rem;margin:0;font-weight:600;line-height:1.35}
+.who{left:36.6rem;top:26.7rem;font:500 1.4rem/1.3 var(--head);color:var(--text)}.who b{display:block;font:900 1.9rem/1.3 var(--head);font-stretch:108%;color:var(--ink)}
+}
+.thing:focus-visible .up{transform:translateY(-.8rem)}.thing:focus-visible .sh{transform:translate(.3rem,.4rem);opacity:.2}
+.thing:focus-visible{outline-color:var(--ink);outline-offset:1.2rem}
+@media(hover:hover){.thing:hover .up{transform:translateY(-.8rem)}.thing:hover .sh{transform:translate(.3rem,.4rem);opacity:.2}}
+.thing:active .up{transform:translateY(-.2rem)}
+@media(prefers-reduced-motion:reduce){.up,.sh{transition:none}}
+</style>

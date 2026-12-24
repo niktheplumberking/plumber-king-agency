@@ -1,5 +1,89 @@
 ---
-// 13 Map
+// 13 How to reach us. The hanging sign shows the real state of the shop (scripts/open.ts), it swings once when it comes into view (scripts/map.ts).
+// The Google map stays exactly as Google draws it: nothing over it, no crop, no tint.
+import Pic from '../kit/Pic.astro'; import Btn from '../kit/Btn.astro'; import Art from '../kit/Art.astro';
+import { SITE } from '../../data/site';
+const zig = (x0: number, w: number, n: number, y: number, b: number, d: number) => Array.from({ length: n }, (_, i) => { const x = x0 + i * w, up = i % 2; return { f: up ? '#fff' : '#E9EDF2', d: `M${x} ${y + (up ? d : 0)}L${x + w + .6} ${y + (up ? 0 : d)}V${b + (up ? 0 : d)}L${x} ${b + (up ? d : 0)}Z` }; });
+const paper = [{ c: 'only-d', vb: '0 640 1440 660', p: zig(76, 161, 8, 684, 1238, 16) }, { c: 'only-m', vb: '0 600 390 450', p: zig(10, 61.667, 6, 642, 1004, 8) }];
+const edge = (p: { d: string }[]) => p.map((q) => q.d).join('');
+// awning flaps; on tablets the row runs on to both edges
+const aw = [{ c: 'only-d', w: 120, h: 72, r: 34, a: 0, b: 12, vb: '0 0 1440 122' }, { c: 'only-m', w: 65, h: 44, r: 20, a: -3, b: 9, vb: '0 0 390 80' }];
 ---
-<section class="sec s" id="map"><div class="stage"></div></section>
-<style>.s{height:114.0rem}@media(min-width:1000px){.s{height:143.0rem}}</style>
+<section class="sec s" id="kako-do-nas" aria-labelledby="kako-h">
+  <Art d="map-wall-d" class="grain only-d" />
+  <Pic d="blue-up" m="blue-up-m" alt="" class="up" />
+  <div class="stage">
+    <div class="sign" data-sign>
+      <i class="cord l"></i><i class="cord r"></i>
+      <p class="plate" data-is-open><b class="w0">RADNO VREME</b><b class="w1">OTVORENO</b><b class="w2">ZATVORENO</b><span data-open-sub>pon–pet 7–16, sub 7–13</span></p>
+    </div>
+    {aw.map((k) => { const list = Array.from({ length: k.b - k.a }, (_, j) => k.a + j), d = (i: number) => `M${i * k.w} 0H${(i + 1) * k.w}V${k.h}A${k.w / 2} ${k.r} 0 0 1 ${i * k.w} ${k.h}Z`; return (
+      <svg class={`awn ${k.c}`} viewBox={k.vb} aria-hidden="true">
+        <linearGradient id={`ab${k.w}`} x2="0" y2="1"><stop offset=".15" stop-color="#1E2128" /><stop offset=".75" stop-color="#125FB4" /><stop offset="1" stop-color="#1F74D0" /></linearGradient>
+        <path fill="#5B4520" opacity=".2" transform="translate(0 12)" d={list.map(d).join('')} /><path fill="#1E2128" d={`M${k.a * k.w} 0H${k.b * k.w}V${k.h}H${k.a * k.w}Z`} /><path fill="#1E2128" d={list.filter((i) => i % 2 === 0).map(d).join('')} />
+        {list.filter((i) => i % 2).map((i) => <path fill={`url(#ab${k.w})`} d={d(i)} />)}
+      </svg>); })}
+
+    <h2 id="kako-h" data-reveal="1">Augusta Cesarca <br class="only-m-i" />50k, Ruma</h2>
+    <p class="lead" data-reveal="2">Radnim danima od 7 do 16, <br class="only-m-i" />subotom od 7 do 13.</p>
+    <Btn href={SITE.nav} kind="p" class="b1" target="_blank" rel="noopener" data-ev="navigation">Pokrenite navigaciju</Btn>
+    <Btn href={SITE.tel} kind="k" class="b2" data-ev="call">Pozovite</Btn>
+    <a class="gm" href={SITE.maps} target="_blank" rel="noopener"><span>Otvorite na Google mapama</span> →</a>
+
+    <div class="who" data-who><Pic d="mpoint" m="mpoint" w={142} mw={105} alt="" class="fill" /></div>
+    {paper.map((k) => <svg class={`paper ${k.c}`} viewBox={k.vb} aria-hidden="true"><path fill="#4A3716" opacity=".22" transform="translate(6 16)" d={edge(k.p)} />{k.p.map((q) => <path fill={q.f} d={q.d} />)}</svg>)}
+    <a class="map" href={SITE.maps} target="_blank" rel="noopener"><Pic d="map3" m="map3-m" w={1220} mw={346} q={78} alt="Google mapa: Farbara Metal Kolor, Augusta Cesarca 50k, Ruma" class="fill" /></a>
+    <Pic d="mhand2" m="mhand-m" w={142} mw={105} alt="" class="hands" />
+  </div>
+</section>
+<style>
+/* the last 3 px are paint, so no light hairline shows between this section and the painted wall below */
+.s{height:114rem;background:linear-gradient(transparent calc(100% - 3px),#12496F 0),linear-gradient(#F3EBDD,#E6D8C1 86rem)}
+.stage{height:100%}.stage>*{position:absolute}
+.only-m-i{display:inline}
+.up{position:absolute;left:0;bottom:0;width:100%;height:9.6rem}.up :global(img),.fill :global(img){object-fit:fill}
+.fill{width:100%;height:100%}
+/* sign: hooks sit under the awning, so the turning point is up there */
+.sign{left:5rem;top:3.9rem;width:29rem;height:17.7rem;transform-origin:50% 0}
+.cord{position:absolute;top:0;width:.4rem;height:5.3rem;background:#5B616C}.cord.l{left:5.8rem}.cord.r{right:5.8rem}
+.plate{--c:var(--btn);position:absolute;inset:5.1rem 0 0;border-radius:1rem;background:#fff;padding:.7rem;color:#fff;text-align:center;font:650 1.9rem/1.45 var(--head)}
+.plate::before{content:'';position:absolute;inset:.7rem;border-radius:.6rem;background:var(--c)}
+.plate>*{position:relative;display:block}
+.plate b{font:900 4.2rem/1.15 var(--head);font-stretch:108%;letter-spacing:-.05rem;padding-top:.9rem;height:6.5rem}
+.plate .w0{font-size:3.2rem;line-height:4.8rem}.w1,.w2{display:none!important}
+.plate[data-state] .w0{display:none}
+.plate[data-state=open]{--c:#1B8748}.plate[data-state=open] .w1{display:block!important}
+.plate[data-state=closed]{--c:#8E3B35}.plate[data-state=closed] .w2{display:block!important;font-size:3.75rem;line-height:4.83rem}
+@media(max-width:999px){.plate[data-state=closed] span{font-size:1.75rem;line-height:2.75rem}}
+.awn{left:0;top:0;width:39rem;height:8rem;overflow:visible;pointer-events:none}
+h2{left:1rem;top:24.8rem;width:37rem;font-size:4rem}
+.lead{left:2rem;top:34rem;width:35rem;font-size:1.7rem;color:var(--text);text-align:center}
+.b1,.b2{left:2rem;width:35rem;height:5.6rem;font-size:1.7rem}.b1{top:40.6rem}.b2{top:47.6rem}
+.gm{left:2rem;top:53.6rem;font:700 1.6rem/4.4rem var(--head);color:var(--btn);white-space:nowrap}
+.who,.hands{left:26.2rem;width:10.5rem}.who{top:54.1rem;height:13rem}.hands{top:63.9rem;height:3.2rem;pointer-events:none}
+.paper{left:0;top:60rem;width:39rem;height:45rem;overflow:visible;pointer-events:none}
+.map{left:2.2rem;top:68.2rem;width:34.6rem;height:29.3rem}
+@media(min-width:1000px){
+.s{height:143rem;background:linear-gradient(#F3EBDD,#E6D8C1)}.only-m-i{display:none}
+.grain{position:absolute;left:0;top:0;width:100%;height:76rem}.up{height:17rem}
+.sign{left:40rem;top:7.4rem;width:64rem;height:33.2rem}
+.cord{width:.5rem;height:10.2rem}.cord.l{left:6.75rem}.cord.r{right:6.75rem}
+.cord::after{content:'';position:absolute;left:-1.35rem;top:9.6rem;width:3.2rem;height:3.2rem;border:.6rem solid #5B616C;border-radius:50%}
+.plate{inset:11.6rem 0 0;border-radius:1.4rem;font-size:2.6rem;line-height:1.4;padding:1.2rem}
+.plate::before{inset:1.2rem;border-radius:.8rem}
+.plate::after{content:'';position:absolute;left:1.4rem;top:1.8rem;width:62rem;height:21rem;border-radius:1.4rem;background:rgba(0,0,0,.18);z-index:-1}
+.sign{isolation:isolate}
+.plate b{font-size:9.2rem;line-height:1.1;letter-spacing:-.1rem;padding-top:1.4rem;height:12.4rem}
+.plate .w0{font-size:6.8rem;line-height:10.1rem}.plate[data-state=closed] .w2{font-size:8.3rem;line-height:10.1rem}
+.awn{width:144rem;height:12.2rem}
+h2{left:10rem;top:45rem;width:124rem;font-size:7.6rem}
+.lead{left:27rem;top:54.2rem;width:90rem;font-size:2.2rem}
+.b1,.b2{top:60.4rem;width:25.6rem;height:6rem;font-size:1.8rem}.b1{left:31.6rem}.b2{left:58.8rem}
+.gm{left:86.8rem;top:60.4rem;font-size:1.7rem;line-height:6rem}
+.who,.hands{left:119rem;width:14.2rem}.who{top:55.2rem;height:17.6rem}.hands{top:68.4rem;height:4.4rem}
+.paper{top:64rem;width:144rem;height:66rem}
+.map{left:11rem;top:73rem;width:122rem;height:47.4rem}
+}
+@media(hover:hover){.gm{transition:color .3s var(--ease)}.gm span{background:linear-gradient(currentColor 0 0) 0 100%/0 .15rem no-repeat;transition:background-size .4s var(--ease)}.gm:hover{color:var(--btn-d)}.gm:hover span{background-size:100% .15rem}}
+</style>
+<script>import '../../scripts/map';</script>

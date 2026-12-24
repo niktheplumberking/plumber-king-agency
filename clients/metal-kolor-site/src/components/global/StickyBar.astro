@@ -1,0 +1,30 @@
+---
+// Phone only: three buttons at the bottom edge. They come up once the first screen's own call button has scrolled away,
+// and leave while someone types or the menu is open. Without JavaScript they are simply there.
+import { SITE, SHOW } from '../../data/site';
+---
+<nav class="sbar only-m" aria-label="Brzi kontakt" data-sbar>
+  <a class="call" href={SITE.tel}>Pozovite</a>
+  {SHOW.viber && <a href={SITE.viber}>Viber</a>}
+  <a href={SITE.nav} target="_blank" rel="noopener">Kako do nas</a>
+</nav>
+<style>
+.sbar{position:fixed;inset:auto 0 0;z-index:40;display:flex;gap:.4rem;padding:.8rem max(.8rem,calc(50% - 18.7rem)) calc(.8rem + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -.6rem 1.8rem rgba(0,0,0,.25);transition:transform .5s var(--ease),visibility 0s}
+.sbar a{flex:1;height:5.6rem;border-radius:.6rem;background:#E7F3FF;color:var(--ink);font:700 1.5rem/5.6rem var(--head);text-align:center}
+.sbar .call{background:var(--btn);color:#fff}
+.sbar.off{transform:translateY(130%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+@media(min-width:1000px){.sbar{display:none}}
+@media(prefers-reduced-motion:reduce){.sbar,.sbar.off{transition:none}}
+</style>
+<script>
+const bar = document.querySelector<HTMLElement>('[data-sbar]')!, root = document.documentElement;
+const first = document.querySelector('.hero .callw'); // pages without it show the bar from the start
+let seen = !!first, typing = false;
+const paint = () => bar.classList.toggle('off', seen || typing || root.classList.contains('menu-open'));
+if (first) new IntersectionObserver(([e]) => { seen = e.isIntersecting || e.boundingClientRect.top > 0; paint(); }, { rootMargin: '-60px 0px 0px' }).observe(first);
+const field = (t: EventTarget | null) => t instanceof HTMLElement && t.matches('input:not([type=checkbox]),textarea');
+document.addEventListener('focusin', (e) => { typing = field(e.target); paint(); });
+document.addEventListener('focusout', () => { typing = false; paint(); });
+new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['class'] });
+paint();
+</script>

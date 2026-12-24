@@ -8,14 +8,16 @@ import { addToAsk, goToAsk } from './ask';
 const inputs = [...document.querySelectorAll<HTMLInputElement>('input[data-mera]')], out = document.querySelector<HTMLElement>('[data-mere]'), side = document.querySelector<HTMLElement>('[data-strana]');
 if (inputs.length && out && side) {
   const val: Record<string, number> = {};
-  const limit = (i: HTMLInputElement, v: number) => Math.min(Number(i.dataset.max), Math.max(Number(i.dataset.min), Math.round(v)));
-  const sum = () => `${val.w} × ${val.h} × ${val.d} cm`, door = () => `${document.querySelector<HTMLInputElement>('input[name=sarke]:checked')?.value ?? 'leva'} vrata`;
+  const limit = (i: HTMLInputElement, v: number) => Math.min(Number(i.dataset.max), Math.max(Number(i.dataset.min), Math.round(v * 10) / 10));
+  const read = (i: HTMLInputElement) => Number(i.value.replace(',', '.'));
+  const txt = (v: number) => String(v).replace('.', ',');
+  const sum = () => `${txt(val.w)} × ${txt(val.h)} × ${txt(val.d)} cm`, door = () => `${document.querySelector<HTMLInputElement>('input[name=sarke]:checked')?.value ?? 'leva'} vrata`;
   const paint = () => { out.textContent = sum(); side.textContent = door(); out.parentElement!.classList.toggle('long', `${sum()}${door()}`.length > 26); };
   // A number outside the limits is never swapped for another one: the last good measure stays, a line says what is possible.
   // On the way to 999 there was a 99, so the measure goes back to what it was before the typing (kept).
   const kept: Record<string, number> = {};
   const err = document.querySelector<HTMLElement>('[data-mere-err]')!; let late = 0;
-  const good = (i: HTMLInputElement) => i.value !== '' && Number(i.value) === limit(i, Number(i.value));
+  const good = (i: HTMLInputElement) => i.value !== '' && read(i) === limit(i, read(i));
   const tell = () => {
     clearTimeout(late); const bad = inputs.filter((i) => !good(i)); if (bad.length) { bad.forEach((i) => (val[i.dataset.mera!] = kept[i.dataset.mera!])); paint(); }
     inputs.forEach((i) => (bad.includes(i) ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')));
@@ -26,12 +28,12 @@ if (inputs.length && out && side) {
   const wide = (i: HTMLInputElement) => i.style.setProperty('--c', String(Math.max(1, i.value.length)));
   const light = (k: string, on: boolean) => document.querySelectorAll(`[data-tape] .lb[data-on="${k}"]`).forEach((e) => e.classList.toggle('now', on));
   inputs.forEach((i) => {
-    const k = i.dataset.mera!, show = () => { i.value = String(val[k]); wide(i); };
-    val[k] = kept[k] = Number(good(i) ? i.value : i.defaultValue); wide(i);
+    const k = i.dataset.mera!, show = () => { i.value = txt(val[k]); wide(i); };
+    val[k] = kept[k] = good(i) ? read(i) : Number(i.defaultValue); wide(i);
     i.closest('[data-val]')!.addEventListener('pointerdown', (e) => { if (e.target !== i) { e.preventDefault(); i.focus(); } }); // the whole box is the field
     i.addEventListener('focus', () => { i.select(); light(k, true); });
     i.addEventListener('blur', () => light(k, false));
-    i.addEventListener('input', () => { i.value = i.value.replace(/\D/g, ''); wide(i); if (good(i)) { val[k] = Number(i.value); paint(); } soon(); });
+    i.addEventListener('input', () => { i.value = i.value.replace(/\./g, ',').replace(/[^\d,]/g, '').replace(/^(\d*,\d?).*$/, '$1'); wide(i); if (good(i)) { val[k] = read(i); paint(); } soon(); });
     i.addEventListener('blur', () => { if (good(i)) { kept[k] = val[k]; show(); } tell(); });
     i.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') i.blur();

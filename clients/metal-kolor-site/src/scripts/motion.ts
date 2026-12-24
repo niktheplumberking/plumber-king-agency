@@ -94,9 +94,11 @@ const first = (el: Element): Element => { const c = [...el.children].filter((x) 
 
 /** Everything below: once, when well inside the window. clamp() so the last lines of a page also get their turn. */
 function reveals() {
-  marks = gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-shown])').map((el) => {
+  marks = gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-shown])').flatMap((el) => {
     const delay = ((Number(el.dataset.reveal) || 1) - 1) * 0.15;
     const at = el.classList.contains('g') ? first(el) : el; // a group fills the whole section: its first thing tells where it is
+    const top = at.getBoundingClientRect().top;
+    if (top > 0 && top < innerHeight * 0.88) { play(el, delay); return []; } // tall screen: already in the first window, where no scroll would ever start it
     return ScrollTrigger.create({ trigger: at, start: 'clamp(top 88%)', once: true, onEnter: () => play(el, delay) });
   });
 }

@@ -31,9 +31,9 @@ if (box && wall) {
   }
   function paint() {
     const { w, h, n } = val, cm = 2 * (w + h), one = cm / 100, sum = `${num(one * n)} m`, t = q('[data-ram-sum]');
-    q('[data-ram-w]').textContent = String(w); q('[data-ram-h]').textContent = String(h);
+    q('[data-ram-w]').textContent = num(w); q('[data-ram-h]').textContent = num(h);
     t.textContent = sum; t.style.setProperty('--fit', String(Math.min(1, 6.3 / sum.length)));
-    q('[data-ram-one]').textContent = `2 × (${w} + ${h}) = ${cm} cm, to je ${num(one)} m po ramu. `;
+    q('[data-ram-one]').textContent = `2 × (${num(w)} + ${num(h)}) = ${num(cm)} cm, to je ${num(one)} m po ramu. `;
     q('[data-ram-all]').textContent = `${rams(n)} × ${num(one)} m = ${sum}.`;
     box!.querySelectorAll<HTMLElement>('button[data-for]').forEach((b) => {
       const i = inputs.find((x) => x.dataset.k === b.dataset.for)!, v = val[b.dataset.for!];
@@ -42,12 +42,15 @@ if (box && wall) {
     });
     hang();
   }
-  const limit = (i: HTMLInputElement, v: number) => Math.min(Number(i.dataset.max), Math.max(Number(i.dataset.min), Math.round(v)));
+  const limit = (i: HTMLInputElement, v: number) => Math.min(Number(i.dataset.max), Math.max(Number(i.dataset.min), i.dataset.k === 'n' ? Math.round(v) : Math.round(v * 10) / 10));
+  const read = (i: HTMLInputElement) => Number(i.value.replace(',', '.'));
+  /** Digits, and for centimetres one decimal: 20,5. */
+  const clean = (i: HTMLInputElement) => (i.dataset.k === 'n' ? i.value.replace(/\D/g, '') : i.value.replace(/\./g, ',').replace(/[^\d,]/g, '').replace(/^(\d*,\d?).*$/, '$1'));
   // A number outside the limits is never swapped for another one: the last good frame stays on the wall, a line says what is possible.
   // On the way to 999 there was a 99, so the frame goes back to what it was before the typing (kept).
   const kept: Record<string, number> = {};
   const err = q('[data-err]'); let late = 0;
-  const good = (i: HTMLInputElement) => i.value !== '' && Number(i.value) === limit(i, Number(i.value));
+  const good = (i: HTMLInputElement) => i.value !== '' && read(i) === limit(i, read(i));
   const tell = () => {
     clearTimeout(late); const bad = inputs.filter((i) => !good(i)); if (bad.length) { bad.forEach((i) => (val[i.dataset.k!] = kept[i.dataset.k!])); paint(); }
     inputs.forEach((i) => (bad.includes(i) ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')));
@@ -55,13 +58,14 @@ if (box && wall) {
     return bad[0];
   };
   const soon = () => { clearTimeout(late); if (inputs.every(good)) tell(); else late = window.setTimeout(tell, 700); };
-  const show = (i: HTMLInputElement) => { i.value = String(val[i.dataset.k!]); i.style.setProperty('--c', String(i.value.length)); };
+  const show = (i: HTMLInputElement) => { i.value = num(val[i.dataset.k!]); size(i); };
+  const size = (i: HTMLInputElement) => { i.style.setProperty('--c', String(Math.max(1, i.value.length))); i.parentElement!.classList.toggle('dec', i.value.length > 3); }; // 90,5 gets smaller figures, so it fits between the buttons
   inputs.forEach((i) => {
-    const k = i.dataset.k!; val[k] = kept[k] = Number(good(i) ? i.value : i.defaultValue); i.style.setProperty('--c', String(Math.max(1, i.value.length)));
+    const k = i.dataset.k!; val[k] = kept[k] = good(i) ? read(i) : Number(i.defaultValue); size(i);
     i.addEventListener('focus', () => i.select());
     i.addEventListener('input', () => { // while typing: only digits, the wall follows as soon as the number makes sense
-      i.value = i.value.replace(/\D/g, ''); i.style.setProperty('--c', String(Math.max(1, i.value.length)));
-      if (good(i)) { val[k] = Number(i.value); paint(); } soon();
+      i.value = clean(i); size(i);
+      if (good(i)) { val[k] = read(i); paint(); } soon();
     });
     i.addEventListener('blur', () => { if (good(i)) { kept[k] = val[k]; show(i); } tell(); });
     i.addEventListener('keydown', (e) => {
@@ -77,7 +81,7 @@ if (box && wall) {
   });
   q('[data-ram-send]').addEventListener('click', (e) => {
     e.preventDefault(); const bad = tell(); if (bad) { bad.focus(); return; } const { w, h, n } = val;
-    addToAsk('lajsne', `Zidne lajsne: ${rams(n)}, širina ${w} cm, visina ${h} cm, ukupno ${num((2 * (w + h) * n) / 100)} m`); goToAsk();
+    addToAsk('lajsne', `Zidne lajsne: ${rams(n)}, širina ${num(w)} cm, visina ${num(h)} cm, ukupno ${num((2 * (w + h) * n) / 100)} m`); goToAsk();
   });
   wide.addEventListener('change', hang); paint(); if (!inputs.every(good)) tell(); // the browser brought back what was typed before
 

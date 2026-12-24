@@ -1,7 +1,7 @@
 /* /kontakt/: the week by the shop's clock, the number painted once, the street, the stars, the tape measure. */
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ready } from './site';
+import { once } from './once';
 import { scrollMoment } from './motion';
 import { shopState } from './open';
 import { SITE } from '../data/site';
@@ -15,7 +15,7 @@ function paint() {
   if (today) today.textContent = s.open ? `Otvoreno danas do ${CLOSE(d)} h` : s.text;
   if (!week || !house) return;
   // Open: today and its closing hour. Before opening: today and its opening hour. After that: the next day we open.
-  let day = d, line = `danas do`, hour = CLOSE(d);
+  let day = d, line = `danas do`, hour: number = CLOSE(d);
   if (!s.open) {
     hour = OPEN(d);
     if (/^Danas/.test(s.short)) line = 'danas od';
@@ -42,7 +42,7 @@ ready.then(() => {
   const wide = matchMedia('(min-width:1000px)').matches;
   // Lengths are facts (hours, stars): both play once, on time, and never stand half way.
   if (week) { const bars = week.querySelectorAll('[data-bar]'), from = wide ? { scaleY: 0.33 } : { scaleX: 0.33 }; gsap.set(bars, from);
-    ScrollTrigger.create({ trigger: week, start: 'clamp(top 80%)', once: true, onEnter: () => { gsap.fromTo(bars, from, { scaleX: 1, scaleY: 1, duration: 0.8, stagger: 0.07, ease: 'sine.inOut', clearProps: 'transform' }); } }); }
+    once(week, 0.8, () => { gsap.fromTo(bars, from, { scaleX: 1, scaleY: 1, duration: 0.8, stagger: 0.07, ease: 'sine.inOut', clearProps: 'transform' }); }); }
   // The street comes up from behind the map.
   const street = document.querySelector('[data-street]');
   if (street) scrollMoment(street.closest('section')!, (tl) => {
@@ -50,7 +50,7 @@ ready.then(() => {
   }, 'top 70%', wide ? 'top 14%' : 'top 5%');
   const stars = document.querySelector('[data-fill]');
   if (stars) { gsap.set(stars, { clipPath: 'inset(0% 100% 0% 0%)' });
-    ScrollTrigger.create({ trigger: stars.parentElement!, start: 'clamp(top 88%)', once: true, onEnter: () => { gsap.fromTo(stars, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 3.85% 0% 0%)', duration: 1, ease: 'sine.inOut', clearProps: 'clipPath' }); } }); }
+    once(stars.parentElement!, 0.88, () => { gsap.fromTo(stars, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 3.85% 0% 0%)', duration: 1, ease: 'sine.inOut', clearProps: 'clipPath' }); }); }
   const tape = document.querySelector('[data-tape]');
   // The word "mere" is free by the time it reaches the middle of the window.
   if (tape) scrollMoment(tape, (tl) => { tl.fromTo(tape, { '--d': '46%' }, { '--d': '0%', ease: 'sine.inOut' }); }, 'top 95%', 'top 55%');

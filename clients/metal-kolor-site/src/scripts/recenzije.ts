@@ -5,8 +5,8 @@
  *  Topics the white bars are pushed out, the number counts. Once, on time.
  *  Rate   the stars fill up to the one under the finger; the link opens Google. */
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ready } from './site';
+import { once } from './once';
 import { scrollMoment } from './motion';
 
 const on = () => document.documentElement.classList.contains('motion');
@@ -56,7 +56,7 @@ function tins(sec: HTMLElement) {
   };
   put();
   // starts when most of the shelf stands in the window; a number is there only from its first tin on
-  ScrollTrigger.create({ trigger: sec, start: () => `clamp(${wide.matches ? 74 : 80}% bottom)`, once: true, onEnter: () => { g = wide.matches ? SHELF.desk : SHELF.phone; gsap.to(d, { k: 52, duration: 1, ease: 'sine.inOut', onUpdate: put, onComplete: () => { pic.style.clipPath = ''; } }); } });
+  once(num[2], 0.97, () => { g = wide.matches ? SHELF.desk : SHELF.phone; gsap.to(d, { k: 52, duration: 1, ease: 'sine.inOut', onUpdate: put, onComplete: () => { pic.style.clipPath = ''; } }); });
 }
 
 function names(sec: HTMLElement) {
@@ -83,14 +83,14 @@ function topics() {
     const o = () => ((name.offsetLeft - fill.offsetLeft) / name.offsetWidth) * 100; // the name starts a little further in than the bar
     // Until the bar comes in there is no number at all, so nobody reads a wrong one.
     gsap.set(fill, { clipPath: 'inset(0% 100% 0% 0%)' }); gsap.set(name, { clipPath: 'inset(0% 110% 0% 0%)' }); gsap.set(of, { opacity: 0 });
-    ScrollTrigger.create({ trigger: fill, start: 'clamp(top 88%)', once: true, onEnter: () => {
+    once(fill, 0.88, () => {
       // the bar moves from the left edge; the name rides on it, the number walks in front of it
       gsap.timeline({ defaults: { duration: 0.9, ease: 'sine.inOut' }, onComplete: () => { num.textContent = String(n); } })
         .fromTo(fill, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', clearProps: 'clipPath' }, 0)
         .fromTo(name, { clipPath: `inset(0% ${100 + o()}% 0% 0%)` }, { clipPath: `inset(0% ${o()}% 0% 0%)`, clearProps: 'clipPath' }, 0)
         .fromTo(of, { x: -fill.offsetWidth }, { x: 0, clearProps: 'transform' }, 0).to(of, { opacity: 1, duration: 0.2, clearProps: 'opacity' }, 0)
         .fromTo(d, { v: 0 }, { v: n, onUpdate: () => { num.textContent = String(Math.round(d.v)); } }, 0);
-    } });
+    });
   });
 }
 

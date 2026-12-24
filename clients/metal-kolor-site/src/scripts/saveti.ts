@@ -3,8 +3,8 @@
  *  2 the sum: the blue is rolled over the last row while the litres count up to 6,5. Once, on time: it never rests on a wrong number.
  *  3 "Ovo kod nas nećete pročitati": the cross, then our answer rolled open beside it, row after row. Follows the scroll. */
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ready } from './site';
+import { once } from './once';
 import { scrollMoment } from './motion';
 
 const on = () => document.documentElement.classList.contains('motion');
@@ -32,13 +32,13 @@ function sum(sec: HTMLElement) {
   const fill = sec.querySelector('[data-fill]')!, num = sec.querySelector<HTMLElement>('[data-count]')!, rows = sec.querySelectorAll('.r:not(.r4) dd'), d = { v: 0 };
   const last = num.closest<HTMLElement>('.r')!; let free = 0; // when the rows above are written
   gsap.set(rows, { opacity: 0 }); gsap.set(fill, { scaleX: 0, transformOrigin: '0% 50%' }); gsap.set(num.parentElement, { opacity: 0 });
-  ScrollTrigger.create({ trigger: rows[0], start: 'clamp(top 88%)', once: true, onEnter: () => { free = gsap.ticker.time + 0.6; gsap.to(rows, { opacity: 1, duration: 0.4, stagger: 0.15, ease: 'sine.inOut', clearProps: 'opacity' }); } });
-  ScrollTrigger.create({ trigger: last, start: 'clamp(top 90%)', once: true, onEnter: () => {
+  once(rows[0], 0.88, () => { free = gsap.ticker.time + 0.6; gsap.to(rows, { opacity: 1, duration: 0.4, stagger: 0.15, ease: 'sine.inOut', clearProps: 'opacity' }); });
+  once(last, 0.9, () => {
     gsap.timeline({ delay: Math.max(0, free - gsap.ticker.time), onComplete: () => { num.textContent = '6,5'; } })
       .to(fill, { scaleX: 1, duration: 0.9, ease: 'sine.inOut', clearProps: 'transform' }, 0)
       .to(num.parentElement, { opacity: 1, duration: 0.25, clearProps: 'opacity' }, 0)
       .fromTo(d, { v: 0 }, { v: 6.5, duration: 0.9, ease: 'sine.inOut', onUpdate: () => { num.textContent = comma(d.v); } }, 0);
-  } });
+  });
 }
 
 function versus(sec: HTMLElement) {
@@ -56,5 +56,5 @@ function versus(sec: HTMLElement) {
 const q = (s: string) => document.querySelector<HTMLElement>(s);
 const notes = q('[data-notes]'), s2 = q('[data-sum]'), s6 = q('[data-versus]');
 if (notes) ready.then(() => notebook(notes));
-if (s2) ready.then(() => sum(s2));
+if (s2) ready.then(() => { if (on()) sum(s2); });
 if (s6) ready.then(() => versus(s6));

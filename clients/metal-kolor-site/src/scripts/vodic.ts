@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './acc';
 import { ready } from './site';
+import { once } from './once';
 import { scrollMoment } from './motion';
 import { addToAsk, goToAsk } from './ask';
 import { room, EXAMPLE, type Dims } from '../components/vodic/room';
@@ -136,10 +137,10 @@ function wall(sec: HTMLElement) {
 function bars(sec: HTMLElement) {
   const two = all('[data-bar]', sec), from = { clipPath: 'inset(0% 100% 0% 0% round 6px)' };
   gsap.set(two, from);
-  ScrollTrigger.create({ trigger: two[0], start: 'clamp(top 86%)', once: true, onEnter: () => {
+  once(two[0], 0.86, () => {
     // about one speed for both: the short one is there first
     two.forEach((e, i) => gsap.fromTo(e, from, { clipPath: 'inset(0% 0% 0% 0% round 6px)', duration: i ? 1 : 0.5, ease: 'sine.inOut', clearProps: 'clipPath' }));
-  } });
+  });
 }
 /** Measuring lines open from their middle, where the number stands. */
 function lines() {

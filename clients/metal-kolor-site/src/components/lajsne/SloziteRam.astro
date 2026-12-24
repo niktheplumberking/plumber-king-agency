@@ -29,7 +29,7 @@ const FIELDS = [
         <div class={`f f${i + 1}`} role="group" aria-label={f.label}>
           <label for={`ram-${f.k}`}>{f.label}</label>
           <button type="button" data-step={-f.step} data-for={f.k} aria-label={f.less}><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14H23" /></svg></button>
-          <span class="val"><input id={`ram-${f.k}`} name={`ram-${f.k}`} type="text" inputmode="numeric" autocomplete="off" maxlength="3" value={f.v} data-k={f.k} data-min={f.min} data-max={f.max} data-name={f.label} data-unit={f.unit && ` ${f.unit}`} aria-describedby="ram-e" style={`--c:${String(f.v).length}`} />{f.unit && <span>{f.unit}</span>}</span>
+          <span class="val"><input id={`ram-${f.k}`} name={`ram-${f.k}`} type="text" inputmode={f.k === 'n' ? 'numeric' : 'decimal'} autocomplete="off" maxlength={f.k === 'n' ? 3 : 5} value={f.v} data-k={f.k} data-min={f.min} data-max={f.max} data-name={f.label} data-unit={f.unit && ` ${f.unit}`} aria-describedby="ram-e" style={`--c:${String(f.v).length}`} />{f.unit && <span>{f.unit}</span>}</span>
           <button type="button" data-step={f.step} data-for={f.k} aria-label={f.more}><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14H23M14 5V23" /></svg></button>
         </div>
       ))}
@@ -79,6 +79,7 @@ const FIELDS = [
 .val{left:22.8rem;top:0;width:9.2rem;height:4.8rem;display:flex;align-items:baseline;justify-content:center;gap:.5rem;font:900 2.8rem/4.8rem var(--head);font-stretch:104%;letter-spacing:-.06rem;color:#fff;border-radius:.6rem;transition:background-color .25s}
 .val input{width:calc(var(--c)*.68em);height:4.8rem;padding:0;border:0;background:none;color:inherit;font:inherit;font-stretch:inherit;letter-spacing:inherit;text-align:center;outline:0}
 @supports(field-sizing:content){.val input{field-sizing:content;width:auto;min-width:1ch}}
+.val.dec input{font-size:.76em;font-stretch:100%}
 .val span{font-size:max(12px,1.6rem);font-weight:700;letter-spacing:0}
 .val:focus-within{outline:.3rem solid var(--light);outline-offset:-.3rem}
 @media(hover:hover){.val:hover{background:rgba(255,255,255,.1)}}

@@ -86,7 +86,7 @@ here AND in its detail file, in the same commit, and gets a changelog line at th
 
 ### 4B. Maintenance (repeat every week until the client stops; copy this block per week)
 Week of: ____
-- [ ] SEO-W1 Measure: GSC + Bing + GBP, 7 days vs previous 7 vs baseline, 3 lines (what moved, why, next)
+- [ ] SEO-W1 Measure: GSC + Bing + GBP, 7 days vs previous 7 vs baseline, 3 lines (what moved, why, next); Manual actions + Security issues = none
 - [ ] SEO-W2 Find the work: long questions, striking distance (5-20), 0-click impressions, queries with no page, not-indexed pages
 - [ ] SEO-W3 Ship one useful thing (article answering a real question, deeper service page, or tool); client/Nick yes before upload
 - [ ] SEO-W4 Submit every new/changed URL: GSC, Bing, IndexNow

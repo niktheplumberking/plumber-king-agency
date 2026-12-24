@@ -1,6 +1,6 @@
 # Tool routing: which tool for which job (read before client, SEO, design or content work)
 
-v1.1, 22 Dec 2026 (moved here from project memory so both projects read the same list). Rule from Nick (16 Dec 2026):
+v1.2, 24 Dec 2026 (moved here from project memory so both projects read the same list). Rule from Nick (16 Dec 2026):
 always pick the best tool yourself; never wait for Nick to name a skill. New tools are added only after a live test
 (`knowledge-intake.md`). Anything needing Nick's account or money = one yes/no.
 
@@ -30,7 +30,7 @@ from its `SKILL.md` in `~/.claude/plugins/cache/`:
 | 2 Design | Styles, palettes, fonts | ui-ux-pro-max |
 | 2 Design | Figma frames | Figma MCP: `create_session` first, load the figma-use guidance, then `use_figma`; set the current page every call |
 | 2 Design | Copy a motion from a site or clip | `/reanimate` (needs Bun) |
-| 3 Development | Code + motion | Next.js/Astro static, GSAP + Lenis; `mcp__21st_dev__check` on the UI files afterwards |
+| 3 Development | Code + motion | Next.js/Astro static, GSAP + Lenis: always when a site needs motion, set up from the tested kit in skill `gsap-lenis` (repo `pk-brain`); `mcp__21st_dev__check` on the UI files afterwards |
 | 3 Development | Images/video | Higgsfield (ask before more than 30 credits; few AI photos, each approved) |
 | 2-3 QA | Yes/no gates, second opinion | jev-judge (max 5 calls per task), a second agent |
 | 3-4 SEO | Full audit, schema, GEO checks | `pka-seo` (the claude-seo toolkit, renamed because "claude-" names are reserved) + plumberking-site-playbook; second audit: OpenSEO `run_site_audit` (settings: `04` 4A.1). Installed in every PLUMBER session |

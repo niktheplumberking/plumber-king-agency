@@ -1,0 +1,44 @@
+/* 1rem = 10 px of the approved design. Desktop: the 1440 frame scales with the window. Phone and tablet: the 390 frame, capped. */
+@font-face{font-family:'Mona Sans';src:url(/fonts/mona-ext.woff2) format('woff2');font-weight:500 900;font-stretch:100% 112%;font-display:swap;unicode-range:U+0100-017F}
+@font-face{font-family:'Mona Sans';src:url(/fonts/mona.woff2) format('woff2');font-weight:500 900;font-stretch:100% 112%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'Mona Sans';src:url(/fonts/mona-arrow.woff2) format('woff2');font-weight:500 900;font-stretch:100% 112%;font-display:swap;unicode-range:U+2192}
+@font-face{font-family:'Sriracha';src:url(/fonts/sriracha-ext.woff2) format('woff2');font-display:swap;unicode-range:U+0100-017F}
+@font-face{font-family:'Sriracha';src:url(/fonts/sriracha.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+/* width-matched stand-in, so nothing jumps when the font arrives */
+@font-face{font-family:'Mona Fallback';src:local('Arial');size-adjust:104%;ascent-override:92%;descent-override:24%}
+:root{
+  --ink:#1E2128;--deep:#14161B;--btn:#125FB4;--btn-d:#0E4F98;--blue:#2FA3DC;--light:#8FD2F5;--pale:#E7F3FF;--sky:#E8F2FB;
+  --text:#3B4250;--mute:#C3CAD6;--trim:#E4E9F0;--metal:#D9DEE6;--yellow:#F2B233;--star:#FBBC04;--green:#4CC26A;
+  --ease:cubic-bezier(.65,0,.35,1);--out:cubic-bezier(.22,1,.36,1);
+  --head:'Mona Sans','Mona Fallback',Arial,sans-serif;--hand:'Sriracha',cursive;
+}
+html{font-size:min(calc(100vw / 39),16.4px);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:9rem;background:#fff}
+@media(min-width:1000px){html{font-size:calc(100vw / 144)}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:500 1.8rem/1.45 var(--head);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+h1,h2,.h{font-weight:900;font-stretch:112%;letter-spacing:-.02em;line-height:1.02;text-align:center}
+:focus-visible{outline:.3rem solid var(--blue);outline-offset:.3rem;border-radius:.4rem}
+.on-dark :focus-visible{outline-color:#fff}
+.skip{position:absolute;left:1rem;top:-10rem;z-index:100;background:#fff;padding:1.2rem 2rem;border-radius:.6rem;font-weight:700}
+.skip:focus{top:1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* One section = .sec (full width, clips) > .stage (the design frame, everything inside is placed in rem). */
+.sec{position:relative;overflow:clip}
+.stage{position:relative;width:39rem;margin-inline:auto}
+@media(min-width:1000px){.stage{width:144rem;margin-left:calc(50% - 72rem)}}
+.abs{position:absolute}
+/* full window width from inside a .stage */
+.bleed{position:absolute;left:50%;width:100vw;margin-left:-50vw}
+.only-m{display:block}.only-d{display:none!important}
+@media(min-width:1000px){.only-d{display:block!important}.only-m{display:none!important}}
+.pic{display:block}.pic img{width:100%;height:100%;object-fit:cover}
+/* text in one line per <span class="ln"> with a mask, for the headline entrance */
+.lines{display:flex;flex-direction:column}
+.ln{display:block;overflow:clip;overflow-clip-margin:.02em;padding:.12em .1em .2em;margin:-.12em -.1em -.2em}
+.ln>span{display:block}

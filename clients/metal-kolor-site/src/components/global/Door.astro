@@ -1,0 +1,34 @@
+---
+// The shop's roller door: shown once per visit, before anything else (approved motion, round 3). Animated by entrance.ts.
+import L from '../../data/letters.json';
+const roofs = L.parts.filter((p) => p.b[2] - p.b[0] > 1000);
+const letters = L.parts.filter((p) => !roofs.includes(p));
+---
+<div data-loader aria-hidden="true">
+  <div class="shutter" data-shutter></div>
+  <svg class="name" data-name viewBox={`0 0 ${L.w} ${L.h}`} fill="none">
+    <defs><clipPath id="nw"><path d="M-20 277.700H2010V482.500H-20z" /></clipPath></defs>
+    <g clip-path="url(#nw)">
+      {letters.map((p) => <g data-letter><path fill-rule="evenodd" fill={p.g === 'g' ? '#D9DEE6' : '#2FA3DC'} d={p.d} transform="translate(-97 -314)" />{p.g === 'b' && <path data-tint opacity="0" fill="#8FD2F5" fill-rule="evenodd" d={p.d} transform="translate(-97 -314)" />}</g>)}
+    </g>
+    <path data-ground fill="#D9DEE6" d={`M0 500.700H${L.w}V536H0z`} />
+  </svg>
+  <svg class="rf only-d" data-roof viewBox="-40 140 1520 232" fill="none"><path d="M-40 346L720 156L1480 346" stroke="#E4E9F0" stroke-width="30" /><path d="M-40 372L720 182L1480 372" stroke="#2FA3DC" stroke-width="8" /></svg>
+  <svg class="rf only-m" data-roof viewBox="-20 104 430 84" fill="none"><path d="M-20 170L195 116L410 170" stroke="#D9DEE6" stroke-width="14" /><path d="M-20 183L195 129L410 183" stroke="#2FA3DC" stroke-width="4" /></svg>
+</div>
+<style>
+[data-loader]{cursor:pointer}
+.shutter{position:absolute;inset:0;background:repeating-linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.02) 1rem,rgba(0,0,0,.28) 3.2rem,transparent 3.2rem,transparent 3.9rem) #15181E;will-change:transform}
+.shutter::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1.4rem;background:linear-gradient(#D9DEE6 1rem,#2FA3DC 1rem)}
+.name{position:absolute;left:50%;top:calc(50% - 6.4rem);width:28rem;margin-left:-14rem;overflow:visible}
+.rf{position:absolute;left:50%;top:10.4rem;width:43rem;height:8.4rem;margin-left:-21.5rem;overflow:visible;will-change:transform}
+/* before the script takes over: only the closed door */
+.rf,.name{opacity:0}
+.rf{--r:100;--m:linear-gradient(90deg,#000 calc(var(--r)*.5%),transparent calc(var(--r)*.5%),transparent calc(100% - var(--r)*.5%),#000 calc(100% - var(--r)*.5%));-webkit-mask:var(--m);mask:var(--m)}
+@media(min-width:1000px){
+.shutter{background-image:repeating-linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.02) 1rem,rgba(0,0,0,.28) 4rem,transparent 4rem,transparent 4.8rem)}
+.shutter::after{height:2.4rem;background:linear-gradient(#D9DEE6 1.6rem,#2FA3DC 1.6rem)}
+.name{top:calc(50% - 9.5rem);width:56rem;margin-left:-28rem}
+.rf{top:14rem;width:152rem;height:23.2rem;margin-left:-76rem}
+}
+</style>

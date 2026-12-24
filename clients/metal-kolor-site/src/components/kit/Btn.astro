@@ -1,0 +1,18 @@
+---
+// The site's button. kind: p blue, w white, o outline on dark, k outline on light. Place and size it with your class.
+//   <Btn href="/katalog/" kind="p" class="cat">Ceo katalog</Btn>     without href it is a <button>
+interface Props { href?: string; kind?: 'p' | 'w' | 'o' | 'k'; class?: string; [k: string]: any }
+const { href, kind = 'p', class: c, ...rest } = Astro.props;
+const T = href ? 'a' : 'button';
+---
+<T href={href} type={href ? undefined : 'button'} class:list={['btn', `btn-${kind}`, c]} {...rest}><span><slot /></span></T>
+<style is:global>
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:4.8rem;height:6rem;padding:0 2.6rem;border-radius:.6rem;font:700 1.8rem/1.15 var(--head);text-align:center;white-space:nowrap;border:.2rem solid transparent;position:relative;transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
+.btn>span{transition:transform .35s var(--ease)}
+.btn-p{background:var(--btn);color:#fff}.btn-w{background:#fff;color:var(--ink)}
+.btn-o{background:rgba(255,255,255,.08);color:#fff;border-color:#fff}.btn-k{color:var(--ink);border-color:var(--ink)}
+@media(hover:hover){
+.btn-p:hover{background:var(--btn-d);box-shadow:0 1rem 2.2rem rgba(18,95,180,.35)}.btn-w:hover{background:var(--pale);box-shadow:0 1rem 2.2rem rgba(4,24,47,.28)}
+.btn-o:hover{background:#fff;color:var(--ink)}.btn-k:hover{background:var(--ink);color:#fff}.btn:hover>span{transform:translateY(-.1rem)}}
+.btn:active>span{transform:translateY(.1rem)}
+</style>

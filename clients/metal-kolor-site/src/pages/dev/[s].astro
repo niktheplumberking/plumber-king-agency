@@ -1,0 +1,11 @@
+---
+// Dev server only: one section alone, /dev/House/?bez-vrata . Not built.
+import Base from '../../layouts/Base.astro';
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return Object.keys(import.meta.glob('/src/components/home/*.astro')).map((p) => ({ params: { s: p.replace(/^.*\/|\.astro$/g, '') } }));
+}
+const mods = import.meta.glob<any>('/src/components/home/*.astro');
+const C = (await mods[`/src/components/home/${Astro.params.s}.astro`]()).default;
+---
+<Base title={`dev ${Astro.params.s}`} description="dev" noindex><div data-alone><C /></div></Base>

@@ -1,0 +1,12 @@
+---
+// <Stars n={5} /> or n={4.8}. Size = font-size.
+interface Props { n?: number; class?: string; [k: string]: any }
+const { n = 5, class: c, ...rest } = Astro.props;
+const P = 'M10 1l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L10 14.900 4.400 18l1.300-6.200L1 7.500l6.300-.7z';
+const part = n % 1, id = `st${Math.round(n * 10)}`;
+---
+<svg {...rest} class:list={['stars', c]} viewBox="0 0 112 20" width="112" height="20" role="img" aria-label={`${String(n).replace('.', ',')} od 5 zvezdica`}>
+  {part > 0 && <linearGradient id={id}><stop offset={part} stop-color="#FBBC04" /><stop offset={part} stop-color="#B4BAC6" /></linearGradient>}
+  {[0, 1, 2, 3, 4].map((i) => <path transform={`translate(${i * 23} 0)`} d={P} fill={i < Math.floor(n) ? '#FBBC04' : i < n ? `url(#${id})` : '#B4BAC6'} />)}
+</svg>
+<style>.stars{height:1em;width:5.6em;flex:none}</style>

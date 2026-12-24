@@ -1,0 +1,13 @@
+---
+// The one big call button (hero).
+import Icon from './Icon.astro'; import { SITE } from '../../data/site';
+const { class: c, ...rest } = Astro.props;
+---
+<a href={SITE.tel} {...rest} class:list={['call', c]} data-ev="call"><span class="ring"><Icon n="phone" /></span><span class="tx">Pozovite {SITE.phone}</span></a>
+<style>
+.call{display:flex;align-items:center;background:#fff;color:var(--ink);border-radius:9rem;height:8rem;padding:1.2rem;box-shadow:0 1.8rem 4.4rem rgba(3,16,36,.5);transition:background-color .35s var(--ease)}
+.ring{width:5.6rem;height:5.6rem;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:3.1rem;flex:none;transition:background-color .35s var(--ease)}
+.tx{flex:1;text-align:center;font:900 2.3rem/1 var(--head);font-stretch:108%;letter-spacing:-.06rem;white-space:nowrap}
+@media(min-width:1000px){.call{height:9.6rem}.ring{width:7.2rem;height:7.2rem;font-size:4rem}.tx{font-size:3.4rem}}
+@media(hover:hover){.call:hover{background:var(--pale)}.call:hover .ring{background:var(--btn-d)}}
+</style>

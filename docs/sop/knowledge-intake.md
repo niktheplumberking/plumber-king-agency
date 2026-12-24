@@ -25,6 +25,8 @@ Phase numbers in rows before 19 Dec v2 use the old numbering (2 = design + build
 
 | Date | Input from Nick | Verdict | Folded into |
 |---|---|---|---|
+| 24 Dec 2026 | Official GSAP and Lenis packages: "make sure they're fully installed as they should and that you always use them WHEN needed" | Use. GSAP 3.15.1 and Lenis 1.3.32 tested together on a real build | Skill `gsap-lenis` in repo `pk-brain` (kit, test, which plugin for which job); `tool-routing.md` |
+| 23 Dec 2026 | "Hybrid. That is what I like ... mix between those"; too much immersive, "since we've got lots of random content, it may trigger the user to think this is AI built"; later pages too simple, not at one level | Use | `02b-design-rules.md` v1.4, part "Balance" |
 | 24 Dec 2026 | Edward Sturm reel: Google hitting whole sites for bulk AI pages (checked against Google's spam policy, "scaled content abuse") | Use the warning, not the fear: AI writing is allowed, bulk pages without value are not | `04-seo-sop.md` rule 2, penalty safety |
 | 23 Dec 2026 | "I don't want to have every single section being like this ... we need normal sections as well"; more reviews, shown in many ways | Use | `02b-design-rules.md`: new part "Balance: a real website, not a world" |
 | 23 Dec 2026 | "To always have a smooth transition from one to another section. That's really, really important" | Use | `02b-design-rules.md`: designed transitions between sections, a normal straight edge stays allowed (his correction, same day) |

@@ -25,6 +25,8 @@ Phase numbers in rows before 19 Dec v2 use the old numbering (2 = design + build
 
 | Date | Input from Nick | Verdict | Folded into |
 |---|---|---|---|
+| 24 Dec 2026 | A tool that finds the right skill for any project: `find-skills` (Vercel) | Use, tested. Install counts can mislead (a result with 33.7K installs had 9 GitHub stars), so read the source first | repo `pk-brain` `.claude/skills/find-skills`; `tool-routing.md` |
+| 23 Dec 2026 | Graphify in every new thread, with the brain in the map | Use, tested. It matches headings, not meaning | repo `pk-brain` `_tools/map.sh`; `tool-routing.md` |
 | 23 Dec 2026 | "I don't want to have every single section being like this ... we need normal sections as well"; more reviews, shown in many ways | Use | `02b-design-rules.md`: new part "Balance: a real website, not a world" |
 | 23 Dec 2026 | "To always have a smooth transition from one to another section. That's really, really important" | Use | `02b-design-rules.md`: designed transitions between sections, a normal straight edge stays allowed (his correction, same day) |
 | 22 Dec 2026 | icm-architect (Jake Van Clief): "follow the structure, and this is the structure we'll use", for the whole Claude setup | Use for how files, rules and clients are organised. It does not change design rules | `AGENTS.md`, `docs/sop/stages/` (one contract per phase); repo pk-brain: `clients/`, `business/`, `_shared/`, skill `icm-architect` |

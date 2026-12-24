@@ -41,7 +41,8 @@ from its `SKILL.md` in `~/.claude/plugins/cache/`:
 | 4B Content | Article drafts | Claude + information-gain interview; final pass humanizer |
 | 5 Handoff | Testimonial scripts, posts | instagram-agent ig-* skills in Nick's voice, humanizer |
 | any | Reels: cuts, captions, B-roll | HyperFrames (`npx hyperframes`, run `telemetry disable`), ffmpeg |
-| any | Find anything in our files | `rg`/grep first; graphify map (`graphify query "<question>"`) only where the command is installed |
+| any | Find anything in our files | the knowledge map in repo `pk-brain`: `bash _tools/map.sh "2 to 4 key words"` (installs graphify if missing, refreshes itself); then `rg`/grep |
+| any | Find a ready-made skill for a task nothing listed covers | skill `find-skills` in repo `pk-brain`; it finds and checks, installing needs Nick's yes |
 | any | Save tokens | RTK, only in a session that has this repo alone (hooks do not run in sessions with several repos) |
 | any | Structure a folder, repo or knowledge base | skill `icm-architect` in repo `pk-brain` |
 | outreach | Cold email | Sellbird (own thread) |

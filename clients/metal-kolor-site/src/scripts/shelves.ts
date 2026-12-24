@@ -1,6 +1,5 @@
 /* Section 5: the lights in the warehouse go on shelf by shelf as they come into view. The goods simply stand there. */
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ready } from './site';
 
 const sec = document.querySelector<HTMLElement>('.sh');
@@ -14,14 +13,13 @@ if (sec) {
 
 ready.then(() => {
   if (!sec || !document.documentElement.classList.contains('motion')) return;
-  gsap.registerPlugin(ScrollTrigger);
-  const lamps = [...sec.querySelectorAll<HTMLElement>('.lamp')].filter((l) => l.offsetHeight);
-  let next = 0, left = lamps.length; // two shelves in view at once: one after the other, never together
-  lamps.forEach((lamp) => ScrollTrigger.create({
-    trigger: lamp, start: 'top 66%', once: true,
-    onEnter: () => {
-      const now = gsap.ticker.time, at = Math.max(now, next); next = at + 0.28;
-      gsap.fromTo(lamp, { opacity: 1 }, { opacity: 0, duration: 1.1, delay: at - now, ease: 'sine.inOut', onComplete: () => { if (!--left) { sec.classList.add('lit'); gsap.set(lamps, { clearProps: 'opacity' }); } } });
-    },
-  }));
+  // Two shelves in view at once: one after the other. An observer also covers the fourth shelf, which exists only on phones and tablets.
+  let next = 0;
+  const eye = new IntersectionObserver((seen) => seen.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    eye.unobserve(target);
+    const now = gsap.ticker.time, at = Math.max(now, next); next = at + 0.2;
+    gsap.fromTo(target, { opacity: 1 }, { opacity: 0, duration: 0.9, delay: at - now, ease: 'sine.inOut' });
+  }), { rootMargin: '0px 0px -22% 0px' });
+  sec.querySelectorAll('.lamp').forEach((l) => eye.observe(l));
 });

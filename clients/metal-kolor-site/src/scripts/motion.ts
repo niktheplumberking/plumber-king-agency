@@ -74,11 +74,22 @@ function enter(step = 0.12) {
   els.forEach((el) => play(el, ranks.indexOf(Number(el.dataset.enter)) * step));
 }
 
+/** The window crossed 1000 px (a tablet turned): the page has another layout. Finish the entrance, forget its start states, measure again. */
+function onLayout(tl: gsap.core.Timeline | undefined) {
+  tl?.progress(1);
+  requestAnimationFrame(() => {
+    document.documentElement.classList.add('entered');
+    gsap.set('.hd-bar, .hd-board, .hd [data-in], .hd [data-item], .hd .slog, .hero [data-in], .hero .lead, .hero .rate, .hero .callw, .hero [data-man]', { clearProps: 'transform,opacity,clipPath' });
+    marks.forEach((m) => m.kill()); reveals(); ScrollTrigger.refresh();
+  });
+}
+let marks: ScrollTrigger[] = [];
+
 /** Everything below: once, when well inside the window. clamp() so the last lines of a page also get their turn. */
 function reveals() {
-  gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+  marks = gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-shown])').map((el) => {
     const delay = ((Number(el.dataset.reveal) || 1) - 1) * 0.15;
-    ScrollTrigger.create({ trigger: el, start: 'clamp(top 88%)', once: true, onEnter: () => play(el, delay) });
+    return ScrollTrigger.create({ trigger: el, start: 'clamp(top 88%)', once: true, onEnter: () => play(el, delay) });
   });
 }
 
@@ -135,16 +146,19 @@ export function startMotion(intro?: (cover: HTMLElement | null) => gsap.core.Tim
   const myLenis = (lenis = new Lenis({ autoRaf: true, lerp: 0.1, anchors: { offset: 0 }, stopInertiaOnNavigate: true }));
   myLenis.on('scroll', ScrollTrigger.update);
 
+  const wide = matchMedia('(min-width: 1000px)'), turned = () => myCtx.add(() => onLayout(first));
+  let first: gsap.core.Timeline | undefined;
+  wide.addEventListener('change', turned);
   const run = async () => {
     const root = document.documentElement;
     const cover = root.classList.contains('loading') ? document.querySelector<HTMLElement>('[data-loader]') : null;
     if (cover) myLenis.stop();
     // Text needs its real font before it moves. Never wait longer than 0.8 s for it.
-    await Promise.race([document.fonts.ready, wait(800)]);
+    await Promise.race([document.fonts.load('900 20px "Mona Sans"', 'Farbara šđčćž'), wait(800)]);
     try {
       if (intro) {
         let tl!: gsap.core.Timeline;
-        myCtx.add(() => { tl = intro(cover); });
+        myCtx.add(() => { tl = first = intro(cover); });
         if (cover) await runIntro(tl, cover);
       }
     } catch (e) { console.error('Entrance failed, page shown without it.', e); root.classList.remove('motion'); }
@@ -158,7 +172,7 @@ export function startMotion(intro?: (cover: HTMLElement | null) => gsap.core.Tim
   const stop = () => {
     if (stopped) return;
     stopped = true;
-    document.removeEventListener('focusin', onFocus);
+    document.removeEventListener('focusin', onFocus); wide.removeEventListener('change', turned);
     myCtx.revert();
     myLenis.destroy();
     if (lenis === myLenis) { lenis = null; ctx = null; stopCurrent = null; }

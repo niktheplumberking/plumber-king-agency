@@ -7,6 +7,7 @@ const { chromium } = require('playwright'); (async () => {
   await p.goto(base + '?bez-vrata'); await p.waitForTimeout(3000);
   const H = await p.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < H; y += d ? 300 : 280) { await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(170); }
-  await p.waitForTimeout(2500); await p.addStyleTag({ content: '.sbar{display:none!important}' });
+  await p.waitForTimeout(2500); // sections far away are not drawn, except for this picture
+  await p.addStyleTag({ content: '.sbar{display:none!important}.sec{content-visibility:visible!important}' });
   await p.screenshot({ path: out, fullPage: true, type: 'jpeg', quality: 85 }); console.log(H, await p.evaluate(() => document.documentElement.scrollWidth)); await b.close();
 })();

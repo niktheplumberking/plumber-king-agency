@@ -20,7 +20,7 @@ const S = require('./sections.json');
     execFileSync('montage', [...f, '-tile', '3x', '-resize', d ? '620x' : 'x700', '-geometry', '+4+4', `${out}/${n}-${v}-film.jpg`]); f.forEach((q) => fs.unlinkSync(q)); await b.close(); return; }
   if (opt.y !== undefined) { await go(r.y + r.h * +opt.y - h / 2); await p.waitForTimeout(+(opt.wait || 1500)); await p.screenshot({ path: `${out}/${n}-${v}-y${opt.y}.png` }); await b.close(); return; }
   for (let y = r.y - h; y < r.y + r.h; y += h * 0.45) { await go(y); await p.waitForTimeout(220); }
-  await p.waitForTimeout(+(opt.wait || 1500)); await p.addStyleTag({ content: '.hd,.sbar{display:none!important}' }); r = await box();
+  await p.waitForTimeout(+(opt.wait || 1500)); await p.addStyleTag({ content: '.hd,.sbar{display:none!important}.sec{content-visibility:visible!important}' }); r = await box();
   await p.screenshot({ path: `${out}/_${n}-${v}.png`, clip: { x: 0, y: r.y, width: w, height: r.h }, fullPage: true });
   const hh = S[n][d ? 'd' : 'm'][1], pic = `/tmp/mk/approved/${n}-${v}.png`; // cut from round-4 pictures
   execFileSync('convert', [pic, `${out}/_${n}-${v}.png`, '-background', 'red', '-gravity', 'north', '+smush', '16', '-resize', d ? '1900x' : '1000x', '-quality', '88', `${out}/${n}-${v}.jpg`]);

@@ -6,9 +6,10 @@ ready.then(() => {
   const big = document.querySelector<HTMLElement>('[data-big]');
   if (!big || !document.documentElement.classList.contains('motion')) return;
   gsap.registerPlugin(ScrollTrigger);
-  const l = [...big.querySelectorAll<HTMLElement>('span')], h = big.offsetHeight;
-  gsap.set(l, { y: h });
+  const l = [...big.querySelectorAll<HTMLElement>('span')], hide = () => gsap.set(l, { y: big.offsetHeight });
+  let shown = false;
+  hide(); addEventListener('resize', () => { if (!shown) hide(); });
   ScrollTrigger.create({ trigger: big, start: 'clamp(top 82%)', once: true, onEnter: () => {
-    gsap.fromTo(l, { y: h }, { y: 0, duration: 0.95, stagger: 0.05, ease: 'expo.out', onComplete: () => { gsap.set(l, { clearProps: 'transform' }); } });
+    shown = true; gsap.fromTo(l, { y: big.offsetHeight }, { y: 0, duration: 0.95, stagger: 0.05, ease: 'expo.out', onComplete: () => { gsap.set(l, { clearProps: 'transform' }); } });
   } });
 });

@@ -2,25 +2,27 @@
  * building order. All of it follows the scroll and stops where the visitor stops. */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ready } from './site';
-import { getLenis, scrollMoment } from './motion';
+import { getLenis } from './motion';
 
 const ORDER_D = ['iskop', 'hidro', 'stiropor', 'fasada', 'suva', 'vrata', 'oluci', 'boja'];
 const ORDER_M = ['iskop', 'hidro', 'stiropor', 'fasada', 'oluci', 'suva', 'vrata', 'boja'];
 
 /* The growing edge, in the photo's own units (1440 x 1080). Each column [right edge, how late it starts 0..1]. */
 const COLS = [[96, 1], [180, .86], [262, .62], [338, .74], [424, .4], [506, .16], [590, .3], [676, .52], [760, 0], [846, .34], [930, .2], [1016, .44], [1098, .56], [1184, .7], [1290, .8], [1440, .96]];
+/* Phone: what is there before the building starts. Earth left and right, footings and gravel between (tops, same units). */
+const SOIL = COLS.map((_, i) => (i < 3 || i > 13 ? 756 : i === 3 || i === 13 ? 822 : 840));
 const BASE = 984, TOP = 98, COURSE = 36, TOOTH = 12;
 const soft = (t: number) => t * t * (3 - 2 * t);
 const X = (v: number) => `${+(v / 14.4).toFixed(2)}%`, Y = (v: number) => `${+(v / 10.8).toFixed(2)}%`;
 
 /** Brick courses: every column adds one brick after another, its side is toothed like a wall still being built.
- *  p = height of the tallest column, 0..1. The others stay behind it and all close together at 1. */
-export function edge(p: number): string {
+ *  p = height of the tallest column, 0..1. The others stay behind it and all close together at 1.
+ *  soil = the earth is already there and the bricks grow out of it. */
+export function edge(p: number, soil = false): string {
   if (p >= 1) return 'none';
-  const tops = COLS.map(([, late]) => {
+  const tops = COLS.map(([, late], i) => {
     const h = p * (1 - late * 0.75 * (1 - p)) * (BASE - TOP) / COURSE, k = Math.floor(h);
-    return BASE - (k + soft(h - k)) * COURSE;
+    const y = BASE - (k + soft(h - k)) * COURSE; return soil ? Math.min(y, SOIL[i]) : y;
   });
   const pts = [`0% 100%`, `0% ${Y(tops[0])}`];
   for (let i = 0; i < COLS.length - 1; i++) {
@@ -80,20 +82,26 @@ export function house() {
   }
 
   const photo = q('[data-photo]'), frame = q('[data-frame]'), cat = q('.cat');
-  const order = (desk.matches ? ORDER_D : ORDER_M).filter((k) => root.querySelector(`[data-k="${k}"]`));
+  const order = (all: string[]) => all.filter((k) => root.querySelector(`[data-k="${k}"]`));
   const clean = () => {
     photo.style.clipPath = ''; frame.style.cssText = '';
     gsap.set([...all('[data-pt]'), ...all('[data-k]'), q('[data-list]'), cat, ...root.querySelectorAll('[data-line] path')], { clearProps: 'opacity,transform,clipPath,strokeDasharray,strokeDashoffset' });
   };
-  if (document.documentElement.classList.contains('motion')) { if (desk.matches) wide(); else ready.then(narrow); }
+  const follow = (onUpdate: () => void, onRefresh: () => void) => ScrollTrigger.create({ trigger: root, start: 'top bottom', end: 'bottom top', onUpdate, onRefresh, onToggle: onUpdate });
+  // Each size has its own way of growing. Crossing over ends one and starts the other, at whatever point the page stands.
+  if (document.documentElement.classList.contains('motion')) {
+    gsap.registerPlugin(ScrollTrigger);
+    let stop = desk.matches ? wide() : narrow();
+    desk.addEventListener('change', () => { stop(); root.classList.remove('grow'); clean(); stop = desk.matches ? wide() : narrow(); });
+  }
 
   /* Desktop. No timeline of its own: every frame is worked out from where the section stands, so nothing lags behind the page.
    * All numbers in design px. t = top of the section in the window, V = height of the window. */
   function wide() {
-    gsap.registerPlugin(ScrollTrigger); root!.classList.add('grow');
+    root!.classList.add('grow');
     const FULL = 900, FOOT = 1316, LEAD = 360, HEAD = 95, lerp = gsap.utils.interpolate, unit = (a: number, b: number, v: number) => gsap.utils.clamp(0, 1, (v - a) / (b - a));
     const pts = gsap.timeline({ paused: true });
-    order.forEach((k, i) => {
+    order(ORDER_D).forEach((k, i) => {
       pts.fromTo(pt(k), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out' }, i)
         .fromTo(line(k).children, { strokeDasharray: '1 1', strokeDashoffset: -1 }, { strokeDasharray: '1 1', strokeDashoffset: 0, duration: 1.2, ease: 'power1.inOut' }, i + 0.4)
         .fromTo(row(k), { opacity: 0, pointerEvents: 'none' }, { opacity: 1, pointerEvents: 'auto', duration: 1, ease: 'none' }, i + 1.2);
@@ -114,7 +122,7 @@ export function house() {
       const b = Math.min(m.V - 1370, m.near); cat.style.opacity = String(unit(b, b - 60, t));
     };
     const again = () => { m = plan(); last = NaN; draw(); };
-    const st = ScrollTrigger.create({ trigger: root!, start: 'top bottom', end: 'bottom top', onUpdate: draw, onRefresh: again, onToggle: draw });
+    const st = follow(draw, again);
     again();
     // Keyboard: a label that is not lit yet brings the visitor to the finished house.
     const show = (e: FocusEvent) => {
@@ -122,24 +130,25 @@ export function house() {
       const y = scrollY + root!.getBoundingClientRect().top - m.near * m.rem, l = getLenis(); if (l) l.scrollTo(y); else scrollTo(0, y);
     };
     root!.addEventListener('focusin', show);
-    desk.addEventListener('change', () => { st.kill(); pts.kill(); root!.removeEventListener('focusin', show); root!.classList.remove('grow'); clean(); }, { once: true });
+    return () => { st.kill(); pts.kill(); root!.removeEventListener('focusin', show); };
   }
 
-  /* Phone: the house has its place under the text, the soil is the first thing that comes into the window. */
+  /* Phone. The earth follows right under the text and stays at the bottom of the free window (above the call bar) while the house
+   * grows out of it. It reaches its place at about 70 %, so the list comes up under a house that is still being closed.
+   * b = how far down the section the visitor sees, in design px. */
   function narrow() {
-    if (desk.matches) return;
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    scrollMoment(root!, (tl) => {
-      const s = { p: 0 }, paint = () => { photo.style.clipPath = edge(s.p); };
-      tl.fromTo(s, { p: 0 }, { p: 1, duration: 1, onUpdate: paint, immediateRender: true }, 0); paint();
-      const step = 0.09, from = 0.96, end = from + order.length * step;
-      order.forEach((k, i) => tl.fromTo(pt(k), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.1, ease: 'power2.out' }, from + i * step));
-      // The white list grows upwards at the pace of the points.
-      tl.fromTo(q('[data-list]'), { clipPath: 'inset(100% 0% 0% 0% round 8px)' }, { clipPath: 'inset(0% 0% 0% 0% round 8px)', duration: end - from }, from)
-        .fromTo(cat, { opacity: 0 }, { opacity: 1, duration: 0.15 }, end - 0.05);
-      // Built once, it stays built: scrolling back up never takes the house or its links away.
-      tl.eventCallback('onComplete', () => { tl.scrollTrigger?.kill(false, true); clean(); });
-      desk.addEventListener('change', () => { tl.scrollTrigger?.kill(); tl.kill(); clean(); }, { once: true });
-    }, `top+=${70 * rem} bottom`, `top+=${102 * rem} bottom`);
+    root!.classList.add('grow');
+    const unit = (a: number, c: number, v: number) => gsap.utils.clamp(0, 1, (v - a) / (c - a)), stick = q('.stick');
+    const pts = gsap.timeline({ paused: true });
+    order(ORDER_M).forEach((k, i) => pts.fromTo(pt(k), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power2.out' }, i));
+    let u = 1, bar = 0, last = NaN;
+    const draw = () => {
+      const b = (innerHeight - bar - root!.getBoundingClientRect().top) / u; if (b === last) return; last = b;
+      photo.style.clipPath = edge(0.1 + 0.9 * unit(372, 780, b), true);
+      pts.progress(unit(730, 900, b));
+    };
+    const again = () => { u = parseFloat(getComputedStyle(document.documentElement).fontSize) / 10; bar = parseFloat(getComputedStyle(stick).bottom) || 0; last = NaN; draw(); };
+    const st = follow(draw, again); again();
+    return () => { st.kill(); pts.kill(); };
   }
 }

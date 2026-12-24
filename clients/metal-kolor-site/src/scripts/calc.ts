@@ -109,9 +109,9 @@ function draw() {
   el.door.style.transform = `translateX(${R(doorR * (1 - k) - dx)}) scale(${k})`; el.door.style.opacity = String(cur.d);
   el.who.style.transform = `translateX(${R(-dx)}) scale(${k})`;
   grip.style.transform = `translateX(${R(-dx)})`;
-  // Words: the number gets smaller only when it would leave the painted part.
+  // Words: the number gets smaller only when it would leave the painted part or come closer than 1.6rem to the door.
   if (!numW) numW = (numEl.offsetWidth / parseFloat(getComputedStyle(document.documentElement).fontSize)) * 10;
-  const x = d ? 50 : 12, room = Math.min(W * 0.655, cur.d > 0.5 ? W - (doorR + doorW) * k - 8 : W) - x + (d ? 8 : -2), full = d ? 134 : 46;
+  const x = d ? 50 : 12, room = Math.min(W * 0.655, cur.d > 0.5 ? W - (doorR + doorW) * k - (d ? 24 : 14) : W) - x + (d ? 8 : -2), full = d ? 134 : 46;
   const s = Math.min(1, room / numW, d ? 0.3 + 0.7 * k : 0.25 + 0.75 * k);
   const block = (d ? 236 : 146) - full * (1 - s), block0 = d ? 236 : 146;
   const y = Math.max(d ? 14 : 8, ((H - block) * (d ? 90 : 18)) / (H0 - block0));
@@ -135,10 +135,10 @@ function set(v: Vals, quick = false) {
   q('[data-calc-say]').textContent = '';
 }
 /** The painter leans with the roller, once per pass. */
-const sway = (tl: gsap.core.Timeline, at: number, n: number) => {
+const sway = (tl: gsap.core.Timeline, at: number, n: number, t = 0.5) => {
   const m = q('[data-painter]'); let r = 0;
-  for (let i = 0; i < n; i++) { const a = i % 2 ? 0.9 : -2.4; tl.fromTo(m, { rotation: r }, { rotation: a, duration: 0.5, ease: 'sine.inOut', immediateRender: false }, at + i * 0.5); r = a; }
-  tl.fromTo(m, { rotation: r }, { rotation: 0, duration: 0.55, ease: 'sine.inOut', immediateRender: false }, at + n * 0.5);
+  for (let i = 0; i < n; i++) { const a = i % 2 ? 0.9 : -2.4; tl.fromTo(m, { rotation: r }, { rotation: a, duration: t, ease: 'sine.inOut', immediateRender: false }, at + i * t); r = a; }
+  tl.fromTo(m, { rotation: r }, { rotation: 0, duration: t + 0.05, ease: 'sine.inOut', immediateRender: false }, at + n * t);
 };
 const pics = (c: string) => sec.querySelectorAll<HTMLElement>(`.${c} .pic`);
 /** New numbers: a wet coat is rolled over the paint and dries. The old paint stays under it, so the words are always readable. */
@@ -208,13 +208,19 @@ q('[data-calc-add]').addEventListener('click', () => { if (send()) q('[data-calc
 
 /* ---------- start ---------- */
 wide.addEventListener('change', () => { numW = 0; draw(); });
-document.fonts?.ready.then(() => { numW = 0; if (KEYS.some((k) => input[k].value !== input[k].defaultValue)) read(true); });
-ready.then(() => {
+document.fonts?.ready.then(() => {
   if (!motion()) { live = true; return; }
   sec.classList.add('live');
-  const res = q('[data-res]'), tl = gsap.timeline({ paused: true, onComplete: () => { live = true; } });
-  tl.fromTo(pics('base'), { xPercent: -101 }, { xPercent: 0, duration: 1.15, ease: 'io', stagger: 0.24, immediateRender: true }, 0)
-    .fromTo(res, { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'sine.inOut', immediateRender: true }, 1.35);
-  sway(tl, 0.1, 4);
-  ScrollTrigger.create({ trigger: q('[data-wall]'), start: 'clamp(top 62%)', once: true, onEnter: () => tl.play() });
+  let started = false;
+  // Rebuilt when the window crosses 1000 px. Once started, a rebuild shows the painted wall.
+  gsap.matchMedia().add({ wide: '(min-width:1000px)', phone: '(max-width:999.98px)' }, () => {
+    if (started) return;
+    // Starts as the wall comes in and takes 0.9 s, so it is painted by the time it stands in the middle of the window.
+    const tl = gsap.timeline({ paused: true, onComplete: () => { live = true; } });
+    tl.fromTo(pics('base'), { xPercent: -101 }, { xPercent: 0, duration: 0.6, ease: 'io', stagger: 0.075, immediateRender: true }, 0)
+      .fromTo(el.res, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'sine.inOut', immediateRender: true }, 0.4);
+    sway(tl, 0, 2, 0.36);
+    ScrollTrigger.create({ trigger: el.wall, start: 'clamp(top 85%)', once: true, onEnter: () => { started = true; tl.play(); } });
+    return () => { if (started) live = true; };
+  });
 });

@@ -30,6 +30,10 @@ function form(sec: HTMLElement) {
   };
   for (const el of [name, tel, msg]) el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) mark(el); if (!busy) say.textContent = ''; });
 
+  // the field takes the wheel or the finger only while its text is longer than the field; otherwise the page scrolls on
+  const long = () => msg.toggleAttribute('data-lenis-prevent', msg.scrollHeight > msg.clientHeight + 1);
+  for (const e of ['wheel', 'touchstart', 'input'] as const) msg.addEventListener(e, long, { passive: true });
+
   const tell = (t: string) => { say.textContent = t; say.scrollIntoView({ block: 'nearest' }); }; // on a phone the answer may be under the fold
   let busy = false;
   const work = (on: boolean) => { busy = on; label.textContent = on ? 'Šaljemo…' : TEXT; if (on) { go.setAttribute('aria-disabled', 'true'); f.setAttribute('aria-busy', 'true'); } else { go.removeAttribute('aria-disabled'); f.removeAttribute('aria-busy'); } };
@@ -57,37 +61,47 @@ function wall(sec: HTMLElement) {
   gsap.registerPlugin(ScrollTrigger);
   const $ = (s: string) => sec.querySelector<HTMLElement>(s)!;
   const mm = gsap.matchMedia();
+  let painted = false; // painted once is painted, also after the phone is turned
   // Desktop: two passes beside the form, one up, one down, and the roller comes to rest where the photo has it.
   mm.add('(min-width:1000px)', () => {
     const r = $('[data-roller]'), p1 = $('[data-p1]'), p2 = $('[data-p2]');
-    const X = '-8.07rem', Y = '-37.85rem', e = 'sine.inOut';
+    const X = -18.303, Y = -92.838, e = 'sine.inOut';
+    let mine: gsap.core.Timeline | undefined;
     scrollMoment(sec, (tl) => {
-      tl.fromTo(r, { y: 0 }, { y: Y, duration: 1, ease: e }, 0).fromTo(p1, { clipPath: 'inset(90.2% 0% 0% 0%)' }, { clipPath: 'inset(9.6% 0% 0% 0%)', duration: 1, ease: e }, 0)
-        .fromTo(r, { x: X }, { x: 0, duration: 0.5, ease: e }, 0.82)
+      mine = tl;
+      tl.fromTo(r, { yPercent: 0 }, { yPercent: Y, duration: 1, ease: e }, 0).fromTo(p1, { clipPath: 'inset(90.2% 0% 0% 0%)' }, { clipPath: 'inset(9.6% 0% 0% 0%)', duration: 1, ease: e }, 0)
+        .fromTo(r, { xPercent: X }, { xPercent: 0, duration: 0.5, ease: e }, 0.82)
         .fromTo(p2, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 90.4% 0%)', duration: 0.24, ease: 'none' }, 0.98)
-        .fromTo(r, { y: Y }, { y: 0, duration: 1, ease: e, immediateRender: false }, 1.22).fromTo(p2, { clipPath: 'inset(0% 0% 90.4% 0%)' }, { clipPath: 'inset(0% 0% 9.8% 0%)', duration: 1, ease: e, immediateRender: false }, 1.22)
+        .fromTo(r, { yPercent: Y }, { yPercent: 0, duration: 1, ease: e, immediateRender: false }, 1.22).fromTo(p2, { clipPath: 'inset(0% 0% 90.4% 0%)' }, { clipPath: 'inset(0% 0% 9.8% 0%)', duration: 1, ease: e, immediateRender: false }, 1.22)
         .to(p2, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.02 }, 2.2);
     }, 'top 58%', 'top 4%');
+    return () => { mine?.scrollTrigger?.kill(); mine?.kill(); gsap.set([r, p1, p2], { clearProps: 'transform,clipPath' }); };
   });
-  // Phone: a wide roller pulls the paint down ahead of the content and rolls out of the window. What is above it is ready to use.
+  // Phone: one quick stroke. The wide roller waits at the top edge, runs down the wall in one go and leaves the window; text and form are
+  // already standing on the paint behind it. Time, not scroll, moves it, so it can never stay lying on top of the headline.
   mm.add('(max-width:999px)', () => {
     const r = $('[data-roller-m]'), blue = $('[data-blue]'), on = $('[data-on]');
-    const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
-    let done = false;
-    const free = () => { blue.style.clipPath = on.style.clipPath = ''; r.style.visibility = 'hidden'; };
-    const draw = (p: number) => {
-      if (p >= 1) { free(); return; }
-      const u = rem(), y = (5 + 104 * p * p) * u, half = r.offsetWidth * 0.087;
-      r.style.visibility = 'visible'; r.style.transform = `translate3d(0,${y - half}px,0)`;
-      blue.style.clipPath = `inset(0 0 ${Math.max(0, 96 * u - y)}px 0)`;
-      on.style.clipPath = `inset(-2rem -50vw ${Math.max(0, 98 * u - y)}px -50vw)`;
+    const free = () => { blue.style.clipPath = on.style.clipPath = r.style.transform = r.style.visibility = ''; };
+    if (painted) return;
+    const d = { p: 0 };
+    let run: gsap.core.Tween | null = null, st: ScrollTrigger | null = null, low = 0;
+    const draw = () => {
+      const u = parseFloat(getComputedStyle(document.documentElement).fontSize), half = r.offsetWidth * 0.133;
+      low = Math.max(low, 5 * u + d.p * Math.max(0, innerHeight - sec.getBoundingClientRect().top + half - 5 * u)); // the way ends under the window, wherever the page is now
+      r.style.visibility = 'visible'; r.style.transform = `translate3d(0,${low - half}px,0)`;
+      blue.style.clipPath = `inset(0 0 ${Math.max(0, 96 * u - low)}px 0)`;
+      on.style.clipPath = `inset(-2rem -50vw ${Math.max(0, 98 * u - low)}px -50vw)`;
     };
-    const st = ScrollTrigger.create({ trigger: sec, start: 'clamp(top 88%)', end: 'clamp(top 16%)', onUpdate: (s) => { if (!done) draw(s.progress); }, onRefresh: (s) => { if (!done) draw(s.progress); }, onLeave: finish });
-    // painted once is painted; and whoever is already in the form gets all of it
-    function finish() { if (done) return; done = true; free(); st.kill(); }
-    const touch = () => finish();
-    on.addEventListener('focusin', touch);
-    if (st.progress >= 1) finish(); else draw(st.progress);
-    return () => { done = true; free(); on.removeEventListener('focusin', touch); };
+    const finish = () => { if (painted) return; painted = true; run?.kill(); st?.kill(); free(); };
+    const top = () => sec.getBoundingClientRect().top / innerHeight;
+    on.addEventListener('focusin', finish); // whoever is already in the form gets all of it
+    if (top() < 0.45) finish(); // opened right here (#upit): the wall is painted
+    else {
+      draw();
+      st = ScrollTrigger.create({ trigger: sec, start: 'clamp(top 72%)', end: 'clamp(top 45%)',
+        onEnter: () => { run ??= gsap.to(d, { p: 1, duration: 0.7, ease: 'sine.inOut', onUpdate: draw, onComplete: finish }); },
+        onLeave: () => { if (top() < -0.2) finish(); else run?.timeScale(2.4); } }); // a fast swipe: the stroke hurries up
+    }
+    return () => { run?.kill(); st?.kill(); if (run) painted = true; free(); on.removeEventListener('focusin', finish); };
   });
 }

@@ -40,8 +40,8 @@ const M = [[0, 1258, 46], [46, 1250, 58], [104, 1255, 58], [162, 1254, 34], [196
     </ul>
     {ROWS.map((o) => <button type="button" tabindex="-1" aria-hidden="true" data-pt={o.k} class:list={['pt', { on: o.k === OPEN }]} style={`--x:${r(o.p[0])};--y:${r(o.p[1])};--mx:${r(o.m[0])};--my:${r(o.m[1])}`}><i></i></button>)}
     </div></div></div>
-    <svg class="ground only-d" viewBox="0 0 1440 1560" aria-hidden="true"><path fill="#BFE0F5" d={D} /></svg>
-    <svg class="ground only-m" viewBox="0 0 390 1286" aria-hidden="true"><path id="kuca-c" fill="#BFE0F5" d={M} /><use href="#kuca-c" x="-392" /><use href="#kuca-c" x="392" /></svg>
+    <svg class="ground only-d" viewBox="0 0 1440 1560" aria-hidden="true"><path d={D} /></svg>
+    <svg class="ground only-m" viewBox="0 0 390 1286" aria-hidden="true"><path id="kuca-c" d={M} /><use href="#kuca-c" x="-392" /><use href="#kuca-c" x="392" /></svg>
     <Btn href="/katalog/" class="cat">Ceo katalog</Btn>
   </div>
 </section>
@@ -52,13 +52,22 @@ const M = [[0, 1258, 46], [46, 1250, 58], [104, 1255, 58], [162, 1254, 34], [196
 <style>
 .house{background:var(--sky);height:128.6rem}
 .stage{height:100%;-webkit-tap-highlight-color:transparent}
+.t,.lead{z-index:1}
 .t{position:absolute;left:1rem;top:5.6rem;width:37rem;font-size:4.4rem}
 .lead{position:absolute;left:2rem;top:20.6rem;width:35rem;font-size:1.7rem;color:var(--text);text-align:center}
 .photo{position:absolute;left:-6.5rem;top:28rem;width:52rem;height:39rem}
 .top{position:absolute;left:50%;top:28rem;width:100vw;margin-left:-50vw;height:4rem;background:linear-gradient(var(--sky),rgba(232,242,251,0))}
+.ground{fill:#BFE0F5;transition:fill 1.1s var(--ease)}
+/* evening in the next section: these bricks are the top of its sky, so they take the same light (x .75 .71 .87) at the same pace */
+:global(#kuca:has(~ #boje.eve) .ground){fill:#8F9FD5}
 .lines,.ground{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;pointer-events:none}
-/* one frame for all that belongs to the photo; on phones it is not there */
-.track,.stick,.frame{display:contents}
+/* Frame = section coordinates down to just under the soil. While the house grows the frame sticks to the bottom edge of the free
+   window (plain CSS, so it cannot shake); house.ts only sets how high the bricks are and, on desktop, --s, the size that fits. */
+.track{display:flex;align-items:flex-end;position:absolute;left:0;top:27.4rem;width:100%;height:36.8rem;pointer-events:none}
+.stick{position:relative;width:100%;height:9.2rem}.grow .stick{position:sticky;bottom:calc(7.2rem + env(safe-area-inset-bottom))}
+.frame{position:absolute;left:0;bottom:0;width:100%;height:64.2rem}
+.pt,.row{pointer-events:auto}
+@media(max-height:500px){.grow .stick{bottom:0}}
 /* phone: the list opens in place */
 .list{position:absolute;left:1.2rem;top:66.2rem;width:36.6rem;background:#fff;border-radius:.8rem;overflow:hidden}
 .row{position:relative;height:5.2rem;overflow:hidden}
@@ -86,13 +95,9 @@ const M = [[0, 1258, 46], [46, 1250, 58], [104, 1255, 58], [162, 1254, 34], [196
 @media(min-width:520px) and (max-width:999px){.photo :global(img){-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 91%,transparent)}}
 @media(min-width:1000px){
 .house{height:156rem}
-/* Frame = section coordinates down to 1316, just under the soil. While the house grows the frame sticks to the window's bottom
-   edge (plain CSS, so it cannot shake) and house.ts only sets how high the bricks are and --s, the size that fits the window. */
-.track{display:flex;align-items:flex-end;position:absolute;left:0;top:33rem;width:100%;height:98.6rem;pointer-events:none}
-.stick{display:block;position:relative;width:100%;height:10rem}.grow .stick{position:sticky;bottom:0}
-.frame{display:block;position:absolute;left:0;bottom:0;width:100%;height:131.6rem;transform-origin:50% 100%;transform:scale(var(--s,1))}
+.track{top:33rem;height:98.6rem}.stick{height:10rem}.grow .stick{bottom:0}
+.frame{height:131.6rem;transform-origin:50% 100%;transform:scale(var(--s,1))}
 .side{position:absolute;right:0;top:100rem;width:16rem;height:39.7rem;background:linear-gradient(90deg,rgba(232,242,251,0),var(--sky));opacity:var(--e,0)}
-.pt,.row{pointer-events:auto}
 .t{left:8rem;top:9.6rem;width:128rem;font-size:8.8rem}
 .lead{left:27rem;top:29.2rem;width:90rem;font-size:2rem}
 .photo{left:0;top:31.6rem;width:144rem;height:108rem}.top{top:31.6rem;height:9rem}

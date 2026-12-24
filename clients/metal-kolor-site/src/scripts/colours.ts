@@ -156,13 +156,16 @@ export function colours() {
   new IntersectionObserver((en, ob) => { if (en.some((x) => x.isIntersecting)) { ob.disconnect(); root.classList.add('near'); load().catch(() => {}); } }, { rootMargin: '700px 0px' }).observe(root);
   ready.then(() => {
     if (!moving()) return;
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), mid = desk.matches ? 5.5 : 5;
-    gsap.set(rotor, { y: 46 * rem }); gsap.set(arms, { rotation: (i: number) => (i - mid) * 0.5 });
+    const mid = () => (desk.matches ? 5.5 : 5);
+    const shut = () => { gsap.set(rotor, { y: 46 * parseFloat(getComputedStyle(document.documentElement).fontSize) }); gsap.set(arms, { rotation: (i: number) => (i - mid()) * 0.5 }); };
+    let show: gsap.core.Timeline | null = null; shut();
     ScrollTrigger.create({
       trigger: fan, start: `clamp(top ${desk.matches ? 82 : 88}%)`, once: true,
-      onEnter: () => gsap.timeline()
+      onEnter: () => { show = gsap.timeline()
         .to(rotor, { y: 0, duration: 0.85, ease: 'power3.out' }, 0)
-        .to(arms, { rotation: (i: number) => (i - mid) * STEP, duration: 1.15, ease: IO, clearProps: 'transform' }, 0.5),
+        .to(arms, { rotation: (i: number) => (i - mid()) * STEP, duration: 1.15, ease: IO, clearProps: 'transform' }, 0.5); },
     });
+    // Another size: a closed card is laid out again, an opening one is open.
+    desk.addEventListener('change', () => { if (show) show.progress(1); else shut(); });
   });
 }

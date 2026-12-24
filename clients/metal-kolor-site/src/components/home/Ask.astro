@@ -27,7 +27,7 @@ const tape = [
       <form action={TO || undefined} method={TO ? 'post' : 'dialog'} data-form data-to={TO} aria-labelledby="upit-h">
         <div class="f f1"><label for="u-ime">Ime</label><input id="u-ime" name="ime" type="text" autocomplete="name" autocapitalize="words" placeholder="Vaše ime" required maxlength="80" aria-describedby="e-ime" /><p class="err" id="e-ime" data-err></p></div>
         <div class="f f2"><label for="u-tel">Telefon</label><input id="u-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="Broj na koji da se javimo" required maxlength="30" aria-describedby="e-tel" /><p class="err" id="e-tel" data-err></p></div>
-        <div class="f f3"><label for="u-msg">Šta vam treba?</label><textarea id="u-msg" name="poruka" placeholder="Npr. stiropor, lepak i mrežica" data-long="Npr. stiropor, lepak i mrežica za 100 m²" required maxlength="3000" aria-describedby="e-msg" data-ask-msg data-lenis-prevent></textarea><p class="err" id="e-msg" data-err></p></div>
+        <div class="f f3"><label for="u-msg">Šta vam treba?</label><textarea id="u-msg" name="poruka" placeholder="Npr. stiropor, lepak i mrežica" data-long="Npr. stiropor, lepak i mrežica za 100 m²" required maxlength="3000" aria-describedby="e-msg" data-ask-msg></textarea><p class="err" id="e-msg" data-err></p></div>
         <div class="hp" aria-hidden="true"><label for="u-web">Ne popunjavajte ovo polje</label><input id="u-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
         <Btn kind="w" type="submit" class="go" data-go>Pošaljite upit</Btn>
         <p class="note" data-note>Podatke koristimo samo da odgovorimo na vaš upit. <a href="/politika-privatnosti/">Politika privatnosti<span class="only-d-i">.</span></a></p>
@@ -48,7 +48,7 @@ const tape = [
 </section>
 <style>
 .s{height:98rem;background:var(--deep);color:#fff}.stage{height:100%}
-.wall{position:absolute;left:0;top:0;width:100%;height:96rem;overflow:clip}
+.wall{position:absolute;left:0;top:0;width:100%;height:96rem;overflow:clip;background:#165189}
 .fill{position:absolute;inset:0;width:100%;height:100%}.fill :global(img){object-fit:fill}
 .only-m-i{display:inline}.only-d-i{display:none}
 .on{position:absolute;inset:0}.on>*,form>*{position:absolute}form{inset:0;pointer-events:none}form>*{pointer-events:auto}
@@ -57,7 +57,7 @@ h2{left:1rem;top:6.4rem;width:37rem;font-size:5rem}
 .f{left:2.4rem;width:34.2rem}.f1{top:24rem}.f2{top:33rem}.f3{top:42rem}
 label{display:block;font:700 max(12px,1.5rem)/1.4 var(--head);height:2.6rem}
 input,textarea{display:block;width:100%;height:5.4rem;background:#fff;color:var(--ink);border:.2rem solid #fff;border-radius:.6rem;padding:0 1.6rem;font:500 max(16px,1.7rem)/2.4rem var(--head);appearance:none;margin:0;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
-textarea{height:9.6rem;padding:1.4rem 1.6rem;resize:none;overscroll-behavior:contain}
+textarea{height:9.6rem;padding:1.4rem 1.6rem;resize:none;overscroll-behavior:auto!important} /* at the end of a long text the page goes on (Lenis would hold it) */
 ::placeholder{color:#5B6472;opacity:1}
 input:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 .3rem rgba(255,255,255,.9),0 0 0 .6rem var(--btn-d)}
 [aria-invalid=true]{border-color:#C4392C;box-shadow:0 0 0 .2rem #FFD27A}

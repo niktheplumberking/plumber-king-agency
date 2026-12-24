@@ -10,8 +10,10 @@
   --ink:#1E2128;--deep:#14161B;--btn:#125FB4;--btn-d:#0E4F98;--blue:#2FA3DC;--light:#8FD2F5;--pale:#E7F3FF;--sky:#E8F2FB;
   --text:#3B4250;--mute:#C3CAD6;--trim:#E4E9F0;--metal:#D9DEE6;--yellow:#F2B233;--star:#FBBC04;--green:#4CC26A;
   --ease:cubic-bezier(.65,0,.35,1);--out:cubic-bezier(.22,1,.36,1);
-  --head:'Mona Sans','Mona Fallback',Arial,sans-serif;--hand:'Sriracha',cursive;
+  --head:'Mona Sans','Mona Fallback',Arial,sans-serif;--hand:cursive;
 }
+/* the handwriting is used far down the page: its font loads after the entrance */
+html:not(.motion),html.entered{--hand:'Sriracha',cursive}
 html{font-size:min(calc(100vw / 39),16.4px);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding:9rem 0 calc(9rem + env(safe-area-inset-bottom));background:#fff}
 @media(min-width:1000px){html{font-size:max(calc(100vw / 144),min(9.375px,calc(100vw / 135)));scroll-padding-bottom:0}}
 *,*::before,*::after{box-sizing:border-box}
@@ -30,6 +32,8 @@ h1,h2,.h{font-weight:900;font-stretch:112%;letter-spacing:-.02em;line-height:1.0
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* One section = .sec (full width, clips) > .stage (the design frame, everything inside is placed in rem). */
 .sec{position:relative;overflow:clip}
+/* sections far away are not drawn. Needs a fixed height, so not for the questions */
+.sec:not(#top,#pitanja){content-visibility:auto}
 .stage{position:relative;width:39rem;margin-inline:auto}
 @media(min-width:1000px){.stage{width:144rem;margin-left:calc(50% - 72rem)}}
 .abs{position:absolute}

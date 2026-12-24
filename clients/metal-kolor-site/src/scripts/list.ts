@@ -36,13 +36,22 @@ send.addEventListener('click', () => {
 ready.then(() => {
   if (!document.documentElement.classList.contains('motion')) return;
   sec.classList.add('live');
-  const cam = [...sec.querySelectorAll<SVGPathElement>('[data-c]')].filter((c) => c.getClientRects().length), wide = matchMedia('(min-width:1000px)').matches;
-  const tl = gsap.timeline({ paused: true });
-  cam.forEach((c) => {
-    const [x, y] = c.dataset.c!.split(',').map(Number);
-    tl.fromTo(c, { x: x * (wide ? 34 : 5), y: y * (wide ? 34 : 20) }, { x: 0, y: 0, duration: 0.95, ease: 'sine.inOut', immediateRender: true }, 0)
-      .fromTo(c, { opacity: 0.35 }, { opacity: 1, duration: 0.3, ease: 'sine.inOut', immediateRender: true }, 0.72);
+  const ticked = () => boxes.filter((b) => b.checked).map((b) => b.closest('li')!);
+  let started = false;
+  // Rebuilt when the window crosses 1000 px. Once started, a rebuild shows the finished picture.
+  gsap.matchMedia().add({ wide: '(min-width:1000px)', phone: '(max-width:999.98px)' }, (c) => {
+    if (started) return;
+    const wide = c.conditions!.wide, cam = [...sec.querySelectorAll<SVGPathElement>('[data-c]')].filter((p) => p.getClientRects().length);
+    // Desktop: the card passes quickly, so the corners are short and the pencil starts while they settle.
+    const [move, bright, first, gap] = wide ? [0.6, 0.38, 0.35, 0.25] : [0.95, 0.72, 1.05, 0.46];
+    const tl = gsap.timeline({ paused: true });
+    cam.forEach((p) => {
+      const [x, y] = p.dataset.c!.split(',').map(Number);
+      tl.fromTo(p, { x: x * (wide ? 34 : 5), y: y * (wide ? 34 : 20) }, { x: 0, y: 0, duration: move, ease: 'sine.inOut', immediateRender: true }, 0)
+        .fromTo(p, { opacity: 0.35 }, { opacity: 1, duration: 0.3, ease: 'sine.inOut', immediateRender: true }, bright);
+    });
+    ticked().forEach((li, i) => tl.call(() => li.classList.add('on'), [], first + i * gap));
+    ScrollTrigger.create({ trigger: sec.querySelector('.items'), start: `clamp(top ${wide ? 92 : 82}%)`, once: true, onEnter: () => { started = true; tl.play(); } });
+    return () => { if (started) ticked().forEach((li) => li.classList.add('on')); };
   });
-  boxes.filter((b) => b.checked).forEach((b, i) => tl.call(() => b.closest('li')!.classList.add('on'), [], 1.05 + i * 0.46));
-  ScrollTrigger.create({ trigger: sec.querySelector('.items'), start: 'clamp(top 82%)', once: true, onEnter: () => tl.play() });
 });

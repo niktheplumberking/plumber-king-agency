@@ -14,7 +14,7 @@ const PH: Record<string, string> = { '/dostava/': 'van', '/bager-usluge-ruma/': 
         <a class="s-adr only-d" href={SITE.maps} target="_blank" rel="noopener" data-item="67,0" data-in><Icon n="pin" />{SITE.street}, {SITE.city}</a>
         <p class="s-open" data-item="75,50" data-in><i class="dot" data-dot></i><b data-open class="only-d-i2w"></b><b data-open-short class="only-m-i2"></b><span class="only-d-i2"> <span data-sep></span>pon–pet 7–16, sub 7–13</span></p>
         <a class="s-rate only-m" href="/recenzije/" data-item="0,60" data-in aria-label="Ocena 4,8 na Google-u, 52 ocene"><Icon n="star" />{SITE.rating.value} ({SITE.rating.count})</a>
-        {SHOW.bager && <a class="s-dig only-d" href="/bager-usluge-ruma/" data-item="97,0" data-in><Pic d="digger" w={49} alt="" class="dig" /><span>Treba vam bager? Pozovite</span></a>}
+        {SHOW.bager && <a class="s-dig only-d" href={SITE.tel} data-item="97,0" data-in><Pic d="digger" w={49} alt="" class="dig" /><span>Treba vam bager? Pozovite</span></a>}
       </div></div>
       <div class="bar"><div class="stage">
         <nav aria-label="Glavni meni" class="nav only-d"><ul>
@@ -50,7 +50,7 @@ const PH: Record<string, string> = { '/dostava/': 'van', '/bager-usluge-ruma/': 
 .fold,.bg,.lg,.board,.slog,.tel,.nav ul{transition:transform .5s var(--ease),opacity .3s var(--ease)}
 .strip{height:3.2rem;background:var(--deep);color:#fff;font-size:1.4rem;font-weight:700}
 .s-open{position:absolute;left:17rem;top:0;line-height:3.2rem;white-space:nowrap;display:flex;align-items:center}
-.dot{width:.8rem;height:.8rem;border-radius:50%;background:var(--green);margin-right:.4rem;flex:none}.dot.off{background:#F0915A}
+.dot{width:.8rem;height:.8rem;border-radius:50%;background:var(--green);margin-right:.4rem;flex:none}:global(html:not(.clock)) .dot{visibility:hidden}.dot.off{background:#F0915A}
 .only-d-i2,.only-d-i2w{display:none}
 .s-rate{position:absolute;left:30.5rem;top:0;line-height:3.2rem;white-space:nowrap}.s-rate .ic{display:inline-block;color:var(--star);font-size:1.5rem;vertical-align:-.15em;margin-right:.2rem}
 .bar{height:6rem;position:relative;background:linear-gradient(rgba(4,24,47,.45),rgba(4,24,47,0) 1.4rem),repeating-linear-gradient(90deg,transparent 0 1.3rem,rgba(4,24,47,.17) 1.3rem 1.7rem,rgba(255,255,255,.1) 1.7rem 1.9rem,transparent 1.9rem 2.6rem),linear-gradient(#0F56A0,#1261B6 50%,#0E519A)}
@@ -142,7 +142,7 @@ const bur = hd.querySelector<HTMLButtonElement>('[data-burger]')!, mob = hd.quer
 const rest = [...document.body.children].filter((n) => n !== hd && n.tagName !== 'SCRIPT') as HTMLElement[];
 const setMob = (o: boolean) => {
   root.classList.toggle('menu-open', o); mob.inert = !o; rest.forEach((n) => (n.inert = o));
-  bur.setAttribute('aria-expanded', String(o)); bur.setAttribute('aria-label', o ? 'Zatvori meni' : 'Meni');
+  bur.setAttribute('aria-expanded', String(o)); bur.setAttribute('aria-label', o ? 'Zatvorite meni' : 'Meni');
   const l = getLenis(); if (l) { if (o) l.stop(); else l.start(); } else root.style.overflow = o ? 'hidden' : '';
 };
 bur.addEventListener('click', () => setMob(!root.classList.contains('menu-open')));

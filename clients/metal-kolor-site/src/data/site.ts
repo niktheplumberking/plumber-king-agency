@@ -6,15 +6,20 @@ export const SITE = {
   hours: { week: [7, 16], sat: [7, 13] },
   rating: { value: '4,8', count: 52, date: '22. 12. 2026.', five: 46 },
   maps: 'https://www.google.com/maps/search/?api=1&query=Farbara%20METAL%20KOLOR%20Ruma',
-  nav: 'https://www.google.com/maps/dir/?api=1&destination=45.0001027,19.8344995',
+  nav: 'https://www.google.com/maps/dir/?api=1&destination=Farbara%20METAL%20KOLOR%2C%20Augusta%20Cesarca%2050k%2C%20Ruma',
   viber: 'viber://chat?number=%2B381648520101',
   instagram: 'https://www.instagram.com/farbara_metalkolor_ruma/', facebook: 'https://www.facebook.com/metalkolor',
 } as const;
 
-/** Launch switches (WIREFRAME.md "Launch switch"). The preview shows the approved design; a line that is still false
- *  in CLEARED must be confirmed by the shop, or switched off in SHOW, before launch. */
-export const SHOW = { bager: true, viber: true, delivery: true, hidroizolacija: true, company: true };
-export const CLEARED = { bager: false, viber: false, delivery: false, hidroizolacija: false, company: true };
+/** What the site shows. A launch build (PUBLIC_NOINDEX=false) stops while something shown here is not in CLEARED, see launchCheck. */
+export const SHOW = { bager: true, viber: true, hidroizolacija: true, vuna: true, keramika: true };
+export const CLEARED = { bager: false, viber: false, hidroizolacija: false, vuna: false, keramika: false };
+/** Days the shop is closed outside the weekly hours: '2027-01-01', ... Used by the sign and by the schema. */
+export const CLOSED_DAYS: string[] = [];
+export function launchCheck(pending: string[], form?: string) {
+  const open = [...Object.keys(SHOW).filter((k) => SHOW[k as keyof typeof SHOW] && !CLEARED[k as keyof typeof CLEARED]), ...(pending.length ? [`${pending.length} unbuilt pages`] : []), ...(form ? [] : ['PUBLIC_FORM_ENDPOINT'])];
+  if (open.length) throw new Error(`Not ready for launch: ${open.join(', ')}`);
+}
 
 export const NAV = [
   { t: 'Ton karta', h: '/ton-karta-maxima/' }, { t: 'Dostava', h: '/dostava/' },

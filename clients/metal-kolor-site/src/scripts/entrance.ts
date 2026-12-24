@@ -1,4 +1,4 @@
-/* The approved entrance (Nick, 24 Dec 2026, round 3): design/motion/1-ulaz-*-v3.mp4. Times are the ones of the Figma timeline.
+/* The approved entrance (round 3): design/motion/1-ulaz-*-v3.mp4. Times are the ones of the Figma timeline.
  * One rule above all: an object does not move while another layer still passes it. The roof waits for the door's edge. */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -52,7 +52,7 @@ export function entrance(cover: HTMLElement | null): gsap.core.Timeline {
   }
 
   // Headline, then what supports it, then the button.
-  $$('.h1 .ln > [data-in]').forEach((l, i) => tl.fromTo(l, { yPercent: 135, opacity: 1 }, { yPercent: 0, opacity: 1, duration: 0.87, immediateRender: true }, T + (desk ? 0.56 + i * 0.12 : 0.54 + i * 0.11)));
+  $$('.h1 .ln > [data-in]').forEach((l, i) => tl.fromTo(l, { yPercent: 135, opacity: 1 }, { yPercent: 0, opacity: 1, duration: 0.87, immediateRender: true }, T + (desk ? 0.56 + Math.min(i, 1) * 0.12 : 0.54 + i * 0.11)));
   const rise = (els: HTMLElement[], at: number, y: number, d = 0.8, fade = 0.45) => els.forEach((el) => {
     tl.fromTo(el, { y }, { y: 0, duration: d, immediateRender: true }, at).fromTo(el, { opacity: 0 }, { opacity: 1, duration: fade, ease: IO, immediateRender: true }, at);
   });

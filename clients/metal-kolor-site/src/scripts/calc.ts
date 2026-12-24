@@ -41,7 +41,7 @@ const result = (v = val) => { const exact = ((v.w * v.h - v.o) * v.n) / v.c; con
 
 function check(k: Key, v: number, all: Vals): string {
   const [min, max] = LIM[k];
-  if (Number.isNaN(v)) return input[k].value.trim() ? 'Upišite broj' : k === 'o' ? 'Upišite 0 ako nema' : 'Upišite broj';
+  if (Number.isNaN(v)) return input[k].value.trim() ? 'Upišite broj' : k === 'o' ? 'Ako ih nema, upišite 0' : 'Upišite broj';
   if (k === 'n' && !Number.isInteger(v)) return 'Ceo broj, od 1 do 6';
   if (k === 'o') return v >= all.w * all.h ? `Zid ima samo ${num(all.w * all.h)} m²` : '';
   return v < min || v > max ? `Od ${String(min).replace('.', ',')} do ${max}${k === 'w' || k === 'h' ? ' m' : ''}` : '';
@@ -81,7 +81,7 @@ function words() {
   const a = ok ? litres(r.l) : '? litara';
   const [f1, f2] = [`(${num(val.w)} × ${num(val.h)}${val.o ? ` − ${num(val.o)}` : ''})`, `× ${val.n} ÷ ${show('c', val.c)} ${r.same ? '=' : '≈'} ${String(r.l).replace('.', ',')}`];
   if (numEl.textContent !== a) { numEl.textContent = a; numW = 0; }
-  const b = ok ? `<span>${f1}</span> <span>${f2}</span>` : '<span>Ispravite polje</span> <span>označeno crvenom.</span>';
+  const b = ok ? `<span>${f1}</span> <span>${f2}</span>` : '<span>Ispravite polje</span> <span>označeno crvenom bojom.</span>';
   if (fo.innerHTML !== b) fo.innerHTML = b;
   grip.setAttribute('aria-valuenow', String(val.w)); grip.setAttribute('aria-valuetext', `širina ${num(val.w)} m, visina ${num(val.h)} m`);
 }
@@ -131,7 +131,7 @@ function set(v: Vals, quick = false) {
   if (quick || !motion()) { Object.assign(cur, to); draw(); }
   else gsap.to(cur, { ...to, duration: 0.7, ease: 'io', onUpdate: draw });
   clearTimeout(wetT); wetT = window.setTimeout(coat, quick ? 300 : 750);
-  clearTimeout(sayT); sayT = window.setTimeout(() => { if (!Object.keys(bad).length) q('[data-calc-live]').textContent = `Treba vam oko ${litres(result().l)} boje.`; }, 900);
+  clearTimeout(sayT); sayT = window.setTimeout(() => { q('[data-calc-live]').textContent = Object.keys(bad).length ? '' : `Treba vam oko ${litres(result().l)} boje.`; }, 900);
   q('[data-calc-say]').textContent = '';
 }
 /** The painter leans with the roller, once per pass. */
@@ -204,7 +204,7 @@ const send = () => {
   addToAsk('boja', line()); added = true; return true;
 };
 q('[data-calc-send]').addEventListener('click', () => { if (send()) goToAsk(); });
-q('[data-calc-add]').addEventListener('click', () => { if (send()) q('[data-calc-say]').textContent = 'Dodato. Proračun je u upitu na dnu strane.'; });
+q('[data-calc-add]').addEventListener('click', () => { if (send()) q('[data-calc-say]').textContent = 'Dodato. Proračun smo upisali u upit na dnu stranice.'; });
 
 /* ---------- start ---------- */
 wide.addEventListener('change', () => { numW = 0; draw(); });

@@ -1,8 +1,9 @@
+# How the cut-outs were made from the approved photo. Run from the site folder; originals are not in the repo.
 from PIL import Image,ImageDraw,ImageFilter
 import numpy as np
 from scipy import ndimage as nd
-S='/tmp/claude-0/-home-user/acf31383-c651-5b87-aaf0-17bc3e9b5fa6/scratchpad/d/'
-O='/home/user/plumber-king-agency/clients/metal-kolor-site/src/assets/home/'
+S='./source/'
+O='./src/assets/home/'
 # ---- facade mask, same steps as the approved recolour
 im=Image.open(S+'gen/fac.png').convert('RGB');W,H=im.size
 ox,oy=int(240*W/990),int(120*W/990)

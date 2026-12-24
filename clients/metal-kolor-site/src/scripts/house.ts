@@ -140,6 +140,6 @@ export function house() {
       // Built once, it stays built: scrolling back up never takes the house or its links away.
       tl.eventCallback('onComplete', () => { tl.scrollTrigger?.kill(false, true); clean(); });
       desk.addEventListener('change', () => { tl.scrollTrigger?.kill(); tl.kill(); clean(); }, { once: true });
-    }, `top+=${65 * rem} bottom`, `top+=${104 * rem} bottom`);
+    }, `top+=${70 * rem} bottom`, `top+=${102 * rem} bottom`);
   }
 }

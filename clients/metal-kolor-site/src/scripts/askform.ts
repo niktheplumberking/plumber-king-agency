@@ -39,7 +39,7 @@ function form(sec: HTMLElement) {
     say.textContent = '';
     const bad = [name, tel, msg].filter((el) => mark(el));
     if (bad.length) { bad[0].focus(); return; }
-    if (!f.dataset.to) { tell('Ovo je probna verzija sajta, upit još ne stiže u radnju. Pozovite 064 852 0101.'); return; }
+    if (!f.dataset.to) { tell('Ovo je probna verzija sajta i upit još ne stiže u radnju. Pozovite 064 852 0101.'); return; }
     if ((f.elements.namedItem('website') as HTMLInputElement).value) { location.href = '/hvala/'; return; } // a robot filled the hidden field: nothing is sent
     work(true);
     const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
@@ -47,7 +47,7 @@ function form(sec: HTMLElement) {
       const r = await fetch(f.dataset.to, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' }, signal: stop.signal });
       if (!r.ok) throw new Error(String(r.status));
       clearAsk(); location.href = '/hvala/';
-    } catch { work(false); tell('Upit nije poslat. Pozovite nas na 064 852 0101.'); } finally { clearTimeout(t); }
+    } catch { work(false); tell('Upit nije poslat. Pokušajte ponovo ili nas pozovite na 064 852 0101.'); } finally { clearTimeout(t); }
   });
 }
 

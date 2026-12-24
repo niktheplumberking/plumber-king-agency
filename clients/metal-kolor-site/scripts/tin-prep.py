@@ -1,8 +1,9 @@
+# How the cut-outs were made from the approved photo. Run from the site folder; originals are not in the repo.
 import numpy as np
 from PIL import Image,ImageDraw
 from scipy.ndimage import gaussian_filter as G, map_coordinates as MC, percentile_filter as PF, zoom
 from scipy.optimize import minimize
-A='/home/user/plumber-king-agency/clients/metal-kolor-site/src/assets/home/'
+A='./src/assets/home/'
 I=np.asarray(Image.open(A+'tin.jpg').convert('RGB')).astype(float);H,W=I.shape[:2];k=1.5
 Im=np.asarray(Image.open(A+'tin-m.jpg').convert('RGB')).astype(float);Hm,Wm=Im.shape[:2]
 yy,xx=np.mgrid[0:H,0:W].astype(float);X=xx/k;Y=yy/k

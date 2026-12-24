@@ -6,8 +6,8 @@ import { SITE, SHOW } from '../../data/site';
 const CREDIT = false;
 const GROUPS = [
   { t: 'Boja i zid', c: 'g1', l: [['Ceo katalog', '/katalog/'], ['Boje za zidove', '/boje-za-zidove/'], ['Boje za fasadu', '/boje-za-fasadu/'], ['Drvo, metal i beton', '/boje-za-drvo-metal-i-beton/'], ['Toniranje boja', '/toniranje-boja/'], ['Ton karta', '/ton-karta-maxima/']] },
-  { t: 'Gradnja', c: 'g2', l: [['Materijal za fasadu', '/materijal-za-fasadu/'], ['Fasadni stiropor', '/fasadni-stiropor/'], ['Gips i suva gradnja', '/gips-ploce-i-suva-gradnja/'], ['Lepak i glet', '/lepak-i-glet-masa/'], ...(SHOW.hidroizolacija ? [['Hidroizolacija', '/hidroizolacija/']] : []), ['Kamena vuna', '/kamena-vuna-i-zvucna-izolacija/']] },
-  { t: 'Oluci, vrata, alat', c: 'g3', l: [['Oluci i limovi', '/oluci-i-limovi-ruma/'], ['Lajsne', '/zidne-lajsne/'], ['Sobna vrata', '/sobna-vrata-ruma/'], ['Alat', '/alat-i-pribor/'], ['Keramika', '/keramika-i-sanitarije/']] },
+  { t: 'Gradnja', c: 'g2', l: [['Materijal za fasadu', '/materijal-za-fasadu/'], ['Fasadni stiropor', '/fasadni-stiropor/'], ['Gips i suva gradnja', '/gips-ploce-i-suva-gradnja/'], ['Lepak i glet', '/lepak-i-glet-masa/'], ...(SHOW.hidroizolacija ? [['Hidroizolacija', '/hidroizolacija/']] : []), ...(SHOW.vuna ? [['Kamena vuna', '/kamena-vuna-i-zvucna-izolacija/']] : [])] },
+  { t: 'Oluci, vrata, alat', c: 'g3', l: [['Oluci i limovi', '/oluci-i-limovi-ruma/'], ['Lajsne', '/zidne-lajsne/'], ['Sobna vrata', '/sobna-vrata-ruma/'], ['Alat', '/alat-i-pribor/'], ...(SHOW.keramika ? [['Keramika', '/keramika-i-sanitarije/']] : [])] },
   { t: 'Radnja', c: 'g4', l: [['Dostava', '/dostava/'], ...(SHOW.bager ? [['Bager', '/bager-usluge-ruma/']] : []), ['Za majstore', '/za-majstore/'], ['Saveti', '/saveti/'], ['Recenzije', '/recenzije/'], ['O nama', '/o-nama/']] },
 ];
 const here = Astro.url.pathname;
@@ -31,7 +31,7 @@ const here = Astro.url.pathname;
     <i class="base"></i>
     <p class="legal">{SITE.legal} <span class="only-d-i">· </span><br class="only-m-i" />MB {SITE.mb} · PIB {SITE.pib} · osnovano {SITE.founded}.</p>
     <ul class="law"><li><a href="/politika-privatnosti/">Politika privatnosti</a></li><li><a href="/podaci-o-firmi/">Podaci o firmi</a></li></ul>
-    {CREDIT && <p class="credit"><a href="https://plumberkingagency.com" rel="noopener">Website by Plumber King Agency</a></p>}
+    {CREDIT && <p class="credit"><a href="https://plumberkingagency.com" rel="nofollow noopener">Website by Plumber King Agency</a></p>}
   </div>
 </footer>
 <style>

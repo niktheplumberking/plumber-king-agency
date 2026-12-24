@@ -18,7 +18,7 @@ Text colours and fonts: CSS variables in `styles/global.css`. Handwriting font (
 - `import { ready } from '../../scripts/site'` then `ready.then(() => { ... })`. `scrollMoment(el, (tl) => {...}, start, end)` and `getLenis` come from `scripts/motion`. GSAP plugins: import and register only what you use.
 - Entrances: `data-reveal="1|2|3"` + `data-fx` (list at the top of `scripts/motion.ts`). 1 main, 2 support, 3 details. Not every element, max 2 kinds per section, different from the neighbour section.
 - **Controlled:** one smooth curve from 0 to 100 %, nothing pops, snaps or stops half way. Scroll moments move with the scroll and are finished before the section leaves.
-- **Real-world physics (Nick):** heavy or hanging things are simply there, they do not slide in. Things stand on a floor. A thing does not move while another layer still passes in front of or behind it.
+- **Real-world physics :** heavy or hanging things are simply there, they do not slide in. Things stand on a floor. A thing does not move while another layer still passes in front of or behind it.
 - transform, opacity, clip-path, SVG strokes only. One writer per property: never a CSS transition on something GSAP moves (use a wrapper). `fromTo` with explicit ends. Set `transform-origin`.
 - `html.motion` exists only when motion is allowed. **Without it (reduced motion, no JavaScript) everything must be visible, finished and usable.** Start states only under `html.motion`.
 - Loops only with a reason, slow, and paused off-screen. Nothing blinks.

@@ -30,7 +30,7 @@ send.addEventListener('click', () => {
   const t = text(); addToAsk('spisak', t); added = true;
   if (!viber) { goToAsk(); return; }
   if (!t) { say.textContent = 'Otvaramo Viber. Pošaljite nam sliku spiska.'; return; }
-  copy(t).then((ok) => { say.innerHTML = ok ? 'Spisak je kopiran, nalepite ga u Viber.<span class="d"> Dodat je i u upit na dnu strane.</span>' : 'Spisak je dodat u upit na dnu strane.'; });
+  copy(t).then((ok) => { say.innerHTML = ok ? 'Spisak je kopiran. Nalepite ga u poruku na Viberu.<span class="d"> Dodat je i u upit na dnu stranice.</span>' : 'Spisak je dodat u upit na dnu stranice.'; });
 });
 
 ready.then(() => {

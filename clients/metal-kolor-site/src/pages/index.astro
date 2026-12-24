@@ -14,10 +14,11 @@ import Calc from '../components/home/Calc.astro';
 import Faq from '../components/home/Faq.astro';
 import Map from '../components/home/Map.astro';
 import Ask from '../components/home/Ask.astro';
-import { FAQ } from '../data/faq';
+import { FAQ } from '../data/faq'; import { SHOW, launchCheck } from '../data/site'; import { PENDING } from '../data/pending.mjs';
+if (String(import.meta.env.PUBLIC_NOINDEX ?? 'true') === 'false') launchCheck(PENDING, import.meta.env.PUBLIC_FORM_ENDPOINT);
 const faq = { '@type': 'FAQPage', '@id': new URL('/#pitanja', Astro.site).href, mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Base home jsonld={[faq]} title="Farbara Ruma: boje, fasada i materijal | Metal Kolor" description="Farbara Metal Kolor u Rumi: boje i lakovi, toniranje, fasada, gips, oluci, vrata, alat i bager. Augusta Cesarca 50k. Pozovite 064 852 0101.">
+<Base home jsonld={[faq]} title="Farbara Ruma: boje, fasada i materijal | Metal Kolor" description={`Farbara Metal Kolor u Rumi: boje i lakovi, toniranje, fasada, gips, oluci, vrata${SHOW.bager ? ', alat i bager' : ' i alat'}. Augusta Cesarca 50k. Pozovite 064 852 0101.`}>
   <Hero />
   <House />
   <Colours />

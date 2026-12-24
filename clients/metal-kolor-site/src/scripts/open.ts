@@ -20,6 +20,7 @@ function paint() {
   const s = shopState(); document.documentElement.classList.add('clock');
   document.querySelectorAll<HTMLElement>('[data-open]').forEach((e) => (e.textContent = s.text));
   document.querySelectorAll<HTMLElement>('[data-open-short]').forEach((e) => (e.textContent = s.short));
+  document.querySelectorAll<HTMLElement>('[data-open-mini]').forEach((e) => (e.textContent = s.short.replace('Otvoreno do', 'Do'))); // the green dot says "open"
   document.querySelectorAll<HTMLElement>('[data-open-sub]').forEach((e) => (e.textContent = s.sub));
   document.querySelectorAll('[data-dot]').forEach((e) => e.classList.toggle('off', !s.open));
   document.querySelectorAll<HTMLElement>('[data-is-open]').forEach((e) => { e.dataset.state = s.open ? 'open' : 'closed'; });

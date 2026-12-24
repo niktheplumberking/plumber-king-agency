@@ -119,7 +119,7 @@ export function colours() {
     s.addEventListener('click', () => { if (!dragged) chooseShade(s.dataset.shade!); });
     s.addEventListener('keydown', (e) => {
       const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: strips.length - 1 }[e.key]; if (to === undefined) return;
-      e.preventDefault(); chooseShade(strips[(to + strips.length) % strips.length].dataset.shade!, true);
+      e.preventDefault(); chooseShade(strips[(to + strips.length) % strips.length].dataset.shade!, true); if (desk.matches) q('[data-box]').scrollIntoView({ block: 'nearest' });
     });
   });
   all('[data-light]').forEach((b) => b.addEventListener('click', () => {

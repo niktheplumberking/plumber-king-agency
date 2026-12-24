@@ -13,7 +13,7 @@ const PH: Record<string, string> = { '/dostava/': 'van', '/bager-usluge-ruma/': 
       <div class="strip"><div class="stage">
         <a class="s-adr only-d" href={SITE.maps} target="_blank" rel="noopener" data-item="67,0" data-in><Icon n="pin" />{SITE.street}, {SITE.city}</a>
         <p class="s-open" data-item="75,50" data-in><i class="dot" data-dot></i><b data-open class="only-d-i2w"></b><b data-open-short class="only-m-i2"></b><span class="only-d-i2"> <span data-sep></span>pon–pet 7–16, sub 7–13</span></p>
-        <a class="s-rate only-m" href="/recenzije/" data-item="0,60" data-in aria-label="Ocena 4,8 na Google-u, 52 ocene"><Icon n="star" />{SITE.rating.value} ({SITE.rating.count})</a>
+        <a class="s-rate only-m" href="/recenzije/" data-item="0,60" data-in><span class="sr">Ocena na Google-u: </span><Icon n="star" />{SITE.rating.value} ({SITE.rating.count})<span class="sr"> ocene</span></a>
         {SHOW.bager && <a class="s-dig only-d" href={SITE.tel} data-item="97,0" data-in><Pic d="digger" w={49} alt="" class="dig" /><span>Treba vam bager? Pozovite</span></a>}
       </div></div>
       <div class="bar"><div class="stage">
@@ -21,7 +21,7 @@ const PH: Record<string, string> = { '/dostava/': 'van', '/bager-usluge-ruma/': 
           <li data-item="42,0" data-in class="kat"><button type="button" class="tab" aria-expanded="false" aria-controls="kat-menu" data-kat>Katalog<Icon n="down" class="chev" /></button></li>
           {NAV.map((n, i) => <li data-item={`${49 + i * 6},0`} data-in><a href={n.h} aria-current={path === n.h ? 'page' : undefined}>{n.t}</a></li>)}
         </ul></nav>
-        <p class="mini only-d" aria-hidden="true"><i class="dot" data-dot></i><b data-open-short></b></p>
+        <p class="mini only-d" aria-hidden="true"><i class="dot" data-dot></i><b data-open-mini></b></p>
         <div class="wrap" data-item="82,70" data-in><a class="tel" href={SITE.tel} aria-label={`Pozovite ${SITE.phone}`}><Icon n="phone" /><span class="only-d">{SITE.phone}</span></a></div>
         <div class="wrap only-m" data-item="0,80" data-in><button type="button" class="burger" aria-expanded="false" aria-controls="mob-menu" aria-label="Meni" data-burger><i></i><i></i><i></i></button></div>
       </div></div>
@@ -48,11 +48,11 @@ const PH: Record<string, string> = { '/dostava/': 'van', '/bager-usluge-ruma/': 
 .stage{height:100%}
 .hd-bar{position:relative;z-index:2}
 .fold,.bg,.lg,.board,.slog,.tel,.nav ul{transition:transform .5s var(--ease),opacity .3s var(--ease)}
-.strip{height:3.2rem;background:var(--deep);color:#fff;font-size:1.4rem;font-weight:700}
+.strip{height:3.2rem;background:var(--deep);color:#fff;font-size:max(12px,1.4rem);font-weight:700}
 .s-open{position:absolute;left:17rem;top:0;line-height:3.2rem;white-space:nowrap;display:flex;align-items:center}
 .dot{width:.8rem;height:.8rem;border-radius:50%;background:var(--green);margin-right:.4rem;flex:none}:global(html:not(.clock)) .dot{visibility:hidden}.dot.off{background:#F0915A}
 .only-d-i2,.only-d-i2w{display:none}
-.s-rate{position:absolute;left:30.5rem;top:0;line-height:3.2rem;white-space:nowrap}.s-rate .ic{display:inline-block;color:var(--star);font-size:1.5rem;vertical-align:-.15em;margin-right:.2rem}
+.s-rate{position:absolute;left:30.5rem;top:0;line-height:3.2rem;white-space:nowrap}.s-rate .ic{display:inline-block;color:var(--star);font-size:max(12px,1.5rem);vertical-align:-.15em;margin-right:.2rem}
 .bar{height:6rem;position:relative;background:linear-gradient(rgba(4,24,47,.45),rgba(4,24,47,0) 1.4rem),repeating-linear-gradient(90deg,transparent 0 1.3rem,rgba(4,24,47,.17) 1.3rem 1.7rem,rgba(255,255,255,.1) 1.7rem 1.9rem,transparent 1.9rem 2.6rem),linear-gradient(#0F56A0,#1261B6 50%,#0E519A)}
 .bar::after{content:'';position:absolute;left:0;right:0;top:100%;height:2.3rem;background:linear-gradient(var(--trim) .6rem,var(--blue) .6rem .9rem,rgba(4,24,47,.34) .9rem,rgba(4,24,47,0));pointer-events:none}
 .wrap{position:absolute;inset:0;pointer-events:none}.wrap>*{pointer-events:auto}
@@ -83,7 +83,7 @@ const PH: Record<string, string> = { '/dostava/': 'van', '/bager-usluge-ruma/': 
 .msw{display:flex;gap:.2rem;margin-right:1.4rem}.msw i{width:2rem;height:3.6rem;border-radius:.2rem}.mpin{color:var(--btn);font-size:3.2rem;margin-right:4rem}
 .mcall{display:flex;align-items:center;height:7.2rem;margin:1.6rem 1.2rem 2rem;background:#fff;color:var(--ink);border-radius:3.6rem;font:900 2.2rem/1 var(--head);font-stretch:108%;letter-spacing:-.04rem;white-space:nowrap}
 .mcall span{width:5.6rem;height:5.6rem;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:2.8rem;margin:0 1.2rem 0 .8rem}
-.mob p{text-align:center;font-weight:600;font-size:1.6rem;line-height:1.5;padding-bottom:3rem}
+.mob p{text-align:center;font-weight:600;font-size:max(12px,1.6rem);line-height:1.5;padding-bottom:3rem}
 @media(min-width:1000px){
 .strip{height:4rem;font-weight:600}
 .s-adr{position:absolute;left:35.2rem;line-height:4rem;white-space:nowrap}.s-adr .ic{display:inline-block;color:var(--blue);font-size:1.8rem;vertical-align:-.25em;margin-right:.6rem}
@@ -97,11 +97,11 @@ const PH: Record<string, string> = { '/dostava/': 'van', '/bager-usluge-ruma/': 
 .nav a{display:block;padding:1.4rem 0;position:relative}.nav a::after{content:'';position:absolute;left:0;right:0;bottom:.9rem;height:.3rem;background:var(--light);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease)}
 .nav a:hover::after,.nav a[aria-current]::after{transform:none}
 .kat{align-self:stretch;padding-top:1.6rem}.tab{height:100%;width:11.8rem;background:#fff;color:var(--btn);border-radius:.6rem .6rem 0 0;font-weight:800;display:flex;align-items:center;padding:0 0 1.2rem 1.8rem;gap:.7rem}
-.chev{font-size:1.5rem;transition:transform .45s var(--ease)}.tab[aria-expanded=true] .chev{transform:rotate(180deg)}
+.chev{font-size:max(12px,1.5rem);transition:transform .45s var(--ease)}.tab[aria-expanded=true] .chev{transform:rotate(180deg)}
 .tel{left:111.6rem;top:1.2rem;width:24.4rem;height:5.2rem;display:flex;justify-content:center;gap:.8rem}.tel span{color:var(--ink);font:900 2.2rem/1 var(--head);font-stretch:108%;letter-spacing:-.03rem}
 .hd-board{left:8rem;width:24.8rem;height:14.6rem}
 .lg{left:2rem;top:2.2rem;width:20.8rem}.slog{left:3.2rem;top:9.6rem;width:18.4rem}
-.stuck .fold{transform:translateY(-5.2rem)}.stuck .nav ul{transform:translate(-6.4rem,.6rem)}.mini{position:absolute;right:32.4rem;color:#fff;font-size:1.4rem!important;top:1.6rem;line-height:5.6rem;font-size:1.5rem;display:flex;align-items:center;white-space:nowrap;opacity:0;transform:translateY(.8rem);transition:opacity .3s var(--ease),transform .5s var(--ease)}.mini .dot{display:inline-block;margin-right:.7rem}.stuck .mini{opacity:1;transform:none}.tel{transform-origin:100% 50%}.stuck .tel{transform:translateY(.6rem) scale(.9)}
+.stuck .fold{transform:translateY(-5.2rem)}.stuck .nav ul{transform:translate(-6.4rem,.6rem)}.mini{pointer-events:none;position:absolute;right:32.4rem;color:#fff;font-size:max(12px,1.4rem)!important;top:1.6rem;line-height:5.6rem;font-size:max(12px,1.5rem);display:flex;align-items:center;white-space:nowrap;opacity:0;transform:translateY(.8rem);transition:opacity .3s var(--ease),transform .5s var(--ease)}.mini .dot{display:inline-block;margin-right:.7rem}.stuck .mini{opacity:1;transform:none}.tel{transform-origin:100% 50%}.stuck .tel{transform:translateY(.6rem) scale(.9)}
 .stuck .bg{transform:scale(.71,.486)}.stuck .lg{transform:translate(-.2rem,-1rem) scale(.673)}
 .mega{position:absolute;inset:0 0 auto;top:0;z-index:3;height:0;visibility:hidden;transition:visibility 0s .5s}
 .pan{position:absolute;left:8rem;top:11.6rem;width:128rem;height:54.8rem;background:linear-gradient(90deg,#fff 88.8rem,var(--pale) 88.8rem);border-radius:0 0 .8rem .8rem;box-shadow:0 3rem 6rem rgba(4,24,47,.45);clip-path:inset(0 -8rem 100% -8rem);transition:clip-path .5s var(--ease),transform .5s var(--ease)}
@@ -110,12 +110,14 @@ const PH: Record<string, string> = { '/dostava/': 'van', '/bager-usluge-ruma/': 
 .cat{position:absolute;left:3.2rem;top:5.6rem;display:grid;grid-template-columns:40.8rem 40.8rem;gap:1.2rem 1.6rem}
 .cat a{display:grid;grid-template-columns:13.4rem 1fr 2.4rem;align-items:center;height:8.6rem;border:.1rem solid #DCE4EC;border-radius:.6rem;padding-right:1rem;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
 .cat a:hover{background:#EAF4FD;border-color:var(--blue)}.im{height:6.6rem;padding:0 1.4rem}.im :global(.pic){height:100%}.im :global(img){object-fit:contain}
-.cat b{display:block;font:800 1.8rem/2.6rem var(--head)}.cat small{font-size:1.4rem;color:var(--text);display:block;line-height:2.2rem}.cat em{font:800 1.8rem/1 var(--head);color:var(--btn);transition:transform .35s var(--ease)}.cat a:hover em{transform:translateX(.4rem)}
+.cat b{display:block;font:800 1.8rem/2.6rem var(--head)}.cat small{font-size:max(12px,1.4rem);color:var(--text);display:block;line-height:2.2rem}.cat em{font:800 1.8rem/1 var(--head);color:var(--btn);transition:transform .35s var(--ease)}.cat a:hover em{transform:translateX(.4rem)}
 .all{position:absolute;left:3.2rem;bottom:2.6rem;font:800 1.8rem/6rem var(--head);color:var(--btn)}
 .side{position:absolute;left:92rem;top:3.6rem;width:32.8rem}.tk{display:block}.side b{font:900 2.6rem/1.2 var(--head);font-stretch:112%}.sw{display:grid;grid-template-columns:repeat(4,7.6rem);gap:.8rem;margin:1.4rem 0 1.6rem}.sw i{height:6.4rem;border-radius:.4rem;border:.1rem solid #B9C8D6}
-.side small{font-size:1.5rem;color:var(--text)}
-.bg2{position:absolute;top:26rem;width:32.8rem;height:21.2rem;background:#1D2C42;border-radius:.6rem;color:#fff;padding:2.2rem 2rem}.bg2 b{color:#F0D3AE}.bg2 small{position:absolute;left:2rem;top:12.8rem;color:#fff;font-weight:600}.bg2 strong{position:absolute;left:2rem;top:16.6rem;font-weight:800;font-size:1.6rem}.dg{position:absolute;left:12.8rem;top:-3.4rem;width:19.6rem;height:15.9rem}
+.side small{font-size:max(12px,1.5rem);color:var(--text)}
+.bg2{position:absolute;top:26rem;width:32.8rem;height:21.2rem;background:#1D2C42;border-radius:.6rem;color:#fff;padding:2.2rem 2rem}.bg2 b{color:#F0D3AE}.bg2 small{position:absolute;left:2rem;top:12.8rem;color:#fff;font-weight:600}.bg2 strong{position:absolute;left:2rem;top:16.6rem;font-weight:800;font-size:max(12px,1.6rem)}.dg{position:absolute;left:12.8rem;top:-3.4rem;width:19.6rem;height:15.9rem}
 }
+/* small laptops: letters stop shrinking at 12px, so the long closed text needs the room */
+@media(min-width:1000px) and (max-width:1349px){.nav li+li{margin-left:2.6rem}.s-open:has(.dot.off) .only-d-i2{display:none}}
 @media(hover:hover){.tel{transition:transform .5s var(--ease),background-color .3s var(--ease)}.tel:hover{background:var(--pale)}.s-dig:hover::before{background:#FFC64D}.s-adr:hover{color:var(--light)}}
 </style>
 <script>
@@ -137,6 +139,12 @@ if (matchMedia('(hover:hover)').matches) for (const el of [li, mega.querySelecto
 }
 document.addEventListener('click', (e) => { if (isKat() && !hd.contains(e.target as Node)) setKat(false); });
 hd.addEventListener('focusout', (e) => { const t = e.relatedTarget as Node | null; if (isKat() && t && !mega.contains(t) && t !== kat) setKat(false); });
+// keyboard: the panel sits after the bar in the page, so Tab is led into it and out again
+const inside = [...mega.querySelectorAll<HTMLElement>('a,button')], after = li.nextElementSibling?.querySelector('a');
+hd.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab' || !isKat()) return; const t = e.target as HTMLElement, to = (n?: HTMLElement | null) => { if (n) { e.preventDefault(); n.focus(); } };
+  if (t === kat && !e.shiftKey) to(inside[0]); else if (t === inside[0] && e.shiftKey) to(kat); else if (t === inside.at(-1) && !e.shiftKey) to(after);
+});
 // phone menu
 const bur = hd.querySelector<HTMLButtonElement>('[data-burger]')!, mob = hd.querySelector<HTMLElement>('[data-mob]')!;
 const rest = [...document.body.children].filter((n) => n !== hd && n.tagName !== 'SCRIPT') as HTMLElement[];

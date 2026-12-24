@@ -35,7 +35,7 @@ const here = Astro.url.pathname;
   </div>
 </footer>
 <style>
-.ft{height:133.4rem;background:var(--deep);color:var(--mute);font-size:1.6rem;font-weight:500}
+.ft{height:133.4rem;background:var(--deep);color:var(--mute);font-size:max(12px,1.6rem);font-weight:500}
 .stage{height:100%}.stage>*,nav>div{position:absolute}
 .only-d-i{display:none}.only-m-i{display:inline}
 .slo{left:7.5rem;top:1.8rem;width:24rem;color:#fff}
@@ -45,7 +45,7 @@ li a{display:inline-block;line-height:4.4rem}li{line-height:4.4rem;white-space:n
 address{font-style:normal}address ul{display:flex;flex-direction:column;text-align:center}
 .tel{order:1;font:900 3rem/4.4rem var(--head);font-stretch:110%;color:#fff}
 .x{position:absolute;top:80.6rem;font-weight:700;color:#fff}.x1{left:0}.x2{left:12rem}.x3{left:25.2rem}
-nav{inset:0}nav li a{min-width:15rem}
+nav{inset:0;pointer-events:none}nav a{pointer-events:auto}nav li a{min-width:15rem}
 .g1{left:2rem;top:25.8rem}.g2{left:20.5rem;top:25.8rem}.g3{left:2rem;top:56.8rem}.g4{left:20.5rem;top:56.8rem}nav ul{margin-top:.2rem}
 /* the box ends exactly on the base line, so the letters come out of it */
 .big{left:-1.4rem;top:92rem;width:41rem;height:21.6rem;overflow:clip;overflow-clip-margin:0;font:900 9.8rem/.88 var(--head);font-stretch:104%;letter-spacing:-.3rem;text-align:center;white-space:nowrap;padding-top:2.2rem;color:var(--metal)}
@@ -53,9 +53,9 @@ nav{inset:0}nav li a{min-width:15rem}
 /* the font's own kerning, which single letters lose */
 .w1 span:nth-child(3){margin-left:.009em}.w1 span:nth-child(4){margin-left:-.076em}.w2 span:nth-child(2){margin-left:-.046em}.w2 span:nth-child(4){margin-left:-.015em}
 .base{left:2rem;top:113.6rem;width:35rem;height:.5rem;background:#848486}
-.legal{left:2rem;top:115.2rem;width:35rem;font-size:1.3rem;line-height:1.5;text-align:center}
-.law li{position:absolute;top:119.4rem;width:17rem;text-align:center;font:600 1.4rem/4.4rem var(--head)}.law{left:0;top:0}.law li:first-child{left:2rem}.law li:last-child{left:20rem}
-.credit{left:2rem;top:123.4rem;width:35rem;text-align:center;font-size:1.2rem}
+.legal{left:2rem;top:115.2rem;width:35rem;font-size:max(12px,1.3rem);line-height:1.5;text-align:center}
+.law li{position:absolute;top:119.4rem;width:17rem;text-align:center;font:600 max(12px,1.4rem)/4.4rem var(--head)}.law{left:0;top:0}.law li:first-child{left:2rem}.law li:last-child{left:20rem}
+.credit{left:2rem;top:123.4rem;width:35rem;text-align:center;font-size:max(12px,1.2rem)}
 @media(min-width:1000px){
 .ft{height:76.8rem}.only-m-i{display:none}.only-d-i{display:inline}
 .slo{left:47rem;top:3rem;width:50rem}
@@ -67,10 +67,12 @@ address ul{text-align:left}.tel{order:0;font:inherit;color:inherit}
 .g1{left:40rem;top:15.2rem}.g2{left:64rem;top:15.2rem}.g3{left:89rem;top:15.2rem}.g4{left:114rem;top:15.2rem}
 .big{left:-.4rem;top:44rem;width:144rem;height:23.6rem;padding-top:2.1rem;font-size:18.3rem;line-height:1;letter-spacing:-.7rem}.big div{display:inline-block}.w2{margin-left:.165em}
 .base{left:8rem;top:67.6rem;width:128rem;height:.8rem}
-.legal{left:8rem;top:70.8rem;width:80rem;font-size:1.4rem;line-height:1.45;text-align:left}
-.law li{top:70.8rem;width:auto;height:auto;font-weight:500;line-height:2rem}.law li a{line-height:2rem}.law li:first-child{left:auto;right:28rem}.law li:last-child{left:auto;right:8rem}.law{width:144rem}
+.legal{left:8rem;top:70.8rem;width:80rem;font-size:max(12px,1.4rem);line-height:1.45;text-align:left}
+.law li{top:70.8rem;width:auto;height:auto;font-weight:500;line-height:2rem}.law li a{line-height:2.8rem;margin-top:-.4rem}.law li:first-child{left:auto;right:28rem}.law li:last-child{left:auto;right:8rem}.law{width:144rem}
 .credit{left:8rem;top:73.4rem;text-align:left}
 }
+/* tablets with a wide window: room for a finger */
+@media(min-width:1000px) and (pointer:coarse){li{height:44px}li a,.law li a{line-height:44px;margin:0}.law li{margin-top:-1.4rem}}
 @media(hover:hover){li a{transition:color .3s var(--ease)}li a:hover{color:#fff;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:.1rem}}
 </style>
 <script>import '../../scripts/footer';</script>

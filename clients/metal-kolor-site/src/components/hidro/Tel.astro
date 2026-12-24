@@ -1,0 +1,12 @@
+---
+// The call button with the small phone in front of the number. kind and place as for Btn
+import Btn from '../kit/Btn.astro';
+import Icon from '../kit/Icon.astro';
+import { SITE } from '../../data/site';
+interface Props { kind?: 'p' | 'w'; class?: string; [k: string]: any }
+const { kind = 'p', class: c, ...rest } = Astro.props;
+---
+<Btn href={SITE.tel} kind={kind} class={`tel ${c ?? ''}`} data-ev="call" {...rest}><Icon n="phone" /><slot /></Btn>
+<style is:global>
+.tel>span{display:flex;align-items:center;gap:1rem}.tel svg{width:2.2rem;height:2.2rem;flex:none}.tel.btn-w svg{color:var(--btn)}
+</style>

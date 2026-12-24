@@ -1,72 +1,63 @@
 ---
-// 03 Deo3
+// 03 The tool board. Painting is the photo of the approved design; for the other jobs the same board, empty, gets their tools (scripts/alat.ts).
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
+import Tool from './Tool.astro';
+import { JOBS, line } from './jobs';
+const PAINT = [['Valjak sa drškom', 'Za zid i plafon'], ['Rešetka', 'Skida višak boje'], ['Četka za uglove', 'Gde valjak ne može'], ['Krep traka', 'Štiti lajsne i ivice'], ['Folija', 'Štiti pod i nameštaj']];
+const SETS = [
+  { id: 'gletujem', l: [['spahtle', 'Špahtle'], ['gletarica', 'Gletarica'], ['smirgla', 'Šmirgla'], ['kofa', 'Kofa']] },
+  { id: 'lepim', l: [['zubata', 'Nazubljena gletarica'], ['krstici', 'Krstići'], ['cekic', 'Gumeni čekić']] },
+  { id: 'zaptivam', l: [['pistolj', 'Pištolj'], ['silikon', 'Silikon'], ['noz', 'Nož'], ['krpa', 'Krpa']] },
+];
 ---
-<section class="sec s">
+<section class="sec s on-dark" id="tabla" aria-labelledby="sta-radite-h" data-board="krecim">
   <div class="stage">
-    <div class="g1">
-      <Pic m="in/alat-peg-m1" mw={390} alt="" class="p1" />
-    </div>
-    <Pic d="in/alat-peg-d" m="in/alat-peg-m2" w={1440} mw={390} alt="" class="p2" />
-    <i class="x1"></i>
-    <p class="t1">Valjak sa drškom</p>
-    <p class="t2">Za zid i plafon</p>
-    <p class="t3">Rešetka</p>
-    <p class="t4">Skida višak boje</p>
-    <p class="t5">Četka za <br class="bm" />uglove</p>
-    <p class="t6">Gde valjak ne može</p>
-    <p class="t7">Krep traka</p>
-    <p class="t8">Štiti lajsne i ivice</p>
-    <p class="t9">Folija</p>
-    <p class="t10">Štiti pod i nameštaj</p>
-    <p class="t11">Fali vam nešto drugo? Recite nam posao, pa ćemo vam reći šta ide uz njega.</p>
-    <Btn href="#upit" kind="w" class="b1">Pitajte za cenu i stanje</Btn>
-    <i class="x2"></i>
-    <Pic m="in/alat-edge-m" mw={390} alt="" class="p3" />
+    <div class="w w1"><i class="e"></i><Pic m="in/alat-peg-m1" mw={390} alt="" class="f photo" /></div>
+    <div class="w w2"><i class="e"></i><Pic d="in/alat-peg-d" m="in/alat-peg-m2" w={1440} mw={390} alt="" class="f photo" /></div>
+    <i class="band"></i>
+    <ul class="g set" data-set="krecim">{PAINT.map(([t, s], i) => <li class={`k${i}`}><b>{t}</b><span>{s}</span></li>)}</ul>
+    {SETS.map((s) => <ul class:list={['g set drawn', `n${s.l.length}`]} data-set={s.id} hidden>{s.l.map(([n, t], i) => <li style={`--i:${i}`}><Tool n={n} /><b>{t}</b></li>)}</ul>)}
+    <p class="t1">Fali vam nešto drugo? Recite nam posao, pa ćemo vam reći šta ide uz njega.</p>
+    <Btn href="#upit" kind="w" class="b1" data-board-ask data-ask-line={`alat|${line(JOBS[0])}`}>Pitajte za cenu i stanje</Btn>
+    <i class="floor"></i>
+    <Pic m="in/alat-edge-m" mw={390} alt="" class="edge" />
   </div>
 </section>
 <style>
 .s{height:105rem;background:var(--pale)}.stage{height:100%}.stage>*{position:absolute}
-.g1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:44.5rem;overflow:hidden;background:var(--btn)}
-.p1{left:0;top:0;width:39rem;height:45.2rem}
-.p2{left:calc(19.5rem - 50vw);top:44.5rem;width:100vw;height:37.6rem}
-.x1{left:calc(19.5rem - 50vw);top:74rem;width:100vw;height:30rem;background:var(--btn)}
-.t1{left:1.2rem;top:38.1rem;width:18.4rem;font:850 2rem/1.2 var(--head);font-stretch:108%;color:#fff;text-align:center;letter-spacing:-.024rem;white-space:nowrap}
-.t2{left:1.2rem;top:40.7rem;width:18.4rem;font:500 max(12px,1.6rem)/1.45 var(--head);color:#fff;text-align:center}
-.t3{left:19.2rem;top:38.1rem;width:18.4rem;font:850 2rem/1.2 var(--head);font-stretch:108%;color:#fff;text-align:center;letter-spacing:-.024rem;white-space:nowrap}
-.t4{left:19.2rem;top:40.7rem;width:18.4rem;font:500 max(12px,1.6rem)/1.45 var(--head);color:#fff;text-align:center}
-.t5{left:.4rem;top:74.8rem;width:12.4rem;font:850 1.8rem/1.2 var(--head);font-stretch:108%;color:#fff;text-align:center;letter-spacing:-.022rem;white-space:nowrap}
-.t6{left:.4rem;top:79.4rem;width:12.4rem;font:500 max(12px,1.5rem)/1.3 var(--head);color:#fff;text-align:center}
-.t7{left:13rem;top:74.8rem;width:12rem;font:850 1.8rem/1.2 var(--head);font-stretch:108%;color:#fff;text-align:center;letter-spacing:-.022rem;white-space:nowrap}
-.t8{left:13rem;top:77.2rem;width:12rem;font:500 max(12px,1.5rem)/1.3 var(--head);color:#fff;text-align:center}
-.t9{left:25.3rem;top:74.8rem;width:13rem;font:850 1.8rem/1.2 var(--head);font-stretch:108%;color:#fff;text-align:center;letter-spacing:-.022rem;white-space:nowrap}
-.t10{left:25.3rem;top:77.2rem;width:13rem;font:500 max(12px,1.5rem)/1.3 var(--head);color:#fff;text-align:center}
-.t11{left:1.6rem;top:85.6rem;width:35.8rem;font:600 1.7rem/1.4 var(--head);color:#fff;text-align:left}
+.w{left:calc(19.5rem - 50vw);width:100vw;overflow:hidden;background:var(--btn)}.w :global(.pic){position:absolute;top:0}
+.w1{top:0;height:44.5rem}.w2{top:44.5rem;height:37.6rem}
+.w .f{left:calc(50vw - 19.5rem);width:39rem;height:100%}.w .e{left:calc(50vw - 30.5rem);width:61rem;height:100%}
+.w .e{position:absolute;top:0;background:url(../../assets/in/alat-peg0-m2.webp) 0 0/100% 100%}
+.w1 .f,.w1 .e{height:45.2rem}.w1 .e{background-image:url(../../assets/in/alat-peg0-m1.webp)}
+.photo{transition:opacity .5s var(--ease)}[data-board]:not([data-board=krecim]) .photo{opacity:0}
+.band{left:calc(19.5rem - 50vw);top:74rem;width:100vw;height:30rem;background:var(--btn)}
+.set[hidden]{display:none}
+li{text-align:center;color:#fff}li b{display:block;font:850 2rem/1.2 var(--head);font-stretch:108%;letter-spacing:-.024rem}li span{display:block;margin-top:.2rem;font:500 max(12px,1.6rem)/1.45 var(--head)}
+.k0,.k1{top:38.1rem;width:18.4rem}.k0{left:1.2rem}.k1{left:19.2rem}
+.k2,.k3,.k4{top:74.8rem}.k2 b,.k3 b,.k4 b{font-size:1.8rem;letter-spacing:-.022rem}.k2 span,.k3 span,.k4 span{font-size:max(12px,1.5rem);line-height:1.3}
+.k2{left:.4rem;width:12.4rem}.k3{left:13rem;width:12rem}.k4{left:25.3rem;width:13rem}
+.drawn li{top:4rem;left:calc(1.2rem + var(--c)*18rem);width:18.4rem;--c:0}
+.drawn li:nth-child(even){--c:1}.drawn li:nth-child(n+3){top:47.4rem}.n3 li:nth-child(3){--c:.5}
+.drawn :global(.tool){display:block;height:30.6rem;margin:0 auto 4rem}.drawn li:nth-child(n+3) :global(.tool){height:24.4rem;margin-bottom:2.8rem}
+.t1{left:1.6rem;top:85.6rem;width:35.8rem;font:600 1.7rem/1.4 var(--head);color:#fff}
 .b1{left:1.6rem;top:91.8rem;width:35.8rem;height:5.6rem;font-size:1.7rem}
-.x2{left:calc(19.5rem - 50vw);top:100rem;width:100vw;height:5rem;background:var(--pale)}
-.p3{left:calc(19.5rem - 50vw);top:99.6rem;width:100vw;height:4.4rem}
-.p3 :global(img){object-fit:fill}
+.floor{left:calc(19.5rem - 50vw);top:100rem;width:100vw;height:5rem;background:var(--pale)}
+.edge{left:calc(19.5rem - 50vw);top:99.6rem;width:100vw;height:4.4rem}.edge :global(img){object-fit:fill}
+@keyframes hang{0%{transform:translateY(-7rem) rotate(-3deg);opacity:0}45%{opacity:1}62%{transform:translateY(.6rem) rotate(1.6deg)}82%{transform:translateY(0) rotate(-.7deg)}100%{transform:none}}
+@keyframes say{from{opacity:0}}
+:global(html.motion) .picked :global(.tool){transform-origin:50% 4%;animation:hang .85s var(--out) calc(.15s + var(--i)*.09s) both}
+:global(html.motion) .picked b,:global(html.motion) .picked span{animation:say .5s ease .35s both}
 @media(min-width:1000px){
 .s{height:95.5rem}
-.g1{display:none}
-.p1{display:none}
-.p2{left:0;top:0;width:144rem;height:95.5rem}
-.x1{display:none}
-.t1{left:10rem;top:68rem;width:26rem;font:850 2.6rem/1.2 var(--head);letter-spacing:-.031rem;font-stretch:108%}
-.t2{left:10rem;top:71.6rem;width:26rem;font:500 1.8rem/1.45 var(--head)}
-.t3{left:38.5rem;top:68rem;width:26rem;font:850 2.6rem/1.2 var(--head);letter-spacing:-.031rem;font-stretch:108%}
-.t4{left:38.5rem;top:71.6rem;width:26rem;font:500 1.8rem/1.45 var(--head)}
-.t5{left:61.1rem;top:68rem;width:26rem;font:850 2.6rem/1.2 var(--head);letter-spacing:-.031rem;font-stretch:108%}
-.t6{left:61.1rem;top:71.6rem;width:26rem;font:500 1.8rem/1.45 var(--head)}
-.t7{left:81.8rem;top:68rem;width:26rem;font:850 2.6rem/1.2 var(--head);letter-spacing:-.031rem;font-stretch:108%}
-.t8{left:81.8rem;top:71.6rem;width:26rem;font:500 1.8rem/1.45 var(--head)}
-.t9{left:109rem;top:68rem;width:26rem;font:850 2.6rem/1.2 var(--head);letter-spacing:-.031rem;font-stretch:108%}
-.t10{left:109rem;top:71.6rem;width:26rem;font:500 1.8rem/1.45 var(--head)}
-.t11{left:8rem;top:78.4rem;width:85rem;font:600 2.1rem/5.6rem var(--head)}
+.w1,.band,.floor,.edge{display:none}
+.w2{left:0;top:0;width:144rem;height:95.5rem}.w .f,.w .e{left:0;width:100%}.w .e{background-image:url(../../assets/in/alat-peg0-d.webp)}
+.set li{top:68rem;width:26rem}li b,.k2 b,.k3 b,.k4 b{font-size:2.6rem;letter-spacing:-.031rem}li span,.k2 span,.k3 span,.k4 span{margin-top:.5rem;font-size:1.8rem;line-height:1.45}
+.k0{left:10rem}.k1{left:38.5rem}.k2{left:61.1rem}.k3{left:81.8rem}.k4{left:109rem}
+.set.drawn li,.set.drawn li:nth-child(n+3){top:10.4rem;left:calc(8rem + var(--i)*32.4rem);width:30.8rem}.set.n3 li,.set.n3 li:nth-child(n+3){left:calc(16rem + var(--i)*40.6rem)}
+.drawn :global(.tool),.drawn li:nth-child(n+3) :global(.tool){height:49rem;margin:0 auto 9.8rem}
+.t1{left:8rem;top:78.4rem;width:85rem;font-size:2.1rem;line-height:5.6rem}
 .b1{left:106rem;top:78.4rem;width:30rem;font-size:1.8rem}
-.x2{display:none}
-.p3{display:none}
-.p3 :global(img){object-fit:cover}
 }
 </style>

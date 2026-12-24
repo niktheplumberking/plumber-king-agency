@@ -1,58 +1,38 @@
 ---
-// 09 PogledajteIOvo
-import Pic from '../kit/Pic.astro';
+// 9 Next pages: three of the shop's own photos, each with its name one link.
+import Pic from '../kit/Pic.astro'; import Arr from '../fasada/Arr.astro';
+const L = [
+  { h: '/materijal-za-fasadu/', n: 'Materijal za fasadu', t: 'Ceo sistem, sloj po sloj.', d: 'l-mat', m: 'c-092d0fd2', a: 'Kante i vreće na paletama ispred magacina' },
+  { h: '/lepak-i-glet-masa/', n: 'Lepak i glet masa', t: 'Šta ide na koji zid.', d: 'l-lep', m: 'c-9f8d1468', a: 'Vreće lepka na paletama u magacinu' },
+  { h: '/boje-za-fasadu/', n: 'Boje za fasadu', t: 'Kako da izaberete nijansu.', d: 'l-boj', m: 'c-c4c54fe7', a: 'Kante fasadnog materijala ispred radnje' },
+];
 ---
 <section class="sec s" id="pogledajte-i-ovo" aria-labelledby="pogledajte-i-ovo-h">
   <div class="stage">
     <h2 class="h1" id="pogledajte-i-ovo-h">Pogledajte i ovo</h2>
-    <Pic m="in/stiropor-c-092d0fd2" mw={150} alt="Kante i vreće na paletama ispred magacina" class="p1" />
-    <Pic d="in/stiropor-l-mat" w={472} alt="Kante i vreće na paletama ispred magacina" class="p2" />
-    <a href="/materijal-za-fasadu/" class="t1">Materijal za fasadu <span style="color:var(--btn)">→</span></a>
-    <p class="t2">Ceo sistem, sloj po sloj.</p>
-    <Pic m="in/stiropor-c-9f8d1468" mw={150} alt="Vreće lepka na paletama u magacinu" class="p3" />
-    <Pic d="in/stiropor-l-lep" w={472} alt="Vreće lepka na paletama u magacinu" class="p4" />
-    <a href="/lepak-i-glet-masa/" class="t3">Lepak i glet masa <span style="color:var(--btn)">→</span></a>
-    <p class="t4">Šta ide na koji zid.</p>
-    <Pic m="in/stiropor-c-c4c54fe7" mw={150} alt="Kante fasadnog materijala ispred radnje" class="p5" />
-    <Pic d="in/stiropor-l-boj" w={472} alt="Kante fasadnog materijala ispred radnje" class="p6" />
-    <a href="/boje-za-fasadu/" class="t5">Boje za fasadu <span style="color:var(--btn)">→</span></a>
-    <p class="t6">Kako da izaberete nijansu.</p>
+    <ul class="list">
+      {L.map((l, i) => <li data-reveal={i + 1} data-fx="up"><a href={l.h}><span class="fr"><Pic d={`in/stiropor-${l.d}`} m={`in/stiropor-${l.m}`} w={472} mw={150} alt={l.a} class="im" /></span><b>{l.n} <Arr class="ar" /></b><small>{l.t}</small></a></li>)}
+    </ul>
     <Pic d="in/stiropor-blue-up" m="in/stiropor-blue-up-m" w={1440} mw={390} alt="" class="p7" />
   </div>
 </section>
 <style>
 .s{height:47.6rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:2rem;top:1.8rem;width:35rem;font:900 3.2rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.064rem;color:var(--ink);text-align:left}
-.p1{left:0;top:6.8rem;width:15rem;height:10.2rem}
-.p2{display:none}
-.t1{left:16.6rem;top:8.4rem;width:21.6rem;font:900 1.9rem/2.5rem var(--head);font-stretch:104%;color:var(--ink);text-align:left;letter-spacing:-.05rem;white-space:nowrap}
-.t2{left:16.6rem;top:11.3rem;width:21.2rem;font:500 max(12px,1.6rem)/1.35 var(--head);color:var(--text);text-align:left}
-.p3{left:0;top:17.6rem;width:15rem;height:10.2rem}
-.p4{display:none}
-.t3{left:16.6rem;top:19.2rem;width:21.6rem;font:900 1.9rem/2.5rem var(--head);font-stretch:104%;color:var(--ink);text-align:left;letter-spacing:-.05rem;white-space:nowrap}
-.t4{left:16.6rem;top:22.1rem;width:21.2rem;font:500 max(12px,1.6rem)/1.35 var(--head);color:var(--text);text-align:left}
-.p5{left:0;top:28.4rem;width:15rem;height:10.2rem}
-.p6{display:none}
-.t5{left:16.6rem;top:29rem;width:21.6rem;font:900 1.9rem/2.5rem var(--head);font-stretch:104%;color:var(--ink);text-align:left;letter-spacing:-.05rem;white-space:nowrap}
-.t6{left:16.6rem;top:31.9rem;width:21.2rem;font:500 max(12px,1.6rem)/1.35 var(--head);color:var(--text);text-align:left}
-.p7{left:calc(19.5rem - 50vw);top:38rem;width:100vw;height:9.6rem}
-.p7 :global(img){object-fit:fill}
+.h1{left:2rem;top:1.8rem;width:35rem;font-size:3.2rem;text-align:left}
+.list{left:0;top:6.8rem;width:39rem}
+a{position:relative;display:block;height:10.2rem;margin-bottom:.6rem;padding:1.6rem 0 0 16.6rem;color:var(--ink)}li:last-child a{padding-top:.6rem}
+.fr{position:absolute;left:0;top:0;width:15rem;height:10.2rem;overflow:hidden}.im{height:100%}.im :global(img){transition:transform .7s var(--ease)}
+b{display:flex;align-items:center;gap:.5rem;font:900 1.9rem/2.5rem var(--head);font-stretch:104%;letter-spacing:-.05rem;white-space:nowrap}b :global(.ar){color:var(--btn);width:1.3rem;height:1.3rem}
+small{display:block;margin-top:.4rem;font:500 max(12px,1.6rem)/1.35 var(--head);color:var(--text)}
+.p7{left:calc(19.5rem - 50vw);top:38rem;width:100vw;height:9.6rem;pointer-events:none}.p7 :global(img){object-fit:fill}
+@media(hover:hover){a:hover .im :global(img){transform:scale(1.05)}}
 @media(min-width:1000px){
 .s{height:72.8rem}
-.h1{left:10rem;top:2.6rem;width:90rem;font:900 5.2rem/1.02 var(--head);letter-spacing:-.104rem;font-stretch:112%}
-.p1{display:none}
-.p2{left:0;top:11.4rem;width:47.2rem;height:32.6rem;display:block}
-.t1{left:10rem;top:46rem;width:44rem;font:900 3rem/4.2rem var(--head);letter-spacing:-.06rem;font-stretch:108%}
-.t2{left:10rem;top:50.4rem;width:40rem;font:500 1.8rem/1.45 var(--head)}
-.p3{display:none}
-.p4{left:48.4rem;top:11.4rem;width:47.2rem;height:32.6rem;display:block}
-.t3{left:50.8rem;top:46rem;width:44rem;font:900 3rem/4.2rem var(--head);letter-spacing:-.06rem;font-stretch:108%}
-.t4{left:50.8rem;top:50.4rem;width:40rem;font:500 1.8rem/1.45 var(--head)}
-.p5{display:none}
-.p6{left:96.8rem;top:11.4rem;width:47.2rem;height:32.6rem;display:block}
-.t5{left:99.2rem;top:46rem;width:44rem;font:900 3rem/4.2rem var(--head);letter-spacing:-.06rem;font-stretch:108%}
-.t6{left:99.2rem;top:50.4rem;width:40rem;font:500 1.8rem/1.45 var(--head)}
-.p7{left:0;top:55.8rem;width:144rem;height:17rem}
-.p7 :global(img){object-fit:cover}
+.h1{left:10rem;top:2.6rem;width:90rem;font-size:5.2rem}
+.list{top:11.4rem;width:144rem;display:flex;gap:1.2rem}li{width:47.2rem}
+a,li:last-child a{height:44rem;margin:0;padding:34.6rem 0 0 2.4rem}li:first-child a{padding-left:10rem}
+.fr{width:100%;height:32.6rem}
+b{gap:.8rem;font-size:3rem;line-height:4.2rem;font-stretch:108%;letter-spacing:-.06rem}b :global(.ar){width:1.7rem;height:1.7rem}small{margin-top:.2rem;font-size:1.8rem;line-height:1.45}
+.p7{left:0;width:144rem;top:55.8rem;height:17rem}
 }
 </style>

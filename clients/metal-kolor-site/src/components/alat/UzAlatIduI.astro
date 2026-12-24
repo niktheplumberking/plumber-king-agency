@@ -1,50 +1,37 @@
 ---
-// 10 UzAlatIduI
-import Btn from '../kit/Btn.astro';
+// 10 What goes with the tools: three ways on
 import Pic from '../kit/Pic.astro';
+const L = [
+  { k: 'pails', t: 'Boje za zidove', h: '/boje-za-zidove/', w: [336, 126] },
+  { k: 'bags', t: 'Lepak i glet masa', h: '/lepak-i-glet-masa/', w: [304, 129] },
+  { k: 'cans', t: 'Boje za drvo i metal', h: '/boje-za-drvo-metal-i-beton/', w: [186, 85] },
+];
 ---
 <section class="sec s" id="uz-alat-idu-i" aria-labelledby="uz-alat-idu-i-h">
   <div class="stage">
-    <h2 class="h1" id="uz-alat-idu-i-h">Uz alat idu i</h2>
-    <svg class="v1" viewBox="0 0 330 40" fill="none" aria-hidden="true"><defs><radialGradient id="d10_spai"><stop offset="0" stop-color="#04182F" stop-opacity="0.32"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".14"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="165.0" cy="20.0" fill="url(#d10_spai)" rx="165.0" ry="20.0"/></svg>
-    <Pic d="in/alat-k-pails" m="in/alat-k-pails" w={336} mw={126} alt="" class="p1" />
-    <a href="/boje-za-zidove/" class="a1"><u style="text-decoration-thickness:.2rem;text-underline-offset:.5rem">Boje za zidove</u> →</a>
-    <svg class="v2" viewBox="0 0 330 40" fill="none" aria-hidden="true"><defs><radialGradient id="d10_sbag"><stop offset="0" stop-color="#04182F" stop-opacity="0.32"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".14"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="165.0" cy="20.0" fill="url(#d10_sbag)" rx="165.0" ry="20.0"/></svg>
-    <Pic d="in/alat-k-bags" m="in/alat-k-bags" w={304} mw={129} alt="" class="p2" />
-    <a href="/lepak-i-glet-masa/" class="a2"><u style="text-decoration-thickness:.2rem;text-underline-offset:.5rem">Lepak i glet masa</u> →</a>
-    <svg class="v3" viewBox="0 0 330 40" fill="none" aria-hidden="true"><defs><radialGradient id="d10_scan"><stop offset="0" stop-color="#04182F" stop-opacity="0.32"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".14"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="165.0" cy="20.0" fill="url(#d10_scan)" rx="165.0" ry="20.0"/></svg>
-    <Pic d="in/alat-k-cans" m="in/alat-k-cans" w={186} mw={85} alt="" class="p3" />
-    <a href="/boje-za-drvo-metal-i-beton/" class="a3"><u style="text-decoration-thickness:.2rem;text-underline-offset:.5rem">Boje za drvo i metal</u> →</a>
-    <Pic d="in/alat-blue-up" m="in/alat-blue-up-m" w={1440} mw={390} alt="" class="p4" />
+    <h2 class="h1" id="uz-alat-idu-i-h" data-reveal="1">Uz alat idu i</h2>
+    <ul>{L.map((l, i) => <li style={`--i:${i}`} data-reveal={i + 1}><a href={l.h}><i></i><Pic d={`in/alat-k-${l.k}`} m={`in/alat-k-${l.k}`} w={l.w[0]} mw={l.w[1]} alt="" class={l.k} /><span><u>{l.t}</u> <span class="ar">→</span></span></a></li>)}</ul>
   </div>
+  <Pic d="in/alat-blue-up" m="in/alat-blue-up-m" w={1440} mw={390} alt="" class="p4" />
 </section>
 <style>
-.s{height:51.4rem;background:#E8E8E3}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:1.6rem;top:4.4rem;width:35.8rem;font:900 4.4rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.088rem;color:var(--ink);text-align:left}
-.v1{display:none}
-.p1{left:1.1rem;top:13.4rem;width:12.6rem;height:6.4rem}
-.a1{left:15rem;top:13.8rem;width:23rem;font:800 2.1rem/5.6rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.v2{display:none}
-.p2{left:1rem;top:22rem;width:12.9rem;height:10rem}
-.a2{left:15rem;top:24.2rem;width:23rem;font:800 2.1rem/5.6rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.v3{display:none}
-.p3{left:3.2rem;top:32rem;width:8.5rem;height:10.8rem}
-.a3{left:15rem;top:34.6rem;width:23rem;font:800 2.1rem/5.6rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.p4{left:calc(19.5rem - 50vw);top:41.8rem;width:100vw;height:9.6rem}
-.p4 :global(img){object-fit:fill}
+.s{height:51.4rem;background:#E8E8E3}.stage{height:100%}.h1,li,li a>*{position:absolute}
+.h1{left:1.6rem;top:4.4rem;width:35.8rem;font:900 4.4rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.088rem;text-align:left}
+li{left:1rem;top:calc(12rem + var(--i)*10.4rem);width:37.4rem;height:9.6rem}li a{display:block;height:100%}
+li i{display:none}
+li a>span{left:14rem;top:1.8rem;font:800 2.1rem/5.6rem var(--head);white-space:nowrap}u{text-decoration-thickness:.2rem;text-underline-offset:.5rem}
+.ar{display:inline-block;transition:transform .35s var(--ease)}
+.pails{left:.1rem;top:1.4rem;width:12.6rem;height:6.4rem}.bags{left:0;top:-.4rem;width:12.9rem;height:10rem}.cans{left:2.2rem;top:-.8rem;width:8.5rem;height:10.8rem}
+.p4{position:absolute;left:0;top:41.8rem;width:100%;height:9.6rem;pointer-events:none}.p4 :global(img){object-fit:fill}
+li :global(img){transition:transform .5s var(--ease)}
+@media(hover:hover){li a:hover{color:var(--btn-d)}li a:hover .ar{transform:translateX(.5rem)}li a:hover :global(img){transform:translateY(-.5rem)}}
 @media(min-width:1000px){
 .s{height:64rem}
-.h1{left:8rem;top:6rem;width:128rem;font:900 7.2rem/1.02 var(--head);letter-spacing:-.144rem;text-align:center;font-stretch:112%}
-.v1{left:10.5rem;top:36.8rem;width:33rem;height:4rem;display:block}
-.p1{left:10.2rem;top:22.2rem;width:33.6rem;height:17rem}
-.a1{left:8rem;top:40.4rem;width:38rem;font:800 2.5rem/4.8rem var(--head);text-align:center}
-.v2{left:55.5rem;top:36.8rem;width:33rem;height:4rem;display:block}
-.p2{left:56.8rem;top:15.6rem;width:30.4rem;height:23.6rem}
-.a2{left:53rem;top:40.4rem;width:38rem;font:800 2.5rem/4.8rem var(--head);text-align:center}
-.v3{left:100.5rem;top:36.8rem;width:33rem;height:4rem;display:block}
-.p3{left:107.7rem;top:15.6rem;width:18.6rem;height:23.6rem}
-.a3{left:98rem;top:40.4rem;width:38rem;font:800 2.5rem/4.8rem var(--head);text-align:center}
-.p4{left:0;top:47rem;width:144rem;height:17rem}
-.p4 :global(img){object-fit:cover}
+.h1{left:8rem;top:6rem;width:128rem;font-size:7.2rem;letter-spacing:-.144rem;text-align:center}
+li{left:calc(8rem + var(--i)*45rem);top:15rem;width:38rem;height:30.2rem}
+li i{display:block;left:2.5rem;top:21.8rem;width:33rem;height:4rem;background:radial-gradient(closest-side,rgba(4,24,47,.32),rgba(4,24,47,.14) 55%,rgba(4,24,47,0))}
+li a>span{left:0;top:25.4rem;width:100%;font-size:2.5rem;line-height:4.8rem;text-align:center}
+.pails{left:2.2rem;top:7.2rem;width:33.6rem;height:17rem}.bags{left:3.8rem;top:.6rem;width:30.4rem;height:23.6rem}.cans{left:9.7rem;top:.6rem;width:18.6rem;height:23.6rem}
+.p4{top:47rem;height:17rem}.p4 :global(img){object-fit:cover}
 }
 </style>

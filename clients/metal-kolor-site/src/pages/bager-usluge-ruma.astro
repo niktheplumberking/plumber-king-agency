@@ -8,8 +8,10 @@ import KolikoKostaIskop from '../components/bager/KolikoKostaIskop.astro';
 import PreNegoStoMasinaKrene from '../components/bager/PreNegoStoMasinaKrene.astro';
 import RupaJeIskopanaStaSad from '../components/bager/RupaJeIskopanaStaSad.astro';
 import PitanjaPreKopanja from '../components/bager/PitanjaPreKopanja.astro';
+import { FAQ } from '../data/faq-bager'; import { faqLd, abs } from '../lib';
+const service = { '@type': 'Service', name: 'Bager usluge u Rumi', areaServed: { '@type': 'City', name: 'Ruma' }, provider: { '@id': abs('/#farbara', Astro.site!) } };
 ---
-<Base title="Bager Ruma: iskop temelja i kanala | Metal Kolor KOP" description="Bager usluge u Rumi: iskop temelja, kopanje kanala, ravnanje terena i vađenje panjeva. Pošaljite sliku placa i pitajte za cenu." crumb="Bager usluge">
+<Base title="Bager Ruma: iskop temelja i kanala | Metal Kolor KOP" description="Bager usluge u Rumi: iskop temelja, kopanje kanala, ravnanje terena i vađenje panjeva. Pošaljite sliku placa i pitajte za cenu." crumb="Bager usluge" jsonld={[service, faqLd(FAQ, Astro.url.pathname, Astro.site!)]}>
   <Hero />
   <StaSveRadiBager />
   <SaTerena />

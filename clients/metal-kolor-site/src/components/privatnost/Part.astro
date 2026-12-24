@@ -1,0 +1,27 @@
+---
+// One part of the policy: name on the left, text on the right (phone: under it). Grows with its text, so a longer text from the lawyer fits.
+interface Props { id: string; name: string; tint?: boolean }
+const { id, name, tint } = Astro.props;
+---
+<section class:list={['sec s flow', tint && 'tint']} id={id} aria-labelledby={`${id}-h`}>
+  <div class="stage">
+    <h2 id={`${id}-h`} data-reveal="1" data-fx="fade">{name}</h2>
+    <div class="tx"><slot /></div>
+  </div>
+</section>
+<style>
+.s{background:#fff}.tint{background:#EDF5FD}
+.stage{padding:4rem 1.6rem}
+h2{text-align:left;height:4.8rem;font:900 3rem/1.18 var(--head);font-stretch:110%;color:var(--ink);letter-spacing:-.07rem;white-space:nowrap}
+.tx{width:35.4rem;font:500 1.8rem/1.6 var(--head);color:#262B34}
+.tx :global(p+p){margin-top:1.4rem}
+.tx :global(b){font-weight:700}
+.tx :global(a){white-space:nowrap;text-decoration:underline transparent .15rem;text-underline-offset:.4rem;transition:color .35s var(--ease),text-decoration-color .35s var(--ease)}
+@media(hover:hover){.tx :global(a:hover){color:var(--btn);text-decoration-color:currentColor}}
+@media(min-width:1000px){
+.stage{padding:6.8rem 0 7.2rem 8rem;display:grid;grid-template-columns:42rem 86rem}
+h2{height:auto;font:900 3.6rem/1.18 var(--head);font-stretch:110%}
+.tx{width:86rem;margin-top:.4rem;font:500 2.1rem/1.6 var(--head)}
+.tx :global(p+p){margin-top:1.8rem}
+}
+</style>

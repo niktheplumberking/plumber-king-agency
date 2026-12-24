@@ -1,0 +1,18 @@
+---
+// White name tags on a photo, each with a line to the thing it names. One drawing per screen, in the px of the photo's box, so it grows with the photo.
+//   l = [text, tag x, tag y, dot x, dot y, tag width?]   s = text size   h = tag height.   With motion: dot, line, tag, once (scripts/gips.ts)
+interface Props { w: number; h: number; s: number; th: number; l: [string, number, number, number, number, number?][]; class?: string }
+const { w, h, s, th, l, class: c } = Astro.props;
+const wd = (t: string, x?: number) => x ?? Math.round(t.length * s * 0.6 + 22);
+---
+<svg class:list={['labs', c]} viewBox={`0 0 ${w} ${h}`} data-labs>
+  {l.map(([t, x, y, dx, dy, tw]) => { const W = wd(t, tw); return <g data-lab>
+    <path d={`M${dx} ${dy}L${x + W / 2} ${y + th / 2}`} pathLength="1" stroke="#fff" stroke-width="3" />
+    <circle cx={dx} cy={dy} r="6" fill="#fff" stroke="#125FB4" stroke-width="3" />
+    <g class="tg"><rect x={x} y={y} width={W} height={th} rx="4" /><text x={x + W / 2} y={y + th / 2 + s * 0.35} text-anchor="middle" font-size={s}>{t}</text></g>
+  </g>; })}
+</svg>
+<style is:global>
+.labs{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.labs path{stroke-dasharray:1}.labs rect{fill:#fff;transition:fill .35s var(--ease)}.labs text{font-family:var(--head);font-weight:800;font-stretch:104%;fill:var(--ink);transition:fill .35s var(--ease)}
+</style>

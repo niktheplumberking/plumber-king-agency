@@ -1,47 +1,39 @@
 ---
-// 06 DoditeSaSlikomIMerom
+// 06 What to bring: a photo of the damp place with two measures marked on it
 import Btn from '../kit/Btn.astro';
-import Icon from '../kit/Icon.astro';
 import Pic from '../kit/Pic.astro';
-import { SITE } from '../../data/site';
+import Tel from './Tel.astro';
 ---
 <section class="sec s" id="dodite-sa-slikom-i-merom" aria-labelledby="dodite-sa-slikom-i-merom-h">
   <div class="stage">
-    <Pic m="in/hidro-h4-damp-m" mw={390} alt="" class="p1" />
-    <svg class="v1" viewBox="0 0 390 292" fill="none" aria-hidden="true"><path d="M14 206L210 170M12.7 199.1L15.3 212.9M208.7 163.1L211.3 176.9" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3"/><path d="M236 104L236 166M243.0 104.0L229.0 104.0M243.0 166.0L229.0 166.0" fill="none" stroke="#1E2128" stroke-linecap="round" stroke-width="3"/></svg>
-    <h2 class="h1" id="dodite-sa-slikom-i-merom-h">Dođite sa slikom <br />i&nbsp;merom</h2>
-    <p class="t1">Slikajte mesto gde voda ulazi i&nbsp;izmerite površinu. Pozovite pre dolaska, pa ćemo vam reći šta je na stanju.</p>
-    <Btn href="#upit" kind="p" class="b1">Pošaljite mere</Btn>
-    <Btn href={SITE.tel} kind="w" class="b2"><Icon n="phone" />Pozovite 064 852 0101</Btn>
-    <Pic d="in/hidro-h4-damp-s" w={560} alt="" class="p2" />
-    <svg class="v2" viewBox="0 0 560 460" fill="none" aria-hidden="true"><path d="M15 330L323 273M13.2 320.2L16.8 339.8M321.2 263.2L324.8 282.8" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4"/><path d="M364 164L364 261M374.0 164.0L354.0 164.0M374.0 261.0L354.0 261.0" fill="none" stroke="#1E2128" stroke-linecap="round" stroke-width="4"/></svg>
-    <p class="t2">širina zida</p>
-    <p class="t3">dokle je mokro</p>
+    <h2 class="h1" id="dodite-sa-slikom-i-merom-h" data-reveal="1" data-fx="lines">Dođite sa slikom <br />i&nbsp;merom</h2>
+    <p class="t1" data-reveal="2" data-fx="up">Slikajte mesto gde voda ulazi i&nbsp;izmerite površinu. Pozovite pre dolaska, pa ćemo vam reći šta je na stanju.</p>
+    <Btn href="#upit" kind="p" class="b1" data-reveal="3" data-fx="fade">Pošaljite mere</Btn>
+    <Tel kind="w" class="b2" data-reveal="3" data-fx="fade">Pozovite 064 852 0101</Tel>
+    <figure class="ph" data-damp><Pic d="in/hidro-h4-damp-s" m="in/hidro-h4-damp-m" w={560} mw={390} alt="Vlažan ugao podruma, fleka na zidu ide uz pod" class="p1" />
+      <svg class="v1" viewBox="0 0 390 292" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-width="3" aria-hidden="true"><path data-m="w" stroke="#fff" d="M14 206L210 170M12.700 199.100L15.300 212.900M208.700 163.100L211.300 176.900" /><path data-m="h" stroke="#1E2128" d="M236 104V166M243 104H229M243 166H229" /></svg>
+      <svg class="v2" viewBox="0 0 560 460" fill="none" stroke-linecap="round" stroke-width="4" aria-hidden="true"><path data-m="w" stroke="#fff" d="M15 330L323 273M13.200 320.200L16.800 339.800M321.200 263.200L324.800 282.800" /><path data-m="h" stroke="#1E2128" d="M364 164V261M374 164H354M374 261H354" /></svg>
+      <figcaption><span class="t2" data-reveal="2" data-fx="fade">širina zida</span> <span class="t3" data-reveal="3" data-fx="fade">dokle je mokro</span></figcaption></figure>
   </div>
 </section>
 <style>
 .s{height:60.4rem;background:var(--pale)}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:29.2rem}
-.v1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:29.2rem}
+.ph{left:calc(19.5rem - 50vw);top:0;width:100vw;height:29.2rem}.ph>:not(figcaption){position:absolute;inset:0;width:100%;height:100%}.ph .v2{display:none}
 .h1{left:1.6rem;top:31.6rem;width:36.6rem;font:900 4rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.08rem;color:var(--ink);text-align:left}
 .t1{left:1.7rem;top:41.2rem;width:35.6rem;font:500 1.8rem/1.48 var(--head);color:var(--text);text-align:left}
 .b1{left:1.6rem;top:50.8rem;width:35.8rem;height:5.6rem;font-size:1.8rem}
 .b2{display:none}
-.p2{display:none}
-.v2{display:none}
-.t2{left:8rem;top:19.6rem;height:3rem;padding:0 1rem;display:flex;align-items:center;border-radius:.4rem;background:var(--ink);font:750 max(12px,1.5rem)/1 var(--head);color:#fff;white-space:nowrap}
-.t3{left:24.8rem;top:11.8rem;height:3rem;padding:0 1rem;display:flex;align-items:center;border-radius:.4rem;background:var(--ink);font:750 max(12px,1.5rem)/1 var(--head);color:#fff;white-space:nowrap}
+.t2,.t3{position:absolute;height:3rem;padding:0 1rem;border-radius:.4rem;background:var(--ink);font:750 max(12px,1.5rem)/3rem var(--head);color:#fff;white-space:nowrap}
+.t2{left:20.5%;top:19.6rem}.t3{left:63.6%;top:11.8rem}
+@media(max-width:999px){.p1 :global(img){object-fit:fill}}
 @media(min-width:1000px){
 .s{height:62rem}
-.p1{display:none}
-.v1{display:none}
 .h1{left:8rem;top:9.6rem;width:68rem;font:900 7.2rem/1.02 var(--head);letter-spacing:-.144rem;white-space:nowrap;font-stretch:112%}
 .t1{left:8.2rem;top:26.6rem;width:60rem;font:550 2.2rem/1.5 var(--head)}
 .b1{left:8rem;top:40rem;width:23rem;height:6.2rem;font-size:1.9rem}
 .b2{left:32.6rem;top:40rem;width:30.8rem;height:6.2rem;font-size:1.9rem;display:inline-flex}
-.p2{left:80rem;top:8rem;width:56rem;height:46rem;display:block}
-.v2{left:80rem;top:8rem;width:56rem;height:46rem;display:block}
-.t2{left:92rem;top:41rem;height:3.6rem;padding:0 1.3rem;font:750 1.8rem/1 var(--head)}
-.t3{left:118.4rem;top:27.4rem;height:3.4rem;padding:0 1.2rem;font:750 1.7rem/1 var(--head)}
+.ph{left:80rem;top:8rem;width:56rem;height:46rem}.ph .v1{display:none}.ph .v2{display:block}
+.t2{left:12rem;top:33rem;height:3.6rem;padding:0 1.3rem;font:750 1.8rem/3.6rem var(--head)}
+.t3{left:38.4rem;top:19.4rem;height:3.4rem;padding:0 1.2rem;font:750 1.7rem/3.4rem var(--head)}
 }
 </style>

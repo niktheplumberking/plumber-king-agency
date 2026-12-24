@@ -1,0 +1,9 @@
+---
+// Call button with the phone in front of the words
+import Btn from '../kit/Btn.astro'; import Icon from '../kit/Icon.astro'; import { SITE } from '../../data/site';
+const { class: c, kind = 'w', ...rest } = Astro.props;
+---
+<Btn href={SITE.tel} kind={kind} class:list={['tel', c]} data-ev="call" {...rest}><Icon n="phone" class="ti" />Pozovite {SITE.phone}</Btn>
+<style>
+.tel :global(span){display:inline-flex;align-items:center;gap:1rem}.tel :global(svg){width:2.2rem;height:2.2rem}.tel.btn-w :global(svg){color:var(--btn)}
+</style>

@@ -1,42 +1,31 @@
 ---
-// 03 KakoSeToSabira
+// 03 One tin is one rating. While scrolling the tins are put on the shelf one by one and counted: the empty shelf (bare) lies under the approved
+// picture, which is opened tin by tin (scripts/recenzije.ts). At the end it is the approved picture.
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
+import bare from '../../assets/in/recenzije-bare.webp'; import bareM from '../../assets/in/recenzije-bare-m.webp';
 import { SITE } from '../../data/site';
+const STAR = 'M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z';
+// stars, how many, class of the number, class of the label on the shelf
+const N = [[5, 46, 't3', 'l5'], [4, 4, 't8', 'l4'], [3, 1, 't9', 'l3'], [2, 0, 't10', 'l2'], [1, 1, 't11', 'l1']] as const;
 ---
-<section class="sec s" id="kako-se-to-sabira" aria-labelledby="kako-se-to-sabira-h">
+<section class="sec s" id="kako-se-to-sabira" aria-labelledby="kako-se-to-sabira-h" data-tins>
   <div class="stage">
-    <Pic d="in/recenzije-v-tins" m="in/recenzije-v-tinsm" w={1440} mw={390} alt="" class="p1" />
-    <h2 class="h1" id="kako-se-to-sabira-h">Kako se <br class="bm" />to sabira</h2>
-    <p class="t1">Jedna kanta je jedna ocena. Sve 52 su tu, i&nbsp;ona najlošija.</p>
+    <picture class="p0"><source media="(min-width:1000px)" srcset={bare.src} /><img src={bareM.src} width={bareM.width} height={bareM.height} alt="" loading="lazy" decoding="async" /></picture>
+    <Pic d="in/recenzije-v-tins" m="in/recenzije-v-tinsm" w={1440} mw={390} alt="" class="p1" data-shelf />
+    <h2 class="h1" id="kako-se-to-sabira-h" data-reveal="1" data-fx="lines">Kako se <br class="bm" />to sabira</h2>
+    <p class="t1" data-reveal="2">Jedna kanta je jedna ocena. Sve 52 su tu, i&nbsp;ona najlošija.</p>
     <p class="t2">Google, stanje 22. 12. 2026.</p>
-    <Btn href={SITE.tel} kind="p" class="b1">Pozovite 064 852 0101</Btn>
-    <p class="t3">46</p>
-    <p class="t4">14 ocena ima komentar, 38&nbsp;samo&nbsp;zvezdice.</p>
+    <Btn href={SITE.tel} kind="p" class="b1" data-ev="call">Pozovite 064 852 0101</Btn>
+    <h3 class="t4">14 ocena ima komentar, 38&nbsp;samo&nbsp;zvezdice.</h3>
     <p class="t5">Svi komentari su uz petice. Jedinica i trojka su bez reči, pa razlog ne znamo. Prosek svih ocena je 4,8.</p>
     <Pic d="in/recenzije-t-say" m="in/recenzije-t-say" w={31} mw={23} alt="" class="p2" />
     <p class="t6">sa komentarom</p>
     <Pic d="in/recenzije-t-star" m="in/recenzije-t-star" w={31} mw={23} alt="" class="p3" />
     <p class="t7">samo zvezdice</p>
-    <p class="t8">4</p>
-    <p class="t9">1</p>
-    <p class="t10">0</p>
-    <p class="t11">1</p>
-    <p class="t12">5</p>
-    <svg class="v1" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="scale(.7)"/></svg>
-    <svg class="v2" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="scale(1.2)"/></svg>
-    <p class="t13">4</p>
-    <svg class="v3" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="scale(.7)"/></svg>
-    <svg class="v4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="scale(1.2)"/></svg>
-    <p class="t14">3</p>
-    <svg class="v5" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="scale(.7)"/></svg>
-    <svg class="v6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="scale(1.2)"/></svg>
-    <p class="t15">2</p>
-    <svg class="v7" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="scale(.7)"/></svg>
-    <svg class="v8" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="scale(1.2)"/></svg>
-    <p class="t16">1</p>
-    <svg class="v9" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="scale(.7)"/></svg>
-    <svg class="v10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="scale(1.2)"/></svg>
+    <ul class="g">
+      {N.map(([s, n, a, b]) => <li class="g"><span class="sr">{`Ocena ${s}: ${n}`}</span><b class={a} aria-hidden="true" data-n={n}>{n}</b><span class:list={['lb', b]} aria-hidden="true">{s}<svg viewBox="0 0 20 20"><path d={STAR} /></svg></span></li>)}
+    </ul>
   </div>
 </section>
 <style>
@@ -57,21 +46,15 @@ import { SITE } from '../../data/site';
 .t9{left:27.4rem;top:65.8rem;width:4.2rem;font:900 3.2rem/3.6rem var(--head);font-stretch:112%;color:var(--ink);text-align:center}
 .t10{left:30.6rem;top:69.2rem;width:4.2rem;font:900 3.2rem/3.6rem var(--head);font-stretch:112%;color:var(--ink);text-align:center}
 .t11{left:33.8rem;top:65.8rem;width:4.2rem;font:900 3.2rem/3.6rem var(--head);font-stretch:112%;color:var(--ink);text-align:center}
-.t12{left:9.8rem;top:73.7rem;width:1.4rem;font:900 1.8rem/3.2rem var(--head);font-stretch:108%;color:#fff;text-align:right}
-.v1{left:11.4rem;top:74.5rem;width:1.4rem;height:1.4rem}
-.v2{display:none}
-.t13{left:23rem;top:73.7rem;width:1.4rem;font:900 1.8rem/3.2rem var(--head);font-stretch:108%;color:#fff;text-align:right}
-.v3{left:24.6rem;top:74.5rem;width:1.4rem;height:1.4rem}
-.v4{display:none}
-.t14{left:28rem;top:73.7rem;width:1.4rem;font:900 1.8rem/3.2rem var(--head);font-stretch:108%;color:#fff;text-align:right}
-.v5{left:29.6rem;top:74.5rem;width:1.4rem;height:1.4rem}
-.v6{display:none}
-.t15{left:31.2rem;top:73.7rem;width:1.4rem;font:900 1.8rem/3.2rem var(--head);font-stretch:108%;color:#fff;text-align:right}
-.v7{left:32.8rem;top:74.5rem;width:1.4rem;height:1.4rem}
-.v8{display:none}
-.t16{left:34.4rem;top:73.7rem;width:1.4rem;font:900 1.8rem/3.2rem var(--head);font-stretch:108%;color:#fff;text-align:right}
-.v9{left:36rem;top:74.5rem;width:1.4rem;height:1.4rem}
-.v10{display:none}
+.p0{left:calc(19.5rem - 50vw);top:0;width:100vw;height:77rem}
+.p0 img{width:100%;height:100%;object-fit:cover}
+@media(max-width:999px){.p0 :global(img),.p1 :global(img){object-fit:fill}
+/* the tins are part of the picture: on a tablet the numbers keep to them */
+.t3,.t8,.t9,.t10,.t11,.lb{left:calc(19.5rem + (var(--x) - 19.5) * 100vw / 39)!important;transform:translateX(var(--c,0))}}
+.t3{--x:1.4}.t8{--x:24.45;--c:-50%}.t9{--x:29.5;--c:-50%}.t10{--x:32.7;--c:-50%}.t11{--x:35.9;--c:-50%}
+.lb{top:73.7rem;display:flex;align-items:center;gap:.2rem;font:900 1.8rem/3.2rem var(--head);font-stretch:108%;color:#fff;--c:-50%}
+.lb :global(svg){width:1.4rem;height:1.4rem;fill:var(--yellow)}
+.l5{--x:11.3}.l4{--x:24.5}.l3{--x:29.5}.l2{--x:32.7}.l1{--x:35.9}
 @media(min-width:1000px){
 .s{height:91.8rem}
 .p1{left:0;width:144rem;height:91.8rem}
@@ -90,20 +73,10 @@ import { SITE } from '../../data/site';
 .t9{left:112.8rem;top:69.2rem;width:8.8rem;font:900 6.2rem/6.2rem var(--head);letter-spacing:-.2rem;font-stretch:112%}
 .t10{left:121.2rem;top:77.8rem;width:8.8rem;font:900 6.2rem/6.2rem var(--head);letter-spacing:-.2rem;font-stretch:112%}
 .t11{left:129.6rem;top:69.2rem;width:8.8rem;font:900 6.2rem/6.2rem var(--head);letter-spacing:-.2rem;font-stretch:112%}
-.t12{left:46.8rem;top:86.3rem;width:3.4rem;font:900 3rem/4.4rem var(--head);font-stretch:112%}
-.v1{display:none}
-.v2{left:50.7rem;top:87.3rem;width:2.4rem;height:2.4rem;display:block}
-.t13{left:99.8rem;top:86.3rem;width:3.4rem;font:900 3rem/4.4rem var(--head);font-stretch:112%}
-.v3{display:none}
-.v4{left:103.7rem;top:87.3rem;width:2.4rem;height:2.4rem;display:block}
-.t14{left:113.8rem;top:86.3rem;width:3.4rem;font:900 3rem/4.4rem var(--head);font-stretch:112%}
-.v5{display:none}
-.v6{left:117.7rem;top:87.3rem;width:2.4rem;height:2.4rem;display:block}
-.t15{left:122.2rem;top:86.3rem;width:3.4rem;font:900 3rem/4.4rem var(--head);font-stretch:112%}
-.v7{display:none}
-.v8{left:126.1rem;top:87.3rem;width:2.4rem;height:2.4rem;display:block}
-.t16{left:130.6rem;top:86.3rem;width:3.4rem;font:900 3rem/4.4rem var(--head);font-stretch:112%}
-.v9{display:none}
-.v10{left:134.5rem;top:87.3rem;width:2.4rem;height:2.4rem;display:block}
+.p0{left:0;width:144rem;height:91.8rem}
+.t3,.t8,.t9,.t10,.t11{transform:none}
+.lb{top:86.3rem;font-size:3rem;line-height:4.4rem;gap:.5rem;font-stretch:112%;transform:translateX(-50%)}
+.lb :global(svg){width:2.4rem;height:2.4rem}
+.l5{left:50.1rem}.l4{left:103.1rem}.l3{left:117.1rem}.l2{left:125.5rem}.l1{left:133.9rem}
 }
 </style>

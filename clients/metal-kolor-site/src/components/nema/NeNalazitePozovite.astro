@@ -1,5 +1,5 @@
 ---
-// 03 NeNalazitePozovite
+// 03 Ne nalazite? Pozovite: address, hours, phone and three links.
 import Btn from '../kit/Btn.astro';
 import Icon from '../kit/Icon.astro';
 import Pic from '../kit/Pic.astro';
@@ -7,35 +7,39 @@ import { SITE } from '../../data/site';
 ---
 <section class="sec s on-dark" id="ne-nalazite-pozovite" aria-labelledby="ne-nalazite-pozovite-h">
   <div class="stage">
-    <Pic m="in/nema-c-55503672" mw={390} alt="" class="p1" />
-    <Pic d="in/nema-n-front" w={660} alt="" class="p2" />
-    <h2 class="h1" id="ne-nalazite-pozovite-h">Ne nalazite? <br />Pozovite.</h2>
-    <p class="t1">Augusta Cesarca 50k, Ruma <br />Pon–pet 7–16, subota 7–13</p>
-    <Btn href={SITE.tel} kind="w" class="b1"><Icon n="phone" />Pozovite 064 852 0101</Btn>
-    <a href="/" class="a1">Početna →</a>
-    <a href="/toniranje-boja/" class="a2">Toniranje boja →</a>
-    <a href="/kontakt/" class="a3">Kontakt →</a>
+    <Pic d="in/nema-n-front" m="in/nema-c-55503672" w={660} mw={390} alt="Ulaz u radnju Metal Kolor" class="p1" />
+    <h2 class="h1" id="ne-nalazite-pozovite-h" data-reveal="1" data-fx="lines">Ne nalazite? <br />Pozovite.</h2>
+    <p class="t1" data-reveal="2">Augusta Cesarca 50k, Ruma <br />Pon–pet 7–16, subota 7–13</p>
+    <Btn href={SITE.tel} kind="w" class="b1" data-ev="call" data-reveal="2"><Icon n="phone" />Pozovite 064 852 0101</Btn>
+    <ul class="g lk">
+      <li class="g"><a href="/" class="a1">Početna →</a></li>
+      <li class="g"><a href="/toniranje-boja/" class="a2">Toniranje boja →</a></li>
+      <li class="g"><a href="/kontakt/" class="a3">Kontakt →</a></li>
+    </ul>
   </div>
 </section>
 <style>
 .s{height:75.2rem;background:var(--btn)}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:30rem}
-.p2{display:none}
 .h1{left:1.6rem;top:33.2rem;width:35.8rem;font:900 4.4rem/1.06 var(--head);font-stretch:112%;letter-spacing:-.088rem;color:#fff;text-align:left}
 .t1{left:1.6rem;top:44rem;width:35.8rem;font:500 1.8rem/1.5 var(--head);color:#fff;text-align:left}
 .b1{left:1.6rem;top:51.2rem;width:35.8rem;height:6rem;font-size:1.9rem}
-.a1{left:1.6rem;top:58.6rem;width:18rem;font:700 1.9rem/4.6rem var(--head);color:#fff;text-align:left;white-space:nowrap}
-.a2{left:1.6rem;top:63.2rem;width:22rem;font:700 1.9rem/4.6rem var(--head);color:#fff;text-align:left;white-space:nowrap}
-.a3{left:1.6rem;top:67.8rem;width:18rem;font:700 1.9rem/4.6rem var(--head);color:#fff;text-align:left;white-space:nowrap}
+.a1{left:1.6rem;top:58.6rem;font:700 1.9rem/4.6rem var(--head);color:#fff;text-align:left;white-space:nowrap}
+.a2{left:1.6rem;top:63.2rem;font:700 1.9rem/4.6rem var(--head);color:#fff;text-align:left;white-space:nowrap}
+.a3{left:1.6rem;top:67.8rem;font:700 1.9rem/4.6rem var(--head);color:#fff;text-align:left;white-space:nowrap}
+/* phone sign beside the words */
+.b1>:global(span),.b2>:global(span){display:inline-flex;align-items:center;gap:1rem}.stage :global(.btn .ic){width:2.2rem;height:2.2rem;color:var(--btn)}.stage :global(.btn-p .ic){color:#fff}
+.lk a{transition:color .35s var(--ease)}
+@media(hover:hover){.lk a:hover{color:var(--light)}}
 @media(min-width:1000px){
 .s{height:56rem}
-.p1{display:none}
-.p2{left:0;top:0;width:66rem;height:56rem;display:block}
+.p1{left:0;top:0;width:66rem;height:56rem}
 .h1{left:74rem;top:7rem;width:64rem;font:900 7rem/1.05 var(--head);letter-spacing:-.14rem;font-stretch:112%}
 .t1{left:74rem;top:23.8rem;width:62rem;font:500 2.3rem/1.55 var(--head)}
 .b1{left:74rem;top:33.8rem;width:38rem;height:7.2rem;font-size:2.2rem}
-.a1{left:74rem;top:44.8rem;width:14rem;font:700 2.1rem/4.8rem var(--head)}
-.a2{left:90rem;top:44.8rem;width:23rem;font:700 2.1rem/4.8rem var(--head)}
-.a3{left:115rem;top:44.8rem;width:15rem;font:700 2.1rem/4.8rem var(--head)}
+.a1{left:74rem;top:44.8rem;font:700 2.1rem/4.8rem var(--head)}
+.a2{left:90rem;top:44.8rem;font:700 2.1rem/4.8rem var(--head)}
+.a3{left:115rem;top:44.8rem;font:700 2.1rem/4.8rem var(--head)}
+@media(max-width:1266px){.p1{left:calc(72rem - 50vw);width:calc(50vw - 6rem)}}
 }
 </style>

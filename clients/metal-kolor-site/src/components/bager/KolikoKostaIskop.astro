@@ -1,140 +1,74 @@
 ---
-// 05 KolikoKostaIskop
+// 05 What sets the price: a sentence with four choices (radio buttons, they work without a script too). The chosen word stands in the sentence,
+// the others wait beside it. The button takes the whole sentence to the enquiry (scripts/bager.ts).
 import Btn from '../kit/Btn.astro';
+const ROWS = [
+  { k: 'zemlja', t: 'Zemlja je', o: ['tvrda', 'meka', 'ne znam'], on: 'tvrda', e: ',' },
+  { k: 'dubina', t: 'kopa se', o: ['do pola metra', 'oko 1 m', 'dublje', 'ne znam'], on: 'oko 1 m', e: ',' },
+  { k: 'prilaz', t: 'prilaz je', o: ['uzak', 'širok', 'ne znam'], on: 'uzak', e: ',' },
+  { k: 'kuda', t: 'a zemlja', o: ['ostaje na placu', 'odvozi se', 'ne znam'], on: 'ostaje na placu', e: '.' },
+];
+const teeth = (n: number, step: number, x: number, top: number, bottom: number, h: number) => Array.from({ length: n }, (_, i) => { const a = x + i * step, c = (top - bottom) / 2; return `M${(a).toFixed(1)} 0h${top}l${-c} ${h}h${-bottom}Z`; }).join('');
 ---
-<section class="sec s" id="koliko-kosta-iskop" aria-labelledby="koliko-kosta-iskop-h">
-  <div class="stage">
-    <svg class="v1" viewBox="0 0 390 28" fill="none" aria-hidden="true"><path d="M13.0 0H65.0L55.1 28H22.9Z" fill="#1E2128"/><path d="M91.0 0H143.0L133.1 28H100.9Z" fill="#1E2128"/><path d="M169.0 0H221.0L211.1 28H178.9Z" fill="#1E2128"/><path d="M247.0 0H299.0L289.1 28H256.9Z" fill="#1E2128"/><path d="M325.0 0H377.0L367.1 28H334.9Z" fill="#1E2128"/></svg>
-    <svg class="v2" viewBox="0 0 1440 58" fill="none" aria-hidden="true"><path d="M23.5 0H107.5L91.5 58H39.4Z" fill="#1E2128"/><path d="M154.4 0H238.4L222.4 58H170.3Z" fill="#1E2128"/><path d="M285.3 0H369.3L353.3 58H301.2Z" fill="#1E2128"/><path d="M416.2 0H500.2L484.2 58H432.1Z" fill="#1E2128"/><path d="M547.1 0H631.1L615.1 58H563.1Z" fill="#1E2128"/><path d="M678.0 0H762.0L746.0 58H694.0Z" fill="#1E2128"/><path d="M808.9 0H892.9L876.9 58H824.9Z" fill="#1E2128"/><path d="M939.8 0H1023.8L1007.9 58H955.8Z" fill="#1E2128"/><path d="M1070.7 0H1154.7L1138.8 58H1086.7Z" fill="#1E2128"/><path d="M1201.6 0H1285.6L1269.7 58H1217.6Z" fill="#1E2128"/><path d="M1332.5 0H1416.5L1400.6 58H1348.5Z" fill="#1E2128"/></svg>
-    <h2 class="h1" id="koliko-kosta-iskop-h">Koliko košta iskop?</h2>
-    <p class="t1">Zavisi od zemlje, dubine, prilaza i toga gde zemlja ide. Dodirnite šta važi za vaš plac i poruka se piše sama.</p>
-    <p class="t2">Zemlja je</p>
-    <i class="x1"></i>
-    <p class="t3">tvrda</p>
-    <p class="t4">,</p>
-    <i class="x2"></i>
-    <p class="t5">meka</p>
-    <i class="x3"></i>
-    <p class="t6">ne znam</p>
-    <p class="t7">kopa se</p>
-    <i class="x4"></i>
-    <p class="t8">oko 1&nbsp;m</p>
-    <p class="t9">,</p>
-    <i class="x5"></i>
-    <p class="t10">do pola metra</p>
-    <i class="x6"></i>
-    <p class="t11">dublje</p>
-    <i class="x7"></i>
-    <p class="t12">ne znam</p>
-    <p class="t13">prilaz je</p>
-    <i class="x8"></i>
-    <p class="t14">uzak</p>
-    <p class="t15">,</p>
-    <i class="x9"></i>
-    <p class="t16">širok</p>
-    <i class="x10"></i>
-    <p class="t17">ne znam</p>
-    <p class="t18">a zemlja</p>
-    <i class="x11"></i>
-    <p class="t19">ostaje na placu</p>
-    <p class="t20">.</p>
-    <i class="x12"></i>
-    <p class="t21">odvozi se</p>
-    <i class="x13"></i>
-    <p class="t22">ne znam</p>
-    <i class="x14"></i>
-    <p class="t23">Dodajte sliku placa.</p>
-    <p class="t24">Tako brže dođemo do cene.</p>
-    <Btn href="#upit" kind="p" class="b1">Pošaljite podatke</Btn>
-  </div>
+<section class="sec s flow" id="koliko-kosta-iskop" aria-labelledby="koliko-kosta-iskop-h" data-price>
+  <svg class="teeth only-m" viewBox="0 0 390 28" preserveAspectRatio="none" aria-hidden="true"><path d={teeth(5, 78, 13, 52, 32.2, 28)} fill="#1E2128" /></svg>
+  <svg class="teeth only-d" viewBox="0 0 1440 58" preserveAspectRatio="none" aria-hidden="true"><path d={teeth(11, 130.9, 23.5, 84, 52.1, 58)} fill="#1E2128" /></svg>
+  <form class="stage" onsubmit="return false">
+    <h2 id="koliko-kosta-iskop-h">Koliko košta iskop?</h2>
+    <p class="t1">Zavisi od zemlje, dubine, prilaza i toga gde zemlja ide. Dodirnite šta važi za vaš plac<span class="im">.</span><span class="id"> i poruka se piše sama.</span></p>
+    <div class="rows">
+      {ROWS.map((r) => (
+        <fieldset class={`row r-${r.k}`} data-row={r.k} data-end={r.e}><legend>{r.t}</legend><span class="w" aria-hidden="true">{r.t}</span>
+          {r.o.map((o) => <label class="o" data-e={r.e}><input type="radio" name={r.k} value={o} checked={o === r.on} autocomplete="off" /><span>{o.replace('1 m', '1\u00a0m')}</span></label>)}
+        </fieldset>
+      ))}
+    </div>
+    <div class="foot on-dark">
+      <p class="t23">Dodajte sliku placa.</p>
+      <p class="t24">Tako brže dođemo do cene.</p>
+      <Btn href="#upit" kind="p" class="b1" data-price-send>Pošaljite podatke</Btn>
+    </div>
+    <p class="sr" role="status" data-price-say></p>
+  </form>
 </section>
+<script>import '../../scripts/bager';</script>
 <style>
-.s{height:97.6rem;background:var(--yellow)}.stage{height:100%}.stage>*{position:absolute}
-.v1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:2.8rem}
-.v2{display:none}
-.h1{left:2rem;top:7.4rem;width:36rem;font:900 3.4rem/1.1 var(--head);font-stretch:112%;letter-spacing:-.068rem;color:var(--ink);text-align:left;white-space:nowrap}
-.t1{left:2rem;top:12rem;width:35rem;font:600 max(12px,1.6rem)/1.4 var(--head);color:var(--ink);text-align:left}
-.t2{left:2rem;top:20.6rem;width:18.6rem;font:900 3.9rem/5.2rem var(--head);font-stretch:112%;letter-spacing:-.078rem;color:var(--ink);text-align:left;white-space:nowrap}
-.x1{left:21.2rem;top:20.6rem;width:13rem;height:5.2rem;background:var(--ink);border-radius:.6rem}
-.t3{left:22.2rem;top:20.6rem;width:11.6rem;font:900 3.9rem/5.1rem var(--head);font-stretch:112%;letter-spacing:-.078rem;color:#fff;text-align:left;white-space:nowrap}
-.t4{left:34.5rem;top:20.6rem;width:2rem;font:900 3.9rem/5.2rem var(--head);font-stretch:112%;letter-spacing:-.078rem;color:var(--ink);text-align:left}
-.x2{left:2rem;top:26.4rem;width:7rem;height:4.6rem;border:.2rem solid var(--ink);border-radius:.6rem}
-.t5{left:2rem;top:26.4rem;width:7rem;font:800 max(12px,1.6rem)/4.2rem var(--head);font-stretch:104%;color:var(--ink);text-align:center;white-space:nowrap}
-.x3{left:9.8rem;top:26.4rem;width:9.3rem;height:4.6rem;border:.2rem solid var(--ink);border-radius:.6rem}
-.t6{left:9.8rem;top:26.4rem;width:9.3rem;font:800 max(12px,1.6rem)/4.2rem var(--head);font-stretch:104%;color:var(--ink);text-align:center;white-space:nowrap}
-.t7{left:2rem;top:32.4rem;width:16.2rem;font:900 3.9rem/5.2rem var(--head);font-stretch:112%;letter-spacing:-.078rem;color:var(--ink);text-align:left;white-space:nowrap}
-.x4{left:18.8rem;top:32.4rem;width:16.5rem;height:5.2rem;background:var(--ink);border-radius:.6rem}
-.t8{left:19.8rem;top:32.4rem;width:15.1rem;font:900 3.9rem/5.1rem var(--head);font-stretch:112%;letter-spacing:-.078rem;color:#fff;text-align:left;white-space:nowrap}
-.t9{left:35.6rem;top:32.4rem;width:2rem;font:900 3.9rem/5.2rem var(--head);font-stretch:112%;letter-spacing:-.078rem;color:var(--ink);text-align:left}
-.x5{left:2rem;top:38.2rem;width:13.6rem;height:4.6rem;border:.2rem solid var(--ink);border-radius:.6rem}
-.t10{left:2rem;top:38.2rem;width:13.6rem;font:800 max(12px,1.6rem)/4.2rem var(--head);font-stretch:104%;color:var(--ink);text-align:center;white-space:nowrap}
-.x6{left:16.4rem;top:38.2rem;width:7.4rem;height:4.6rem;border:.2rem solid var(--ink);border-radius:.6rem}
-.t11{left:16.4rem;top:38.2rem;width:7.4rem;font:800 max(12px,1.6rem)/4.2rem var(--head);font-stretch:104%;color:var(--ink);text-align:center;white-space:nowrap}
-.x7{left:24.7rem;top:38.2rem;width:9.3rem;height:4.6rem;border:.2rem solid var(--ink);border-radius:.6rem}
-.t12{left:24.7rem;top:38.2rem;width:9.3rem;font:800 max(12px,1.6rem)/4.2rem var(--head);font-stretch:104%;color:var(--ink);text-align:center;white-space:nowrap}
-.t13{left:2rem;top:44.2rem;width:16.1rem;font:900 3.9rem/5.2rem var(--head);font-stretch:112%;letter-spacing:-.078rem;color:var(--ink);text-align:left;white-space:nowrap}
-.x8{left:18.7rem;top:44.2rem;width:12rem;height:5.2rem;background:var(--ink);border-radius:.6rem}
-.t14{left:19.7rem;top:44.2rem;width:10.6rem;font:900 3.9rem/5.1rem var(--head);font-stretch:112%;letter-spacing:-.078rem;color:#fff;text-align:left;white-space:nowrap}
-.t15{left:30.9rem;top:44.2rem;width:2rem;font:900 3.9rem/5.2rem var(--head);font-stretch:112%;letter-spacing:-.078rem;color:var(--ink);text-align:left}
-.x9{left:2rem;top:50rem;width:6.4rem;height:4.6rem;border:.2rem solid var(--ink);border-radius:.6rem}
-.t16{left:2rem;top:50rem;width:6.4rem;font:800 max(12px,1.6rem)/4.2rem var(--head);font-stretch:104%;color:var(--ink);text-align:center;white-space:nowrap}
-.x10{left:9.2rem;top:50rem;width:9.3rem;height:4.6rem;border:.2rem solid var(--ink);border-radius:.6rem}
-.t17{left:9.2rem;top:50rem;width:9.3rem;font:800 max(12px,1.6rem)/4.2rem var(--head);font-stretch:104%;color:var(--ink);text-align:center;white-space:nowrap}
-.t18{left:2rem;top:56rem;width:17.4rem;font:900 3.9rem/5.2rem var(--head);font-stretch:112%;letter-spacing:-.078rem;color:var(--ink);text-align:left;white-space:nowrap}
-.x11{left:2rem;top:61.8rem;width:32.5rem;height:5.2rem;background:var(--ink);border-radius:.6rem}
-.t19{left:3rem;top:61.8rem;width:31.1rem;font:900 3.9rem/5.1rem var(--head);font-stretch:112%;letter-spacing:-.078rem;color:#fff;text-align:left;white-space:nowrap}
-.t20{left:34.7rem;top:61.8rem;width:2rem;font:900 3.9rem/5.2rem var(--head);font-stretch:112%;letter-spacing:-.078rem;color:var(--ink);text-align:left}
-.x12{left:2rem;top:67.6rem;width:9.9rem;height:4.6rem;border:.2rem solid var(--ink);border-radius:.6rem}
-.t21{left:2rem;top:67.6rem;width:9.9rem;font:800 max(12px,1.6rem)/4.2rem var(--head);font-stretch:104%;color:var(--ink);text-align:center;white-space:nowrap}
-.x13{left:12.7rem;top:67.6rem;width:9.3rem;height:4.6rem;border:.2rem solid var(--ink);border-radius:.6rem}
-.t22{left:12.7rem;top:67.6rem;width:9.3rem;font:800 max(12px,1.6rem)/4.2rem var(--head);font-stretch:104%;color:var(--ink);text-align:center;white-space:nowrap}
-.x14{left:calc(19.5rem - 50vw);top:76.4rem;width:100vw;height:21.2rem;background:var(--ink)}
-.t23{left:2rem;top:80rem;width:36rem;font:900 3.4rem/4rem var(--head);font-stretch:112%;letter-spacing:-.068rem;color:#fff;text-align:left;white-space:nowrap}
-.t24{left:2rem;top:84.4rem;width:35rem;font:500 max(12px,1.6rem)/1.4 var(--head);color:var(--mute);text-align:left}
-.b1{left:2rem;top:88rem;width:35rem;height:5.6rem;font-size:1.7rem}
+.s{min-height:97.6rem;background:var(--yellow)}
+.teeth{position:absolute;left:0;top:0;width:100%;height:2.8rem}
+.im{display:inline}.id{display:none}
+h2{position:absolute;left:2rem;top:7.4rem;font-size:3.4rem;line-height:1.1;text-align:left;white-space:nowrap}
+.t1{position:absolute;left:2rem;top:12rem;width:35rem;font-size:max(12px,1.6rem);font-weight:600;line-height:1.4}
+.rows{padding:20.6rem 0 0 2rem;display:flow-root}
+.row{border:0;min-width:0;padding:0;margin:-.6rem 0 1.4rem;display:flex;flex-wrap:wrap;gap:0 .8rem;position:relative}
+.row:last-child{margin-bottom:0}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.w{order:0;font:900 3.9rem/5.2rem var(--head);font-stretch:112%;letter-spacing:-.02em;white-space:nowrap;margin:.6rem .3rem 0 0}
+/* the free line after the chosen word: on the phone the other words start on a new one */
+.row::after{content:'';order:1;flex:0 0 100%;height:0}
+.o{position:relative;order:2;display:block;margin-top:.6rem;height:4.6rem;border-radius:.6rem;box-shadow:inset 0 0 0 .2rem var(--ink);cursor:pointer;font:800 max(12px,1.6rem)/4.4rem var(--head);font-stretch:104%;white-space:nowrap;padding:0 1.15rem;transition:background-color .35s var(--ease)}
+.o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.o span{pointer-events:none}
+.o:has(:checked){order:0;height:5.2rem;background:var(--ink);color:#fff;font:900 3.9rem/5.1rem var(--head);font-stretch:112%;letter-spacing:-.02em;padding:0 1rem;transition:none}
+.o:has(:checked)::after{content:attr(data-e) / '';position:absolute;left:calc(100% + .3rem);color:var(--ink)}
+.o:has(:focus-visible){outline:.3rem solid var(--btn);outline-offset:.2rem}
+@media(hover:hover){.o:not(:has(:checked)):hover{background:rgba(30,33,40,.14)}}
+.foot{position:relative;margin-top:4.2rem;height:21.2rem;color:#fff}.foot::before{content:'';position:absolute;left:calc(19.5rem - 50vw);width:100vw;top:0;bottom:-1px;background:var(--ink)}
+.foot>*{position:absolute}
+.t23{left:2rem;top:3.6rem;font:900 3.4rem/4rem var(--head);font-stretch:112%;letter-spacing:-.02em;white-space:nowrap}
+.t24{left:2rem;top:8rem;font-size:max(12px,1.6rem);line-height:1.4;color:var(--mute)}
+.b1{left:2rem;top:11.6rem;width:35rem;height:5.6rem;font-size:1.7rem}
 @media(min-width:1000px){
-.s{height:103.6rem}
-.v1{display:none}
-.v2{left:0;top:0;width:144rem;height:5.8rem;display:block}
-.h1{left:8rem;top:13.8rem;width:90rem;font:900 6.2rem/1.02 var(--head);letter-spacing:-.124rem;white-space:normal;font-stretch:112%}
-.t1{left:8rem;top:21.2rem;width:128rem;font:600 2rem/1.4 var(--head)}
-.t2{left:8rem;top:28.2rem;width:34.1rem;font:900 7.2rem/8.8rem var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.x1{left:43.9rem;top:28.2rem;width:24.3rem;height:8.8rem;border-radius:.8rem}
-.t3{left:45.9rem;top:28.2rem;width:21.1rem;font:900 7.2rem/8.6rem var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.t4{left:68.6rem;top:28.2rem;width:4rem;font:900 7.2rem/8.8rem var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.x2{left:72.9rem;top:29.4rem;width:10.1rem;height:6.4rem;border-radius:.8rem}
-.t5{left:72.9rem;top:29.4rem;width:10.1rem;font:800 2.4rem/6rem var(--head);font-stretch:104%}
-.x3{left:84rem;top:29.4rem;width:13.6rem;height:6.4rem;border-radius:.8rem}
-.t6{left:84rem;top:29.4rem;width:13.6rem;font:800 2.4rem/6rem var(--head);font-stretch:104%}
-.t7{left:8rem;top:39.4rem;width:29.6rem;font:900 7.2rem/8.8rem var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.x4{left:39.4rem;top:39.4rem;width:30.8rem;height:8.8rem;border-radius:.8rem}
-.t8{left:41.4rem;top:39.4rem;width:27.6rem;font:900 7.2rem/8.6rem var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.t9{left:70.7rem;top:39.4rem;width:4rem;font:900 7.2rem/8.8rem var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.x5{left:74.9rem;top:40.6rem;width:20.1rem;height:6.4rem;border-radius:.8rem}
-.t10{left:74.9rem;top:40.6rem;width:20.1rem;font:800 2.4rem/6rem var(--head);font-stretch:104%}
-.x6{left:96rem;top:40.6rem;width:10.8rem;height:6.4rem;border-radius:.8rem}
-.t11{left:96rem;top:40.6rem;width:10.8rem;font:800 2.4rem/6rem var(--head);font-stretch:104%}
-.x7{left:107.8rem;top:40.6rem;width:13.6rem;height:6.4rem;border-radius:.8rem}
-.t12{left:107.8rem;top:40.6rem;width:13.6rem;font:800 2.4rem/6rem var(--head);font-stretch:104%}
-.t13{left:8rem;top:50.6rem;width:29.4rem;font:900 7.2rem/8.8rem var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.x8{left:39.2rem;top:50.6rem;width:22.4rem;height:8.8rem;border-radius:.8rem}
-.t14{left:41.2rem;top:50.6rem;width:19.2rem;font:900 7.2rem/8.6rem var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.t15{left:62rem;top:50.6rem;width:4rem;font:900 7.2rem/8.8rem var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.x9{left:66.3rem;top:51.8rem;width:9.2rem;height:6.4rem;border-radius:.8rem}
-.t16{left:66.3rem;top:51.8rem;width:9.2rem;font:800 2.4rem/6rem var(--head);font-stretch:104%}
-.x10{left:76.5rem;top:51.8rem;width:13.6rem;height:6.4rem;border-radius:.8rem}
-.t17{left:76.5rem;top:51.8rem;width:13.6rem;font:800 2.4rem/6rem var(--head);font-stretch:104%}
-.t18{left:8rem;top:61.8rem;width:31.8rem;font:900 7.2rem/8.8rem var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.x11{left:41.6rem;width:60.4rem;height:8.8rem;border-radius:.8rem}
-.t19{left:43.6rem;width:57.2rem;font:900 7.2rem/8.6rem var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.t20{left:102.3rem;width:4rem;font:900 7.2rem/8.8rem var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.x12{left:106.6rem;top:63rem;width:14.5rem;height:6.4rem;border-radius:.8rem}
-.t21{left:106.6rem;top:63rem;width:14.5rem;font:800 2.4rem/6rem var(--head);font-stretch:104%}
-.x13{left:122.1rem;top:63rem;width:13.6rem;height:6.4rem;border-radius:.8rem}
-.t22{left:122.1rem;top:63rem;width:13.6rem;font:800 2.4rem/6rem var(--head);font-stretch:104%}
-.x14{left:0;top:81.6rem;width:144rem;height:22rem}
-.t23{left:8rem;top:86.4rem;width:86rem;font:900 6.8rem/8rem var(--head);letter-spacing:-.136rem;font-stretch:112%}
-.t24{left:8.2rem;top:94.8rem;width:80rem;font:500 2rem/1.4 var(--head)}
-.b1{left:100rem;top:88.4rem;width:36rem;height:8.4rem;font-size:2.4rem}
+.s{min-height:103.6rem}.teeth{width:144rem;height:5.8rem}
+.im{display:none}.id{display:inline}
+h2{left:8rem;top:13.8rem;font-size:6.2rem;line-height:1.02}
+.t1{left:8rem;top:21.2rem;width:128rem;font-size:2rem}
+.rows{padding:28.2rem 0 0 8rem}
+.row{margin:0 0 2.4rem;gap:0 1rem;align-items:center;flex-wrap:nowrap}.row::after{content:none}
+.w{font-size:7.2rem;line-height:8.8rem;margin:0 1.4rem 0 0}
+.o{margin-top:0;height:6.4rem;border-radius:.8rem;font-size:2.4rem;line-height:6.2rem;padding:0 1.9rem}
+.o:has(:checked){height:8.8rem;font-size:7.2rem;line-height:8.6rem;padding:0 2rem;margin-right:3.7rem}
+.o:has(:checked)::after{left:calc(100% + .4rem)}
+.foot{margin-top:11rem;height:22rem}.foot::before{left:0;width:144rem}
+.t23{left:8rem;top:4.8rem;font-size:6.8rem;line-height:8rem}.t24{left:8.2rem;top:13.2rem;font-size:2rem}
+.b1{left:100rem;top:6.8rem;width:36rem;height:8.4rem;font-size:2.4rem}
 }
 </style>

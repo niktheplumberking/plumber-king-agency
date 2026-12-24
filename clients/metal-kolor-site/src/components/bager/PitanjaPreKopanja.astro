@@ -1,66 +1,57 @@
 ---
-// 08 PitanjaPreKopanja
-import Btn from '../kit/Btn.astro';
-import Pic from '../kit/Pic.astro';
-import { SITE } from '../../data/site';
+// 08 Questions on boards: one open at a time (scripts/acc.ts), its answer is written big across the page.
+import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro'; import Stars from '../kit/Stars.astro';
+import { SITE } from '../../data/site'; import { FAQ } from '../../data/faq-bager';
+const OPEN = 1;
 ---
-<section class="sec s" id="pitanja-pre-kopanja" aria-labelledby="pitanja-pre-kopanja-h">
+<section class="sec s flow" id="pitanja" aria-labelledby="pitanja-h">
+  <Pic d="in/bager-blue-up" m="in/bager-blue-up-m" w={1440} mw={390} alt="" class="up" />
   <div class="stage">
-    <i class="x1"></i>
-    <Pic d="in/bager-blue-up" m="in/bager-blue-up-m" w={1440} mw={390} alt="" class="p1" />
-    <h2 class="h1" id="pitanja-pre-kopanja-h">Pitanja pre kopanja</h2>
-    <Btn href={SITE.tel} kind="p" class="b1">Pitajte direktno: 064 852 0101</Btn>
-    <i class="x2"></i>
-    <p class="t1">Šta sve radite bagerom?</p>
-    <svg class="v1" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 10V34M10 22H34" fill="none" stroke="#1E2128" stroke-width="4"/></svg>
-    <p class="t2">Kopate li temelje i kanale?</p>
-    <svg class="v2" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M10 22H34" fill="none" stroke="#1E2128" stroke-width="4"/></svg>
-    <p class="t3">Da, i jedno <br class="bm" />i drugo.</p>
-    <i class="x3"></i>
-    <p class="t4">Ravnate li teren?</p>
-    <svg class="v3" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 10V34M10 22H34" fill="none" stroke="#1E2128" stroke-width="4"/></svg>
-    <svg class="v4" viewBox="0 0 170 32" fill="none" aria-hidden="true"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="translate(0 0) scale(1.6)"/><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="translate(34 0) scale(1.6)"/><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="translate(68 0) scale(1.6)"/><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#F2B233" transform="translate(102 0) scale(1.6)"/><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#8E8678" transform="translate(136 0) scale(1.6)"/><path d="M10.00 1.00L12.70 6.80L13.10 6.84L13.10 16.62L10.00 14.90L4.40 18.00L5.70 11.80L1.00 7.50L7.30 6.80Z" fill="#F2B233" transform="translate(136 0) scale(1.6)"/></svg>
-    <p class="t5"><b style="font-weight:900">4,8</b> · 52 ocene</p>
-    <p class="t6">Farbara Metal Kolor na Google-u</p>
+    <h2 id="pitanja-h" data-reveal="1" data-fx="fade">Pitanja pre kopanja</h2>
+    <ul data-acc>
+      {FAQ.map((f, i) => (
+        <li class:list={{ open: i === OPEN }}>
+          <h3><button type="button" aria-expanded={String(i === OPEN)} aria-controls={`bo-${i}`}>{f.q}<i class="pm"></i></button></h3>
+          <div class="ans" id={`bo-${i}`}><p class:list={{ big: f.a.length < 24 }}>{f.a}</p></div>
+        </li>
+      ))}
+    </ul>
+    <Btn href={SITE.tel} kind="p" class="b1" data-ev="call"><span>Pitajte<span class="id"> direktno</span>: 064 852 0101</span></Btn>
+    <div class="rate only-d"><Stars n={4.8} class="st" /><p class="t5"><b>4,8</b> · 52 ocene</p><p class="t6">Farbara Metal Kolor na Google-u</p></div>
   </div>
 </section>
+<script>import '../../scripts/acc';</script>
 <style>
-.s{height:58.6rem;background:#E6D8C1}.stage{height:100%}.stage>*{position:absolute}
-.x1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:58.6rem;background:#E6D8C1}
-.p1{left:calc(19.5rem - 50vw);top:49rem;width:100vw;height:9.6rem}
-.p1 :global(img){object-fit:fill}
-.h1{left:2rem;top:4.8rem;width:36rem;font:900 3.3rem/1.1 var(--head);font-stretch:112%;letter-spacing:-.066rem;color:var(--ink);text-align:left;white-space:nowrap}
-.b1{left:2rem;top:43.4rem;width:35rem;height:5.6rem;font-size:1.7rem}
-.x2{left:calc(19.5rem - 50vw);top:10.8rem;width:100vw;height:5.6rem;background:#D8C5A4}
-.t1{left:2rem;top:10.8rem;width:30rem;font:800 1.8rem/5.6rem var(--head);color:var(--ink);text-align:left}
-.v1{left:33.4rem;top:11.4rem;width:4.4rem;height:4.4rem}
-.t2{left:2rem;top:17.2rem;width:30rem;font:800 1.8rem/4.4rem var(--head);color:var(--ink);text-align:left}
-.v2{left:33.4rem;top:17.2rem;width:4.4rem;height:4.4rem}
-.t3{left:1.8rem;top:21.6rem;width:37rem;font:900 6.3rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.126rem;color:var(--btn);text-align:left;white-space:nowrap}
-.x3{left:calc(19.5rem - 50vw);top:36.2rem;width:100vw;height:5.6rem;background:#D8C5A4}
-.t4{left:2rem;top:36.2rem;width:30rem;font:800 1.8rem/5.6rem var(--head);color:var(--ink);text-align:left}
-.v3{left:33.4rem;top:36.8rem;width:4.4rem;height:4.4rem}
-.v4{display:none}
-.t5{display:none}
-.t6{display:none}
+.s{min-height:58.6rem;background:#E6D8C1}.stage{padding:10.8rem 0 9.6rem}
+.up{position:absolute;left:0;bottom:0;width:100%;height:9.6rem}.up :global(img){object-fit:fill}
+h2{position:absolute;left:2rem;top:4.8rem;font-size:3.3rem;line-height:1.1;text-align:left;white-space:nowrap}
+.id{display:none}
+li{position:relative}li::before{content:'';position:absolute;left:calc(19.5rem - 50vw);top:0;width:100vw;height:100%;background:#D8C5A4;transition:opacity .6s var(--ease)}li.open::before{opacity:0}
+li+li{margin-top:0}
+h3{position:relative;font:inherit}
+button{display:flex;align-items:center;width:100%;height:5.6rem;padding:0 1.2rem 0 2rem;font-size:1.8rem;font-weight:800;line-height:1.2;text-align:left}
+.pm{flex:none;margin-left:auto;position:relative;width:4.4rem;height:4.4rem}
+.pm::before,.pm::after{content:'';position:absolute;left:1rem;right:1rem;top:2rem;height:.4rem;background:var(--ink);transition:transform .6s var(--ease)}.pm::after{transform:rotate(90deg)}
+li.open .pm::after{transform:rotate(0)}
+@media(hover:hover){button{transition:color .35s var(--ease)}button:hover{color:var(--btn)}}
+.ans{position:relative}
+.ans p{padding:0 1rem 0 2rem;font:900 2.6rem/1.2 var(--head);font-stretch:112%;letter-spacing:-.02em;color:var(--btn)}
+.ans p::after{content:'';display:block;height:1.8rem}
+.ans .big{padding:0 0 0 1.8rem;font-size:6.3rem;line-height:1.02;width:37rem;transform:translateY(-.4rem)}.ans .big::after{height:1.35rem}
+.b1{display:flex;margin:1.6rem 2rem 0;height:5.6rem;font-size:1.7rem}
 @media(min-width:1000px){
-.s{height:68.6rem}
-.x1{left:0;width:144rem;height:68.6rem}
-.p1{left:0;top:51.6rem;width:144rem;height:17rem}
-.p1 :global(img){object-fit:cover}
-.h1{left:8rem;top:8.2rem;width:76rem;font:900 5.2rem/1.02 var(--head);letter-spacing:-.104rem;white-space:normal;font-stretch:112%}
-.b1{left:96rem;top:7.6rem;width:40rem;height:6rem;font-size:1.8rem}
-.x2{left:0;top:16.2rem;width:144rem;height:6.8rem}
-.t1{left:8rem;top:16.2rem;width:100rem;font:800 2.6rem/6.8rem var(--head);font-stretch:106%}
-.v1{left:131.6rem;top:17.4rem}
-.t2{left:8rem;top:24.6rem;width:100rem;font:800 2.6rem/4.4rem var(--head);font-stretch:106%}
-.v2{left:131.6rem;top:24.6rem}
-.t3{left:7rem;top:27.6rem;width:137rem;font:900 14.1rem/1.1 var(--head);letter-spacing:-.282rem;font-stretch:112%}
-.x3{left:0;top:45.4rem;width:144rem;height:6.8rem}
-.t4{left:8rem;top:45.4rem;width:100rem;font:800 2.6rem/6.8rem var(--head);font-stretch:106%}
-.v3{left:131.6rem;top:46.6rem}
-.v4{left:102rem;top:55rem;width:17rem;height:3.2rem;display:block}
-.t5{left:120.2rem;top:54.6rem;width:20rem;font:650 2rem/4rem var(--head);color:var(--ink);text-align:left;white-space:nowrap;display:block}
-.t6{left:102rem;top:59rem;width:34rem;font:600 max(12px,1.6rem)/1.4 var(--head);color:var(--text);text-align:left;display:block}
+.s{min-height:68.6rem}.stage{padding:16.2rem 0 16.4rem}
+.up{width:144rem;height:17rem}.up :global(img){object-fit:cover}
+.id{display:inline}
+h2{left:8rem;top:8.2rem;font-size:5.2rem;line-height:1.02}
+li::before{left:0;width:144rem}li+li{margin-top:.4rem}
+button{height:6.8rem;padding:0 8rem;font-size:2.6rem;font-stretch:106%}
+.ans p{padding:0 8rem;font-size:5.2rem;line-height:1.1}.ans p::after{height:2.6rem}
+.ans .big{padding:0 0 0 7rem;width:144rem;font-size:14.1rem;line-height:10.3rem;transform:none}.ans .big::after{height:4.5rem}
+.b1{position:absolute;left:96rem;top:7.6rem;margin:0;width:40rem;height:6rem;font-size:1.8rem}
+.rate{position:absolute;left:102rem;bottom:7.4rem;width:40rem;height:6.2rem}.rate>*{position:absolute}
+.st{left:0;top:0;font-size:3.1rem}.st :global(path){fill:var(--yellow)}.st :global(path:last-child){fill:url(#st48)}.st :global(stop:first-child){stop-color:var(--yellow)}.st :global(stop:last-child){stop-color:#8E8678}
+.t5{left:18.2rem;top:-.4rem;font-size:2rem;font-weight:650;line-height:4rem;white-space:nowrap}b{font-weight:900}
+.t6{left:0;top:4rem;font-size:max(12px,1.6rem);font-weight:600;line-height:1.4;color:var(--text)}
 }
 </style>

@@ -1,15 +1,15 @@
 ---
-// 10 PitanjaOPodacima
+// 10 Pitanja o podacima: e-mail and phone.
 import Btn from '../kit/Btn.astro';
 import Icon from '../kit/Icon.astro';
 import { SITE } from '../../data/site';
 ---
 <section class="sec s on-dark" id="pitanja-o-podacima" aria-labelledby="pitanja-o-podacima-h">
   <div class="stage">
-    <h2 class="h1" id="pitanja-o-podacima-h">Pitanja o podacima?</h2>
-    <p class="t1">Pišite ili pozovite.</p>
+    <h2 class="h1" id="pitanja-o-podacima-h" data-reveal="1" data-fx="lines">Pitanja <br class="bm" />o podacima?</h2>
+    <p class="t1" data-reveal="2">Pišite ili pozovite.</p>
     <Btn href={`mailto:${SITE.email}`} kind="w" class="b1">office@metal-kolor.rs</Btn>
-    <Btn href={SITE.tel} kind="w" class="b2"><Icon n="phone" />Pozovite 064 852 0101</Btn>
+    <Btn href={SITE.tel} kind="w" class="b2" data-ev="call"><Icon n="phone" />Pozovite 064 852 0101</Btn>
   </div>
 </section>
 <style>
@@ -18,6 +18,8 @@ import { SITE } from '../../data/site';
 .t1{left:1.6rem;top:14.4rem;width:35.8rem;font:500 1.9rem/1.45 var(--head);color:#fff;text-align:left}
 .b1{left:1.6rem;top:19rem;width:35.8rem;height:6rem;font-size:1.9rem}
 .b2{left:1.6rem;top:26.2rem;width:35.8rem;height:6rem;font-size:1.9rem}
+/* phone sign beside the words */
+.b1>:global(span),.b2>:global(span){display:inline-flex;align-items:center;gap:1rem}.stage :global(.btn .ic){width:2.2rem;height:2.2rem;color:var(--btn)}.stage :global(.btn-p .ic){color:#fff}
 @media(min-width:1000px){
 .s{height:24.4rem}
 .h1{left:8rem;top:6.6rem;width:76rem;font:900 5.6rem/1.02 var(--head);letter-spacing:-.112rem;font-stretch:112%}

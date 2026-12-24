@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'; import Join from '../components/kit/Join.astro'; import Ask from '../components/home/Ask.astro';
+import { faqLd } from '../lib'; import { FAQ } from '../data/faq-tonkarta';
 import Hero from '../components/tonkarta/Hero.astro';
 import StaPiseNaPapiricu from '../components/tonkarta/StaPiseNaPapiricu.astro';
 import BojaNaEkranuNijeIsta from '../components/tonkarta/BojaNaEkranuNijeIsta.astro';
@@ -8,17 +9,23 @@ import OFarbariKazu from '../components/tonkarta/OFarbariKazu.astro';
 import IsprobajteJeJedanDan from '../components/tonkarta/IsprobajteJeJedanDan.astro';
 import PitanjaONijansi from '../components/tonkarta/PitanjaONijansi.astro';
 ---
-<Base title="Maxima ton karta: kako se bira nijansa | Metal Kolor" description="Maxima ton karta objašnjena: šta znači broj nijanse, kako da je proverite kod kuće i gde da je vidite uživo. Metal Kolor, Ruma." crumb="Ton karta Maxima">
+<Base title="Maxima ton karta: kako se bira nijansa | Metal Kolor" description="Maxima ton karta objašnjena: šta znači broj nijanse, kako da je proverite kod kuće i gde da je vidite uživo. Metal Kolor, Ruma." crumb="Ton karta Maxima" jsonld={[faqLd(FAQ, Astro.url.pathname, Astro.site!)]}>
   <Hero />
   <StaPiseNaPapiricu />
   <BojaNaEkranuNijeIsta />
   <Join d="in/tonkarta-join-desk0" dt={0} dh={60} dx={450} dw={540} />
   <ZidFasadaDrvoIliMalter />
+  <div class="tape">
   <Join d="in/tonkarta-join-desk1" dt={-37.5} dh={67} dx={0} dw={840.5} m="in/tonkarta-join-mob0" mt={-30.5} mh={55} mx={0} mw={258} />
   <Join d="in/tonkarta-join-desk2" dt={-37.5} dh={69} dx={759.5} dw={680.5} m="in/tonkarta-join-mob1" mt={-30.5} mh={55} mx={194} mw={196} />
+  </div>
   <OFarbariKazu />
   <Join d="in/tonkarta-join-desk3" dt={-58} dh={58} m="in/tonkarta-join-mob2" mt={-52} mh={52} />
   <IsprobajteJeJedanDan />
   <PitanjaONijansi />
   <Ask quote="„[…] prava majstorska radnja“" by="Goran Pavlovic, 2022. · Google" topic="ton karta" />
 </Base>
+<style>
+/* tablets: the two halves of the tape reach the edges of the window */
+@media(max-width:999px){.tape :global(.jp){left:0;width:calc(50vw + 6.3rem)}.tape :global(.join + .join .jp){left:calc(50vw - .1rem);width:calc(50vw + .1rem)}}
+</style>

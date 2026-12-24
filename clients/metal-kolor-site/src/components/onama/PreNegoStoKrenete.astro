@@ -1,31 +1,30 @@
 ---
-// 05 PreNegoStoKrenete
+// 05 Three sentences, said one after the other.
 import Btn from '../kit/Btn.astro';
 import Icon from '../kit/Icon.astro';
 import { SITE } from '../../data/site';
 ---
 <section class="sec s on-dark" id="pre-nego-sto-krenete" aria-labelledby="pre-nego-sto-krenete-h">
   <div class="stage">
-    <h2 class="h1" id="pre-nego-sto-krenete-h">Pre nego što krenete</h2>
-    <p class="t1">Pozovite pre dolaska.</p>
-    <p class="t2">Recite šta radite.</p>
-    <p class="t3">Kažemo vam šta je <br class="bm" />na stanju.</p>
-    <Btn href={SITE.tel} kind="w" class="b1"><Icon n="phone" /><span>064 852 0101</span></Btn>
+    <h2 id="pre-nego-sto-krenete-h" data-reveal="1">Pre nego što krenete</h2>
+    <div class="say">
+      <p data-reveal="2" data-fx="lines">Pozovite pre dolaska.</p>
+      <p data-reveal="2" data-fx="lines">Recite šta radite.</p>
+      <p data-reveal="2" data-fx="lines">Kažemo vam šta je <br class="bm" />na stanju.</p>
+    </div>
+    <Btn href={SITE.tel} kind="w" class="call"><Icon n="phone" />{SITE.phone}</Btn>
   </div>
 </section>
 <style>
-.s{height:40.4rem;background:var(--btn)}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:2rem;top:4.4rem;width:35rem;font:900 2.8rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.056rem;color:#fff;text-align:left}
-.t1{left:2rem;top:9.4rem;width:36.2rem;font:900 3.3rem/1.12 var(--head);font-stretch:106%;color:#fff;text-align:left;letter-spacing:-.08rem}
-.t2{left:2rem;top:14.6rem;width:36.2rem;font:900 3.3rem/1.12 var(--head);font-stretch:106%;color:#fff;text-align:left;letter-spacing:-.08rem}
-.t3{left:2rem;top:19.8rem;width:36.2rem;font:900 3.3rem/1.12 var(--head);font-stretch:106%;color:#fff;text-align:left;letter-spacing:-.08rem}
-.b1{left:2rem;top:30.8rem;width:35rem;height:5.6rem;font-size:1.9rem}
+.s{height:40.4rem;background:var(--btn);color:#fff}.stage{height:100%}.stage>*{position:absolute}
+h2{left:2rem;top:4.4rem;font-size:2.8rem;text-align:left}
+.say{left:2rem;top:9.4rem;font:900 3.3rem/1.12 var(--head);font-stretch:106%;letter-spacing:-.08rem;white-space:nowrap}
+.say p{min-height:3.7rem;margin-bottom:1.5rem}
+.call{left:2rem;top:30.8rem;width:35rem;height:5.6rem;font-size:1.9rem}.call :global(>span){display:flex;align-items:center;gap:1rem}.call :global(.ic){color:var(--btn);font-size:2.2rem}
 @media(min-width:1000px){
 .s{height:56.4rem}
-.h1{left:8rem;top:7.6rem;width:90rem;font:900 4.4rem/1.02 var(--head);letter-spacing:-.088rem;font-stretch:112%}
-.t1{left:8rem;top:14.6rem;width:130rem;font:900 7.2rem/8.4rem var(--head);letter-spacing:-.16rem;white-space:nowrap;font-stretch:108%}
-.t2{left:8rem;top:23.8rem;width:130rem;font:900 7.2rem/8.4rem var(--head);letter-spacing:-.16rem;white-space:nowrap;font-stretch:108%}
-.t3{left:8rem;top:33rem;width:130rem;font:900 7.2rem/8.4rem var(--head);letter-spacing:-.16rem;white-space:nowrap;font-stretch:108%}
-.b1{left:8rem;top:46.2rem;width:30rem;height:6.2rem;font-size:2rem}
+h2{left:8rem;top:7.6rem;font-size:4.4rem}
+.say{left:8rem;top:14.6rem;font-size:7.2rem;line-height:8.4rem;font-stretch:108%;letter-spacing:-.16rem}.say p{height:8.4rem;margin-bottom:.8rem}
+.call{left:8rem;top:46.2rem;width:30rem;height:6.2rem;font-size:2rem}
 }
 </style>

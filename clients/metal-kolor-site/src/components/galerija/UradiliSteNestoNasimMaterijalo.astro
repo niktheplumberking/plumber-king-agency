@@ -1,58 +1,46 @@
 ---
-// 06 UradiliSteNestoNasimMaterijalo
+// 06 The empty frame between two pictures. It hangs a little crooked and straightens while you scroll (scripts/galerija.ts).
 import Btn from '../kit/Btn.astro';
 import Icon from '../kit/Icon.astro';
 import Pic from '../kit/Pic.astro';
-import { SITE } from '../../data/site';
+import { SITE, SHOW } from '../../data/site';
 ---
 <section class="sec s" id="uradili-ste-nesto-nasim-materijalom" aria-labelledby="uradili-ste-nesto-nasim-materijalom-h">
   <div class="stage">
-    <Pic m="in/galerija-c-b58747f1" mw={187} alt="" class="p1" />
-    <Pic m="in/galerija-c-b5e0a73d" mw={187} alt="" class="p2" />
-    <svg class="v1" viewBox="0 0 358 392" fill="none" aria-hidden="true"><rect fill="#E7F3FF" height="388" rx="6" stroke="#125FB4" stroke-dasharray="14 10" stroke-width="3" width="354" x="2" y="2"/></svg>
-    <svg class="v2" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28.0" cy="28.0" fill="#125FB4" r="28.0"/><path d="M16.8 28.0H39.2M28.0 16.8V39.2" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3.9"/></svg>
-    <Pic d="in/galerija-c-f890862f" w={336} alt="" class="p3" />
-    <Pic d="in/galerija-c-38b91f46" w={336} alt="" class="p4" />
-    <svg class="v3" viewBox="0 0 720 456" fill="none" aria-hidden="true"><rect fill="#E7F3FF" height="452" rx="6" stroke="#125FB4" stroke-dasharray="14 10" stroke-width="3" width="716" x="2" y="2"/></svg>
-    <svg class="v4" viewBox="0 0 72 72" fill="none" aria-hidden="true"><circle cx="36.0" cy="36.0" fill="#125FB4" r="36.0"/><path d="M21.6 36.0H50.4M36.0 21.6V50.4" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5.0"/></svg>
-    <h2 class="h1" id="uradili-ste-nesto-nasim-materijalom-h">Uradili ste nešto <br class="bd" /> našim materijalom?</h2>
-    <p class="t1">Pošaljite sliku. Objavljujemo je <br class="bm" />samo uz vašu dozvolu.</p>
-    <Btn href="#upit" kind="p" class="b1">Pošaljite sliku</Btn>
-    <Btn href={SITE.tel} kind="w" class="b2"><Icon n="phone" /><span>064 852 0101</span></Btn>
+    <Pic d="in/galerija-c-f890862f" m="in/galerija-c-b58747f1" w={336} mw={187} alt="Kante boje Helios Spektra na polici" class="p1" />
+    <Pic d="in/galerija-c-38b91f46" m="in/galerija-c-b5e0a73d" w={336} mw={187} alt="Gips ploče Siniat na paletama" class="p2" />
+    <div class="fr" data-frame>
+      <svg class="edge only-m" viewBox="0 0 358 392" fill="none" aria-hidden="true"><rect fill="#E7F3FF" height="388" rx="6" stroke="#125FB4" stroke-dasharray="14 10" stroke-width="3" width="354" x="2" y="2" /></svg>
+      <svg class="edge only-d" viewBox="0 0 720 456" fill="none" aria-hidden="true"><rect fill="#E7F3FF" height="452" rx="6" stroke="#125FB4" stroke-dasharray="14 10" stroke-width="3" width="716" x="2" y="2" /></svg>
+      <svg class="plus" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" fill="#125FB4" r="28" /><path d="M16.8 28H39.2M28 16.8V39.2" stroke="#fff" stroke-linecap="round" stroke-width="3.9" /></svg>
+      <h2 id="uradili-ste-nesto-nasim-materijalom-h">Uradili ste nešto <br class="bd" />našim materijalom?</h2>
+      <p class="t1">Pošaljite sliku. Objavljujemo je <br class="bm" />samo uz vašu dozvolu.</p>
+      <Btn href={SHOW.viber ? SITE.viber : '#upit'} kind="p" class="b1">Pošaljite sliku</Btn>
+      <Btn href={SITE.tel} kind="w" class="b2"><Icon n="phone" />{SITE.phone}</Btn>
+    </div>
     <Pic d="in/galerija-blue-up" m="in/galerija-blue-up-m" w={1440} mw={390} alt="" class="p5" />
   </div>
 </section>
 <style>
-.s{height:69.6rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:0;top:4rem;width:18.7rem;height:12.8rem}
-.p2{left:20.3rem;top:4rem;width:18.7rem;height:12.8rem}
-.v1{left:1.6rem;top:18.4rem;width:35.8rem;height:39.2rem}
-.v2{left:16.7rem;top:21.2rem;width:5.6rem;height:5.6rem}
-.p3{display:none}
-.p4{display:none}
-.v3{display:none}
-.v4{display:none}
-.h1{left:2.4rem;top:28.4rem;width:34.2rem;font:900 3.1rem/1.12 var(--head);font-stretch:112%;letter-spacing:-.062rem;color:var(--ink);text-align:center}
-.t1{left:4rem;top:36.8rem;width:31rem;font:500 1.7rem/1.45 var(--head);color:var(--text);text-align:center}
-.b1{left:3.6rem;top:43.6rem;width:31.8rem;height:5.6rem;font-size:1.8rem}
-.b2{left:3.6rem;top:50.2rem;width:31.8rem;height:5.6rem;font-size:1.8rem}
-.p5{left:calc(19.5rem - 50vw);top:60rem;width:100vw;height:9.6rem}
-.p5 :global(img){object-fit:fill}
+.s{height:69.6rem;background:#fff}.stage{height:100%}.stage>*,.fr>*{position:absolute}
+.stage :global(.pic img){width:100%;height:100%;object-fit:cover}
+.p1,.p2{top:4rem;width:calc(50vw - .8rem);height:12.8rem}.p1{left:calc(19.5rem - 50vw)}.p2{left:20.3rem}
+.fr{left:1.6rem;top:18.4rem;width:35.8rem;height:39.2rem;transform-origin:50% 5.6rem}
+.edge{inset:0;width:100%;height:100%}
+.plus{left:15.1rem;top:2.8rem;width:5.6rem;height:5.6rem}
+h2{left:.8rem;top:10rem;width:34.2rem;font-size:3.1rem;line-height:1.12}
+.t1{left:2.4rem;top:18.4rem;width:31rem;font-size:1.7rem;font-weight:500;line-height:1.45;color:var(--text);text-align:center}
+.b1{left:2rem;top:25.2rem;width:31.8rem;height:5.6rem}.b2{left:2rem;top:31.8rem;width:31.8rem;height:5.6rem}
+.b2 :global(>span){display:flex;align-items:center;gap:1rem}.b2 :global(.ic){color:var(--btn);font-size:2.2rem}
+.p5{left:calc(19.5rem - 50vw);top:60rem;width:100vw;height:9.7rem}.p5 :global(img){object-fit:fill!important}
 @media(min-width:1000px){
 .s{height:73rem}
-.p1{display:none}
-.p2{display:none}
-.v1{display:none}
-.v2{display:none}
-.p3{left:0;top:8rem;width:33.6rem;height:45.6rem;display:block}
-.p4{left:110.4rem;top:8rem;width:33.6rem;height:45.6rem;display:block}
-.v3{left:36rem;top:8rem;width:72rem;height:45.6rem;display:block}
-.v4{left:68.4rem;top:12rem;width:7.2rem;height:7.2rem;display:block}
-.h1{left:36rem;top:21rem;width:72rem;font:900 5.4rem/1.08 var(--head);letter-spacing:-.108rem;font-stretch:112%}
-.t1{left:42rem;top:34rem;width:60rem;font:500 2rem/1.45 var(--head)}
-.b1{left:43rem;top:40.4rem;width:28rem;height:6rem}
-.b2{left:73rem;top:40.4rem;width:28rem;height:6rem;font-size:2rem}
-.p5{left:0;top:56rem;width:144rem;height:17rem}
-.p5 :global(img){object-fit:cover}
+.p1,.p2{top:8rem;width:33.6rem;height:45.6rem}.p1{left:0}.p2{left:110.4rem}
+.fr{left:36rem;top:8rem;width:72rem;height:45.6rem;transform-origin:50% 7.6rem}
+.plus{left:32.4rem;top:4rem;width:7.2rem;height:7.2rem}
+h2{left:0;top:13rem;width:72rem;font-size:5.4rem;line-height:1.08}
+.t1{left:6rem;top:26rem;width:60rem;font-size:2rem}
+.b1{left:7rem;top:32.4rem;width:28rem;height:6rem}.b2{left:37rem;top:32.4rem;width:28rem;height:6rem;font-size:2rem}
+.p5{left:0;top:56rem;width:144rem;height:17.1rem}
 }
 </style>

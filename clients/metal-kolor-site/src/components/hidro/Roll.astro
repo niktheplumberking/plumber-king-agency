@@ -1,0 +1,17 @@
+---
+// The bitumen roll that lies over the seam between section 03 and 04. It stands in both, moved by one timeline (scripts/hidro.ts):
+// --s = how far it still has to roll (0% = the approved picture). The strip is cut just under the roll, the roll is its own piece on top.
+import Pic from '../kit/Pic.astro';
+interface Props { class?: string; [k: string]: any }
+const { class: c, ...rest } = Astro.props;
+---
+<div class:list={['roll', c]} data-roll {...rest}><Pic d="in/hidro-h4-roll" m="in/hidro-h4-roll-m" w={1440} mw={390} alt="" class="strip" /><Pic d="in/hidro-h4-roll" m="in/hidro-h4-roll-m" w={1440} mw={390} alt="" class="body" /></div>
+<style>
+.roll{--s:0%;--k:1;pointer-events:none}
+.strip,.body{position:absolute;inset:0}.roll :global(img){object-fit:fill}
+.strip{clip-path:polygon(0 0,calc(49.3% + var(--s)) 0,calc(82.7% + var(--s)) 100%,0 100%)}
+.body{clip-path:polygon(50.6% 0,51.2% 28%,54.4% 39%,63.6% 80%,69% 91%,76% 94%,80% 100%,100% 100%,100% 0);transform:translateX(var(--s)) scale(var(--k));transform-origin:76% 92%}
+@media(min-width:1000px){.roll :global(img){object-fit:cover}
+.strip{clip-path:polygon(0 0,calc(74.4% + var(--s)) 0,calc(89.2% + var(--s)) 100%,0 100%)}
+.body{clip-path:polygon(74.4% 0,74.7% 25%,76.4% 38%,82.5% 88%,86% 92.5%,90% 94%,91% 100%,100% 100%,100% 0);transform-origin:88% 92%}}
+</style>

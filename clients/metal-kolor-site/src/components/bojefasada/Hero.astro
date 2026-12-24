@@ -1,33 +1,33 @@
 ---
-// 01 Hero
+// 01 Hero: the same house in three lights. Three buttons, the blue slab slides to the chosen one (scripts/bojefasada.ts).
 import Btn from '../kit/Btn.astro';
 import Icon from '../kit/Icon.astro';
 import Pic from '../kit/Pic.astro';
 import { SITE } from '../../data/site';
+const LIGHT = [['jutro', 'Jutro'], ['podne', 'Podne'], ['suton', 'Suton']];
 ---
-<section class="sec s">
+<section class="sec s" aria-labelledby="hero-h" data-light="podne">
   <div class="stage">
-    <Pic d="in/bojefasada-bf-podne" m="in/bojefasada-bf-podne-m" w={1440} mw={390} alt="" class="p1" now />
+    <Pic d="in/bojefasada-bf-podne" m="in/bojefasada-bf-podne-m" w={1440} mw={390} alt="Kuća sa zelenom fasadom, jedna strana na suncu, druga u hladu" class="p1" now />
+    <Pic d="in/bojefasada-bf-jutro" m="in/bojefasada-bf-jutro-m" w={1440} mw={390} alt="" class="p1 other" data-sky="jutro" />
+    <Pic d="in/bojefasada-bf-suton" m="in/bojefasada-bf-suton-m" w={1440} mw={390} alt="" class="p1 other" data-sky="suton" />
     <i class="x1"></i>
-    <h1 class="h1">Boje za <br class="bm" />fasadu</h1>
-    <p class="t1">Fasadu gledate godinama. Zato nijansu gledajte napolju, na dnevnom svetlu, pre nego što kupite.</p>
-    <Btn href={SITE.tel} kind="p" class="b1"><Icon n="phone" />Pozovite 064 852 0101</Btn>
-    <Btn href="#upit" kind="w" class="b2">Pitajte za cenu i stanje</Btn>
+    <h1 class="h1" id="hero-h" data-enter="1" data-fx="lines">Boje za <br class="bm" />fasadu</h1>
+    <p class="t1" data-enter="2">Fasadu gledate godinama. Zato nijansu gledajte napolju, na dnevnom svetlu, pre nego što kupite.</p>
+    <Btn href={SITE.tel} kind="p" class="b1" data-ev="call" data-enter="3"><Icon n="phone" />Pozovite 064 852 0101</Btn>
+    <Btn href="#upit" kind="w" class="b2" data-enter="3">Pitajte za cenu i stanje</Btn>
     <i class="x2"></i>
-    <Pic d="in/bojefasada-tab-jutro" m="in/bojefasada-tab-jutro-m" w={170} mw={130} alt="" class="p2" />
-    <p class="t2">Jutro</p>
-    <i class="x3"></i>
-    <svg class="v1" viewBox="0 0 56 24" fill="none" aria-hidden="true"><path d="M0 24L28 0L56 24Z" fill="#125FB4"/></svg>
-    <Pic d="in/bojefasada-tab-podne" m="in/bojefasada-tab-podne-m" w={170} mw={130} alt="" class="p3" />
-    <p class="t3">Podne</p>
-    <Pic d="in/bojefasada-tab-suton" m="in/bojefasada-tab-suton-m" w={170} mw={130} alt="" class="p4" />
-    <i class="x4"></i>
-    <p class="t4">Suton</p>
-    <i class="x5"></i>
-    <i class="x6"></i>
-    <p class="t5">Ista kuća i ista nijansa, samo drugo svetlo. Prikaz na ekranu je primer, uzorak pogledajte uživo.</p>
+    <i class="x3"><svg viewBox="0 0 56 24" fill="none" aria-hidden="true"><path d="M0 24L28 0L56 24Z" fill="#125FB4" /></svg></i>
+    <div class="tabs" role="group" aria-labelledby="hero-t">
+      {LIGHT.map(([id, t]) => (
+        <button type="button" data-to={id} aria-pressed={id === 'podne' ? 'true' : 'false'}>
+          <Pic d={`in/bojefasada-tab-${id}`} m={`in/bojefasada-tab-${id}-m`} w={170} mw={130} alt="" class="tp" /><b>{t}</b>
+        </button>))}
+    </div>
+    <p class="t5" id="hero-t">Ista kuća i ista nijansa, samo drugo svetlo. Prikaz na ekranu je primer, uzorak pogledajte uživo.</p>
   </div>
 </section>
+<script>import '../../scripts/bojefasada';</script>
 <style>
 .s{height:101.8rem;background:#EEF6FD}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:-2rem;width:100vw;height:87.5rem}
@@ -36,19 +36,22 @@ import { SITE } from '../../data/site';
 .t1{left:2rem;top:26.2rem;width:35rem;font:600 1.7rem/1.42 var(--head);color:var(--ink);text-align:center}
 .b1{left:1.6rem;top:34.4rem;width:35.8rem;height:5.6rem;font-size:1.8rem}
 .b2{left:1.6rem;top:41rem;width:35.8rem;height:5.6rem;font-size:1.8rem}
-.x2{left:0;top:87.7rem;width:13rem;height:5rem;background:#fff}
-.p2{left:0;top:81.6rem;width:13rem;height:6.1rem}
-.t2{left:0;top:87.7rem;width:13rem;font:800 1.8rem/5rem var(--head);color:var(--ink);text-align:center}
-.x3{left:13rem;top:87.7rem;width:13rem;height:5rem;background:var(--btn)}
-.v1{display:none}
-.p3{left:13rem;top:81.6rem;width:13rem;height:6.1rem}
-.t3{left:13rem;top:87.7rem;width:13rem;font:800 1.8rem/5rem var(--head);color:#fff;text-align:center}
-.p4{left:26rem;top:81.6rem;width:13rem;height:6.1rem}
-.x4{left:26rem;top:87.7rem;width:13rem;height:5rem;background:#fff}
-.t4{left:26rem;top:87.7rem;width:13rem;font:800 1.8rem/5rem var(--head);color:var(--ink);text-align:center}
-.x5{left:12.9rem;top:81.6rem;width:.2rem;height:6.1rem;background:#fff}
-.x6{left:25.9rem;top:81.6rem;width:.2rem;height:6.1rem;background:#fff}
 .t5{left:1rem;top:93.9rem;width:37rem;font:600 max(12px,1.5rem)/1.45 var(--head);color:var(--ink);text-align:center}
+.b1 :global(span){display:flex;align-items:center;gap:1.2rem}.b1 :global(.ic){width:2rem;height:2rem}
+.other{display:none}.ready .other{display:block;opacity:0;transition:opacity .9s var(--ease)}
+.ready[data-light=jutro] [data-sky=jutro],.ready[data-light=suton] [data-sky=suton]{opacity:1}
+.x2{left:calc(19.5rem - 50vw);top:85.5rem;width:100vw;height:7.2rem;background:#fff}
+.tabs{left:0;top:81.6rem;width:39rem;height:11.1rem;display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs button{position:relative;display:block}
+.tp{display:block;width:100%;height:6.1rem;overflow:hidden}
+.tabs button+button .tp::after{content:"";position:absolute;left:-.1rem;top:0;width:.2rem;height:6.1rem;background:#fff}
+.tabs b{display:block;font:800 1.8rem/5rem var(--head);color:var(--ink);text-align:center;transition:color .5s var(--ease)}
+.tabs [aria-pressed=true] b{color:#fff}
+.x3{left:0;top:87.7rem;width:13rem;height:5rem;background:var(--btn);transform:translateX(100%);transition:transform .6s var(--ease)}
+.x3 svg{display:none}
+[data-light=jutro] .x3{transform:none}[data-light=suton] .x3{transform:translateX(200%)}
+.tp :global(img){transition:transform .6s var(--ease)}
+@media(hover:hover){.tabs button:hover .tp :global(img){transform:scale(1.06)}.tabs [aria-pressed=false]:hover b{color:var(--btn)}}
 @media(min-width:1000px){
 .s{height:116rem}
 .p1{left:0;top:9.2rem;width:144rem;height:96rem}
@@ -57,18 +60,13 @@ import { SITE } from '../../data/site';
 .t1{left:17rem;top:30.6rem;width:110rem;font:600 2.2rem/1.4 var(--head);white-space:nowrap}
 .b1{left:42.4rem;top:35.8rem;width:30rem;height:6.2rem;font-size:1.9rem}
 .b2{left:74rem;top:35.8rem;width:27.6rem;height:6.2rem;font-size:1.9rem}
-.x2{top:97.6rem;width:144rem;height:12.8rem}
-.p2{left:8rem;top:99.4rem;width:17rem;height:9.2rem;border-radius:.6rem;overflow:hidden}
-.t2{left:27.4rem;top:97.6rem;width:19rem;font:900 3.2rem/12.8rem var(--head);text-align:left;letter-spacing:-.05rem;font-stretch:110%}
-.x3{left:48rem;top:97.6rem;width:48rem;height:12.8rem}
-.v1{left:69.2rem;top:95.3rem;width:5.6rem;height:2.4rem;display:block}
-.p3{left:56rem;top:99.4rem;width:17rem;height:9.2rem;border-radius:.6rem;overflow:hidden}
-.t3{left:75.4rem;top:97.6rem;width:19rem;font:900 3.2rem/12.8rem var(--head);text-align:left;letter-spacing:-.05rem;font-stretch:110%}
-.p4{left:104rem;top:99.4rem;width:17rem;height:9.2rem;border-radius:.6rem;overflow:hidden}
-.x4{display:none}
-.t4{left:123.4rem;top:97.6rem;width:19rem;font:900 3.2rem/12.8rem var(--head);text-align:left;letter-spacing:-.05rem;font-stretch:110%}
-.x5{display:none}
-.x6{display:none}
 .t5{left:12rem;top:110.4rem;width:120rem;font:600 1.7rem/5.6rem var(--head)}
+.x2{left:0;top:97.6rem;width:144rem;height:12.8rem}
+.x3{top:97.6rem;width:48rem;height:12.8rem}
+.x3 svg{display:block;position:absolute;left:21.2rem;top:-2.3rem;width:5.6rem;height:2.4rem}
+.tabs{top:97.6rem;width:144rem;height:12.8rem}
+.tp{position:absolute;left:8rem;top:1.8rem;width:17rem;height:9.2rem;border-radius:.6rem}
+.tabs button+button .tp::after{content:none}
+.tabs b{padding-left:27.4rem;font:900 3.2rem/12.8rem var(--head);text-align:left;letter-spacing:-.05rem;font-stretch:110%}
 }
 </style>

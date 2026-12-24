@@ -1,63 +1,35 @@
 ---
-// 08 PurPenaSilikoniIRazredivaci
+// 08 Foam, silicone, thinner
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
+const G = [['pena', 123, 70], ['sil', 96, 54], ['raz', 159, 90]] as const;
 ---
 <section class="sec s on-dark" id="pur-pena-silikoni-i-razredivaci" aria-labelledby="pur-pena-silikoni-i-razredivaci-h">
+  <i class="x1"></i>
   <div class="stage">
-    <i class="x1"></i>
-    <i class="x2"></i>
-    <svg class="v1" viewBox="0 0 105 30" fill="none" aria-hidden="true"><defs><radialGradient id="m8_q0"><stop offset="0" stop-color="#04182F" stop-opacity="0.75"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".34"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="52.5" cy="15.0" fill="url(#m8_q0)" rx="52.5" ry="15.0"/></svg>
-    <h2 class="h1" id="pur-pena-silikoni-i-razredivaci-h">Pur pena, silikoni <br />i razređivači</h2>
-    <p class="t1">Recite šta zaptivate ili čistite i&nbsp;na kojoj podlozi.</p>
-    <p class="t2"><b style="font-weight:800">Pre upotrebe pročitajte upozorenja na etiketi.</b></p>
-    <p class="t3">Recite šta zaptivate ili čistite i&nbsp;na kojoj podlozi. <br /><b style="font-weight:800">Pre upotrebe pročitajte upozorenja na etiketi.</b></p>
-    <Btn href="#upit" kind="w" class="b1">Pitajte šta ide na vašu podlogu</Btn>
-    <svg class="v2" viewBox="0 0 184 30" fill="none" aria-hidden="true"><defs><radialGradient id="d8_q0"><stop offset="0" stop-color="#04182F" stop-opacity="0.75"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".34"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="92.0" cy="15.0" fill="url(#d8_q0)" rx="92.0" ry="15.0"/></svg>
-    <Pic d="in/alat-g-pena" m="in/alat-g-pena" w={123} mw={70} alt="" class="p1" />
-    <svg class="v3" viewBox="0 0 81 30" fill="none" aria-hidden="true"><defs><radialGradient id="m8_q1"><stop offset="0" stop-color="#04182F" stop-opacity="0.75"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".34"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="40.5" cy="15.0" fill="url(#m8_q1)" rx="40.5" ry="15.0"/></svg>
-    <svg class="v4" viewBox="0 0 144 30" fill="none" aria-hidden="true"><defs><radialGradient id="d8_q1"><stop offset="0" stop-color="#04182F" stop-opacity="0.75"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".34"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="72.0" cy="15.0" fill="url(#d8_q1)" rx="72.0" ry="15.0"/></svg>
-    <Pic d="in/alat-g-sil" m="in/alat-g-sil" w={96} mw={54} alt="" class="p2" />
-    <svg class="v5" viewBox="0 0 135 30" fill="none" aria-hidden="true"><defs><radialGradient id="m8_q2"><stop offset="0" stop-color="#04182F" stop-opacity="0.75"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".34"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="67.5" cy="15.0" fill="url(#m8_q2)" rx="67.5" ry="15.0"/></svg>
-    <svg class="v6" viewBox="0 0 238 30" fill="none" aria-hidden="true"><defs><radialGradient id="d8_q2"><stop offset="0" stop-color="#04182F" stop-opacity="0.75"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".34"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="119.0" cy="15.0" fill="url(#d8_q2)" rx="119.0" ry="15.0"/></svg>
-    <Pic d="in/alat-g-raz" m="in/alat-g-raz" w={159} mw={90} alt="" class="p3" />
+    <h2 class="h1" id="pur-pena-silikoni-i-razredivaci-h" data-reveal="1" data-fx="left">Pur pena, silikoni <br />i razređivači</h2>
+    <p class="t1" data-reveal="2" data-fx="left">Recite šta zaptivate ili čistite i&nbsp;na kojoj podlozi.</p>
+    <p class="t2" data-reveal="2" data-fx="left">Pre upotrebe pročitajte upozorenja na etiketi.</p>
+    <Btn href="#upit" kind="w" class="b1" data-reveal="3" data-fx="left" data-ask-line="hemija|Pur pena, silikoni i razređivači: ">Pitajte šta ide na vašu podlogu</Btn>
+    {G.map(([k, w, mw]) => <Fragment><i class={`sh s-${k}`}></i><Pic d={`in/alat-g-${k}`} m={`in/alat-g-${k}`} w={w} mw={mw} alt="" class={`p-${k}`} /></Fragment>)}
   </div>
 </section>
 <style>
 .s{height:65rem;background:var(--btn)}.stage{height:100%}.stage>*{position:absolute}
-.x1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:4.4rem;background:#F1F1EE}
-.x2{left:calc(19.5rem - 50vw);top:4.4rem;width:100vw;height:62rem;background:var(--btn)}
-.v1{left:4rem;top:26.5rem;width:10.5rem;height:3rem}
+.x1{position:absolute;left:0;top:0;width:100%;height:4.4rem;background:#F1F1EE}
 .h1{left:1.6rem;top:32.2rem;width:36.6rem;font:900 3.7rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.074rem;color:#fff;text-align:left}
-.t1{left:1.6rem;top:41.4rem;width:35.4rem;font:500 1.8rem/1.45 var(--head);color:#fff;text-align:left}
-.t2{left:1.6rem;top:47.4rem;width:35.4rem;font:500 1.8rem/1.45 var(--head);color:#fff;text-align:left}
-.t3{display:none}
+.t1,.t2{left:1.6rem;top:41.4rem;width:35.4rem;font:500 1.8rem/1.45 var(--head);color:#fff}.t2{top:47.4rem;font-weight:800}
 .b1{left:1.6rem;top:54.4rem;width:35.8rem;height:5.6rem;font-size:1.7rem}
-.v2{display:none}
-.p1{left:4.7rem;top:1.6rem;width:7rem;height:26.8rem}
-.v3{left:15.6rem;top:26.5rem;width:8.1rem;height:3rem}
-.v4{display:none}
-.p2{left:15.9rem;top:.3rem;width:5.4rem;height:28.1rem}
-.v5{left:24.6rem;top:26.5rem;width:13.5rem;height:3rem}
-.v6{display:none}
-.p3{left:25.9rem;top:5.9rem;width:9rem;height:22.5rem}
+.sh{top:26.5rem;height:3rem;background:radial-gradient(closest-side,rgba(4,24,47,.75),rgba(4,24,47,.34) 55%,rgba(4,24,47,0))}
+.s-pena{left:4rem;width:10.5rem}.s-sil{left:15.6rem;width:8.1rem}.s-raz{left:24.6rem;width:13.5rem}
+.p-pena{left:4.7rem;top:1.6rem;width:7rem;height:26.8rem}.p-sil{left:15.9rem;top:.3rem;width:5.4rem;height:28.1rem}.p-raz{left:25.9rem;top:5.9rem;width:9rem;height:22.5rem}
 @media(min-width:1000px){
-.s{height:53rem}
-.x1{left:0;width:144rem;height:8.4rem}
-.x2{left:0;top:8.4rem;width:144rem;height:40rem}
-.v1{display:none}
-.h1{left:7.8rem;top:14.6rem;width:70rem;font:900 6.2rem/1.02 var(--head);letter-spacing:-.124rem;font-stretch:112%}
-.t1{display:none}
-.t2{display:none}
-.t3{left:8.2rem;top:29.4rem;width:62rem;font:500 2.1rem/1.6 var(--head);color:#fff;text-align:left;display:block}
+.s{height:53rem;overflow:visible}
+.x1{height:8.4rem}
+.h1{left:7.8rem;top:14.6rem;width:70rem;font-size:6.2rem;letter-spacing:-.124rem}
+.t1,.t2{left:8.2rem;top:29.4rem;width:62rem;font-size:2.1rem;line-height:1.6}.t2{top:32.8rem}
 .b1{left:8rem;top:38.2rem;width:36rem;height:6.2rem;font-size:1.9rem}
-.v2{left:80.8rem;top:43.7rem;width:18.4rem;height:3rem;display:block}
-.p1{left:82.8rem;top:-1.4rem;width:12.3rem;height:47rem}
-.v3{display:none}
-.v4{left:99.8rem;top:43.7rem;width:14.4rem;height:3rem;display:block}
-.p2{left:101.2rem;top:-3.8rem;width:9.6rem;height:49.4rem}
-.v5{display:none}
-.v6{left:114.1rem;top:43.7rem;width:23.8rem;height:3rem;display:block}
-.p3{left:117rem;top:6.1rem;width:15.9rem;height:39.5rem}
+.sh{top:43.7rem}.s-pena{left:80.8rem;width:18.4rem}.s-sil{left:99.8rem;width:14.4rem}.s-raz{left:114.1rem;width:23.8rem}
+.p-pena{left:82.8rem;top:-1.4rem;width:12.3rem;height:47rem}.p-sil{left:101.2rem;top:-3.8rem;width:9.6rem;height:49.4rem}.p-raz{left:117rem;top:6.1rem;width:15.9rem;height:39.5rem}
 }
 </style>

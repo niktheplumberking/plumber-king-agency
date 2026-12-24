@@ -1,50 +1,33 @@
 ---
-// 07 Recenzija
-import Stars from '../kit/Stars.astro';
+// 7 Two reviews, the short one very large. Word for word from Google.
+import Stars5 from '../fasada/Stars5.astro'; import Arr from '../fasada/Arr.astro';
 ---
-<section class="sec s">
+<section class="sec s" aria-labelledby="vuna-kazu">
   <div class="stage">
-    <p class="t1">O farbari kažu</p>
-    <Stars n={5} class="v1" />
-    <blockquote class="t2">„Super <br class="bm" />saradnja“</blockquote>
-    <p class="t3">Joca Joca o radnji</p>
-    <p class="t4">8. 9. 2025. · Google</p>
-    <Stars n={5} class="v2" />
-    <Stars n={5} class="v3" />
-    <p class="t5">Pet zvezdica</p>
-    <p class="t6">Jasna Jancic o radnji, 24. 5. 2023. · Google</p>
-    <a href="/recenzije/" class="t7"><u style="text-decoration-thickness:.2rem;text-underline-offset:.5rem">Sve recenzije</u> →</a>
+    <h2 class="t1" id="vuna-kazu">O farbari kažu</h2>
+    <figure class="f1"><Stars5 class="v1" /><blockquote class="t2" data-reveal="1" data-fx="clip">„Super <br class="bm" />saradnja“</blockquote><figcaption class="cp"><b>Joca Joca o radnji</b><span>8. 9. 2025. · Google</span></figcaption></figure>
+    <figure class="f2" data-reveal="2" data-fx="fade"><p class="pz"><Stars5 class="v2" /> <b>Pet zvezdica</b></p><figcaption>Jasna Jancic o radnji, 24. 5. 2023. · Google</figcaption></figure>
+    <a href="/recenzije/" class="ln"><u>Sve recenzije</u> <Arr class="ar" /></a>
     <p class="t8">Recenzije prenosimo sa Google‑a. Ne proveravamo da li je svaki autor kupovao kod nas. Prikazujemo&nbsp;izbor.</p>
   </div>
 </section>
 <style>
-.s{height:51.6rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.t1{left:1.6rem;top:4.4rem;width:24rem;font:800 2rem/3rem var(--head);font-stretch:106%;color:var(--ink);text-align:left}
-.v1{display:none}
-.v1 :global(path){fill:var(--yellow)}
-.t2{left:1.3rem;top:8.8rem;width:37.2rem;font:900 6.6rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.2rem;color:var(--ink);text-align:left;white-space:nowrap}
-.t3{left:1.6rem;top:24rem;width:35.8rem;font:900 2rem/2.8rem var(--head);font-stretch:106%;color:var(--ink);text-align:left}
-.t4{left:1.6rem;top:27rem;width:35.8rem;font:600 max(12px,1.6rem)/1.45 var(--head);color:var(--text);text-align:left}
-.v2{left:1.6rem;top:31.7rem;width:10.5rem;height:1.8rem}
-.v2 :global(path){fill:var(--yellow)}
-.v3{left:26.2rem;top:4.8rem;width:11.5rem;height:2rem}
-.v3 :global(path){fill:var(--yellow)}
-.t5{left:12.8rem;top:30.9rem;width:24rem;font:800 1.8rem/3.4rem var(--head);color:var(--ink);text-align:left}
-.t6{left:1.6rem;top:34.1rem;width:36.2rem;font:600 max(12px,1.6rem)/1.45 var(--head);color:var(--text);text-align:left}
-.t7{left:1.6rem;top:37.1rem;width:70rem;font:800 1.8rem/4.4rem var(--head);color:var(--btn);text-align:left;white-space:nowrap}
-.t8{left:1.6rem;top:42.2rem;width:35.8rem;font:500 max(12px,1.4rem)/1.45 var(--head);color:var(--text);text-align:left}
+.s{height:51.6rem;background:#fff;color:var(--ink)}.stage{height:100%}.stage>*,.f1>*{position:absolute}.f1{inset:0;pointer-events:none}
+.t1{left:1.6rem;top:4.4rem;width:24rem;font:800 2rem/3rem var(--head);font-stretch:106%;letter-spacing:0;text-align:left}
+.f1>:global(.v1){position:absolute;left:26.2rem;top:4.9rem;width:11.4rem}
+.t2{left:1.3rem;top:8.8rem;width:37.2rem;font:900 6.6rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.2rem;white-space:nowrap}
+.cp{left:1.6rem;top:24rem}.cp b{display:block;font:900 2rem/2.8rem var(--head);font-stretch:106%}figcaption span,.f2 figcaption{display:block;margin-top:.2rem;font:600 max(12px,1.6rem)/1.45 var(--head);color:var(--text);white-space:nowrap}
+.f2{left:1.6rem;top:30.9rem;width:36rem}.pz{display:flex;align-items:center;gap:.9rem}.pz b{font:800 1.8rem/3.4rem var(--head)}.pz :global(.v2){width:10.3rem}.f2 figcaption{margin-top:-.2rem}
+.ln{left:1.6rem;top:37.1rem;font:800 1.8rem/4.4rem var(--head);color:var(--btn);white-space:nowrap}u{text-decoration-thickness:.2rem;text-underline-offset:.5rem}.ln :global(.ar){display:inline-block;width:1.6rem;height:1.6rem;margin-left:.3rem;vertical-align:-.15rem}
+.t8{left:1.6rem;top:42.2rem;width:35.8rem;font:500 max(12px,1.4rem)/1.45 var(--head);color:var(--text)}
 @media(min-width:1000px){
 .s{height:46.4rem}
-.t1{left:8rem;top:7.2rem;width:60rem;font:800 2.8rem/4rem var(--head);font-stretch:106%}
-.v1{left:120.4rem;top:7.8rem;width:15.5rem;height:2.8rem;display:block}
-.t2{left:7.4rem;top:12.4rem;width:130rem;font:900 13.8rem/1.04 var(--head);letter-spacing:-.46rem;font-stretch:112%}
-.t3{left:8rem;top:30.2rem;width:42rem;font:900 2.4rem/3.4rem var(--head);font-stretch:108%}
-.t4{left:8rem;top:33.8rem;width:42rem;font:600 1.8rem/1.45 var(--head)}
-.v2{display:none}
-.v3{left:56rem;top:30.9rem}
-.t5{left:68.4rem;top:30.2rem;width:32rem;font:800 2rem/3.4rem var(--head)}
-.t6{left:56rem;top:33.8rem;width:46rem;font:600 1.8rem/1.45 var(--head)}
-.t7{left:119.6rem;top:30rem;font:800 2rem/4.4rem var(--head)}
-.t8{left:8rem;top:39.4rem;width:110rem;font:500 max(12px,1.4rem)/1.5 var(--head)}
+.t1{left:8rem;top:7.2rem;width:60rem;font-size:2.8rem;line-height:4rem}
+.f1>:global(.v1){left:120.4rem;top:7.9rem;width:15.6rem}
+.t2{left:7.4rem;top:12.4rem;width:130rem;font-size:13.8rem;line-height:1.04;letter-spacing:-.46rem}
+.cp{left:8rem;top:30.2rem}.cp b{font-size:2.4rem;line-height:3.4rem;font-stretch:108%}figcaption span,.f2 figcaption{font-size:1.8rem}
+.f2{left:56rem;top:30.2rem;width:46rem}.pz{gap:1rem}.pz b{font-size:2rem}.pz :global(.v2){width:11.4rem}.f2 figcaption{margin-top:.2rem}
+.ln{left:119.6rem;top:30rem;font-size:2rem}
+.t8{left:8rem;top:39.4rem;width:110rem;line-height:1.5}
 }
 </style>

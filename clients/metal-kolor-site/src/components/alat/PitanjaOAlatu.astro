@@ -1,56 +1,42 @@
 ---
-// 09 PitanjaOAlatu
-
+// 09 Questions, one open at a time (scripts/acc.ts). Texts: data/faq-alat.ts
+import { FAQ } from '../../data/faq-alat';
 ---
-<section class="sec s" id="pitanja-o-alatu" aria-labelledby="pitanja-o-alatu-h">
+<section class="sec s flow" id="pitanja" aria-labelledby="pitanja-h">
   <div class="stage">
-    <h2 class="h1" id="pitanja-o-alatu-h">Pitanja o alatu</h2>
-    <i class="x1"></i>
-    <p class="t1">Koju krep traku da uzmem?</p>
-    <p class="t2">Običnu za lajsne, slabiju za svež zid, otpornu na sunce za napolje.</p>
-    <svg class="v1" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect fill="#fff" height="3.0" width="18.0" x="0.0" y="7.5"/></svg>
-    <svg class="v2" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect fill="#fff" height="3.0" width="24.0" x="0.0" y="10.5"/></svg>
-    <i class="x2"></i>
-    <p class="t3">Šta mi treba za krečenje sobe?</p>
-    <svg class="v3" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect fill="#125FB4" height="3.0" width="18.0" x="0.0" y="7.5"/><rect fill="#125FB4" height="18.0" width="3.0" x="7.5" y="0.0"/></svg>
-    <svg class="v4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect fill="#125FB4" height="3.0" width="24.0" x="0.0" y="10.5"/><rect fill="#125FB4" height="24.0" width="3.0" x="10.5" y="0.0"/></svg>
-    <i class="x3"></i>
-    <p class="t4">Koji valjak za koju boju?</p>
-    <svg class="v5" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect fill="#125FB4" height="3.0" width="18.0" x="0.0" y="7.5"/><rect fill="#125FB4" height="18.0" width="3.0" x="7.5" y="0.0"/></svg>
-    <svg class="v6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect fill="#125FB4" height="3.0" width="24.0" x="0.0" y="10.5"/><rect fill="#125FB4" height="24.0" width="3.0" x="10.5" y="0.0"/></svg>
+    <h2 class="h1" id="pitanja-h" data-reveal="1" data-fx="lines">Pitanja o alatu</h2>
+    <ul class="list" data-acc data-reveal="2">
+      {FAQ.map((f, i) => (
+        <li class:list={{ open: i === 0 }}>
+          <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`o${i}`}>{f.q}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M0 12H24" /><path class="up" d="M12 0V24" /></svg></button></h3>
+          <div class="ans" id={`o${i}`}><div><p>{f.a}</p></div></div>
+        </li>))}
+    </ul>
   </div>
 </section>
+<script>import '../../scripts/acc';</script>
 <style>
-.s{height:45.6rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:1.6rem;top:5.6rem;width:36.6rem;font:900 4.6rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.092rem;color:var(--ink);text-align:left}
-.x1{left:1.2rem;top:13rem;width:36.6rem;height:13.2rem;background:var(--btn);border-radius:.6rem}
-.t1{left:2.8rem;top:14.8rem;width:29rem;font:850 2rem/1.2 var(--head);font-stretch:108%;color:#fff;text-align:left;letter-spacing:-.024rem;white-space:nowrap}
-.t2{left:2.8rem;top:18.2rem;width:33.4rem;font:500 1.7rem/1.45 var(--head);color:#fff;text-align:left}
-.v1{left:34.6rem;top:15.1rem;width:1.8rem;height:1.8rem}
-.v2{display:none}
-.x2{left:1.2rem;top:27rem;width:36.6rem;height:6.6rem;background:#EAF3FC;border-radius:.6rem}
-.t3{left:2.8rem;top:29rem;width:31rem;font:850 2rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.05rem;white-space:nowrap}
-.v3{left:34.6rem;top:29.4rem;width:1.8rem;height:1.8rem}
-.v4{display:none}
-.x3{left:1.2rem;top:34.4rem;width:36.6rem;height:6.6rem;background:#EAF3FC;border-radius:.6rem}
-.t4{left:2.8rem;top:36.4rem;width:31rem;font:850 2rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.05rem;white-space:nowrap}
-.v5{left:34.6rem;top:36.8rem;width:1.8rem;height:1.8rem}
-.v6{display:none}
+.s{min-height:45.6rem;background:#fff}
+.stage{padding:5.6rem 1.2rem 4.6rem}
+.h1{padding-left:.4rem;font:900 4.6rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.092rem;text-align:left;height:7.4rem;white-space:nowrap}
+.list{display:grid;gap:.8rem}
+li{background:#EAF3FC;border-radius:.6rem;transition:background-color .6s var(--ease)}li.open{background:var(--btn)}
+button{position:relative;display:block;width:100%;height:6.6rem;padding:0 4.8rem 0 1.6rem;text-align:left;font:850 2rem/1.2 var(--head);font-stretch:108%;letter-spacing:-.05rem;white-space:nowrap;color:var(--ink);transition:color .6s var(--ease)}
+.open button{color:#fff;height:5.2rem;padding-top:.6rem}
+button{transition:color .6s var(--ease),height .6s var(--ease),padding .6s var(--ease)}
+button svg{position:absolute;right:1.4rem;top:50%;width:1.8rem;height:1.8rem;margin-top:-.9rem;color:var(--btn);transition:color .6s var(--ease)}.open button svg{color:#fff;margin-top:-.6rem}
+.up{transform-origin:50% 50%;transition:transform .6s var(--ease)}.live .open .up{transform:scaleY(0)}
+.ans p{padding:0 1.6rem 3.06rem;font:500 1.7rem/1.45 var(--head);color:#fff}
+@media(hover:hover){li:not(.open):hover{background:#D5EAFC}}
 @media(min-width:1000px){
-.s{height:59.4rem}
-.h1{left:20rem;top:7.2rem;width:104rem;font:900 8.4rem/1.02 var(--head);letter-spacing:-.168rem;font-stretch:112%}
-.x1{left:20rem;top:18.6rem;width:104rem;height:13.6rem}
-.t1{left:23.2rem;top:21.2rem;width:90rem;font:850 2.9rem/1.2 var(--head);letter-spacing:-.035rem;font-stretch:108%}
-.t2{left:23.2rem;top:26.4rem;width:94rem;font:500 2.1rem/1.5 var(--head)}
-.v1{display:none}
-.v2{left:118.4rem;top:22rem;width:2.4rem;height:2.4rem;display:block}
-.x2{left:20rem;top:33.4rem;width:104rem;height:8.6rem}
-.t3{left:23.2rem;top:36rem;width:90rem;font:850 2.7rem/1.2 var(--head);letter-spacing:-.032rem;font-stretch:108%}
-.v3{display:none}
-.v4{left:118.4rem;top:36.5rem;width:2.4rem;height:2.4rem;display:block}
-.x3{left:20rem;top:43.2rem;width:104rem;height:8.6rem}
-.t4{left:23.2rem;top:45.8rem;width:90rem;font:850 2.7rem/1.2 var(--head);letter-spacing:-.032rem;font-stretch:108%}
-.v5{display:none}
-.v6{left:118.4rem;top:46.3rem;width:2.4rem;height:2.4rem;display:block}
+.s{min-height:59.4rem}
+.stage{padding:7.2rem 20rem 7.6rem}
+.h1{padding:0;font-size:8.4rem;letter-spacing:-.168rem;height:11.4rem}
+.list{gap:1.2rem}
+button{height:8.6rem;padding:0 9rem 0 3.2rem;font-size:2.7rem;letter-spacing:-.032rem}
+.open button{height:7.8rem;padding-top:.8rem}
+button svg{right:3.2rem;width:2.4rem;height:2.4rem;margin-top:-1.2rem}.open button svg{margin-top:-.8rem}
+.ans p{padding:0 7rem 2.65rem 3.2rem;font-size:2.1rem;line-height:1.5}
 }
 </style>
+<noscript><style is:inline>#pitanja li{background:#125FB4}#pitanja button,#pitanja svg{color:#fff}</style></noscript>

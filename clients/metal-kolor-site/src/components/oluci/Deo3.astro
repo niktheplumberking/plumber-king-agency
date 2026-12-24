@@ -1,50 +1,65 @@
 ---
-// 03 Deo3
+// 03 The way of the rain: while you scroll, water runs along the gutter, down the pipe, and every part it passes gets its name (scripts/oluci.ts).
+// m / w = phone / desktop: line to the part, its dot, place of the name [left, top, width, align] in the units of the picture (390 / 1440 wide, x 0.1)
 import Pic from '../kit/Pic.astro';
+type V = { l: string; c: [number, number]; n: [number, number, number, string]; t: number };
+const PARTS: { n: string; m?: V; w: V }[] = [
+  { n: 'Završni deo', w: { l: 'M46 270V358', c: [46, 358], n: [2.4, 23.6, 20, 'left'], t: .05 } },
+  { n: 'Oluk', m: { l: 'M62 62V131', c: [62, 131], n: [1.2, 3.8, 10, 'center'], t: .5 }, w: { l: 'M390 196V304', c: [390, 304], n: [29, 16.2, 20, 'center'], t: 1.1 } },
+  { n: 'Nosač', m: { l: 'M194 42V106', c: [194, 106], n: [14.4, 1.8, 10, 'center'], t: 1.05 }, w: { l: 'M676 132V250', c: [676, 250], n: [57.6, 9.8, 20, 'center'], t: 2 } },
+  { n: 'Ugao', m: { l: 'M288 30V102', c: [288, 102], n: [23.8, .6, 10, 'center'], t: .55 }, w: { l: 'M1296 56V150', c: [1296, 150], n: [119.6, 2.2, 20, 'center'], t: 1.75 } },
+  { n: 'Izliv', m: { l: 'M38 200V148H96', c: [96, 148], n: [1, 20.4, 8, 'left'], t: 1.6 }, w: { l: 'M898 336H940V236H994', c: [994, 236], n: [76, 32.1, 13, 'right'], t: 3 } },
+  { n: 'Koleno', m: { l: 'M232 268H152', c: [152, 268], n: [23.8, 25.7, 14, 'left'], t: 2.2 }, w: { l: 'M1208 429H1084', c: [1084, 429], n: [121.6, 41.5, 18, 'left'], t: 3.55 } },
+  { n: 'Obujmica', m: { l: 'M232 336H168', c: [168, 336], n: [23.8, 32.5, 14, 'left'], t: 2.55 }, w: { l: 'M1208 526H1110', c: [1110, 526], n: [121.6, 51.2, 20, 'left'], t: 3.85 } },
+  { n: 'Vertikala', m: { l: 'M232 404H152', c: [152, 404], n: [23.8, 39.3, 14, 'left'], t: 2.9 }, w: { l: 'M1208 700H1086', c: [1086, 700], n: [121.6, 68.6, 20, 'left'], t: 4.35 } },
+];
+/* the water: from both ends of the gutter to the outlet, then down the pipe */
+const RUN = {
+  m: ['M0 146L60 133L98 126', 'M392 176L350 143L320 115L286 92L250 99L200 110L126 124L102 129', 'M101 126C99 160 99 184 108 204C118 224 142 246 149 268C152 280 152 290 152 304V556C152 584 150 600 137 626V664'],
+  w: ['M46 356L173 337L389 295L576 260L778 230L929 209L1002 205', 'M1442 246L1368 208L1303 158L1224 170L1080 193L1008 206', 'M1005 204C1003 250 1000 290 1012 318C1026 346 1066 384 1076 414C1083 434 1083 450 1083 470V866C1083 900 1080 924 1062 964V1010'],
+};
+const box = (k: string, v?: V) => (v ? `--${k}x:${v.n[0]}em;--${k}y:${v.n[1]}em;--${k}w:${v.n[2]}em;--${k}a:${v.n[3]};` : '');
 ---
-<section class="sec s">
-  <div class="stage">
-    <Pic d="in/oluci-run4" m="in/oluci-run4-m" w={1440} mw={390} alt="" class="p1" />
-    <svg class="v1" viewBox="0 0 390 664" fill="none" aria-hidden="true"><path d="M62 62L62 131" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="62" cy="131" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/><path d="M194 42L194 106" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="194" cy="106" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/><path d="M288 30L288 102" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="288" cy="102" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/><path d="M38 200L38 148L96 148" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="96" cy="148" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/><path d="M232 268L152 268" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="152" cy="268" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/><path d="M232 336L168 336" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="168" cy="336" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/><path d="M232 404L152 404" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="152" cy="404" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/></svg>
-    <svg class="v2" viewBox="0 0 1440 1140" fill="none" aria-hidden="true"><path d="M390 196L390 304" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="390" cy="304" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/><path d="M676 132L676 250" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="676" cy="250" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/><path d="M1296 56L1296 150" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="1296" cy="150" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/><path d="M898 336L940 336L940 236L994 236" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="994" cy="236" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/><path d="M1208 429L1084 429" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="1084" cy="429" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/><path d="M1208 526L1110 526" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="1110" cy="526" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/><path d="M1208 700L1086 700" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="1086" cy="700" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/><path d="M46 270L46 358" fill="none" stroke="#1E2128" stroke-width="2"/><circle cx="46" cy="358" fill="#fff" r="7" stroke="#125FB4" stroke-width="4"/></svg>
-    <p class="t1">Završni deo</p>
-    <p class="t2">Oluk</p>
-    <p class="t3">Nosač</p>
-    <p class="t4">Ugao</p>
-    <p class="t5">Izliv</p>
-    <p class="t6">Koleno</p>
-    <p class="t7">Obujmica</p>
-    <p class="t8">Vertikala</p>
-    <p class="t9">Kiša ide u oluk, a&nbsp;ne niz novu fasadu.</p>
+<section class="sec s" id="put-kise" aria-labelledby="put-kise-h">
+  <div class="stage" data-rain>
+    <Pic d="in/oluci-run4" m="in/oluci-run4-m" w={1440} mw={390} alt="Ugao kuće: oluk duž strehe i cev koja vodi vodu do zemlje" class="p1" />
+    <div class="map">
+      {(['m', 'w'] as const).map((k) => (
+        <svg class={`v-${k}`} viewBox={k === 'm' ? '0 0 390 664' : '0 0 1440 1030'} fill="none" aria-hidden="true" data-run={k}>
+          <g class="water" data-water>{RUN[k].map((d) => <><path class="w1" d={d} pathLength="1000" /><path class="w2" d={d} pathLength="1000" /></>)}</g>
+          {PARTS.map((p) => p[k] && <g data-part={p.n} data-t={p[k]!.t}><path class="ld" d={p[k]!.l} pathLength="1000" /><circle cx={p[k]!.c[0]} cy={p[k]!.c[1]} r="7" fill="#fff" stroke="#125FB4" stroke-width="4" /></g>)}
+          <circle class="drop" r={k === 'm' ? 7 : 11} data-drop /><circle class="drop" r={k === 'm' ? 7 : 11} data-drop />
+        </svg>
+      ))}
+      <ul>{PARTS.map((p) => <li class:list={{ wide: !p.m }} style={box('m', p.m) + box('d', p.w)} data-name={p.n}>{p.n}</li>)}</ul>
+      <h2 class="t9" id="put-kise-h" data-reveal="1" data-fx="lines">Kiša ide u <br class="bm" />oluk, <br class="bd" />a&nbsp;ne niz <br class="bm" />novu <br class="bd" />fasadu.</h2>
+    </div>
   </div>
 </section>
+<script>import '../../scripts/oluci';</script>
 <style>
+/* the whole map is measured in em of the picture, so names and water stay on the parts at every width; on a tablet the picture is cut at the bottom */
 .s{height:66.4rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:66.4rem}
-.v1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:66.4rem}
-.v2{display:none}
-.t1{display:none}
-.t2{left:1.2rem;top:3.8rem;width:10rem;font:850 1.8rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:center;letter-spacing:-.022rem;white-space:nowrap}
-.t3{left:14.4rem;top:1.8rem;width:10rem;font:850 1.8rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:center;letter-spacing:-.022rem;white-space:nowrap}
-.t4{left:23.8rem;top:.6rem;width:10rem;font:850 1.8rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:center;letter-spacing:-.022rem;white-space:nowrap}
-.t5{left:1rem;top:20.4rem;width:8rem;font:850 1.8rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.022rem;white-space:nowrap}
-.t6{left:23.8rem;top:25.7rem;width:14rem;font:850 1.8rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.022rem;white-space:nowrap}
-.t7{left:23.8rem;top:32.5rem;width:14rem;font:850 1.8rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.022rem;white-space:nowrap}
-.t8{left:23.8rem;top:39.3rem;width:14rem;font:850 1.8rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.022rem;white-space:nowrap}
-.t9{left:23.6rem;top:44.8rem;width:14.6rem;font:900 2rem/1.15 var(--head);font-stretch:112%;letter-spacing:-.04rem;color:var(--ink);text-align:left}
+.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:66.4rem}.p1 :global(img){object-position:top}
+.map{left:calc(19.5rem - 50vw);top:0;width:39em;height:66.4rem;font-size:calc(100vw/39);overflow:hidden}
+svg{position:absolute;left:0;top:0;width:39em;height:66.4em}.v-w{display:none}
+.ld{stroke:var(--ink);stroke-width:2;stroke-dasharray:1010 1010}
+.water,.drop{visibility:hidden}.w1,.w2{stroke-dasharray:1010 1010;stroke-linejoin:round}
+.w1{stroke:#3E9BE0;stroke-opacity:.62;stroke-width:9}.w2{stroke:#E6F6FF;stroke-opacity:.95;stroke-width:2.6}
+.drop{fill:#BFE6FF;stroke:#2F8FDB;stroke-width:3}
+li{position:absolute;left:var(--mx);top:var(--my);width:var(--mw);text-align:var(--ma)}li.wide{display:none}
+li{font:850 1.8em/1.2 var(--head);font-stretch:108%;letter-spacing:-.012em;color:var(--ink);white-space:nowrap}
+/* em inside a name is 1.8 of the picture's: scale its place back */
+li{left:calc(var(--mx)/1.8);top:calc(var(--my)/1.8);width:calc(var(--mw)/1.8)}
+.t9{position:absolute;left:11.8em;top:22.4em;width:7.3em;font:900 2em/1.15 var(--head);font-stretch:112%;letter-spacing:-.02em;color:var(--ink);text-align:left}
 @media(min-width:1000px){
 .s{height:103rem;background:#EDEDEB}
 .p1{left:0;width:144rem;height:103rem}
-.v1{display:none}
-.v2{left:0;top:0;width:144rem;height:114rem;display:block}
-.t1{left:2.4rem;top:23.6rem;width:20rem;font:850 2.4rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.029rem;white-space:nowrap;display:block}
-.t2{left:29rem;top:16.2rem;width:20rem;font:850 2.4rem/1.2 var(--head);letter-spacing:-.029rem;font-stretch:108%}
-.t3{left:57.6rem;top:9.8rem;width:20rem;font:850 2.4rem/1.2 var(--head);letter-spacing:-.029rem;font-stretch:108%}
-.t4{left:119.6rem;top:2.2rem;width:20rem;font:850 2.4rem/1.2 var(--head);letter-spacing:-.029rem;font-stretch:108%}
-.t5{left:76rem;top:32.1rem;width:13rem;font:850 2.4rem/1.2 var(--head);text-align:right;letter-spacing:-.029rem;font-stretch:108%}
-.t6{left:121.6rem;top:41.5rem;width:18rem;font:850 2.4rem/1.2 var(--head);letter-spacing:-.029rem;font-stretch:108%}
-.t7{left:121.6rem;top:51.2rem;width:20rem;font:850 2.4rem/1.2 var(--head);letter-spacing:-.029rem;font-stretch:108%}
-.t8{left:121.6rem;top:68.6rem;width:20rem;font:850 2.4rem/1.2 var(--head);letter-spacing:-.029rem;font-stretch:108%}
+.map{left:0;width:144rem;height:103rem;font-size:1rem}
+.v-m{display:none}.v-w{display:block;width:144rem;height:103rem}
+.w1{stroke-width:15}.w2{stroke-width:4}.drop{stroke-width:4}
+li,li.wide{display:block;left:calc(var(--dx)/2.4);top:calc(var(--dy)/2.4);width:calc(var(--dw)/2.4);text-align:var(--da);font-size:2.4rem}
 .t9{left:15.6rem;top:49.2rem;width:86rem;font:900 9.2rem/1.04 var(--head);letter-spacing:-.184rem;font-stretch:112%}
 }
+@media(min-width:1000px) and (max-width:1359px){li.wide{margin-left:4.2rem}}
 </style>

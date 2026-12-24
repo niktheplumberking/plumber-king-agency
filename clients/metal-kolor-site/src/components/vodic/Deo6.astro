@@ -1,114 +1,47 @@
 ---
-// 06 Deo6
+// 06 Steps 4 and 5: the coverage from the tin, and the ceiling.
 import Pic from '../kit/Pic.astro';
+import Step from './Step.astro'; import Pill from './Pill.astro'; import { Q } from '../../data/faq-vodic';
 ---
-<section class="sec s">
+<section class="sec s flow">
   <div class="stage">
-    <Pic m="in/vodic-q-4" mw={390} alt="" class="p1" />
-    <Pic d="in/vodic-r-4" w={720} alt="" class="p2" />
-    <i class="x1"></i>
-    <p class="t1">4</p>
-    <h3 class="h1">Šta znači izdašnost <br class="bm" />na kanti?</h3>
-    <p class="t2">Kaže koliko kvadrata pokriva jedan litar. Proverite da li broj važi za jedan sloj ili za sve, i da li je po litru ili po kilogramu.</p>
-    <p class="t3">65 ÷ 10 =&nbsp; <span style="font:900 4.6rem/5.4rem var(--head);font-stretch:112%;letter-spacing:-.16rem;color:var(--btn)">6,5 litara</span></p>
-    <p class="t4">Naš primer: 65 m² ÷ 10 m²/l =</p>
-    <p class="t5">6,5 litara</p>
-    <i class="x2"></i>
-    <p class="t6">Zašto računamo sa 10?</p>
-    <svg class="v1" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1V15M1 8H15" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="2.8"/></svg>
-    <Pic m="in/vodic-q-5" mw={390} alt="" class="p3" />
-    <svg class="v2" viewBox="0 0 390 185" fill="none" aria-hidden="true"><path d="M86.0 152.0L304.0 152.0" stroke="#125FB4" stroke-width="2"/><path d="M86.0 147.0L86.0 157.0" stroke="#125FB4" stroke-width="2"/><path d="M304.0 147.0L304.0 157.0" stroke="#125FB4" stroke-width="2"/></svg>
-    <Pic d="in/vodic-c-81864073" w={720} alt="" class="p4" />
-    <i class="x3"></i>
-    <p class="t7">5</p>
-    <h3 class="h2">Da li plafon <br class="bm" />računam posebno?</h3>
-    <p class="t8">Da. Pomnožite dužinu i širinu sobe, pa opet broj slojeva.</p>
-    <p class="t9">12 m² × 2 ÷ 10 =&nbsp; <span style="font:900 4.6rem/5.4rem var(--head);font-stretch:112%;letter-spacing:-.16rem;color:var(--btn)">+ 2,4 litra</span></p>
-    <p class="t10">Da. Pomnožite dužinu i širinu sobe, pa opet broj slojeva. Beo plafon vodite kao posebnu stavku na spisku.</p>
-    <p class="t11">4 m × 3 m = 12 m², × 2 ÷ 10 =</p>
-    <p class="t12">+ 2,4 litra</p>
-    <i class="x4"></i>
-    <p class="t13">Zašto odvojeno od zidova?</p>
-    <svg class="v3" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1V15M1 8H15" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="2.8"/></svg>
-    <svg class="v4" viewBox="0 0 720 382" fill="none" aria-hidden="true"><path d="M160.0 300.0L560.0 300.0" stroke="#125FB4" stroke-width="3"/><path d="M160.0 292.0L160.0 308.0" stroke="#125FB4" stroke-width="3"/><path d="M560.0 292.0L560.0 308.0" stroke="#125FB4" stroke-width="3"/><path d="M550.0 34.0L550.0 288.0" stroke="#125FB4" stroke-width="3"/><path d="M558.0 34.0L542.0 34.0" stroke="#125FB4" stroke-width="3"/><path d="M558.0 288.0L542.0 288.0" stroke="#125FB4" stroke-width="3"/></svg>
-    <i class="x5"></i>
-    <p class="t14">4 m</p>
-    <i class="x6"></i>
-    <p class="t15">3 m</p>
-    <i class="x7"></i>
+    <ol class="pair" start="4">
+      <Step n={4} id="izdasnost" class="a" row={Q.deset}>
+        <Pic slot="pic" d="in/vodic-r-4" m="in/vodic-q-4" w={720} mw={390} alt="Kante boje na pultu, izdašnost piše na etiketi" class="pp" />
+        <Fragment slot="h">Šta znači izdašnost <br class="bm" />na kanti?</Fragment>
+        <Fragment slot="text">K<span class="bm">oliko</span><span class="bd">aže koliko</span> kvadrata pokriva jedan litar. Proverite da li broj važi za jedan sloj ili za sve, i da li je po litru ili po kilogramu.</Fragment>
+        <Fragment slot="sum"><span class="bm">65 ÷ 10 =</span><span class="bd">Naš primer: 65 m² ÷ 10 m²/l =</span> <b>6,5 litara</b></Fragment>
+      </Step>
+      <Step n={5} id="plafon" class="b" row={Q.plafon}>
+        <Fragment slot="pic">
+          <Pic d="in/vodic-c-81864073" m="in/vodic-q-5" w={720} mw={390} alt="Plafon sobe odozdo, 4 sa 3 metra" class="pp" />
+          <svg class="ms only-m" viewBox="0 0 390 185" preserveAspectRatio="none" fill="none" aria-hidden="true" data-mw><path d="M86 152H304M86 147V157M304 147V157" stroke="#125FB4" stroke-width="2" /></svg>
+          <svg class="ms only-d" viewBox="0 0 720 382" fill="none" aria-hidden="true" data-mw><path d="M160 300H560M160 292V308M560 292V308" stroke="#125FB4" stroke-width="3" /></svg>
+          <svg class="ms only-d" viewBox="0 0 720 382" fill="none" aria-hidden="true" data-mh><path d="M550 34V288M558 34H542M558 288H542" stroke="#125FB4" stroke-width="3" /></svg>
+          <Pill blue t="4 m" class="k1" /><Pill blue t="3 m" class="k2" />
+        </Fragment>
+        <Fragment slot="h">Da li plafon <br class="bm" />računam posebno?</Fragment>
+        <Fragment slot="text">Da. Pomnožite dužinu i širinu sobe, pa opet broj slojeva.<span class="bd"> Beo plafon vodite kao posebnu stavku na spisku.</span></Fragment>
+        <Fragment slot="sum"><span class="bm">12 m² × 2 ÷ 10 =</span><span class="bd">4 m × 3 m = 12 m², × 2 ÷ 10 =</span> <b>+ 2,4 litra</b></Fragment>
+      </Step>
+    </ol>
   </div>
 </section>
 <style>
-.s{height:100.2rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:18.5rem}
-.p1 :global(img){object-fit:fill}
-.p2{display:none}
-.x1{left:2rem;top:16.1rem;width:4.8rem;height:4.8rem;background:var(--btn);border-radius:2.4rem;border:.4rem solid #fff}
-.t1{left:2rem;top:16.1rem;width:4.8rem;font:900 2.4rem/4.8rem var(--head);font-stretch:110%;color:#fff;text-align:center}
-.h1{left:2rem;top:22.3rem;width:36rem;font:900 2.8rem/1.12 var(--head);font-stretch:112%;letter-spacing:-.056rem;color:var(--ink);text-align:left;white-space:nowrap}
-.t2{left:2rem;top:29.3rem;width:35rem;font:500 1.7rem/1.5 var(--head);color:var(--text);text-align:left}
-.t3{left:2rem;top:37.55rem;width:35rem;white-space:nowrap;font:800 1.8rem/5.4rem var(--head);color:var(--ink)}
-.t4{display:none}
-.t5{display:none}
-.x2{left:2rem;top:44rem;width:35rem;height:4.8rem;background:#EDF5FD;border-radius:.6rem}
-.t6{left:4rem;top:44rem;width:28.4rem;font:700 1.7rem/4.8rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.v1{left:33.4rem;top:45.6rem;width:1.6rem;height:1.6rem}
-.p3{left:calc(19.5rem - 50vw);top:51.4rem;width:100vw;height:18.5rem}
-.p3 :global(img){object-fit:fill}
-.v2{left:calc(19.5rem - 50vw);top:51.4rem;width:100vw;height:18.5rem}
-.p4{display:none}
-.x3{left:2rem;top:67.5rem;width:4.8rem;height:4.8rem;background:var(--btn);border-radius:2.4rem;border:.4rem solid #fff}
-.t7{left:2rem;top:67.5rem;width:4.8rem;font:900 2.4rem/4.8rem var(--head);font-stretch:110%;color:#fff;text-align:center}
-.h2{left:2rem;top:73.7rem;width:36rem;font:900 2.8rem/1.12 var(--head);font-stretch:112%;letter-spacing:-.056rem;color:var(--ink);text-align:left;white-space:nowrap}
-.t8{left:2rem;top:80.7rem;width:35rem;font:500 1.7rem/1.5 var(--head);color:var(--text);text-align:left}
-.t9{left:2rem;top:86.4rem;width:35rem;white-space:nowrap;font:800 1.8rem/5.4rem var(--head);color:var(--ink)}
-.t10{display:none}
-.t11{display:none}
-.t12{display:none}
-.x4{left:2rem;top:92.8rem;width:35rem;height:4.8rem;background:#EDF5FD;border-radius:.6rem}
-.t13{left:4rem;top:92.8rem;width:28.4rem;font:700 1.7rem/4.8rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.v3{left:33.4rem;top:94.4rem;width:1.6rem;height:1.6rem}
-.v4{display:none}
-.x5{left:16.8rem;top:65.2rem;width:5.4rem;height:2.8rem;background:var(--btn);border-radius:1.4rem;box-shadow:0 .4rem 1.2rem rgba(4,12,24,.3)}
-.t14{left:16.8rem;top:65.2rem;width:5.4rem;font:900 max(12px,1.6rem)/2.8rem var(--head);font-stretch:108%;color:#fff;text-align:center;white-space:nowrap}
-.x6{left:27.1rem;top:57.2rem;width:5.4rem;height:2.8rem;background:var(--btn);border-radius:1.4rem;box-shadow:0 .4rem 1.2rem rgba(4,12,24,.3)}
-.t15{left:27.1rem;top:57.2rem;width:5.4rem;font:900 max(12px,1.6rem)/2.8rem var(--head);font-stretch:108%;color:#fff;text-align:center;white-space:nowrap}
-.x7{display:none}
+.s{min-height:100.2rem;background:#fff}
+.pair>:global(.a){--tt:29.3rem;--st:37.55rem;--qt:44rem;--end:2.6rem;--endd:1.8rem;--px:8rem}
+.pair>:global(.b){--tt:29.3rem;--st:35rem;--qt:41.4rem;--end:2.6rem;--endd:1.8rem;--px:5.6rem}
+.pp{position:absolute;inset:0}.pp :global(img){object-fit:fill}
+.ms{position:absolute;inset:0;width:100%;height:100%}
 @media(min-width:1000px){
-.s{height:75.6rem}
-.p1{display:none}
-.p1 :global(img){object-fit:cover}
-.p2{left:0;top:0;width:72rem;height:38.2rem;display:block}
-.x1{left:8rem;top:35rem;width:6.4rem;height:6.4rem;border-radius:3.2rem}
-.t1{left:8rem;top:35rem;width:6.4rem;font:900 3.2rem/6.4rem var(--head);font-stretch:110%}
-.h1{left:8rem;top:43rem;width:60rem;font:900 3.4rem/1.1 var(--head);letter-spacing:-.068rem;font-stretch:112%}
-.t2{left:8rem;top:47.8rem;width:57rem;font:500 1.9rem/1.5 var(--head)}
-.t3{display:none}
-.t4{left:8rem;top:56rem;width:58rem;font:800 2.2rem/3rem var(--head);color:var(--ink);text-align:left;white-space:nowrap;display:block}
-.t5{left:8rem;top:58.7rem;width:58rem;font:900 7.6rem/8.4rem var(--head);font-stretch:112%;color:var(--btn);text-align:left;letter-spacing:-.28rem;white-space:nowrap;display:block}
-.x2{left:8rem;top:68.6rem;width:56rem;height:5.2rem}
-.t6{left:10rem;top:68.6rem;width:49.4rem;font:700 1.8rem/5.2rem var(--head)}
-.v1{left:60.4rem;top:70.4rem}
-.p3{display:none}
-.p3 :global(img){object-fit:cover}
-.v2{display:none}
-.p4{left:72rem;top:0;width:72rem;height:38.2rem;display:block}
-.x3{left:77.6rem;top:35rem;width:6.4rem;height:6.4rem;border-radius:3.2rem}
-.t7{left:77.6rem;top:35rem;width:6.4rem;font:900 3.2rem/6.4rem var(--head);font-stretch:110%}
-.h2{left:77.6rem;top:43rem;width:60rem;font:900 3.4rem/1.1 var(--head);letter-spacing:-.068rem;font-stretch:112%}
-.t8{display:none}
-.t9{display:none}
-.t10{left:77.6rem;top:47.8rem;width:57rem;font:500 1.9rem/1.5 var(--head);color:var(--text);text-align:left;display:block}
-.t11{left:77.6rem;top:56rem;width:58rem;font:800 2.2rem/3rem var(--head);color:var(--ink);text-align:left;white-space:nowrap;display:block}
-.t12{left:77.6rem;top:58.7rem;width:58rem;font:900 7.6rem/8.4rem var(--head);font-stretch:112%;color:var(--btn);text-align:left;letter-spacing:-.28rem;white-space:nowrap;display:block}
-.x4{left:77.6rem;top:68.6rem;width:56rem;height:5.2rem}
-.t13{left:79.6rem;top:68.6rem;width:49.4rem;font:700 1.8rem/5.2rem var(--head)}
-.v3{left:130rem;top:70.4rem}
-.v4{left:72rem;top:0;width:72rem;height:38.2rem;display:block}
-.x5{left:103.4rem;top:28.2rem;width:7.2rem;height:3.6rem;border-radius:1.8rem}
-.t14{left:103.4rem;top:28.2rem;width:7.2rem;font:900 1.9rem/3.6rem var(--head);font-stretch:108%}
-.x6{left:123.4rem;top:14.2rem;width:7.2rem;height:3.6rem;border-radius:1.8rem}
-.t15{left:123.4rem;top:14.2rem;width:7.2rem;font:900 1.9rem/3.6rem var(--head);font-stretch:108%}
-.x7{left:71.8rem;top:0;width:.4rem;height:38.2rem;background:#fff;display:block}
+.s{min-height:75.6rem}
+.pair{display:flex;align-items:flex-start}
+.pp :global(img){object-fit:cover}
+.s :global(.b .view){box-shadow:-.2rem 0 0 #fff;left:.2rem;width:71.8rem}
+
+.s :global(.k1){left:31.2rem;top:28.2rem;width:7.2rem;height:3.6rem}.s :global(.k2){left:51.2rem;top:14.2rem;width:7.2rem;height:3.6rem}
+}
+@media(max-width:999px){
+.s :global(.k1){left:calc(50vw - 2.7rem);top:13.8rem;width:5.4rem;height:2.8rem}.s :global(.k2){left:calc(100vw * 27.1 / 39);top:5.8rem;width:5.4rem;height:2.8rem}
 }
 </style>

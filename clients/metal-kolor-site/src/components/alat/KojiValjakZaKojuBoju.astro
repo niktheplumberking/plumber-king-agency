@@ -1,85 +1,49 @@
 ---
-// 04 KojiValjakZaKojuBoju
+// 04 Which roller for which paint. The scroll rolls the three stripes on (scripts/alat.ts).
 import Pic from '../kit/Pic.astro';
+const R = [
+  { k: 'a', t: 'Emajl i\u00a0lak', s: 'Sunđer, bez dlake', p: 'Za vrata, drvo i\u00a0metal. Ostavlja gladak trag.', w: [616, 110, 83, 67] },
+  { k: 'b', t: 'Boja za zidove', s: 'Kratka i srednja dlaka', p: 'Za gladak i\u00a0malo hrapav zid u\u00a0kući.', w: [900, 720, 90, 72] },
+  { k: 'c', t: 'Boja za fasadu', s: 'Duga dlaka', p: 'Za hrapav zid. Boja ulazi i\u00a0u\u00a0rupe.', w: [900, 720, 112, 90] },
+];
 ---
 <section class="sec s" id="koji-valjak-za-koju-boju" aria-labelledby="koji-valjak-za-koju-boju-h">
   <div class="stage">
-    <h2 class="h1" id="koji-valjak-za-koju-boju-h">Koji valjak <br class="bm" />za koju boju?</h2>
-    <Pic d="in/alat-mk-a" m="in/alat-mk-a" w={616} mw={110} alt="" class="p1" />
-    <svg class="v1" viewBox="0 0 130 24" fill="none" aria-hidden="true"><defs><radialGradient id="m4_f"><stop offset="0" stop-color="#04182F" stop-opacity="0.32"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".14"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="65.0" cy="12.0" fill="url(#m4_f)" rx="65.0" ry="12.0"/></svg>
-    <svg class="v2" viewBox="0 0 180 32" fill="none" aria-hidden="true"><defs><radialGradient id="d4_f"><stop offset="0" stop-color="#04182F" stop-opacity="0.34"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".15"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="90.0" cy="16.0" fill="url(#d4_f)" rx="90.0" ry="16.0"/></svg>
-    <Pic d="in/alat-sl-a" m="in/alat-sl-a" w={83} mw={67} alt="" class="p2" />
-    <p class="t1">Emajl i&nbsp;lak</p>
-    <p class="t2"><b style="font-weight:800">Sunđer, bez dlake</b></p>
-    <p class="t3">Za vrata, drvo i&nbsp;metal. Ostavlja gladak trag.</p>
-    <Pic d="in/alat-mk-b" m="in/alat-mk-b" w={900} mw={720} alt="" class="p3" />
-    <svg class="v3" viewBox="0 0 130 24" fill="none" aria-hidden="true"><defs><radialGradient id="m4_f"><stop offset="0" stop-color="#04182F" stop-opacity="0.32"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".14"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="65.0" cy="12.0" fill="url(#m4_f)" rx="65.0" ry="12.0"/></svg>
-    <svg class="v4" viewBox="0 0 180 32" fill="none" aria-hidden="true"><defs><radialGradient id="d4_f"><stop offset="0" stop-color="#04182F" stop-opacity="0.34"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".15"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="90.0" cy="16.0" fill="url(#d4_f)" rx="90.0" ry="16.0"/></svg>
-    <Pic d="in/alat-sl-b" m="in/alat-sl-b" w={90} mw={72} alt="" class="p4" />
-    <p class="t4">Boja za zidove</p>
-    <p class="t5"><b style="font-weight:800">Kratka i srednja dlaka</b></p>
-    <p class="t6">Za gladak i&nbsp;malo hrapav zid u&nbsp;kući.</p>
-    <Pic d="in/alat-mk-c" m="in/alat-mk-c" w={900} mw={720} alt="" class="p5" />
-    <svg class="v5" viewBox="0 0 130 24" fill="none" aria-hidden="true"><defs><radialGradient id="m4_f"><stop offset="0" stop-color="#04182F" stop-opacity="0.32"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".14"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="65.0" cy="12.0" fill="url(#m4_f)" rx="65.0" ry="12.0"/></svg>
-    <svg class="v6" viewBox="0 0 180 32" fill="none" aria-hidden="true"><defs><radialGradient id="d4_f"><stop offset="0" stop-color="#04182F" stop-opacity="0.34"/><stop offset="0.55" stop-color="#04182F" stop-opacity=".15"/><stop offset="1" stop-color="#04182F" stop-opacity="0"/></radialGradient></defs><ellipse cx="90.0" cy="16.0" fill="url(#d4_f)" rx="90.0" ry="16.0"/></svg>
-    <Pic d="in/alat-sl-c" m="in/alat-sl-c" w={112} mw={90} alt="" class="p6" />
-    <p class="t7">Boja za fasadu</p>
-    <p class="t8"><b style="font-weight:800">Duga dlaka</b></p>
-    <p class="t9">Za hrapav zid. Boja ulazi i&nbsp;u&nbsp;rupe.</p>
-    <p class="t10"><b style="font-weight:800">Ako na kanti piše koji valjak ide, držite se toga.</b></p>
+    <h2 class="h1" id="koji-valjak-za-koju-boju-h" data-reveal="1">Koji valjak <br class="bm" />za koju boju?</h2>
+    <ul>
+      {R.map((r, i) => (
+        <li class={`g r-${r.k}`} style={`--i:${i}`} data-roll>
+          <Pic d={`in/alat-mk-${r.k}`} m={`in/alat-mk-${r.k}`} w={r.w[0]} mw={r.w[1]} alt="" class="paint" />
+          <div class="roller"><i></i><Pic d={`in/alat-sl-${r.k}`} m={`in/alat-sl-${r.k}`} w={r.w[2]} mw={r.w[3]} alt="" class="sl" /></div>
+          <div class="tx"><h3>{r.t}</h3><p><b>{r.s}</b></p><p class="p">{r.p}</p></div>
+        </li>))}
+    </ul>
+    <p class="t10">Ako na kanti piše koji valjak ide, držite se toga.</p>
   </div>
 </section>
 <style>
-.s{height:81.4rem;background:var(--pale)}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:1.6rem;top:3rem;width:36.6rem;font:900 4.6rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.092rem;color:var(--ink);text-align:left}
-.p1{left:-.6rem;top:15rem;width:11rem;height:16rem}
-.p1 :global(img){object-fit:fill}
-.v1{left:5.1rem;top:30.2rem;width:13rem;height:2.4rem}
-.v2{display:none}
-.p2{left:8.2rem;top:14.2rem;width:6.7rem;height:17.8rem}
-.t1{left:18.4rem;top:15rem;width:20rem;font:850 2.5rem/1.2 var(--head);font-stretch:108%;color:var(--btn);text-align:left;letter-spacing:-.03rem;white-space:nowrap}
-.t2{left:18.4rem;top:18.4rem;width:20rem;font:500 1.7rem/1.35 var(--head);color:var(--ink);text-align:left}
-.t3{left:18.4rem;top:21rem;width:19.6rem;font:500 1.7rem/1.4 var(--head);color:var(--text);text-align:left}
-.p3{left:-61.6rem;top:34.6rem;width:72rem;height:16rem}
-.v3{left:5.1rem;top:49.8rem;width:13rem;height:2.4rem}
-.v4{display:none}
-.p4{left:8rem;top:33.8rem;width:7.2rem;height:17.8rem}
-.t4{left:18.4rem;top:34.6rem;width:20rem;font:850 2.5rem/1.2 var(--head);font-stretch:108%;color:var(--btn);text-align:left;letter-spacing:-.03rem;white-space:nowrap}
-.t5{left:18.4rem;top:38rem;width:20rem;font:500 1.7rem/1.35 var(--head);color:var(--ink);text-align:left}
-.t6{left:18.4rem;top:40.6rem;width:19.6rem;font:500 1.7rem/1.4 var(--head);color:var(--text);text-align:left}
-.p5{left:-61.6rem;top:54.2rem;width:72rem;height:16rem}
-.p5 :global(img){object-fit:fill}
-.v5{left:5.1rem;top:69.4rem;width:13rem;height:2.4rem}
-.v6{display:none}
-.p6{left:7.1rem;top:53.4rem;width:9rem;height:17.8rem}
-.t7{left:18.4rem;top:54.2rem;width:20rem;font:850 2.5rem/1.2 var(--head);font-stretch:108%;color:var(--btn);text-align:left;letter-spacing:-.03rem;white-space:nowrap}
-.t8{left:18.4rem;top:57.6rem;width:20rem;font:500 1.7rem/1.35 var(--head);color:var(--ink);text-align:left}
-.t9{left:18.4rem;top:60.2rem;width:19.6rem;font:500 1.7rem/1.4 var(--head);color:var(--text);text-align:left}
-.t10{left:1.6rem;top:73.4rem;width:35rem;font:500 1.7rem/1.45 var(--head);color:var(--ink);text-align:left}
+.s{height:81.4rem;background:var(--pale)}.stage{height:100%}.h1,.t10{position:absolute}
+.h1{left:1.6rem;top:3rem;width:36.6rem;font:900 4.6rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.092rem;text-align:left}
+li{--y:calc(var(--i)*19.6rem)}
+.paint{top:calc(15rem + var(--y));left:-61.6rem;width:72rem;height:16rem}.paint :global(img){object-fit:fill}
+.r-a .paint{left:-.6rem;width:11rem}
+.roller{left:var(--l);top:calc(14.2rem + var(--y));width:var(--w);height:17.8rem}.roller>*{position:absolute}.sl{inset:0}
+.r-a{--l:8.2rem;--w:6.7rem}.r-b{--l:8rem;--w:7.2rem}.r-c{--l:7.1rem;--w:9rem}
+.roller i{left:50%;bottom:-.6rem;width:13rem;height:2.4rem;margin-left:-6.4rem;background:radial-gradient(closest-side,rgba(4,24,47,.32),rgba(4,24,47,.14) 55%,rgba(4,24,47,0))}
+.tx{left:18.4rem;top:calc(15rem + var(--y));width:20rem}
+h3{font:850 2.5rem/1.2 var(--head);font-stretch:108%;letter-spacing:-.03rem;white-space:nowrap;color:var(--btn)}
+.tx p{margin-top:.4rem;font:500 1.7rem/1.35 var(--head)}.tx b{font-weight:800}.tx .p{width:19.6rem;margin-top:.3rem;line-height:1.4;color:var(--text)}
+.t10{left:1.6rem;top:73.4rem;width:35rem;font:800 1.7rem/1.45 var(--head)}
 @media(min-width:1000px){
 .s{height:98.2rem}
-.h1{left:8rem;top:4rem;width:128rem;font:900 8.4rem/1.02 var(--head);letter-spacing:-.168rem;font-stretch:112%}
-.p1{left:-.4rem;top:18.6rem;width:61.6rem;height:20.2rem}
-.v1{display:none}
-.v2{left:55.8rem;top:37.4rem;width:18rem;height:3.2rem;display:block}
-.p2{left:60.4rem;top:17.6rem;width:8.3rem;height:22.2rem}
-.t1{left:79rem;top:20.4rem;width:56rem;font:850 4.6rem/1.2 var(--head);letter-spacing:-.055rem;font-stretch:108%}
-.t2{left:79.2rem;top:26.6rem;width:56rem;font:500 2.3rem/1.45 var(--head)}
-.t3{left:79.2rem;top:30.2rem;width:54rem;font:500 2.2rem/1.45 var(--head)}
-.p3{left:-28.8rem;top:42.8rem;width:90rem;height:20.2rem}
-.v3{display:none}
-.v4{left:55.8rem;top:61.6rem;width:18rem;height:3.2rem;display:block}
-.p4{left:60.1rem;top:41.8rem;width:9rem;height:22.2rem}
-.t4{left:79rem;top:44.6rem;width:56rem;font:850 4.6rem/1.2 var(--head);letter-spacing:-.055rem;font-stretch:108%}
-.t5{left:79.2rem;top:50.8rem;width:56rem;font:500 2.3rem/1.45 var(--head)}
-.t6{left:79.2rem;top:54.4rem;width:54rem;font:500 2.2rem/1.45 var(--head)}
-.p5{left:-28.8rem;top:67rem;width:90rem;height:20.2rem}
-.v5{display:none}
-.v6{left:55.8rem;top:85.8rem;width:18rem;height:3.2rem;display:block}
-.p6{left:59rem;top:66rem;width:11.2rem;height:22.2rem}
-.t7{left:79rem;top:68.8rem;width:56rem;font:850 4.6rem/1.2 var(--head);letter-spacing:-.055rem;font-stretch:108%}
-.t8{left:79.2rem;top:75rem;width:56rem;font:500 2.3rem/1.45 var(--head)}
-.t9{left:79.2rem;top:78.6rem;width:54rem;font:500 2.2rem/1.45 var(--head)}
-.t10{left:79.2rem;top:90.2rem;width:58rem;font:500 2rem/3.2rem var(--head)}
+.h1{left:8rem;top:4rem;width:128rem;font-size:8.4rem;letter-spacing:-.168rem}
+li{--y:calc(var(--i)*24.2rem)}
+.paint{left:-28.8rem;top:calc(18.6rem + var(--y));width:90rem;height:20.2rem}.r-a .paint{left:-.4rem;width:61.6rem}
+.roller{top:calc(17.6rem + var(--y));height:22.2rem}
+.r-a{--l:60.4rem;--w:8.3rem}.r-b{--l:60.1rem;--w:9rem}.r-c{--l:59rem;--w:11.2rem}
+.roller i{bottom:-.8rem;width:18rem;height:3.2rem;margin-left:-8.8rem}
+.tx{left:79rem;top:calc(20.4rem + var(--y));width:57rem}
+h3{font-size:4.6rem;letter-spacing:-.055rem}.tx p{margin:.7rem 0 0 .2rem;font-size:2.3rem;line-height:1.45}.tx .p{width:54rem;margin-top:.3rem;font-size:2.2rem;line-height:1.45}
+.t10{left:79.2rem;top:90.2rem;width:58rem;font-size:2rem;line-height:3.2rem}
 }
 </style>

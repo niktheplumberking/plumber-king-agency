@@ -1,50 +1,39 @@
 ---
-// 01 Hero
+// 01 Hero: the door stands in the middle of its own headline
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
+import Pill from '../kit/Pill.astro';
 import Stars from '../kit/Stars.astro';
-import { SITE } from '../../data/site';
 ---
-<section class="sec s">
+<section class="sec s" id="top" aria-labelledby="vrata-h">
   <div class="stage">
-    <Pic d="in/vrata-n-hero" m="in/vrata-n-hero-m" w={1440} mw={390} alt="" class="p1" now />
-    <h1 class="h1"><span class="w1">Sobna <br />vrata</span> <span class="w2">u Rumi</span> <span class="w3">Sobna vrata <br />u Rumi</span></h1>
-    <p class="t1">Izmerite otvor u zidu, a ne stara vrata. Širina, visina, debljina zida, i na dobrom ste putu.</p>
-    <i class="x1"></i>
-    <a href={SITE.tel} class="a1">Pozovite 064 852 0101</a>
-    <Btn href="#upit" kind="w" class="b1">Pitajte za cenu i stanje</Btn>
-    <i class="x2"></i>
-    <Stars n={4.8} class="v1" />
-    <p class="t2">4,8 na Google-u, 52 ocene</p>
+    <Pic d="in/vrata-n-hero" m="in/vrata-n-hero-m" w={1440} mw={390} alt="Bela sobna vrata, malo otvorena, iza njih svetlo" class="p1" now />
+    <h1 class="h1" id="vrata-h"><span class="w1" data-enter="1" data-fx="lines">Sobna <br class="bd" />vrata</span> <span class="w2" data-enter="1" data-fx="lines">u Rumi</span></h1>
+    <p class="t1" data-enter="2">Izmerite otvor u zidu, a ne stara vrata. Širina, visina, debljina zida, i na dobrom ste putu.</p>
+    <Pill kind="p" class="c1" data-enter="3">Pozovite 064 852 0101</Pill>
+    <Btn href="#upit" kind="w" class="b1" data-enter="3">Pitajte za cenu i stanje</Btn>
+    <p class="t2" data-enter="4"><Stars n={4.8} class="v1" /> 4,8 na Google-u, 52 ocene</p>
   </div>
 </section>
 <style>
 .s{height:85.2rem;background:#C4CDD2}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:85.2rem}
 .h1{left:2rem;top:12rem;width:36rem;font:900 5.4rem/1 var(--head);font-stretch:112%;letter-spacing:-.108rem;color:var(--ink);text-align:left}
-.w1{display:none}
-.w2{display:none}
-.w3{display:inline}
+.w1,.w2{display:block;white-space:nowrap}
 .t1{left:2rem;top:23.8rem;width:35rem;font:600 1.7rem/1.5 var(--head);color:var(--ink);text-align:left}
-.x1{left:2rem;top:32.8rem;width:35rem;height:5.6rem;background:var(--btn);border-radius:.6rem}
-.a1{left:2rem;top:32.8rem;width:35rem;font:900 2.1rem/5.6rem var(--head);font-stretch:106%;color:#fff;text-align:center;white-space:nowrap;letter-spacing:-.03rem}
+.c1{left:2rem;top:32.8rem;width:35rem;height:5.6rem;padding:0;border-radius:.6rem;font-size:2.1rem;font-stretch:106%}.c1 :global(i){display:none}.c1 :global(span){padding:0}
 .b1{left:2rem;top:39.2rem;width:35rem;height:5.2rem;font-size:1.7rem}
-.x2{display:none}
-.v1{display:none}
 .t2{display:none}
+@media(max-width:999px){.p1 :global(img){object-fit:fill}}
 @media(min-width:1000px){
 .s{height:109rem}
 .p1{left:0;width:144rem;height:109rem}
-.h1{left:0;top:0;width:144rem;height:1rem;font:900 12.4rem/1 var(--head);letter-spacing:-.4rem;font-stretch:112%}
-.w1{position:absolute;left:8rem;top:23.2rem;width:45rem;white-space:nowrap;display:block}
-.w2{position:absolute;left:93.8rem;top:35.6rem;width:46rem;white-space:nowrap;display:block}
-.w3{display:none}
+.h1{left:0;top:0;width:144rem;height:0;font:900 12.4rem/1 var(--head);letter-spacing:-.4rem;font-stretch:112%}
+.w1{position:absolute;left:8rem;top:23.2rem;width:45rem}.w2{position:absolute;left:93.8rem;top:35.6rem;width:46rem}
 .t1{left:8.4rem;top:51.6rem;width:41rem;font:600 2.3rem/1.5 var(--head)}
-.x1{display:none}
-.a1{left:93.8rem;top:51.6rem;width:43rem;height:7.2rem;border-radius:3.6rem;background:var(--btn);--t:2.6rem;font-stretch:100%;white-space:normal;letter-spacing:normal}
+.c1{left:93.8rem;top:51.6rem;width:43rem;height:7.2rem;padding:.8rem;border-radius:3.6rem;font-size:2.5rem;font-stretch:112%}.c1 :global(i){display:grid}.c1 :global(span){padding:0 1.2rem 0 .6rem}
 .b1{left:93.8rem;top:60.2rem;width:43rem;height:6rem;font-size:1.8rem}
-.x2{left:93.8rem;top:67.6rem;width:43rem;height:4.8rem;background:var(--ink);border-radius:.6rem;display:block}
-.v1{left:101.2rem;top:69.1rem;width:10rem;height:1.8rem;display:block}
-.t2{left:112.2rem;top:67.6rem;width:24rem;font:700 max(12px,1.6rem)/4.8rem var(--head);color:#fff;text-align:left;white-space:nowrap;display:block}
+.t2{left:93.8rem;top:67.6rem;width:43rem;height:4.8rem;padding-left:7.4rem;gap:1rem;background:var(--ink);border-radius:.6rem;display:flex;align-items:center;font:700 max(12px,1.6rem)/4.8rem var(--head);color:#fff;white-space:nowrap}
+.v1{width:10rem;height:1.8rem}
 }
 </style>

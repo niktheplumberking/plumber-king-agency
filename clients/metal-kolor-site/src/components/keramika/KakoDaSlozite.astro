@@ -1,106 +1,57 @@
 ---
-// 03 KakoDaSlozite
+// 03 Pick a pattern: the wall is laid again, course by course (scripts/keramika.ts)
 import Pic from '../kit/Pic.astro';
+const S = [
+  { k: 'ravno', t: 'Ravno', n: '64 cele, nijedna sečena', p: 'Fuge se poklapaju u oba pravca.', cut: 0 },
+  { k: 'pola', t: 'Na pola', n: '60 celih, 8 sečenih', p: 'Svaki drugi red pomeren je za pola pločice.', cut: 8 / 68 },
+  { k: 'kost', t: 'Riblja kost', n: '40 celih, 44 sečene', p: 'Pločice idu ukoso, pa se seče duž svake ivice.', cut: 44 / 84 },
+];
 ---
-<section class="sec s" id="kako-da-slozite" aria-labelledby="kako-da-slozite-h">
+<section class="sec s" id="kako-da-slozite" aria-labelledby="kako-da-slozite-h" data-lay>
   <div class="stage">
-    <h2 class="h1" id="kako-da-slozite-h">Kako da složite?</h2>
-    <p class="t1">Primer: zid 480 × 240 cm, <br class="bm" />pločica 60 × 30 cm. Plave se seku.</p>
-    <Pic d="in/keramika-w-kost" m="in/keramika-w-kost" w={860} mw={390} alt="" class="p1" />
-    <i class="x1"></i>
-    <Pic d="in/keramika-w-ravno" m="in/keramika-w-ravno" w={160} mw={112} alt="" class="p2" />
-    <i class="x2"></i>
-    <i class="x3"></i>
-    <p class="t2">Ravno</p>
-    <p class="t3">64 cele, nijedna sečena</p>
-    <p class="t4">Fuge se poklapaju u oba pravca.</p>
-    <i class="x4"></i>
-    <Pic d="in/keramika-w-pola" m="in/keramika-w-pola" w={160} mw={112} alt="" class="p3" />
-    <i class="x5"></i>
-    <i class="x6"></i>
-    <i class="x7"></i>
-    <i class="x8"></i>
-    <p class="t5">Na pola</p>
-    <p class="t6">60 celih, 8 sečenih</p>
-    <p class="t7">Svaki drugi red pomeren je za pola pločice.</p>
-    <i class="x9"></i>
-    <Pic d="in/keramika-w-kost" m="in/keramika-w-kost" w={160} mw={112} alt="" class="p4" />
-    <i class="x10"></i>
-    <i class="x11"></i>
-    <i class="x12"></i>
-    <i class="x13"></i>
-    <p class="t8">Riblja kost</p>
-    <p class="t9">40 celih, 44 sečene</p>
-    <p class="t10">Pločice idu ukoso, pa se seče duž svake ivice.</p>
+    <h2 class="h1" id="kako-da-slozite-h" data-reveal="1">Kako da složite?</h2>
+    <p class="t1" data-reveal="2">Primer: zid 480 × 240 cm, <br class="bm" />pločica 60 × 30 cm. Plave se seku.</p>
+    <div class="wall" id="slog" data-wall>{S.map((s) => <Pic d={`in/keramika-w-${s.k}`} m={`in/keramika-w-${s.k}`} w={860} mw={390} alt={s.k === 'kost' ? 'Primer zida sa izabranim slogom, sečene pločice su plave' : ''} class:list={['pic-w', s.k === 'kost' && 'on']} data-pic={s.k} />)}</div>
+    <div class="rows" role="group" aria-labelledby="kako-da-slozite-h">
+      {S.map((s) => (
+        <button type="button" aria-pressed={s.k === 'kost' ? 'true' : 'false'} aria-controls="slog" data-slog={s.k}>
+          <Pic d={`in/keramika-w-${s.k}`} m={`in/keramika-w-${s.k}`} w={160} mw={112} alt="" class="th" />
+          <i class="bar"><i style={`width:${(s.cut * 100).toFixed(1)}%`}></i></i>
+          <span class="n">{s.t}</span><span class="c">{s.n}</span><span class="p">{s.p}</span>
+        </button>))}
+    </div>
     <p class="t11">Sečeni komadi nisu isto što i cele pločice: od jedne često ispadnu dva.</p>
     <p class="t12">Fuge nisu uračunate. Više sečenja znači i više rezerve.</p>
   </div>
 </section>
 <style>
 .s{height:93.9rem;background:var(--pale)}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:1.6rem;top:5.2rem;width:36.6rem;font:900 4.1rem/1.04 var(--head);font-stretch:112%;letter-spacing:-.082rem;color:var(--ink);text-align:left;white-space:nowrap}
-.t1{left:1.6rem;top:10.6rem;width:35.8rem;font:600 1.7rem/1.45 var(--head);color:var(--ink);text-align:left}
-.p1{left:calc(19.5rem - 50vw);top:17.4rem;width:100vw;height:19.5rem}
-.p1 :global(img){object-fit:fill}
-.x1{left:1.6rem;top:38.1rem;width:35.8rem;height:11.6rem;background:#fff;border-radius:.6rem}
-.p2{left:2.6rem;top:39.5rem;width:11.2rem;height:5.6rem}
-.x2{left:2.6rem;top:46.3rem;width:11.2rem;height:1.1rem;background:#fff;border-radius:0;border:.15rem solid #8A94A6}
-.x3{display:none}
-.t2{left:15rem;top:39rem;width:22rem;font:900 2.2rem/1.25 var(--head);font-stretch:108%;color:var(--ink);text-align:left}
-.t3{left:15rem;top:41.8rem;width:22.2rem;font:800 max(12px,1.6rem)/2.4rem var(--head);color:var(--btn);text-align:left;white-space:nowrap}
-.t4{left:15rem;top:44.5rem;width:21.6rem;font:500 max(12px,1.5rem)/1.4 var(--head);color:var(--ink);text-align:left}
-.x4{left:1.6rem;top:50.5rem;width:35.8rem;height:11.6rem;background:#fff;border-radius:.6rem}
-.p3{left:2.6rem;top:51.9rem;width:11.2rem;height:5.6rem}
-.x5{left:2.6rem;top:58.7rem;width:11.2rem;height:1.1rem;background:#fff;border-radius:0;border:.15rem solid #8A94A6}
-.x6{left:12.5rem;top:58.7rem;width:1.3rem;height:1.1rem;background:var(--btn);border-radius:0}
-.x7{display:none}
-.x8{display:none}
-.t5{left:15rem;top:51.4rem;width:22rem;font:900 2.2rem/1.25 var(--head);font-stretch:108%;color:var(--ink);text-align:left}
-.t6{left:15rem;top:54.2rem;width:22.2rem;font:800 max(12px,1.6rem)/2.4rem var(--head);color:var(--btn);text-align:left;white-space:nowrap}
-.t7{left:15rem;top:56.9rem;width:21.6rem;font:500 max(12px,1.5rem)/1.4 var(--head);color:var(--ink);text-align:left}
-.x9{left:1.6rem;top:62.9rem;width:35.8rem;height:11.6rem;background:var(--btn);border-radius:.6rem}
-.p4{left:2.6rem;top:64.3rem;width:11.2rem;height:5.6rem}
-.x10{left:2.6rem;top:71.1rem;width:11.2rem;height:1.1rem;background:#fff;border-radius:0;border:.15rem solid #fff}
-.x11{left:7.9rem;top:71.1rem;width:5.9rem;height:1.1rem;background:var(--light);border-radius:0}
-.x12{display:none}
-.x13{display:none}
-.t8{left:15rem;top:63.8rem;width:22rem;font:900 2.2rem/1.25 var(--head);font-stretch:108%;color:#fff;text-align:left}
-.t9{left:15rem;top:66.6rem;width:22.2rem;font:800 max(12px,1.6rem)/2.4rem var(--head);color:var(--light);text-align:left;white-space:nowrap}
-.t10{left:15rem;top:69.3rem;width:21.6rem;font:500 max(12px,1.5rem)/1.4 var(--head);color:#fff;text-align:left}
-.t11{left:1.6rem;top:76.5rem;width:35.8rem;font:800 1.8rem/1.4 var(--head);color:var(--ink);text-align:left}
-.t12{left:1.6rem;top:82.5rem;width:35.8rem;font:500 max(12px,1.6rem)/1.45 var(--head);color:var(--text);text-align:left}
+.h1{left:1.6rem;top:5.2rem;width:36.6rem;font:900 4.1rem/1.04 var(--head);font-stretch:112%;letter-spacing:-.082rem;text-align:left;white-space:nowrap}
+.t1{left:1.6rem;top:10.6rem;width:35.8rem;font:600 1.7rem/1.45 var(--head)}
+.wall{left:calc(19.5rem - 50vw);top:17.4rem;width:100vw;height:19.5rem;overflow:hidden;background:#C9CDD2}
+.pic-w{position:absolute;inset:0;visibility:hidden}.pic-w.on{visibility:visible}.pic-w :global(img){object-fit:fill}
+.wall :global(.course){position:absolute;left:0;width:100%;background-size:100% 800%;will-change:transform}
+.rows{left:1.6rem;top:38.1rem;width:35.8rem;display:grid;gap:.8rem}
+button{position:relative;display:block;height:11.6rem;width:100%;text-align:left;background:#fff;color:var(--ink);border-radius:.6rem;transition:background-color .45s var(--ease),color .45s var(--ease)}
+button>*{position:absolute}
+.th{left:1rem;top:1.4rem;width:11.2rem;height:5.6rem}
+.bar{left:1rem;top:8.2rem;width:11.2rem;height:1.1rem;background:#fff;border:.15rem solid #8A94A6;transition:border-color .45s var(--ease)}.bar i{position:absolute;right:-.15rem;top:-.15rem;bottom:-.15rem;background:var(--btn);transition:background-color .45s var(--ease)}
+.n{left:13.4rem;top:.9rem;font:900 2.2rem/1.25 var(--head);font-stretch:108%}
+.c{left:13.4rem;top:3.7rem;font:800 max(12px,1.6rem)/2.4rem var(--head);white-space:nowrap;color:var(--btn);transition:color .45s var(--ease)}
+.p{left:13.4rem;top:6.4rem;width:21.6rem;font:500 max(12px,1.5rem)/1.4 var(--head)}
+[aria-pressed=true]{background:var(--btn);color:#fff}[aria-pressed=true] .c{color:var(--light)}[aria-pressed=true] .bar{border-color:#fff}[aria-pressed=true] .bar i{background:var(--light)}
+@media(hover:hover){button:not([aria-pressed=true]):hover{background:#CFE4FA}}
+.t11{left:1.6rem;top:76.5rem;width:35.8rem;font:800 1.8rem/1.4 var(--head)}
+.t12{left:1.6rem;top:82.5rem;width:35.8rem;font:500 max(12px,1.6rem)/1.45 var(--head);color:var(--text)}
 @media(min-width:1000px){
 .s{height:84.4rem}
-.h1{left:8rem;top:7.2rem;width:128rem;font:900 9.2rem/1.02 var(--head);letter-spacing:-.184rem;white-space:normal;font-stretch:112%}
-.t1{left:8.4rem;top:18.2rem;width:90rem;font:600 2.2rem/1.45 var(--head)}
-.p1{left:0;top:24.8rem;width:86rem;height:43rem}
-.p1 :global(img){object-fit:cover}
-.x1{left:88.4rem;top:24.8rem;width:47.6rem;height:13.8rem}
-.p2{left:89.6rem;top:26rem;width:16rem;height:8rem}
-.x2{display:none}
-.x3{left:89.6rem;top:35.4rem;width:16rem;height:1.2rem;background:#fff;border-radius:0;border:.15rem solid #8A94A6;display:block}
-.t2{left:107.6rem;top:25.7rem;width:27.2rem;font:900 2.6rem/1.25 var(--head);letter-spacing:-.04rem;font-stretch:108%}
-.t3{left:107.6rem;top:29.1rem;width:27.6rem;font:800 1.8rem/2.6rem var(--head)}
-.t4{left:107.6rem;top:32.2rem;width:27.6rem;font:500 max(12px,1.6rem)/1.42 var(--head)}
-.x4{left:88.4rem;top:39.4rem;width:47.6rem;height:13.8rem}
-.p3{left:89.6rem;top:40.6rem;width:16rem;height:8rem}
-.x5{display:none}
-.x6{display:none}
-.x7{left:89.6rem;top:50rem;width:16rem;height:1.2rem;background:#fff;border-radius:0;border:.15rem solid #8A94A6;display:block}
-.x8{left:103.7rem;top:50rem;width:1.9rem;height:1.2rem;background:var(--btn);border-radius:0;display:block}
-.t5{left:107.6rem;top:40.3rem;width:27.2rem;font:900 2.6rem/1.25 var(--head);letter-spacing:-.04rem;font-stretch:108%}
-.t6{left:107.6rem;top:43.7rem;width:27.6rem;font:800 1.8rem/2.6rem var(--head)}
-.t7{left:107.6rem;top:46.8rem;width:27.6rem;font:500 max(12px,1.6rem)/1.42 var(--head)}
-.x9{left:88.4rem;top:54rem;width:47.6rem;height:13.8rem}
-.p4{left:89.6rem;top:55.2rem;width:16rem;height:8rem}
-.x10{display:none}
-.x11{display:none}
-.x12{left:89.6rem;top:64.6rem;width:16rem;height:1.2rem;background:#fff;border-radius:0;border:.15rem solid #fff;display:block}
-.x13{left:97.2rem;top:64.6rem;width:8.4rem;height:1.2rem;background:var(--light);border-radius:0;display:block}
-.t8{left:107.6rem;top:54.9rem;width:27.2rem;font:900 2.6rem/1.25 var(--head);letter-spacing:-.04rem;font-stretch:108%}
-.t9{left:107.6rem;top:58.3rem;width:27.6rem;font:800 1.8rem/2.6rem var(--head)}
-.t10{left:107.6rem;top:61.4rem;width:27.6rem;font:500 max(12px,1.6rem)/1.42 var(--head)}
-.t11{left:8.4rem;top:70.6rem;width:127.6rem;font:800 2.3rem/1.45 var(--head)}
-.t12{left:8.4rem;top:74.4rem;width:90rem;font:500 1.8rem/1.45 var(--head)}
+.h1{left:8rem;top:7.2rem;width:128rem;font-size:9.2rem;line-height:1.02;letter-spacing:-.184rem}
+.t1{left:8.4rem;top:18.2rem;width:90rem;font-size:2.2rem}
+.wall{left:0;top:24.8rem;width:86rem;height:43rem}
+.rows{left:88.4rem;top:24.8rem;width:47.6rem}button{height:13.8rem}
+.th{left:1.2rem;top:1.2rem;width:16rem;height:8rem}.bar{left:1.2rem;top:10.6rem;width:16rem;height:1.2rem}
+.n{left:19.2rem;font-size:2.6rem;letter-spacing:-.04rem}.c{left:19.2rem;top:4.3rem;font-size:1.8rem;line-height:2.6rem}.p{left:19.2rem;top:7.4rem;width:27.6rem;font-size:max(12px,1.6rem);line-height:1.42}
+.t11{left:8.4rem;top:70.6rem;width:127.6rem;font-size:2.3rem;line-height:1.45}
+.t12{left:8.4rem;top:74.4rem;width:90rem;font-size:1.8rem}
 }
 </style>

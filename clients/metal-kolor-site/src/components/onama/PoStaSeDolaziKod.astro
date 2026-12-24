@@ -1,98 +1,50 @@
 ---
-// 04 PoStaSeDolaziKod
+// 04 What people come for. The blue row follows the finger or the pointer and goes back to "Dogovarate dostavu" (scripts/onama.ts).
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
+import { SHOW } from '../../data/site';
+const L = [['kat', 'Birate robu iz kataloga', '/katalog/'], ['nij', 'Birate nijansu', '/ton-karta-maxima/'], ['van', 'Dogovarate dostavu', '/dostava/'], ...(SHOW.bager ? [['bager', 'Dogovarate bager', '/bager-usluge-ruma/']] : [])];
 ---
-<section class="sec s" id="po-sta-se-dolazi-kod-nas" aria-labelledby="po-sta-se-dolazi-kod-nas-h">
+<section class:list={['sec s', !SHOW.bager && 'three']} id="po-sta-se-dolazi-kod-nas" aria-labelledby="po-sta-se-dolazi-kod-nas-h">
   <div class="stage">
-    <h2 class="h1" id="po-sta-se-dolazi-kod-nas-h">Po šta <br class="bd" /> se dolazi <br /> kod nas</h2>
-    <i class="x1"></i>
-    <p class="t1">Izaberite šta vam treba.</p>
-    <Btn href="#upit" kind="p" class="b1">Pošaljite upit</Btn>
-    <i class="x2"></i>
-    <Pic d="in/onama-l-kat" m="in/onama-l-kat" w={230} mw={112} alt="" class="p1" />
-    <i class="x3"></i>
-    <p class="t2">Birate robu iz kataloga</p>
-    <svg class="v1" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M1.8 11.0H19.4M12.3 4.0L19.4 11.0L12.3 18.0" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>
-    <svg class="v2" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M2.4 15.0H26.4M16.8 5.4L26.4 15.0L16.8 24.6" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/></svg>
-    <i class="x4"></i>
-    <Pic d="in/onama-l-nij" m="in/onama-l-nij" w={230} mw={112} alt="" class="p2" />
-    <p class="t3">Birate nijansu</p>
-    <svg class="v3" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M1.8 11.0H19.4M12.3 4.0L19.4 11.0L12.3 18.0" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>
-    <svg class="v4" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M2.4 15.0H26.4M16.8 5.4L26.4 15.0L16.8 24.6" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/></svg>
-    <i class="x5"></i>
-    <Pic d="in/onama-l-van" m="in/onama-l-van" w={230} mw={112} alt="" class="p3" />
-    <p class="t4">Dogovarate dostavu</p>
-    <svg class="v5" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M1.8 11.0H19.4M12.3 4.0L19.4 11.0L12.3 18.0" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>
-    <svg class="v6" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M2.4 15.0H26.4M16.8 5.4L26.4 15.0L16.8 24.6" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/></svg>
-    <i class="x6"></i>
-    <Pic d="in/onama-l-bager" m="in/onama-l-bager" w={230} mw={112} alt="" class="p4" />
-    <p class="t5">Dogovarate bager</p>
-    <svg class="v7" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M1.8 11.0H19.4M12.3 4.0L19.4 11.0L12.3 18.0" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>
-    <svg class="v8" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M2.4 15.0H26.4M16.8 5.4L26.4 15.0L16.8 24.6" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/></svg>
+    <h2 id="po-sta-se-dolazi-kod-nas-h" data-reveal="1" data-fx="lines">Po šta <br class="bd" />se dolazi <br />kod nas</h2>
+    <p class="lead only-d" data-reveal="2">Izaberite šta vam treba.</p>
+    <ul data-rows style="--i:2">
+      <li class="mark" aria-hidden="true" role="presentation"></li>
+      {L.map(([k, t, h], i) => (
+        <li class:list={['one', i === 2 && 'on']}><a href={h}>
+          <Pic d={`in/onama-l-${k}`} m={`in/onama-l-${k}`} w={230} mw={112} alt="" class="ph" /><span>{t}</span>
+          <svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M2.4 15H26.4M16.8 5.4L26.4 15L16.8 24.6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" /></svg>
+        </a></li>
+      ))}
+    </ul>
+    <Btn href="#upit" kind="p" class="send" data-to-form>Pošaljite upit</Btn>
   </div>
 </section>
 <style>
-.s{height:63.8rem;background:var(--pale)}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:2rem;top:4.6rem;width:36rem;font:900 3.8rem/1.08 var(--head);font-stretch:112%;letter-spacing:-.076rem;color:var(--ink);text-align:left}
-.x1{left:calc(19.5rem - 50vw);top:15.4rem;width:100vw;height:9.2rem;background:#fff}
-.t1{display:none}
-.b1{left:2rem;top:54.6rem;width:35rem;height:5.6rem;font-size:1.8rem}
-.x2{display:none}
-.p1{left:0;top:15.4rem;width:11.2rem;height:9.2rem}
-.p1 :global(img){object-fit:fill}
-.x3{left:11.2rem;top:24.5rem;width:27.8rem;height:.1rem;background:#C9D6E6}
-.t2{left:12.6rem;top:15.4rem;width:21.6rem;font:800 1.9rem/9.2rem var(--head);font-stretch:104%;color:var(--ink);text-align:left;letter-spacing:-.04rem;white-space:nowrap}
-.v1{left:35rem;top:18.9rem;width:2.2rem;height:2.2rem}
-.v2{display:none}
-.x4{left:calc(19.5rem - 50vw);top:24.6rem;width:100vw;height:9.2rem;background:#fff}
-.p2{left:0;top:24.6rem;width:11.2rem;height:9.2rem}
-.p2 :global(img){object-fit:fill}
-.t3{left:12.6rem;top:24.6rem;width:21.6rem;font:800 1.9rem/9.2rem var(--head);font-stretch:104%;color:var(--ink);text-align:left;letter-spacing:-.04rem;white-space:nowrap}
-.v3{left:35rem;top:28.1rem;width:2.2rem;height:2.2rem}
-.v4{display:none}
-.x5{left:calc(19.5rem - 50vw);top:33.8rem;width:100vw;height:9.2rem;background:var(--btn)}
-.p3{left:0;top:33.8rem;width:11.2rem;height:9.2rem}
-.p3 :global(img){object-fit:fill}
-.t4{left:12.6rem;top:33.8rem;width:21.6rem;font:800 1.9rem/9.2rem var(--head);font-stretch:104%;color:#fff;text-align:left;letter-spacing:-.04rem;white-space:nowrap}
-.v5{left:35rem;top:37.3rem;width:2.2rem;height:2.2rem}
-.v6{display:none}
-.x6{left:calc(19.5rem - 50vw);top:43rem;width:100vw;height:9.2rem;background:#fff}
-.p4{left:0;top:43rem;width:11.2rem;height:9.2rem}
-.p4 :global(img){object-fit:fill}
-.t5{left:12.6rem;top:43rem;width:21.6rem;font:800 1.9rem/9.2rem var(--head);font-stretch:104%;color:var(--ink);text-align:left;letter-spacing:-.04rem;white-space:nowrap}
-.v7{left:35rem;top:46.5rem;width:2.2rem;height:2.2rem}
-.v8{display:none}
+.s{--n:4;--r:9.2rem;height:calc(27rem + var(--n)*var(--r));background:var(--pale)}.three{--n:3}.stage{height:100%}.stage>*{position:absolute}
+h2{left:2rem;top:4.6rem;font-size:3.8rem;line-height:1.08;text-align:left}
+ul{left:calc(19.5rem - 50vw);top:15.4rem;width:100vw;background:#fff;--g:calc(50vw - 19.5rem)}
+.mark{position:absolute;left:0;top:0;width:100%;height:var(--r);background:var(--btn);transform:translateY(calc(var(--i)*100%));transition:transform .5s var(--ease)}
+.one{position:relative;height:var(--r)}
+.one:not(:last-child)::after{content:'';position:absolute;left:calc(var(--g) + 11.2rem);right:0;bottom:0;height:.1rem;background:#C9D6E6;transition:opacity .3s}.on::after,.one:has(+.on)::after{opacity:0}
+a{display:flex;align-items:center;height:100%;transition:color .35s var(--ease)}.on a{color:#fff}
+.ph{width:calc(var(--g) + 11.2rem);height:100%;flex:none;overflow:hidden}.ph :global(img){width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+@media(hover:hover){a:hover .ph :global(img){transform:scale(1.05)}}
+a:focus-visible{outline-offset:-.6rem}.on a:focus-visible{outline-color:#fff}
+a>span{margin-left:1.4rem;font:800 1.9rem/1 var(--head);font-stretch:104%;letter-spacing:-.04rem;white-space:nowrap}
+a svg{margin-left:auto;margin-right:calc(var(--g) + 1.8rem);width:2.2rem;height:2.2rem;color:var(--btn);transition:color .35s var(--ease),transform .35s var(--ease)}.on svg{color:#fff}
+@media(hover:hover){a:hover svg{transform:translateX(.6rem)}}
+.send{left:2rem;top:calc(17.8rem + var(--n)*var(--r));width:35rem;height:5.6rem}
+@media(max-width:999px){.ph :global(img){object-position:50% 50%}}
 @media(min-width:1000px){
-.s{height:60rem}
-.h1{left:8rem;top:7.6rem;width:47rem;font:900 6.8rem/1.06 var(--head);letter-spacing:-.136rem;font-stretch:112%}
-.x1{display:none}
-.t1{left:8.3rem;top:31.8rem;width:38rem;font:500 2rem/1.5 var(--head);color:var(--text);text-align:left;display:block}
-.b1{left:8rem;top:41rem;width:30rem;height:6.2rem;font-size:1.9rem}
-.x2{left:56rem;top:0;width:88rem;height:15rem;background:#fff;display:block}
-.p1{left:56rem;top:0;width:23rem;height:15rem}
-.p1 :global(img){object-fit:cover}
-.x3{left:79rem;top:14.9rem;width:65rem}
-.t2{left:83.2rem;top:0;width:48rem;font:800 3.8rem/15rem var(--head);letter-spacing:-.06rem;font-stretch:108%}
-.v1{display:none}
-.v2{left:133rem;top:6rem;width:3rem;height:3rem;display:block}
-.x4{left:56rem;top:15rem;width:88rem;height:15rem}
-.p2{left:56rem;top:15rem;width:23rem;height:15rem}
-.p2 :global(img){object-fit:cover}
-.t3{left:83.2rem;top:15rem;width:48rem;font:800 3.8rem/15rem var(--head);letter-spacing:-.06rem;font-stretch:108%}
-.v3{display:none}
-.v4{left:133rem;top:21rem;width:3rem;height:3rem;display:block}
-.x5{left:56rem;top:30rem;width:88rem;height:15rem}
-.p3{left:56rem;top:30rem;width:23rem;height:15rem}
-.p3 :global(img){object-fit:cover}
-.t4{left:83.2rem;top:30rem;width:48rem;font:800 3.8rem/15rem var(--head);letter-spacing:-.06rem;font-stretch:108%}
-.v5{display:none}
-.v6{left:133rem;top:36rem;width:3rem;height:3rem;display:block}
-.x6{left:56rem;top:45rem;width:88rem;height:15rem}
-.p4{left:56rem;top:45rem;width:23rem;height:15rem}
-.p4 :global(img){object-fit:cover}
-.t5{left:83.2rem;top:45rem;width:48rem;font:800 3.8rem/15rem var(--head);letter-spacing:-.06rem;font-stretch:108%}
-.v7{display:none}
-.v8{left:133rem;top:51rem;width:3rem;height:3rem;display:block}
+.s{--r:15rem;height:60rem}.three{--r:20rem}
+h2{left:8rem;top:7.6rem;font-size:6.8rem;line-height:1.06}
+.lead{left:8.3rem;top:31.8rem;font-size:2rem;line-height:1.5;color:var(--text)}
+ul{left:56rem;top:0;width:88rem;--g:0rem}.mark{left:23rem;width:65rem}
+.one:not(:last-child)::after{left:23rem}
+.ph{width:23rem}a>span{margin-left:4.2rem;font-size:3.8rem;font-stretch:108%;letter-spacing:-.06rem}
+a svg{margin-right:8rem;width:3rem;height:3rem}
+.send{left:8rem;top:41rem;width:30rem;height:6.2rem;font-size:1.9rem}
 }
 </style>

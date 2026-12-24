@@ -1,116 +1,51 @@
 ---
-// 03 BeliIliGrafitni
-import Btn from '../kit/Btn.astro';
-import Pic from '../kit/Pic.astro';
+// 3 White or graphite: a table whose two columns are headed by the board itself. The two boards are pushed together while the page scrolls.
+import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro';
+const R = [
+  ['Pri istoj debljini', 'Dobro izoluje', 'Izoluje bolje'],
+  ['Cena', 'Obično niža', 'Obično viša'],
+  ['Na jakom suncu', 'Manje se greje', 'Brzo se greje, čuvajte ga u\u00a0hladu'],
+  ['Kad se bira', 'Kad ima mesta za deblju ploču', 'Kad je mesta malo, oko\u00a0prozora i\u00a0ispod\u00a0strehe'],
+];
 ---
 <section class="sec s" id="beli-ili-grafitni" aria-labelledby="beli-ili-grafitni-h">
   <div class="stage">
-    <h2 class="h1" id="beli-ili-grafitni-h">Beli ili <br class="bm" />grafitni?</h2>
-    <Pic m="in/stiropor-t-hm" mw={390} alt="Beli i grafitni stiropor" class="p1" />
-    <p class="t1">Beli je uobičajen izbor. Grafitni štedi centimetre.</p>
-    <i class="x1"></i>
-    <i class="x2"></i>
-    <Pic d="in/stiropor-t-hd2" w={1040} alt="Beli i grafitni stiropor, ploča do ploče" class="p2" />
-    <i class="x3"></i>
-    <i class="x4"></i>
-    <p class="t2">Beli</p>
-    <p class="t3">Grafitni</p>
-    <i class="x5"></i>
-    <i class="x6"></i>
-    <i class="x7"></i>
-    <i class="x8"></i>
-    <p class="t4"><span style="font:800 2rem/1.32 var(--head);font-stretch:106%;color:var(--ink);text-align:left">Pri istoj debljini</span></p>
-    <p class="t5"><span style="font:600 2.3rem/1.32 var(--head);color:var(--ink);text-align:left">Dobro izoluje</span></p>
-    <p class="t6"><span style="font:700 2.3rem/1.32 var(--head);color:#fff;text-align:left">Izoluje bolje</span></p>
-    <i class="x9"></i>
-    <p class="t7"><span style="font:800 2rem/1.32 var(--head);font-stretch:106%;color:var(--ink);text-align:left">Cena</span></p>
-    <p class="t8"><span style="font:600 2.3rem/1.32 var(--head);color:var(--ink);text-align:left">Obično niža</span></p>
-    <p class="t9"><span style="font:700 2.3rem/1.32 var(--head);color:#fff;text-align:left">Obično viša</span></p>
-    <i class="x10"></i>
-    <i class="x11"></i>
-    <i class="x12"></i>
-    <i class="x13"></i>
-    <p class="t10"><span style="font:800 2rem/1.32 var(--head);font-stretch:106%;color:var(--ink);text-align:left">Na jakom suncu</span></p>
-    <p class="t11"><span style="font:600 2.3rem/1.32 var(--head);color:var(--ink);text-align:left">Manje se greje</span></p>
-    <p class="t12"><span style="font:700 2.3rem/1.32 var(--head);color:#fff;text-align:left">Brzo se greje, čuvajte ga u&nbsp;hladu</span></p>
-    <i class="x14"></i>
-    <p class="t13"><span style="font:800 2rem/1.32 var(--head);font-stretch:106%;color:var(--ink);text-align:left">Kad se bira</span></p>
-    <p class="t14"><span style="font:600 2.3rem/1.32 var(--head);color:var(--ink);text-align:left">Kad ima mesta za deblju ploču</span></p>
-    <p class="t15"><span style="font:700 2.3rem/1.32 var(--head);color:#fff;text-align:left">Kad je mesta malo, oko&nbsp;prozora i&nbsp;ispod&nbsp;strehe</span></p>
-    <Btn href="#upit" kind="p" class="b1">Pitajte za cenu i stanje</Btn>
+    <h2 class="h1" id="beli-ili-grafitni-h" data-reveal="1" data-fx="left">Beli ili <br class="bm" />grafitni?</h2>
+    <p class="t1 only-d" data-reveal="2" data-fx="left">Beli je uobičajen izbor. Grafitni štedi centimetre.</p>
+    <i class="bg bw"></i><i class="bg bg2"></i>
+    <div class="slab sa" data-slab><Pic d="in/stiropor-t-hd2" m="in/stiropor-t-hm" w={1040} mw={390} alt="Beli stiropor" class="p" /></div>
+    <div class="slab sb" data-slab><Pic d="in/stiropor-t-hd2" m="in/stiropor-t-hm" w={1040} mw={390} alt="Grafitni stiropor" class="p" /></div>
+    <div class="tab" role="table" aria-labelledby="beli-ili-grafitni-h">
+      <div class="r th" role="row"><span class="c0" role="columnheader"><span class="sr">Osobina</span></span><span class="c1" role="columnheader">Beli</span><span class="c2" role="columnheader">Grafitni</span></div>
+      {R.map((r, i) => <div class:list={['r', `r${i}`]} role="row"><span class="c0" role="rowheader">{r[0]}</span><span class="c1" role="cell">{r[1]}</span><span class="c2" role="cell">{r[2]}</span></div>)}
+    </div>
+    <Btn href="#upit" kind="p" class="b1 only-m">Pitajte za cenu i stanje</Btn>
   </div>
 </section>
 <style>
 .s{height:83rem;background:#EEF3F8}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:2rem;top:3.4rem;width:35rem;font:900 4.8rem/1 var(--head);font-stretch:112%;letter-spacing:-.096rem;color:var(--ink);text-align:left}
-.p1{left:calc(19.5rem - 50vw);top:15.4rem;width:100vw;height:13rem}
-.p1 :global(img){object-fit:fill}
-.t1{display:none}
-.x1{display:none}
-.x2{display:none}
-.p2{display:none}
-.x3{left:0;top:28.4rem;width:19.5rem;height:45.8rem;background:#fff}
-.x4{left:19.5rem;top:28.4rem;width:19.5rem;height:45.8rem;background:#3A3F47}
-.t2{left:2rem;top:28.4rem;width:17rem;font:900 2.6rem/5rem var(--head);font-stretch:110%;color:var(--ink);text-align:left;letter-spacing:-.05rem}
-.t3{left:21.1rem;top:28.4rem;width:17rem;font:900 2.6rem/5rem var(--head);font-stretch:110%;color:#fff;text-align:left;letter-spacing:-.05rem}
-.x5{left:calc(19.5rem - 50vw);top:33.2rem;width:100vw;height:3rem;background:#D3E0EC}
-.x6{display:none}
-.x7{display:none}
-.x8{display:none}
-.t4{left:2rem;top:33.2rem;width:35rem;font:800 max(12px,1.5rem)/3rem var(--head);font-stretch:104%;color:var(--ink);text-align:left}
-.t5{left:2rem;top:36.2rem;width:16.6rem;height:6.7rem;display:flex;align-items:center;justify-content:flex-start}
-.t6{left:21.1rem;top:36.2rem;width:17.2rem;height:6.7rem;display:flex;align-items:center;justify-content:flex-start}
-.x9{left:calc(19.5rem - 50vw);top:42.9rem;width:100vw;height:3rem;background:#D3E0EC}
-.t7{left:2rem;top:42.9rem;width:35rem;font:800 max(12px,1.5rem)/3rem var(--head);font-stretch:104%;color:var(--ink);text-align:left}
-.t8{left:2rem;top:45.9rem;width:16.6rem;height:6.7rem;display:flex;align-items:center;justify-content:flex-start}
-.t9{left:21.1rem;top:45.9rem;width:17.2rem;height:6.7rem;display:flex;align-items:center;justify-content:flex-start}
-.x10{left:calc(19.5rem - 50vw);top:52.6rem;width:100vw;height:3rem;background:#D3E0EC}
-.x11{display:none}
-.x12{display:none}
-.x13{display:none}
-.t10{left:2rem;top:52.6rem;width:35rem;font:800 max(12px,1.5rem)/3rem var(--head);font-stretch:104%;color:var(--ink);text-align:left}
-.t11{left:2rem;top:55.6rem;width:16.6rem;height:6.7rem;display:flex;align-items:center;justify-content:flex-start}
-.t12{left:21.1rem;top:55.6rem;width:17.2rem;height:6.7rem;display:flex;align-items:center;justify-content:flex-start}
-.x14{left:calc(19.5rem - 50vw);top:62.3rem;width:100vw;height:3rem;background:#D3E0EC}
-.t13{left:2rem;top:62.3rem;width:35rem;font:800 max(12px,1.5rem)/3rem var(--head);font-stretch:104%;color:var(--ink);text-align:left}
-.t14{left:2rem;top:65.3rem;width:16.6rem;height:8.9rem;display:flex;align-items:center;justify-content:flex-start}
-.t15{left:21.1rem;top:65.3rem;width:17.2rem;height:8.9rem;display:flex;align-items:center;justify-content:flex-start}
-.b1{left:2rem;top:75.8rem;width:35rem;height:5.6rem;font-size:1.7rem;display:inline-flex}
+.h1{text-align:left;left:2rem;top:3.4rem;width:35rem;font-size:4.8rem;line-height:1}
+.slab{top:15.4rem;height:13rem;overflow:hidden}.slab .p{position:absolute;top:0;height:100%}
+.sa{left:calc(19.5rem - 50vw);width:50vw}.sb{left:19.5rem;width:50vw}.sa .p{left:0;width:100vw}.sb .p{right:0;width:100vw}.p :global(img){object-fit:fill}
+.bg{top:28.4rem;height:45.8rem}.bw{left:calc(19.5rem - 50vw);width:50vw;background:#fff}.bg2{left:19.5rem;width:50vw;background:#3A3F47}
+.tab{left:0;top:28.4rem;width:39rem;color:var(--ink)}
+.r{display:grid;grid-template:3rem 6.7rem/19.5rem 19.5rem;align-items:center;font:600 1.7rem/1.32 var(--head)}.r3{grid-template-rows:3rem 8.9rem}
+.c0{grid-area:1/1/2/3;align-self:stretch;margin-inline:calc(19.5rem - 50vw);padding-left:calc(50vw - 17.5rem);background:#D3E0EC;font:800 max(12px,1.5rem)/3rem var(--head);font-stretch:104%}
+.c1{padding-left:2rem}.c2{padding:0 .7rem 0 1.6rem;color:#fff;font-size:1.65rem;font-weight:700}
+.th{grid-template:4.8rem/19.5rem 19.5rem;font:900 2.6rem/5rem var(--head);font-stretch:110%;letter-spacing:-.05rem}.th .c0{position:absolute;background:none}.th .c2{font-size:inherit;font-weight:900}.th .c1,.th .c2{align-self:start}
+.b1{left:2rem;top:75.8rem;width:35rem;height:5.6rem;font-size:1.7rem;display:inline-flex!important}
 @media(min-width:1000px){
-.s{height:83rem}
-.h1{left:10rem;top:6.4rem;width:124rem;font:900 8.8rem/1.05 var(--head);letter-spacing:-.176rem;font-stretch:112%}
-.p1{display:none}
-.p1 :global(img){object-fit:cover}
-.t1{left:10.4rem;top:16.2rem;width:90rem;font:600 2.4rem/1.45 var(--head);color:var(--text);text-align:left;display:block}
-.x1{left:40rem;top:38.8rem;width:50rem;height:44.2rem;background:#fff;display:block}
-.x2{left:90rem;top:38.8rem;width:54rem;height:44.2rem;background:#3A3F47;display:block}
-.p2{left:40rem;top:22.6rem;width:104rem;height:16.4rem;display:block}
-.x3{left:40rem;top:39rem;width:50rem;height:44rem}
-.x4{left:90rem;top:39rem;width:54rem;height:44rem}
-.t2{left:44rem;top:40.8rem;width:40rem;font:900 4.2rem/5.2rem var(--head);letter-spacing:-.1rem;font-stretch:112%}
-.t3{left:94rem;top:40.8rem;width:40rem;font:900 4.2rem/5.2rem var(--head);letter-spacing:-.1rem;font-stretch:112%}
-.x5{display:none}
-.x6{left:0;top:47rem;width:40rem;height:8.6rem;background:#DFE8F1;display:block}
-.x7{left:40rem;top:47rem;width:50rem;height:8.6rem;background:#F3F6F9;display:block}
-.x8{left:90rem;top:47rem;width:54rem;height:8.6rem;background:#444A53;display:block}
-.t4{left:10.4rem;top:47rem;width:28rem;height:8.6rem;display:flex;align-items:center;justify-content:flex-start;font-stretch:100%}
-.t5{left:44rem;top:47rem;width:43rem;height:8.6rem}
-.t6{left:94rem;top:47rem;width:44rem;height:8.6rem}
-.x9{display:none}
-.t7{left:10.4rem;top:55.6rem;width:28rem;height:8.6rem;display:flex;align-items:center;justify-content:flex-start;font-stretch:100%}
-.t8{left:44rem;top:55.6rem;width:43rem;height:8.6rem}
-.t9{left:94rem;top:55.6rem;width:44rem;height:8.6rem}
-.x10{display:none}
-.x11{left:0;top:64.2rem;width:40rem;height:8.6rem;background:#DFE8F1;display:block}
-.x12{left:40rem;top:64.2rem;width:50rem;height:8.6rem;background:#F3F6F9;display:block}
-.x13{left:90rem;top:64.2rem;width:54rem;height:8.6rem;background:#444A53;display:block}
-.t10{left:10.4rem;top:64.2rem;width:28rem;height:8.6rem;display:flex;align-items:center;justify-content:flex-start;font-stretch:100%}
-.t11{left:44rem;top:64.2rem;width:43rem;height:8.6rem}
-.t12{left:94rem;top:64.2rem;width:44rem;height:8.6rem}
-.x14{display:none}
-.t13{left:10.4rem;top:72.8rem;width:28rem;height:10.2rem;display:flex;align-items:center;justify-content:flex-start;font-stretch:100%}
-.t14{left:44rem;top:72.8rem;width:43rem;height:10.2rem}
-.t15{left:94rem;top:72.8rem;width:44rem;height:10.2rem}
-.b1{display:none}
+.h1{left:10rem;top:6.4rem;width:124rem;font-size:8.8rem;line-height:1.05}
+.t1{left:10.4rem;top:16.2rem;width:90rem;font:600 2.4rem/1.45 var(--head);color:var(--text)}
+.slab{top:22.6rem;height:16.5rem}.sa{left:40rem;width:50rem}.sb{left:90rem;width:54rem}.sa .p{width:104rem}.sb .p{right:0;width:104rem}
+.bg{top:38.8rem;height:44.2rem}.bw{left:40rem;width:50rem}.bg2{left:90rem;width:54rem}
+.tab{left:calc(72rem - 50vw);top:39rem;width:100vw;--e:calc(50vw - 72rem)}
+.r{grid-template:8.6rem/calc(40rem + var(--e)) 50rem 1fr;align-items:stretch;font-size:2.3rem;transition:none}.r3{grid-template-rows:10.2rem}
+.r>span{display:flex;align-items:center}
+.c0{grid-area:auto;margin:0;padding-left:calc(10.4rem + var(--e));background:none;font:800 2rem/1.32 var(--head);font-stretch:106%}
+.c1{padding-left:4rem}.c2{padding:0 6rem 0 4rem;font-size:2.3rem}
+.r0 .c0,.r2 .c0{background:#DFE8F1}.r0 .c1,.r2 .c1{background:#F3F6F9}.r0 .c2,.r2 .c2{background:#444A53}
+.th{grid-template:8rem/calc(40rem + var(--e)) 50rem 1fr;font:900 4.2rem/5.2rem var(--head);font-stretch:112%;letter-spacing:-.1rem}.th .c0{position:static}.th .c1,.th .c2{align-items:flex-start;padding-top:1.8rem}
+.b1{display:none!important}
 }
 </style>

@@ -1,43 +1,53 @@
 ---
-// 01 Hero
-import Btn from '../kit/Btn.astro';
-import Icon from '../kit/Icon.astro';
-import Pic from '../kit/Pic.astro';
+// 1 Hero: the attic, and on its floor the wool. On arrival the roll unrolls itself once into its place (CSS only, so it starts with the first paint).
+//   The blanket is one picture, laid three times: the strip, the roll, and the round face that turns. At the end only the untouched picture stays.
+import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro'; import Zovi from './Zovi.astro';
+const B = { d: 'in/vuna-v-blanket', m: 'in/vuna-v-blanket-m', w: 1580, mw: 410 };
 ---
 <section class="sec s">
   <div class="stage">
-    <Pic d="in/vuna-w-hero" m="in/vuna-w-hero-m" w={1440} mw={390} alt="" class="p1" now />
+    <Pic d="in/vuna-w-hero" m="in/vuna-w-hero-m" w={1440} mw={390} alt="Potkrovlje sa kamenom vunom između rogova" class="p1" now />
     <i class="x1"></i>
-    <h1 class="h1">Kamena <br class="bm" />vuna <span style="display:block;font-size:5.4rem;letter-spacing:-.14rem;line-height:1.1">i zvučna izolacija</span></h1>
-    <p class="t1">Toplije u potkrovlju, tiše između soba.</p>
-    <a class="x2" href="#TODO empty"></a>
-    <Icon n="phone" class="v1" />
-    <p class="t2">Pozovite 064 852 0101</p>
-    <Btn href="#upit" kind="k" class="b1">Pitajte za cenu i stanje</Btn>
-    <Pic d="in/vuna-v-blanket" m="in/vuna-v-blanket-m" w={1580} mw={410} alt="" class="p2" now />
+    <h1 class="h1" data-enter="1">Kamena <br class="bm" />vuna <span>i zvučna izolacija</span></h1>
+    <p class="t1" data-enter="2">Toplije u potkrovlju, tiše između soba.</p>
+    <Zovi class="c1" data-enter="3" />
+    <Btn href="#upit" kind="k" class="b1" data-enter="3">Pitajte za cenu i stanje</Btn>
+    <div class="bl">
+      <Pic {...B} alt="Rolna kamene vune, napola odmotana" class="strip" now />
+      <Pic {...B} alt="" class="roll" now="low" />
+      <div class="face"><Pic {...B} alt="" class="turn" now="low" /></div>
+    </div>
   </div>
 </section>
 <style>
-.s{height:85rem;background:#C6C4C1}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:3rem;width:100vw;height:76.4rem}
+/* on a tablet the blanket is wider; it keeps its top edge and the section grows with it */
+.s{height:calc(67.7rem + 44.36vw);background:#C6C4C1;color:var(--ink)}.stage{height:100%}.stage>*{position:absolute}
+.p1{left:calc(19.5rem - 50vw);top:3rem;width:100vw;height:calc(100% - 8.6rem)}
 .x1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:6rem;background:var(--ink)}
-.h1{left:1.2rem;top:31.4rem;width:36.6rem;font:900 6.8rem/.96 var(--head);font-stretch:112%;letter-spacing:-.136rem;color:var(--ink);text-align:center}
-.t1{left:1rem;top:49rem;width:37rem;font:600 1.8rem/1.4 var(--head);color:var(--ink);text-align:center}
-.x2{left:2rem;top:53rem;width:35rem;height:5.8rem;border-radius:.6rem;background:var(--btn)}
-.v1{left:4.8rem;top:54.6rem;width:2.6rem;height:2.6rem;color:#fff}
-.t2{left:8.2rem;top:53rem;width:26.8rem;font:800 1.9rem/5.8rem var(--head);font-stretch:104%;color:#fff;text-align:center;white-space:nowrap}
-.b1{left:2rem;top:59.8rem;width:35rem;height:5.8rem;font-size:1.9rem}
-.p2{left:calc(19.5rem - 50vw);top:67.7rem;width:100vw;height:20.7rem}
+.h1{left:1.2rem;top:31.4rem;width:36.6rem;font-size:6.8rem;line-height:.96}.h1 span{display:block;font-size:3.1rem;letter-spacing:-.08rem;line-height:1.25}
+.t1{left:1rem;top:49rem;width:37rem;font:600 1.8rem/1.4 var(--head);text-align:center;z-index:2}
+.c1{left:2rem;top:53rem;width:35rem;height:5.8rem;z-index:2}.b1{left:2rem;top:59.8rem;width:35rem;height:5.8rem;font-size:1.9rem;z-index:2}
+.bl{--far:-62%;--rot:-170deg;--cx:66.8%;--cy:43.5%;--r:17.2%;left:calc(19.5rem - 55.13vw);top:67.7rem;width:105.13vw;aspect-ratio:820/414}.bl>*,.turn{position:absolute;inset:0}
+.strip :global(img),.roll :global(img),.turn :global(img){object-fit:fill}
+.roll,.face{display:none}
+@keyframes strip{0%{clip-path:inset(0 92% 0 0)}99.9%{clip-path:inset(0 30% 0 0)}to{clip-path:inset(0)}}
+@keyframes roll{0%{transform:translateX(var(--far));visibility:visible}99.9%{transform:none;visibility:visible}to{visibility:hidden}}
+@keyframes turn{0%{transform:rotate(var(--rot))}to{transform:none}}
+:global(html.motion) :is(.roll,.face){display:block}
+:global(html.motion) .strip{animation:strip 1.9s .15s cubic-bezier(.3,.5,.25,1) both}
+:global(html.motion) :is(.roll,.face){animation:roll 1.9s .15s cubic-bezier(.3,.5,.25,1) both}
+:global(html.motion) .turn{animation:turn 1.9s .15s cubic-bezier(.3,.5,.25,1) both;transform-origin:var(--cx) var(--cy)}
+:global(html.motion.loading) .bl :is(.strip,.roll,.face,.turn){animation-play-state:paused}
+.roll{clip-path:polygon(40.5% 0,100% 0,100% 100%,56% 100%,56% 76%,46% 60%,40.5% 45%)}.face{clip-path:ellipse(var(--r) calc(var(--r)*1.98) at var(--cx) var(--cy))}
 @media(min-width:1000px){
 .s{height:100rem;background:#C9C8C5}
-.p1{left:0;top:4rem;width:144rem;height:96rem}
-.x1{left:0;width:144rem;height:4rem}
-.h1{left:20rem;top:50rem;width:104rem;font:900 10.2rem/1 var(--head);letter-spacing:-.204rem;font-stretch:112%}
-.t1{left:32rem;top:67.2rem;width:80rem;font:600 2.6rem/1.4 var(--head)}
-.x2{left:39.4rem;top:72.6rem;width:33rem;height:6.4rem}
-.v1{left:42.2rem;top:74.5rem}
-.t2{left:45.6rem;top:72.6rem;width:24.8rem;font:800 2rem/6.4rem var(--head);font-stretch:104%}
-.b1{left:74rem;top:72.6rem;width:30.6rem;height:6.4rem;font-size:2rem}
-.p2{left:-1.4rem;top:65.9rem;width:158rem;height:40.7rem}
+.p1{left:0;top:4rem;width:144rem;height:96rem}.x1{left:0;width:144rem;height:4rem}
+.h1{left:20rem;top:50rem;width:104rem;font-size:10.2rem;line-height:1}.h1 span{font-size:5.4rem;letter-spacing:-.14rem;line-height:1.1}
+.t1{left:32rem;top:67.2rem;width:80rem;font-size:2.6rem}
+.c1{left:39.4rem;top:72.6rem;width:33rem;height:6.4rem}.b1{left:74rem;top:72.6rem;width:30.6rem;height:6.4rem;font-size:2rem}
+.bl{--far:-62%;--rot:-322deg;--cx:83.2%;--cy:45%;--r:9.5%;left:-1.4rem;top:65.9rem;width:158rem;height:40.7rem;aspect-ratio:auto}
+.roll{clip-path:polygon(69.5% 0,100% 0,100% 100%,79% 100%,79% 76%,73% 62%,69.5% 45%)}.face{clip-path:ellipse(var(--r) calc(var(--r)*3.885) at var(--cx) var(--cy))}
+@keyframes strip{0%{clip-path:inset(0 79% 0 0)}99.9%{clip-path:inset(0 17% 0 0)}to{clip-path:inset(0)}}
 }
 </style>
+<script>import '../../scripts/vuna'; import '../../scripts/acc';</script>

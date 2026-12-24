@@ -1,0 +1,12 @@
+---
+// Five stars in the yellow of the design. <Stars5 n={4.8} />: the last one is filled to 80 %. No ids, so it may stand on a page many times.
+interface Props { n?: 5 | 4.8; class?: string }
+const { n = 5, class: c } = Astro.props;
+const P = 'M10 1l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L10 14.900 4.400 18l1.300-6.200L1 7.500l6.300-.7z';
+---
+<svg class:list={['st5', c]} viewBox="0 0 115 20" width="115" height="20" role="img" aria-label={`${String(n).replace('.', ',')} od 5 zvezdica`}>
+  {[0, 1, 2, 3].map((i) => <path transform={`translate(${i * 23} 0)`} d={P} fill="#F2B233" />)}
+  {n < 5 && <path transform="translate(92 0)" d={P} fill="#7C8593" />}
+  <path transform="translate(92 0)" d={P} fill="#F2B233" style={n < 5 ? 'clip-path:inset(0 20% 0 0)' : undefined} />
+</svg>
+<style>.st5{height:auto}</style>

@@ -1,87 +1,39 @@
 ---
-// 07 PitanjaOKuliru
+// 07 Questions, one open at a time (scripts/acc.ts)
 import Btn from '../kit/Btn.astro';
 import { SITE } from '../../data/site';
+import { FAQ } from '../../data/faq-kulir';
 ---
-<section class="sec s on-dark" id="pitanja-o-kuliru" aria-labelledby="pitanja-o-kuliru-h">
+<section class="sec s flow on-dark" id="pitanja" aria-labelledby="pitanja-h">
   <div class="stage">
-    <h2 class="h1" id="pitanja-o-kuliru-h">Pitanja<br />o kuliru</h2>
-    <p class="t1">Nema vašeg pitanja?</p>
-    <Btn href={SITE.tel} kind="w" class="b1">Pozovite 064 852 0101</Btn>
-    <i class="x1"></i>
-    <p class="t2">Koliko kulira ide po m²?</p>
-    <svg class="v1" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 11.0H19" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-width="3.6"/></svg>
-    <svg class="v2" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12.0H21" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-width="3.6"/></svg>
-    <p class="t3">Potrošnja piše na kanti. Recite nam površinu, pa računamo zajedno.</p>
-    <i class="x2"></i>
-    <p class="t4">Koja podloga ide ispod kulira?</p>
-    <svg class="v3" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 11.0H19M11.0 3V19" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-width="3.6"/></svg>
-    <svg class="v4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12.0H21M12.0 3V21" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-width="3.6"/></svg>
-    <i class="x3"></i>
-    <p class="t5">Može li kulir unutra?</p>
-    <svg class="v5" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 11.0H19M11.0 3V19" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-width="3.6"/></svg>
-    <svg class="v6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12.0H21M12.0 3V21" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-width="3.6"/></svg>
-    <i class="x4"></i>
-    <p class="t6">Može li preko starog kulira?</p>
-    <svg class="v7" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 11.0H19M11.0 3V19" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-width="3.6"/></svg>
-    <svg class="v8" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12.0H21M12.0 3V21" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-width="3.6"/></svg>
-    <i class="x5"></i>
-    <p class="t7">Kad se kulir ne radi?</p>
-    <svg class="v9" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 11.0H19M11.0 3V19" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-width="3.6"/></svg>
-    <svg class="v10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12.0H21M12.0 3V21" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-width="3.6"/></svg>
+    <h2 class="h1" id="pitanja-h" data-reveal="1" data-fx="lines">Pitanja<br />o kuliru</h2>
+    <ul class="qs" data-acc data-reveal="2" data-fx="fade">
+      {FAQ.map((f, i) => (
+        <li class:list={{ open: !i }}><h3><button type="button" aria-expanded={String(!i)} aria-controls={`odg-${i}`}>{f.q}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12H21" /><path class="up" d="M12 3V21" /></svg></button></h3>
+          <div class="ans" id={`odg-${i}`}><div><p>{f.a}</p></div></div></li>
+      ))}
+    </ul>
+    <div class="ask"><p>Nema vašeg pitanja?</p><Btn href={SITE.tel} kind="w" class="b1" data-ev="call">Pozovite 064 852 0101</Btn></div>
   </div>
 </section>
+<script>import '../../scripts/acc';</script>
 <style>
-.s{height:75.6rem;background:var(--ink)}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:2rem;top:5.6rem;width:35rem;font:900 4.6rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.092rem;color:#fff;text-align:left}
-.t1{left:2rem;top:60.2rem;width:35rem;font:800 1.9rem/3rem var(--head);color:#fff;text-align:center}
-.b1{left:2rem;top:64.4rem;width:35rem;height:5.6rem;font-size:1.7rem}
-.x1{left:1.2rem;top:16.6rem;width:36.6rem;height:12.8rem;background:#2C313B;border-radius:.8rem}
-.t2{left:2.6rem;top:16.6rem;width:30.8rem;font:800 1.75rem/6.4rem var(--head);color:#fff;text-align:left;white-space:nowrap}
-.v1{left:34rem;top:18.7rem;width:2.2rem;height:2.2rem}
-.v2{display:none}
-.t3{left:2.6rem;top:22.6rem;width:32.6rem;font:500 1.7rem/1.5 var(--head);color:#fff;text-align:left}
-.x2{left:1.2rem;top:30.2rem;width:36.6rem;height:6.4rem;background:#262A33;border-radius:.8rem}
-.t4{left:2.6rem;top:30.2rem;width:30.8rem;font:800 1.75rem/6.4rem var(--head);color:#fff;text-align:left;white-space:nowrap}
-.v3{left:34rem;top:32.3rem;width:2.2rem;height:2.2rem}
-.v4{display:none}
-.x3{left:1.2rem;top:37.4rem;width:36.6rem;height:6.4rem;background:#262A33;border-radius:.8rem}
-.t5{left:2.6rem;top:37.4rem;width:30.8rem;font:800 1.75rem/6.4rem var(--head);color:#fff;text-align:left;white-space:nowrap}
-.v5{left:34rem;top:39.5rem;width:2.2rem;height:2.2rem}
-.v6{display:none}
-.x4{left:1.2rem;top:44.6rem;width:36.6rem;height:6.4rem;background:#262A33;border-radius:.8rem}
-.t6{left:2.6rem;top:44.6rem;width:30.8rem;font:800 1.75rem/6.4rem var(--head);color:#fff;text-align:left;white-space:nowrap}
-.v7{left:34rem;top:46.7rem;width:2.2rem;height:2.2rem}
-.v8{display:none}
-.x5{left:1.2rem;top:51.8rem;width:36.6rem;height:6.4rem;background:#262A33;border-radius:.8rem}
-.t7{left:2.6rem;top:51.8rem;width:30.8rem;font:800 1.75rem/6.4rem var(--head);color:#fff;text-align:left;white-space:nowrap}
-.v9{left:34rem;top:53.9rem;width:2.2rem;height:2.2rem}
-.v10{display:none}
+.s{min-height:75.6rem;background:var(--ink);color:#fff}.stage{padding:5.6rem 0 5.4rem}
+.h1{margin:0 2rem 1.616rem;font:900 4.6rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.092rem;text-align:left}
+.qs{margin:0 1.2rem;display:grid;gap:.8rem}
+li{background:#262A33;border-radius:.8rem;padding-bottom:.4rem;transition:background-color .6s var(--ease)}li.open{background:#2C313B}
+button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:6.4rem;padding:0 1.6rem 0 1.4rem;font:800 1.75rem/1.3 var(--head);text-align:left}
+svg{width:2.2rem;height:2.2rem;flex:none;margin-left:1rem;stroke:var(--light);stroke-width:3.6;stroke-linecap:round}
+.up{transform-origin:12px 12px;transition:transform .6s var(--ease)}.open .up{transform:scaleY(0)}
+.ans{margin-top:-.4rem}.ans p{padding:0 2.6rem 1.3rem 1.4rem;font:500 1.7rem/1.5 var(--head)}
+@media(hover:hover){li:not(.open):hover{background:#2C313B}}
+.ask{margin:2rem 2rem 0;text-align:center}.ask p{font:800 1.9rem/3rem var(--head);margin-bottom:1.2rem}.b1{width:100%;height:5.6rem;font-size:1.7rem}
 @media(min-width:1000px){
-.s{height:67.6rem}
-.h1{left:12rem;top:8.8rem;width:44rem;font:900 7.2rem/1.02 var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.t1{left:12rem;top:26.8rem;width:38rem;font:700 2.2rem/3.2rem var(--head);text-align:left}
-.b1{left:12rem;top:31.6rem;width:30rem;height:6rem;font-size:1.8rem}
-.x1{left:58rem;top:9.2rem;width:74rem;height:14rem}
-.t2{left:60.8rem;top:9.2rem;width:62rem;font:800 2.3rem/7.8rem var(--head);white-space:normal;font-stretch:106%}
-.v1{display:none}
-.v2{left:126.6rem;top:11.9rem;width:2.4rem;height:2.4rem;display:block}
-.t3{left:60.8rem;top:16.4rem;width:66rem;font:500 1.9rem/1.5 var(--head)}
-.x2{left:58rem;top:24.2rem;width:74rem;height:7.8rem}
-.t4{left:60.8rem;top:24.2rem;width:62rem;font:800 2.3rem/7.8rem var(--head);white-space:normal;font-stretch:106%}
-.v3{display:none}
-.v4{left:126.6rem;top:26.9rem;width:2.4rem;height:2.4rem;display:block}
-.x3{left:58rem;top:33rem;width:74rem;height:7.8rem}
-.t5{left:60.8rem;top:33rem;width:62rem;font:800 2.3rem/7.8rem var(--head);white-space:normal;font-stretch:106%}
-.v5{display:none}
-.v6{left:126.6rem;top:35.7rem;width:2.4rem;height:2.4rem;display:block}
-.x4{left:58rem;top:41.8rem;width:74rem;height:7.8rem}
-.t6{left:60.8rem;top:41.8rem;width:62rem;font:800 2.3rem/7.8rem var(--head);white-space:normal;font-stretch:106%}
-.v7{display:none}
-.v8{left:126.6rem;top:44.5rem;width:2.4rem;height:2.4rem;display:block}
-.x5{left:58rem;top:50.6rem;width:74rem;height:7.8rem}
-.t7{left:60.8rem;top:50.6rem;width:62rem;font:800 2.3rem/7.8rem var(--head);white-space:normal;font-stretch:106%}
-.v9{display:none}
-.v10{left:126.6rem;top:53.3rem;width:2.4rem;height:2.4rem;display:block}
+.s{min-height:67.6rem}.stage{padding:9.2rem 12rem 9.2rem 58rem}
+.h1{position:absolute;left:12rem;top:8.8rem;width:44rem;margin:0;font:900 7.2rem/1.02 var(--head);letter-spacing:-.144rem;font-stretch:112%}
+.qs{margin:0;gap:1rem}li{padding-bottom:.6rem}
+button{min-height:7.8rem;padding:0 3rem 0 2.8rem;font:800 2.3rem/1.3 var(--head);font-stretch:106%}svg{width:2.4rem;height:2.4rem}
+.ans{margin-top:-.6rem}.ans p{padding:0 5.2rem 3.35rem 2.8rem;font:500 1.9rem/1.5 var(--head)}
+.ask{position:absolute;left:12rem;top:26.8rem;margin:0;width:38rem;text-align:left}.ask p{font:700 2.2rem/3.2rem var(--head);margin-bottom:1.6rem}.b1{width:30rem;height:6rem;font-size:1.8rem}
 }
 </style>

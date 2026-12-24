@@ -1,86 +1,70 @@
 ---
-// 03 OdakleUlaziVoda
-import Art from '../kit/Art.astro';
-import Btn from '../kit/Btn.astro';
-import Icon from '../kit/Icon.astro';
+// 03 Where the water comes from: a house cut open; the arrows run in one place after another while you scroll (scripts/hidro.ts)
 import Pic from '../kit/Pic.astro';
-import { SITE } from '../../data/site';
+import Roll from './Roll.astro';
+import Tel from './Tel.astro';
+type A = [number, number, number, number];
+/* arrows [from x, y, to x, y], one list per place, in the order of the texts */
+const WATER: Record<'m' | 'd', { k: number; box: string; a: A[][] }> = {
+  m: { k: .6, box: '0 0 390 600', a: [[[144, 180, 144, 242], [195, 180, 195, 242], [246, 180, 246, 242]], [[86, 310, 86, 369]], [[385, 396, 362, 369]], [[3, 473, 25, 473], [387, 473, 365, 473], [3, 522, 25, 522], [387, 522, 365, 522]]] },
+  d: { k: 1, box: '0 0 1440 1240', a: [[[620, 238, 620, 348], [720, 238, 720, 348], [820, 238, 820, 348]], [[502, 480, 502, 610]], [[1112, 650, 1062, 606], [1160, 650, 1118, 600]], [[322, 792, 388, 792], [1120, 792, 1054, 792], [322, 892, 388, 892], [1120, 892, 1054, 892], [560, 1088, 560, 1012], [720, 1088, 720, 1012], [880, 1088, 880, 1012]]] },
+};
+const head = ([x, y, a, b]: A, k: number) => { const t = Math.atan2(b - y, a - x), p = (s: number) => { const r = t + Math.PI + s * .75; return `${(a + 16 * k * Math.cos(r)).toFixed(1)} ${(b + 16 * k * Math.sin(r)).toFixed(1)}`; }; return `M${p(1)}L${a} ${b}L${p(-1)}`; };
+const T = [
+  { n: 'Odozgo', w: 'Terasa', t: 'Kiša stoji na pločicama i\u00a0ulazi kroz fuge. Ispod njih ide elastičan premaz za spolja.' },
+  { n: 'Iznutra', w: 'Kupatilo', t: 'Voda iz tuša prolazi kroz fuge. Ispod pločica ide premaz, a\u00a0u\u00a0uglove traka.' },
+  { n: 'Od zemlje', w: 'Sokla', t: 'Kiša se odbija i\u00a0kvasi dno zida. Tu ide vodootporan premaz, do visine dokle kiša prska.' },
+  { n: 'Sa strane i\u00a0odozdo', w: 'Podrum i\u00a0temelj', t: 'Vlažna zemlja gura vodu u\u00a0beton. Spolja idu bitumenske trake ili bitumenski premaz.' },
+];
 ---
-<section class="sec s on-dark" id="odakle-ulazi-voda" aria-labelledby="odakle-ulazi-voda-h">
-  <div class="stage">
+<section class="sec s" id="odakle-ulazi-voda" aria-labelledby="odakle-ulazi-voda-h">
+  <div class="stage" data-water>
     <i class="x1"></i>
-    <Pic d="in/hidro-h4-house" m="in/hidro-h4-house-m" w={1440} mw={390} alt="" class="p1" />
-    <h2 class="h1" id="odakle-ulazi-voda-h">Odakle ulazi voda?</h2>
-    <p class="t1">Slika je primer.</p>
-    <svg class="v1" viewBox="0 0 390 620" fill="none" aria-hidden="true"><path d="M144 180L144 242M150.5 235.0L144 242L137.5 235.0" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.2"/><path d="M144 180L144 242M150.5 235.0L144 242L137.5 235.0" fill="none" stroke="#2FA3DC" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/><path d="M195 180L195 242M201.5 235.0L195 242L188.5 235.0" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.2"/><path d="M195 180L195 242M201.5 235.0L195 242L188.5 235.0" fill="none" stroke="#2FA3DC" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/><path d="M246 180L246 242M252.5 235.0L246 242L239.5 235.0" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.2"/><path d="M246 180L246 242M252.5 235.0L246 242L239.5 235.0" fill="none" stroke="#2FA3DC" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/><path d="M86 310L86 369M92.5 362.0L86 369L79.5 362.0" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.2"/><path d="M86 310L86 369M92.5 362.0L86 369L79.5 362.0" fill="none" stroke="#2FA3DC" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/><path d="M385 396L362 369M361.6 378.6L362 369L371.5 370.1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.2"/><path d="M385 396L362 369M361.6 378.6L362 369L371.5 370.1" fill="none" stroke="#2FA3DC" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/><path d="M3 473L25 473M18.0 466.5L25 473L18.0 479.5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.2"/><path d="M3 473L25 473M18.0 466.5L25 473L18.0 479.5" fill="none" stroke="#2FA3DC" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/><path d="M387 473L365 473M372.0 479.5L365 473L372.0 466.5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.2"/><path d="M387 473L365 473M372.0 479.5L365 473L372.0 466.5" fill="none" stroke="#2FA3DC" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/><path d="M3 522L25 522M18.0 515.5L25 522L18.0 528.5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.2"/><path d="M3 522L25 522M18.0 515.5L25 522L18.0 528.5" fill="none" stroke="#2FA3DC" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/><path d="M387 522L365 522M372.0 528.5L365 522L372.0 515.5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.2"/><path d="M387 522L365 522M372.0 528.5L365 522L372.0 515.5" fill="none" stroke="#2FA3DC" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/></svg>
-    <Art d="hidro-03-1" class="v2" />
-    <p class="t2">Odozgo</p>
-    <p class="t3"><b style="font-weight:800">Terasa</b></p>
-    <p class="t4">Kiša stoji na pločicama i&nbsp;ulazi kroz fuge. Ispod njih ide elastičan premaz za spolja.</p>
-    <p class="t5">Iznutra</p>
-    <p class="t6"><b style="font-weight:800">Kupatilo</b></p>
-    <p class="t7">Voda iz tuša prolazi kroz fuge. Ispod pločica ide premaz, a&nbsp;u&nbsp;uglove traka.</p>
-    <p class="t8">Od zemlje</p>
-    <p class="t9"><b style="font-weight:800">Sokla</b></p>
-    <p class="t10">Kiša se odbija i&nbsp;kvasi dno zida. Tu ide vodootporan premaz, do visine dokle kiša prska.</p>
-    <p class="t11">Sa strane <br />i odozdo</p>
-    <p class="t12"><b style="font-weight:800">Podrum i&nbsp;temelj</b></p>
-    <p class="t13">Vlažna zemlja gura vodu u&nbsp;beton. Spolja idu bitumenske trake ili bitumenski premaz.</p>
+    <Pic d="in/hidro-h4-house" m="in/hidro-h4-house-m" w={1440} mw={390} alt="Presek kuće: terasa gore, kupatilo i soba u sredini, podrum u zemlji" class="p1" />
+    <h2 class="h1" id="odakle-ulazi-voda-h" data-reveal="1" data-fx="lines">Odakle ulazi voda?</h2>
+    <p class="t1" data-reveal="2" data-fx="fade">Slika je primer.</p>
+    {(['m', 'd'] as const).map((v) => (
+      <svg class={`v-${v}`} viewBox={WATER[v].box} preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-arrows={v}>
+        {WATER[v].a.map((list, i) => <g data-place={i}>{list.map((a) => <g data-arrow>{['#fff', '#2FA3DC'].map((c, j) => <><path class="sh" pathLength="1000" d={`M${a[0]} ${a[1]}L${a[2]} ${a[3]}`} stroke={c} stroke-width={(j ? 6 : 12) * WATER[v].k} /><path class="hd" d={head(a, WATER[v].k)} stroke={c} stroke-width={(j ? 6 : 12) * WATER[v].k} /></>)}</g>)}</g>)}
+      </svg>
+    ))}
+    <ul class="g">
+      {T.map((x, i) => <li class={`q q${i + 1}`} data-from={i}><h3>{x.n}</h3><p><b>{x.w}<span class="bm">.</span></b> {x.t}</p></li>)}
+    </ul>
     <p class="t14">Opišite nam svoju kuću, pa ćemo vam reći šta ide na nju.</p>
-    <Btn href={SITE.tel} kind="p" class="b1"><Icon n="phone" />Pozovite 064 852 0101</Btn>
-    <Btn href={SITE.tel} kind="p" class="b2"><Icon n="phone" />064 852 0101</Btn>
-    <Pic d="in/hidro-h4-roll" m="in/hidro-h4-roll-m" w={1440} mw={390} alt="" class="p2" />
+    <Tel class="b1"><span class="bm">Pozovite</span>064 852 0101</Tel>
+    <Roll class="p2" />
   </div>
 </section>
+<script>import '../../scripts/hidro';</script>
 <style>
 .s{height:131.6rem;background:#2B2019}.stage{height:100%}.stage>*{position:absolute}
 .x1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:24rem;background:#C9D6E1}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:60rem}
 .h1{left:.8rem;top:3.4rem;width:37.4rem;font:900 3.6rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.072rem;color:var(--ink);text-align:center}
 .t1{left:2rem;top:8.2rem;width:35rem;font:600 max(12px,1.6rem)/1.45 var(--head);color:var(--ink);text-align:center}
-.v1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:62rem}
-.v2{display:none}
-.t2{left:1.7rem;top:61rem;width:35.6rem;font:850 2.5rem/3.2rem var(--head);font-stretch:106%;color:var(--light);text-align:left}
-.t3{display:none}
-.t4{left:1.7rem;top:64.4rem;width:35.6rem;font:500 1.7rem/1.45 var(--head);color:#fff;text-align:left}
-.t5{left:1.7rem;top:73rem;width:35.6rem;font:850 2.5rem/3.2rem var(--head);font-stretch:106%;color:var(--light);text-align:left}
-.t6{display:none}
-.t7{left:1.7rem;top:76.4rem;width:35.6rem;font:500 1.7rem/1.45 var(--head);color:#fff;text-align:left}
-.t8{left:1.7rem;top:82.6rem;width:35.6rem;font:850 2.5rem/3.2rem var(--head);font-stretch:106%;color:var(--light);text-align:left}
-.t9{display:none}
-.t10{left:1.7rem;top:86rem;width:35.6rem;font:500 1.7rem/1.45 var(--head);color:#fff;text-align:left}
-.t11{left:1.7rem;top:94.6rem;width:35.6rem;font:850 2.5rem/3.2rem var(--head);font-stretch:106%;color:var(--light);text-align:left}
-.t12{display:none}
-.t13{left:1.7rem;top:98rem;width:35.6rem;font:500 1.7rem/1.45 var(--head);color:#fff;text-align:left}
+.v-m{left:calc(19.5rem - 50vw);top:0;width:100vw;height:60rem}.v-d{display:none}
+.q{left:1.7rem;width:35.6rem;color:#fff}.q1{top:61rem}.q2{top:73rem}.q3{top:82.6rem}.q4{top:94.6rem}
+h3{height:3.4rem;font:850 2.5rem/3.2rem var(--head);font-stretch:106%;letter-spacing:-.03rem;color:var(--light);text-align:left}
+.q p{font:500 1.7rem/1.45 var(--head);text-align:left}.q b{font-weight:800}
 .t14{left:1.7rem;top:107rem;width:35.6rem;font:650 1.7rem/1.45 var(--head);color:#fff;text-align:left}
-.b1{left:1.6rem;top:113.4rem;width:35.8rem;height:5.6rem;font-size:1.8rem;display:inline-flex}
-.b2{display:none}
+.b1{left:1.6rem;top:113.4rem;width:35.8rem;height:5.6rem;font-size:1.8rem}.b1 .bm{margin-right:-.55rem}
 .p2{left:calc(19.5rem - 50vw);top:121.6rem;width:100vw;height:18rem}
-.p2 :global(img){object-fit:fill}
+@media(max-width:999px){.p1 :global(img){object-fit:fill}}
 @media(min-width:1000px){
 .s{height:116rem}
 .x1{display:none}
 .p1{left:0;top:-6rem;width:144rem;height:129.6rem}
 .h1{left:12rem;top:5.6rem;width:120rem;font:900 9.6rem/1.02 var(--head);letter-spacing:-.192rem;font-stretch:112%}
 .t1{left:42rem;top:16.6rem;width:60rem;font:600 1.8rem/1.45 var(--head)}
-.v1{display:none}
-.v2{left:0;top:0;width:144rem;height:124rem;display:block}
-.t2{left:5.6rem;top:23.6rem;width:31rem;font:850 3.6rem/1.2 var(--head);color:var(--btn);letter-spacing:-.043rem;white-space:nowrap;font-stretch:108%}
-.t3{left:5.6rem;top:28.2rem;width:31rem;font:500 2rem/1.45 var(--head);color:var(--ink);text-align:left;display:block}
-.t4{left:5.6rem;top:31.2rem;width:31rem;font:550 1.8rem/1.45 var(--head);color:var(--text)}
-.t5{left:5.6rem;top:44rem;width:30rem;font:850 3.6rem/1.2 var(--head);color:var(--btn);letter-spacing:-.043rem;white-space:nowrap;font-stretch:108%}
-.t6{left:5.6rem;top:48.6rem;width:30rem;font:500 2rem/1.45 var(--head);color:var(--ink);text-align:left;display:block}
-.t7{left:5.6rem;top:51.6rem;width:30rem;font:550 1.8rem/1.45 var(--head);color:var(--text)}
-.t8{left:113rem;top:44rem;width:27rem;font:850 3.6rem/1.2 var(--head);color:var(--btn);letter-spacing:-.043rem;white-space:nowrap;font-stretch:108%}
-.t9{left:113rem;top:48.6rem;width:27rem;font:500 2rem/1.45 var(--head);color:var(--ink);text-align:left;display:block}
-.t10{left:113rem;top:51.6rem;width:27rem;font:550 1.8rem/1.45 var(--head);color:var(--text)}
-.t11{left:5.6rem;top:75.2rem;width:29rem;font:850 3.4rem/1.2 var(--head);letter-spacing:-.041rem;white-space:nowrap;font-stretch:108%}
-.t12{left:5.6rem;top:84.4rem;width:25rem;font:500 2rem/1.45 var(--head);color:#fff;text-align:left;display:block}
-.t13{left:5.6rem;top:87.4rem;width:25.6rem;font:550 1.8rem/1.45 var(--head)}
+.v-m{display:none}.v-d{left:0;top:0;width:144rem;height:124rem;display:block}
+.q{left:5.6rem;width:31rem;color:var(--text)}.q1{top:23.6rem}.q2{top:44rem;width:30rem}.q3{left:113rem;top:44rem;width:27rem}.q4{top:75.2rem;width:25.6rem;color:#fff}
+h3{height:4.6rem;font:850 3.6rem/1.2 var(--head);letter-spacing:-.043rem;white-space:nowrap;font-stretch:108%;color:var(--btn)}
+.q p{font:550 1.8rem/1.45 var(--head)}.q b{display:block;height:3rem;font:800 2rem/1.45 var(--head);color:var(--ink)}
+.q4 h3{width:20rem;height:9.2rem;font-size:3.4rem;letter-spacing:-.041rem;white-space:normal;color:var(--light)}.q4 b{color:#fff}
 .t14{left:114rem;top:77.2rem;width:25rem;font:650 2rem/1.45 var(--head)}
-.b1{display:none}
-.b2{left:114rem;top:88.2rem;width:24rem;height:6rem;font-size:1.9rem;display:inline-flex}
+.b1{left:114rem;top:88.2rem;width:24rem;height:6rem;font-size:1.9rem}
 .p2{left:0;top:100rem;width:144rem;height:34.8rem}
-.p2 :global(img){object-fit:cover}
 }
+@media(min-width:1000px) and (max-width:1359px){.q1,.q2,.q4{left:6.6rem}.q3{top:41rem}.q3 p{width:24.4rem}.t14{width:23.4rem}}
 </style>

@@ -1,58 +1,49 @@
 ---
-// 05 RumaIOkolina
-import Btn from '../kit/Btn.astro';
-import Pic from '../kit/Pic.astro';
+// 05 Where: the unaltered map rolls down once, below it the address, navigation and "ask about your place".
+import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro'; import Icon from '../kit/Icon.astro';
 import { SITE } from '../../data/site';
 ---
 <section class="sec s" id="ruma-i-okolina" aria-labelledby="ruma-i-okolina-h">
   <div class="stage">
-    <h2 class="h1" id="ruma-i-okolina-h">Ruma i okolina</h2>
-    <p class="t1">Niste sigurni da li dolazimo do vas? Pozovite i pitajte.</p>
-    <Pic d="in/dostava-map4" m="in/dostava-map4-m" w={1280} mw={354} alt="" class="p1" />
-    <svg class="v1" viewBox="0 0 70.76 70.76" fill="none" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#fff" transform="scale(2.95)"/></svg>
-    <svg class="v2" viewBox="0 0 58 58" fill="none" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#125FB4" transform="scale(2.42)"/></svg>
-    <svg class="v3" viewBox="0 0 87.84 87.84" fill="none" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#fff" transform="scale(3.66)"/></svg>
-    <svg class="v4" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#125FB4" transform="scale(3.0)"/></svg>
-    <i class="x1"></i>
-    <svg class="v5" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#fff" transform="scale(1.42)"/></svg>
-    <svg class="v6" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#fff" transform="scale(1.67)"/></svg>
-    <p class="t2">Augusta Cesarca 50k, Ruma</p>
-    <p class="t3">pon–pet 7–16, subota 7–13</p>
-    <Btn href={SITE.nav} kind="w" class="b1">Pokrenite navigaciju</Btn>
-    <Btn href="#upit" kind="p" class="b2">Pitajte za svoje mesto</Btn>
+    <h2 id="ruma-i-okolina-h" data-reveal="1" data-fx="fade">Ruma i okolina</h2>
+    <p class="t1" data-reveal="2" data-fx="fade">Niste sigurni da li dolazimo do vas? Pozovite i pitajte.</p>
+    <a class="map" href={SITE.maps} target="_blank" rel="noopener" data-reveal="1" data-fx="clip">
+      <Pic d="in/dostava-map4" m="in/dostava-map4-m" w={1280} mw={354} alt="Google mapa: Ruma i okolina, plavi znak je na farbari" class="p1" />
+      <Icon n="pin" class="pin back" /><Icon n="pin" class="pin" />
+    </a>
+    <div class="bar on-dark">
+      <Icon n="pin" class="ic2" />
+      <p class="t2">Augusta Cesarca 50k, Ruma</p>
+      <p class="t3">pon–pet 7–16, subota 7–13</p>
+      <Btn href={SITE.nav} kind="w" class="b1" target="_blank" rel="noopener">Pokrenite navigaciju</Btn>
+      <Btn href="#upit" kind="p" class="b2" data-ask-place>Pitajte za svoje mesto</Btn>
+    </div>
   </div>
 </section>
 <style>
-.s{height:94.7rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:.6rem;top:4.4rem;width:37.8rem;font:900 4.6rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.092rem;color:var(--ink);text-align:center}
-.t1{left:2rem;top:10.6rem;width:35rem;font:550 1.7rem/1.4 var(--head);color:var(--ink);text-align:center}
-.p1{left:1.8rem;top:17.6rem;width:35.4rem;height:44rem}
-.v1{left:14.062rem;top:24.141rem;width:7.076rem;height:7.076rem}
-.v2{left:14.7rem;top:24.881rem;width:5.8rem;height:5.8rem}
-.v3{display:none}
-.v4{display:none}
-.x1{left:1.8rem;top:61.6rem;width:35.4rem;height:24.6rem;background:var(--btn)}
-.v5{left:3.4rem;top:63.8rem;width:3.4rem;height:3.4rem}
-.v6{display:none}
-.t2{left:7.6rem;top:63.2rem;width:29rem;font:850 1.8rem/2.6rem var(--head);font-stretch:104%;color:#fff;text-align:left}
-.t3{left:7.6rem;top:66rem;width:29rem;font:600 max(12px,1.6rem)/2.4rem var(--head);color:#fff;text-align:left}
-.b1{left:3.4rem;top:70.8rem;width:32.2rem;height:5.6rem;font-size:1.7rem}
-.b2{left:3.4rem;top:77.4rem;width:32.2rem;height:5.6rem;font-size:1.7rem}
+.s{height:94.7rem;background:#fff}.stage{height:100%}.stage>*,.map>*,.bar>*{position:absolute}
+h2{left:.6rem;top:4.4rem;width:37.8rem;font-size:4.6rem}
+.t1{left:2rem;top:10.6rem;width:35rem;font:550 1.7rem/1.4 var(--head);text-align:center}
+.map{left:1.8rem;top:17.6rem;width:35.4rem;height:44rem;overflow:hidden}
+.p1{inset:0}
+.pin{left:12.9rem;top:7.281rem;width:5.8rem;height:5.8rem;color:var(--btn);transition:transform .35s var(--ease)}
+.back{left:12.262rem;top:6.541rem;width:7.076rem;height:7.076rem;color:#fff}
+.bar{left:1.8rem;top:61.6rem;width:35.4rem;height:24.6rem;background:var(--btn);color:#fff}
+.ic2{left:1.6rem;top:2.2rem;width:3.4rem;height:3.4rem}
+.t2{left:5.8rem;top:1.6rem;width:29rem;font:850 1.8rem/2.6rem var(--head);font-stretch:104%}
+.t3{left:5.8rem;top:4.4rem;width:29rem;font:600 max(12px,1.6rem)/2.4rem var(--head)}
+.b1,.b2{left:1.6rem;width:32.2rem;height:5.6rem;font-size:1.7rem}.b1{top:9.2rem}.b2{top:15.8rem;border-color:#fff}
+@media(hover:hover){.map:hover .pin{transform:translateY(-.5rem)}.b2:hover{background:#fff;color:var(--ink);box-shadow:none}}
 @media(min-width:1000px){
 .s{height:110.2rem}
-.h1{left:10rem;top:5.6rem;width:124rem;font:900 9.2rem/1.02 var(--head);letter-spacing:-.184rem;font-stretch:112%}
-.t1{left:27rem;top:15.4rem;width:90rem;font:550 2.2rem/1.45 var(--head)}
-.p1{left:8rem;top:20.8rem;width:128rem;height:66.4rem}
-.v1{display:none}
-.v2{display:none}
-.v3{left:55.208rem;top:38.13rem;width:8.784rem;height:8.784rem;display:block}
-.v4{left:56rem;top:39.098rem;width:7.2rem;height:7.2rem;display:block}
-.x1{left:8rem;top:87.2rem;width:128rem;height:10.4rem}
-.v5{display:none}
-.v6{left:10.8rem;top:90.4rem;width:4rem;height:4rem;display:block}
-.t2{left:16.2rem;top:89.2rem;width:42rem;font:850 2.4rem/3.2rem var(--head);font-stretch:106%}
-.t3{left:16.2rem;top:92.6rem;width:42rem;font:600 1.8rem/2.8rem var(--head)}
-.b1{left:79.6rem;top:89.4rem;width:26.2rem;height:6rem;font-size:1.8rem}
-.b2{left:107.4rem;top:89.4rem;width:26.2rem;height:6rem;font-size:1.8rem}
+h2{left:10rem;top:5.6rem;width:124rem;font-size:9.2rem}
+.t1{left:27rem;top:15.4rem;width:90rem;font-size:2.2rem;line-height:1.45}
+.map{left:8rem;top:20.8rem;width:128rem;height:66.4rem}
+.pin{left:48rem;top:18.298rem;width:7.2rem;height:7.2rem}.back{left:47.208rem;top:17.33rem;width:8.784rem;height:8.784rem}
+.bar{left:8rem;top:87.2rem;width:128rem;height:10.4rem}
+.ic2{left:2.8rem;top:3.2rem;width:4rem;height:4rem}
+.t2{left:8.2rem;top:2rem;width:42rem;font-size:2.4rem;line-height:3.2rem;font-stretch:106%}
+.t3{left:8.2rem;top:5.4rem;width:42rem;font-size:1.8rem;line-height:2.8rem}
+.b1,.b2{top:2.2rem;width:26.2rem;height:6rem;font-size:1.8rem}.b1{left:71.6rem}.b2{left:99.4rem}
 }
 </style>

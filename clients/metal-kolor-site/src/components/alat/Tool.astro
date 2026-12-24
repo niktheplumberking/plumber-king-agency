@@ -1,0 +1,65 @@
+---
+// A tool drawn for the board (no photo of these yet). Hangs by the hook at 100,16. All share one light, from the upper left.
+const { n } = Astro.props; const id = (k: string) => `tl-${n}-${k}`, u = (k: string) => `url(#${id(k)})`;
+const rnd = (i: number) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+const teeth = (x0: number, x1: number, y: number, s: number) => { let d = ''; for (let x = x1; x > x0 + s; x -= s * 2) d += `V${y - s}H${x - s}V${y}H${x - s * 2}`; return d; };
+---
+<svg class="tool" viewBox="0 0 200 330" aria-hidden="true">
+  <defs>
+    <linearGradient id={id('st')} x1="0" x2="1" y1="0" y2=".35"><stop offset="0" stop-color="#F4F7FA" /><stop offset=".35" stop-color="#C4CDD8" /><stop offset=".55" stop-color="#E9EEF3" /><stop offset="1" stop-color="#97A4B4" /></linearGradient>
+    <linearGradient id={id('wd')} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#EBCFAE" /><stop offset=".45" stop-color="#DDB78D" /><stop offset="1" stop-color="#B58A5E" /></linearGradient>
+    <linearGradient id={id('nv')} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#41527A" /><stop offset=".4" stop-color="#26345A" /><stop offset="1" stop-color="#151F3B" /></linearGradient>
+    <linearGradient id={id('wh')} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FFFFFF" /><stop offset=".55" stop-color="#EEF2F6" /><stop offset="1" stop-color="#C2CDDA" /></linearGradient>
+  </defs>
+  {n === 'spahtle' && <Fragment>
+    <g transform="rotate(5 58 30)"><path d="M46 160H72L98 300Q58 306 18 300Z" fill={u('st')} /><path d="M18 300Q58 306 98 300L97 294Q58 300 19 294Z" fill="#FFF" opacity=".7" /><rect x="44" y="140" width="30" height="26" rx="4" fill={u('st')} /><path d="M46 36Q46 20 59 20T72 36L78 92Q80 120 74 142H44Q38 120 40 92Z" fill={u('wd')} /><circle cx="59" cy="36" r="6" fill="#0C4C94" /></g>
+    <g transform="rotate(-4 146 30)"><path d="M136 160H158L172 296Q147 301 122 296Z" fill={u('st')} /><rect x="133" y="140" width="28" height="26" rx="4" fill={u('st')} /><path d="M135 36Q135 20 147 20T159 36L165 92Q167 120 161 142H133Q127 120 129 92Z" fill={u('nv')} /><circle cx="147" cy="36" r="6" fill="#0C4C94" /></g>
+    <path d="M59 6V30Q59 38 66 36M147 6V30Q147 38 154 36" class="hook" /></Fragment>}
+  {(n === 'gletarica' || n === 'zubata') && <Fragment>
+    {n === 'gletarica' ? <rect x="34" y="26" width="132" height="290" rx="7" fill={u('st')} /> : <path d={`M34 26H166V316${teeth(34, 166, 316, 6)}H34Z`} fill={u('st')} />}
+    {n === 'zubata' && <path d={Array.from({ length: 18 }, (_, i) => `M166 ${46 + i * 14}h7v7h-7z`).join('')} fill="#A5B1BF" />}
+    <path d="M40 32V308" stroke="#FFF" stroke-width="2" opacity=".6" />
+    <rect x="90" y="60" width="20" height="222" rx="9" fill={u('st')} /><rect x="90" y="60" width="20" height="222" rx="9" fill="none" stroke="#7F8D9E" stroke-width="1.5" />
+    {[78, 171, 264].map((y) => <circle cx="100" cy={y} r="4" fill="#7F8D9E" />)}
+    <path d="M84 112Q84 96 100 96T116 112L119 170Q120 200 116 226Q114 240 100 240T84 226Q80 200 81 170Z" fill={u('wd')} /><path d="M91 116Q88 170 91 222" stroke="#F6E3CB" stroke-width="4" stroke-linecap="round" opacity=".7" fill="none" />
+    <circle cx="100" cy="42" r="6" fill="#0C4C94" /><path d="M100 6V34Q100 44 108 41" class="hook" /></Fragment>}
+  {n === 'smirgla' && <Fragment>
+    <g transform="rotate(-3 100 30)"><path d="M46 34H172V262L150 288H46Z" fill="#8E5B36" /></g>
+    <path d="M28 30H160V286Q150 300 128 306H28Z" fill="#C98E5C" /><path d="M160 286Q150 300 128 306Q138 294 134 280Q150 288 160 286Z" fill="#F1E3D0" />
+    <path d={Array.from({ length: 150 }, (_, i) => `M${(32 + rnd(i) * 122).toFixed(1)} ${(36 + rnd(i + 400) * 238).toFixed(1)}h2.2`).join('')} stroke="#7D4F2D" stroke-width="2.2" opacity=".55" /><path d={Array.from({ length: 90 }, (_, i) => `M${(34 + rnd(i + 900) * 120).toFixed(1)} ${(38 + rnd(i + 1300) * 234).toFixed(1)}h1.8`).join('')} stroke="#F2CFA6" stroke-width="1.8" opacity=".7" />
+    <circle cx="94" cy="46" r="6" fill="#0C4C94" /><path d="M94 6V38Q94 48 102 45" class="hook" /></Fragment>}
+  {n === 'kofa' && <Fragment>
+    <path d="M22 142Q26 20 100 20T178 142" fill="none" stroke="#C4CDD8" stroke-width="5" /><path d="M22 142Q26 20 100 20T178 142" fill="none" stroke="#FFF" stroke-width="1.5" opacity=".8" /><rect x="76" y="13" width="48" height="13" rx="6" fill={u('nv')} />
+    <path d="M18 146H182L162 304Q160 316 148 316H52Q40 316 38 304Z" fill={u('nv')} /><path d="M40 160L55 304" stroke="#6E80AB" stroke-width="7" stroke-linecap="round" opacity=".6" />
+    <ellipse cx="100" cy="146" rx="84" ry="17" fill="#33436C" /><ellipse cx="100" cy="147" rx="74" ry="12" fill="#0E1730" />
+    <path d="M24 176Q100 198 176 176" fill="none" stroke="#51628E" stroke-width="4" /><path d="M100 4V22Q100 32 108 29" class="hook" /></Fragment>}
+  {n === 'krstici' && <Fragment>
+    <path d="M26 24H174V314Q100 320 26 314Z" fill="#DCEBFA" opacity=".34" /><path d="M26 24H174V72H26Z" fill="#FFF" opacity=".3" /><path d="M26 72H174M26 78H174" stroke="#FFF" stroke-width="1.6" opacity=".75" />
+    <g fill={u('wh')} stroke="#A9B8C9" stroke-width="1">{[[58,276,12],[98,284,40],[140,274,-14],[52,236,33],[94,242,-8],[136,232,20],[70,200,-20],[114,204,28],[150,196,4],[56,166,8],[96,166,-30],[138,160,38]].map(([x, y, r]) => <path transform={`translate(${x} ${y}) rotate(${r})`} d="M-5 -20H5V-5H20V5H5V20H-5V5H-20V-5H-5Z" />)}</g>
+    <path d="M40 90L62 300M150 92Q142 180 158 296" stroke="#FFF" stroke-width="3" opacity=".45" fill="none" /><path d="M26 24H174V314Q100 320 26 314Z" fill="none" stroke="#FFF" stroke-width="1.5" opacity=".6" />
+    <rect x="82" y="40" width="36" height="13" rx="6.5" fill="#0C4C94" /><path d="M100 6V44Q100 54 108 51" class="hook" /></Fragment>}
+  {n === 'cekic' && <Fragment>
+    <path d="M88 84H112L117 290Q118 316 100 316T83 290Z" fill={u('wd')} /><path d="M94 100L91 290" stroke="#F6E3CB" stroke-width="4" stroke-linecap="round" opacity=".7" />
+    <path d="M26 40Q26 28 38 28H162Q174 28 174 40V92Q174 104 162 104H38Q26 104 26 92Z" fill="#23262D" /><path d="M34 40Q34 35 40 35H160" stroke="#6A7280" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8" /><path d="M50 28V104M150 28V104" stroke="#0E1014" stroke-width="3" />
+    <path d="M62 4V22M138 4V22M62 22V112Q62 118 70 116M138 22V112Q138 118 146 116" class="hook" /></Fragment>}
+  {n === 'pistolj' && <Fragment>
+    <path d="M94 14L106 14L113 72H87Z" fill={u('wh')} /><rect x="72" y="70" width="56" height="140" rx="4" fill={u('wh')} /><path d="M72 96H128M72 186H128" stroke="#2A78C4" stroke-width="7" />
+    <path d="M66 66H134V76H66ZM64 206H136V222H64Z" fill={u('nv')} /><path d="M66 70V212M134 70V212" stroke="#26345A" stroke-width="5" />
+    <path d="M97 222H103V322H97Z" fill={u('st')} /><path d="M103 322H122" stroke="#C4CDD8" stroke-width="6" stroke-linecap="round" />
+    <path d="M70 220H128V244H112Q98 252 86 250L48 308Q40 316 31 309T28 292L68 238Z" fill={u('nv')} /><path d="M112 244Q104 268 74 300" stroke="#C4CDD8" stroke-width="7" stroke-linecap="round" fill="none" /><path d="M66 246L38 288" stroke="#6E80AB" stroke-width="4" stroke-linecap="round" opacity=".7" />
+    <path d="M84 4V60Q84 66 91 64M116 4V60Q116 66 123 64" class="hook" /></Fragment>}
+  {n === 'silikon' && <Fragment>
+    <path d="M94 12H106L116 104H84Z" fill={u('wh')} /><rect x="78" y="100" width="44" height="12" rx="3" fill="#C2CDDA" /><rect x="62" y="110" width="76" height="206" rx="6" fill={u('wh')} /><path d="M62 232H138V254H62Z" fill="#2A8CCB" /><path d="M72 118V308" stroke="#FFF" stroke-width="6" opacity=".9" /><path d="M62 306H138" stroke="#A9B8C9" stroke-width="2" /></Fragment>}
+  {n === 'noz' && <Fragment>
+    <path d="M86 222H116V292L86 318Z" fill={u('st')} /><path d="M86 248L116 226M86 272L116 250M86 296L116 274" stroke="#7F8D9E" stroke-width="1.6" /><path d="M116 222V292L86 318" stroke="#FFF" stroke-width="2" fill="none" opacity=".8" />
+    <path d="M78 34Q78 20 92 20H110Q124 20 124 34V214Q124 228 112 228H90Q78 228 78 214Z" fill={u('nv')} /><path d="M92 66H110V212H92Z" fill="#0E1730" /><rect x="90" y="150" width="22" height="42" rx="5" fill="#2A8CCB" /><path d="M94 160H108M94 171H108M94 182H108" stroke="#0E4F98" stroke-width="3" /><path d="M85 40V206" stroke="#6E80AB" stroke-width="4" stroke-linecap="round" opacity=".7" />
+    <circle cx="101" cy="42" r="6" fill="#0C4C94" /><path d="M101 4V34Q101 44 109 41" class="hook" /></Fragment>}
+  {n === 'krpa' && <Fragment>
+    <path d="M100 26Q74 40 60 96Q40 170 30 262Q46 276 64 264Q80 300 100 306Q120 300 134 268Q154 278 172 258Q158 168 140 96Q126 40 100 26Z" fill="#E8F0F8" />
+    <path d="M100 26Q84 60 78 130Q72 210 64 264Q80 300 100 306Q104 180 100 26Z" fill="#C9D8E8" /><path d="M100 26Q122 70 128 140Q134 210 134 268Q154 278 172 258Q158 168 140 96Q126 40 100 26Z" fill="#D8E4F0" /><path d="M100 30Q92 160 98 300M106 40Q116 150 118 288" stroke="#A9BCD0" stroke-width="2.5" fill="none" opacity=".8" />
+    <path d="M33 244Q48 258 66 246M66 246Q82 280 100 287Q118 281 132 250M132 250Q152 260 170 240" fill="none" stroke="#2A8CCB" stroke-width="5" /><path d="M100 4V28Q100 40 109 36" class="hook" /></Fragment>}
+</svg>
+<style>
+.tool{overflow:visible;filter:drop-shadow(.7rem 1.1rem .9rem rgba(4,20,44,.5))}
+.tool :global(.hook){fill:none;stroke:#D5DCE4;stroke-width:4;stroke-linecap:round}
+</style>

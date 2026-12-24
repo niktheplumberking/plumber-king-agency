@@ -1,0 +1,20 @@
+---
+// Like kit/Pic, but takes imported pictures instead of names: for pictures that a script also needs, or that lie over each other.
+//   import a from '../../assets/in/kulir-layer0-d.webp';   <Shot d={a} m={b} w={1440} mw={118} alt="" />
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+interface Props { d: ImageMetadata; m: ImageMetadata; w: number; mw: number; alt: string; class?: string; q?: number; [k: string]: any }
+const { d, m, w, mw, alt, class: cls, q = 62, ...rest } = Astro.props;
+const one = async (src: ImageMetadata, at: number[], sizes: string, format: 'avif' | 'webp') => {
+  if (import.meta.env.DEV) return { set: `${src.src} ${src.width}w`, src: src.src };
+  const ws = [...new Set(at.map((n) => Math.round(Math.min(n, src.width))))], r = await getImage({ src, widths: ws, width: ws[ws.length - 1], sizes, format, quality: q });
+  return { set: r.srcSet.attribute || `${r.src} ${ws[0]}w`, src: r.src };
+};
+const ds = `${(w / 14.4).toFixed(1)}vw`, ms = `min(${(mw / 3.9).toFixed(1)}vw, ${Math.round(mw * 1.64)}px)`, da = [w, w * 1.5], ma = [mw * 1.5, mw * 2];
+const [D, DW, M, MW] = await Promise.all([one(d, da, ds, 'avif'), one(d, da, ds, 'webp'), one(m, ma, ms, 'avif'), one(m, ma, ms, 'webp')]);
+---
+<picture class:list={['pic', cls]} {...rest}>
+  <source media="(min-width:1000px)" type="image/avif" srcset={D.set} sizes={ds} width={d.width} height={d.height} /><source media="(min-width:1000px)" srcset={DW.set} sizes={ds} width={d.width} height={d.height} />
+  <source type="image/avif" srcset={M.set} sizes={ms} width={m.width} height={m.height} /><source srcset={MW.set} sizes={ms} width={m.width} height={m.height} />
+  <img src={DW.src} alt={alt} width={d.width} height={d.height} loading="lazy" decoding="async" />
+</picture>

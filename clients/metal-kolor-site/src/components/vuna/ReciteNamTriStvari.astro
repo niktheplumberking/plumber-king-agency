@@ -1,46 +1,29 @@
 ---
-// 06 ReciteNamTriStvari
-import Btn from '../kit/Btn.astro';
-import Icon from '../kit/Icon.astro';
-import Pic from '../kit/Pic.astro';
+// 6 The three things to say on the phone, beside the shop's own forklift.
+import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro'; import Zovi from './Zovi.astro';
 ---
 <section class="sec s on-dark" id="recite-nam-tri-stvari" aria-labelledby="recite-nam-tri-stvari-h">
   <div class="stage">
-    <Pic d="in/vuna-v-fork" m="in/vuna-v-fork-m" w={650} mw={390} alt="" class="p1" />
-    <h2 class="h1" id="recite-nam-tri-stvari-h">Recite nam <br />tri stvari.</h2>
-    <p class="t1">Gde ide?</p>
-    <p class="t2">Koliko kvadrata?</p>
-    <p class="t3">Koliko je duboko mesto za vunu?</p>
+    <Pic d="in/vuna-v-fork" m="in/vuna-v-fork-m" w={650} mw={390} alt="Viljuškar istovaruje paletu robe pred magacinom" class="p1" />
+    <h2 class="h1" id="recite-nam-tri-stvari-h" data-reveal="1" data-fx="fade">Recite nam <br />tri stvari.</h2>
+    <ol class="list">{['Gde ide?', 'Koliko kvadrata?', 'Koliko je duboko mesto za vunu?'].map((t, i) => <li data-reveal={i + 1} data-fx="right">{t}</li>)}</ol>
     <p class="t4">Pozovite pre dolaska, pa ćemo vam reći šta trenutno imamo.</p>
-    <a class="x1" href="#TODO empty"></a>
-    <Icon n="phone" class="v1" />
-    <p class="t5">Pozovite 064 852 0101</p>
-    <Btn href="#upit" kind="o" class="b1">Pošaljite upit</Btn>
+    <Zovi on={false} class="c1" /><Btn href="#upit" kind="o" class="b1">Pošaljite upit</Btn>
   </div>
 </section>
 <style>
-.s{height:80.2rem;background:var(--btn)}.stage{height:100%}.stage>*{position:absolute}
+.s{height:80.2rem;background:var(--btn);color:#fff}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:30rem}
-.h1{left:1.6rem;top:33.6rem;width:35.8rem;font:900 4.8rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.096rem;color:#fff;text-align:left}
-.t1{left:1.6rem;top:44.6rem;width:36.2rem;font:800 2.1rem/3.8rem var(--head);font-stretch:103%;color:var(--light);text-align:left;white-space:nowrap;letter-spacing:-.04rem}
-.t2{left:1.6rem;top:48.4rem;width:36.2rem;font:800 2.1rem/3.8rem var(--head);font-stretch:103%;color:var(--light);text-align:left;white-space:nowrap;letter-spacing:-.04rem}
-.t3{left:1.6rem;top:52.2rem;width:36.2rem;font:800 2.1rem/3.8rem var(--head);font-stretch:103%;color:var(--light);text-align:left;white-space:nowrap;letter-spacing:-.04rem}
-.t4{left:1.6rem;top:56.8rem;width:35.8rem;font:500 1.8rem/1.5 var(--head);color:#fff;text-align:left}
-.x1{left:1.6rem;top:63.6rem;width:35.8rem;height:6rem;border-radius:.6rem;background:#fff}
-.v1{left:4.4rem;top:65.3rem;width:2.6rem;height:2.6rem;color:var(--btn)}
-.t5{left:7.8rem;top:63.6rem;width:27.6rem;font:800 1.9rem/6rem var(--head);font-stretch:104%;color:var(--ink);text-align:center;white-space:nowrap}
-.b1{left:1.6rem;top:70.6rem;width:35.8rem;height:6rem;font-size:1.9rem}
+.h1{left:1.6rem;top:33.6rem;width:35.8rem;font-size:4.8rem;text-align:left}
+.list{left:1.6rem;top:44.6rem;width:36.2rem;font:800 2.1rem/3.8rem var(--head);font-stretch:103%;color:var(--light);white-space:nowrap;letter-spacing:-.04rem}
+.t4{left:1.6rem;top:56.8rem;width:35.8rem;font:500 1.8rem/1.5 var(--head)}
+.c1{left:1.6rem;top:63.6rem;width:35.8rem}.b1{left:1.6rem;top:70.6rem;width:35.8rem;height:6rem;font-size:1.9rem}
 @media(min-width:1000px){
 .s{height:68rem}
 .p1{left:0;width:65rem;height:68rem}
-.h1{left:73rem;top:9.2rem;width:64rem;font:900 7.6rem/1.02 var(--head);letter-spacing:-.152rem;font-stretch:112%}
-.t1{left:73rem;top:27.8rem;width:65rem;font:800 3.3rem/5.6rem var(--head);letter-spacing:-.05rem;font-stretch:108%}
-.t2{left:73rem;top:33.4rem;width:65rem;font:800 3.3rem/5.6rem var(--head);letter-spacing:-.05rem;font-stretch:108%}
-.t3{left:73rem;top:39rem;width:65rem;font:800 3.3rem/5.6rem var(--head);letter-spacing:-.05rem;font-stretch:108%}
-.t4{left:73rem;top:46.4rem;width:64rem;font:500 2.1rem/1.5 var(--head)}
-.x1{left:73rem;top:52.4rem;width:32rem;height:6.4rem}
-.v1{left:75.8rem;top:54.3rem}
-.t5{left:79.2rem;top:52.4rem;width:23.8rem;font:800 2rem/6.4rem var(--head);font-stretch:104%}
-.b1{left:106.6rem;top:52.4rem;width:29.4rem;height:6.4rem;font-size:2rem}
+.h1{left:73rem;top:9.2rem;width:64rem;font-size:7.6rem}
+.list{left:73rem;top:27.8rem;width:65rem;font-size:3.3rem;line-height:5.6rem;letter-spacing:-.05rem;font-stretch:108%}
+.t4{left:73rem;top:46.4rem;width:64rem;font-size:2.1rem}
+.c1{left:73rem;top:52.4rem;width:32rem}.b1{left:106.6rem;top:52.4rem;width:29.4rem;height:6.4rem;font-size:2rem}
 }
 </style>

@@ -1,79 +1,48 @@
 ---
-// 03 StaStaneStaProde
-import Art from '../kit/Art.astro';
-import Icon from '../kit/Icon.astro';
-import Pic from '../kit/Pic.astro';
+// 3 The wool wall between two rooms: fire stops, sound comes out small, vapour goes through. The scroll sends each of them in from the left (scripts/vuna.ts).
+//   The photo already holds the finished scene; .dk = its own dark laid over what has not come yet, .cold = the wool before the fire touches it.
+import Pic from '../kit/Pic.astro'; import Zovi from './Zovi.astro';
+const wave = (x0: number, x1: number, y: number, a0: number, a1: number, per: number) => { const n = Math.ceil((x1 - x0) / (per / 16)); let d = ''; for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n, a = a0 + ((a1 - a0) * i) / n; d += `${i ? 'L' : 'M'}${x.toFixed(1)} ${(y + a * Math.sin(((x - x0) / per) * 2 * Math.PI)).toFixed(1)}`; } return d; };
+const R = [
+  ['Vatra', 'Ne gori.', 'Kamena vuna ne gori i ne širi vatru. Zato ide i tamo gde projekat traži zaštitu od požara.', 262, 376, 358], ['Zvuk', 'Utihne.', 'Vlakna upijaju zvuk, pa se kroz pregradni zid manje čuje druga soba.', 574, 636, 664],
+  ['Para', 'Prođe.', 'Vuna propušta vodenu paru. U potkrovlju zato sa tople strane ide parna brana.', 838, 896, 970]] as const;
+const r = (n: number) => `${+(n / 10).toFixed(2)}rem`;
 ---
 <section class="sec s on-dark" id="sta-stane-sta-prode" aria-labelledby="sta-stane-sta-prode-h">
   <div class="stage">
-    <Pic d="in/vuna-v-scene" m="in/vuna-v-scene-m" w={1500} mw={390} alt="" class="p1" />
-    <h2 class="h1" id="sta-stane-sta-prode-h"><span class="w1">Šta stane,</span> <span class="w2">šta prođe?</span> <span class="w3">Šta stane, <br />šta prođe?</span></h2>
-    <svg class="v1" viewBox="0 0 390 1080" fill="none" aria-hidden="true"><path d="M6.0 564.0L7.5 572.8L9.0 580.9L10.5 587.7L12.0 592.7L13.5 595.5L15.0 595.8L16.5 593.8L18.0 589.4L19.5 583.1L21.1 575.3L22.6 566.6L24.1 557.7L25.6 549.4L27.1 542.1L28.6 536.5L30.1 533.1L31.6 532.0L33.1 533.4L34.6 537.1L36.1 542.9L37.6 550.3L39.1 558.8L40.6 567.7L42.1 576.3L43.6 583.9L45.1 590.0L46.6 594.1L48.2 595.9L49.7 595.3L51.2 592.2L52.7 587.0L54.2 580.0L55.7 571.7L57.2 562.9L58.7 554.2L60.2 546.2L61.7 539.6L63.2 534.8L64.7 532.3L66.2 532.3L67.7 534.7L69.2 539.3L70.7 545.8L72.2 553.8L73.7 562.5L75.2 571.3L76.8 579.6L78.3 586.7L79.8 592.0L81.3 595.2L82.8 596.0L84.3 594.3L85.8 590.3L87.3 584.3L88.8 576.7L90.3 568.1L91.8 559.2L93.3 550.7L94.8 543.3L96.3 537.4L97.8 533.5L99.3 532.0L100.8 533.0L102.3 536.3L103.8 541.8L105.4 549.0L106.9 557.3L108.4 566.2L109.9 574.8L111.4 582.7L112.9 589.1L114.4 593.6L115.9 595.8L117.4 595.6L118.9 592.9L120.4 588.0L121.9 581.3L123.4 573.2L124.9 564.4L126.4 555.6L127.9 547.5L129.4 540.6L130.9 535.5L132.5 532.6L134.0 532.1L135.5 534.1L137.0 538.3L138.5 544.6L140.0 552.3L141.5 561.0L143.0 569.8L144.5 578.2L146.0 585.6" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M282.0 564.0L283.5 566.3L285.1 567.9L286.6 568.6L288.2 568.2L289.7 566.9L291.2 565.0L292.8 563.0L294.3 561.3L295.8 560.3L297.4 560.2L298.9 560.9L300.5 562.3L302.0 564.0L303.5 565.6L305.1 566.7L306.6 567.1L308.2 566.8L309.7 565.9L311.2 564.7L312.8 563.4L314.3 562.3L315.8 561.7L317.4 561.7L318.9 562.2L320.5 563.0L322.0 564.0" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-width="3.5"/></svg>
-    <p class="t1">Vatra: <span style="color:var(--light)">ne gori.</span></p>
-    <Art d="vuna-03-1" class="v2" />
-    <p class="t2">Vatra</p>
-    <p class="t3">Ne gori.</p>
-    <p class="t4">Kamena vuna ne gori i ne širi vatru. Zato ide i tamo gde projekat traži zaštitu od požara.</p>
-    <p class="t5">Zvuk: <span style="color:var(--light)">utihne.</span></p>
-    <p class="t6">Zvuk</p>
-    <p class="t7">Utihne.</p>
-    <p class="t8">Vlakna upijaju zvuk, pa se kroz pregradni zid manje čuje druga soba.</p>
-    <p class="t9">Para: <span style="color:var(--light)">prođe.</span></p>
-    <p class="t10">Para</p>
-    <p class="t11">Prođe.</p>
-    <p class="t12">Vuna propušta vodenu paru. U potkrovlju zato sa tople strane ide parna brana.</p>
-    <a class="x1" href="#TODO empty"></a>
-    <Icon n="phone" class="v3" />
-    <p class="t13">Pozovite 064 852 0101</p>
+    <Pic d="in/vuna-v-scene" m="in/vuna-v-scene-m" w={1500} mw={390} alt="Zid od kamene vune: vatra staje na njemu, a para prolazi" class="p1" />
+    <Pic d="in/vuna-cold-d" m="in/vuna-cold-m" w={89} mw={74} alt="" class="cold" data-cold />
+    <i class="dk k1" data-dk="fire"></i><i class="dk k2" data-dk="in"></i><i class="dk k3" data-dk="out"></i>
+    <h2 class="h1" id="sta-stane-sta-prode-h"><span data-reveal="1" data-fx="left">Šta stane,</span> <span data-reveal="2" data-fx="right">šta prođe?</span></h2>
+    {[['only-d', '0 0 1440 1120', wave(80, 606, 716, 50, 50, 50), wave(824, 884, 716, 8, 3, 25), 8, 4], ['only-m', '0 0 390 1080', wave(6, 146, 564, 32, 32, 34), wave(282, 322, 564, 5, 2, 20), 6, 3.5]].map(([c, vb, a, b, w1, w2]: any) =>
+      <svg class={`wv ${c}`} viewBox={vb} fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-wave><path d={a} stroke-width={w1} pathLength="1" /><path d={b} stroke-width={w2} pathLength="1" /></svg>)}
+    <dl>{R.map(([n, a, t, ly, y, my]) => <div style={`--ly:${r(ly)};--y:${r(y)};--my:${r(my)}`}><dt>{n}<span class="mm">:</span></dt><dd class="a" data-reveal="1" data-fx="fade">{a}</dd><dd class="t" data-reveal="2">{t}</dd></div>)}</dl>
+    <Zovi class="c1 only-m" />
   </div>
 </section>
 <style>
-.s{height:120.6rem;background:#16181D}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:108rem}
-.h1{left:1.6rem;top:4.4rem;width:35.8rem;font:900 4.8rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.096rem;color:#fff;text-align:left}
-.w1{display:none}
-.w2{display:none}
-.w3{display:inline}
-.v1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:108rem}
-.t1{left:1.6rem;top:35.8rem;width:35.8rem;font:900 2.8rem/3.6rem var(--head);font-stretch:110%;color:#fff;text-align:left;letter-spacing:-.06rem;white-space:nowrap}
-.v2{display:none}
-.t2{display:none}
-.t3{display:none}
-.t4{left:1.6rem;top:39.8rem;width:35.8rem;font:500 1.65rem/1.42 var(--head);color:#fff;text-align:left}
-.t5{left:1.6rem;top:66.4rem;width:35.8rem;font:900 2.8rem/3.6rem var(--head);font-stretch:110%;color:#fff;text-align:left;letter-spacing:-.06rem;white-space:nowrap}
-.t6{display:none}
-.t7{display:none}
-.t8{left:1.6rem;top:70.4rem;width:35.8rem;font:500 1.65rem/1.42 var(--head);color:#fff;text-align:left}
-.t9{left:1.6rem;top:97rem;width:35.8rem;font:900 2.8rem/3.6rem var(--head);font-stretch:110%;color:#fff;text-align:left;letter-spacing:-.06rem;white-space:nowrap}
-.t10{display:none}
-.t11{display:none}
-.t12{left:1.6rem;top:101rem;width:35.8rem;font:500 1.65rem/1.42 var(--head);color:#fff;text-align:left}
-.x1{left:1.6rem;top:108.6rem;width:35.8rem;height:6rem;border-radius:.6rem;background:var(--btn)}
-.v3{left:4.4rem;top:110.3rem;width:2.6rem;height:2.6rem;color:#fff}
-.t13{left:7.8rem;top:108.6rem;width:27.6rem;font:800 1.9rem/6rem var(--head);font-stretch:104%;color:#fff;text-align:center;white-space:nowrap}
+.s{height:120.6rem;background:#17181C;color:#fff}.stage{height:100%}.stage>*{position:absolute}
+.p1{left:0;top:0;width:39rem;height:108rem}.p1 :global(img){object-fit:fill}
+.cold{left:18.6rem;top:16.2rem;width:7.4rem;height:19rem;opacity:0}
+.dk{display:none;background:#17181C}:global(html.motion) .dk{display:block}
+.k1{left:0;top:15.8rem;width:19rem;height:19.8rem}.k2{left:0;top:77rem;width:18rem;height:20rem}.k3{left:28.4rem;top:77rem;width:10.6rem;height:20rem}
+.h1{left:1.6rem;top:4.4rem;width:35.8rem;font-size:4.8rem;text-align:left}.h1 span{display:block}
+.wv{left:0;top:0;width:39rem;height:108rem}.wv path{stroke:var(--light);stroke-dasharray:1}
+dl{left:0;top:0;width:100%}dl>div{position:absolute;left:1.6rem;top:var(--my);width:35.8rem;display:flex;flex-wrap:wrap;column-gap:.7rem}
+dt,.a{font:900 2.8rem/3.6rem var(--head);font-stretch:110%;letter-spacing:-.06rem;white-space:nowrap}.a{color:var(--light);text-transform:lowercase}.t{width:100%;margin-top:.4rem;font:500 1.65rem/1.42 var(--head)}
+.c1{left:1.6rem;top:108.6rem;width:35.8rem;display:inline-flex!important}
+/* wider than a phone: the fire and the vapour start softly instead of at a cut edge */
+@media(min-width:660px) and (max-width:999px){.p1{mask-image:linear-gradient(90deg,transparent,#000 14%,#000 90%,transparent)}}
 @media(min-width:1000px){
-.s{height:112rem}
+.s{height:112rem}.mm{display:none}
 .p1{left:-2.8rem;width:150rem;height:119rem}
-.h1{left:0;top:7.6rem;width:144rem;height:10rem;font:900 8.2rem/1.1 var(--head);letter-spacing:-.24rem;font-stretch:112%}
-.w1{position:absolute;left:8rem;top:0;width:52rem;white-space:nowrap;display:block}
-.w2{position:absolute;left:92rem;top:0;width:50rem;white-space:nowrap;display:block}
-.w3{display:none}
-.v1{display:none}
-.t1{display:none}
-.v2{left:0;top:0;width:144rem;height:112rem;display:block}
-.t2{left:8rem;top:26.2rem;width:29rem;font:900 5.8rem/7rem var(--head);font-stretch:112%;color:#fff;text-align:left;letter-spacing:-.16rem;white-space:nowrap;display:block}
-.t3{left:92rem;top:37.6rem;width:44rem;font:900 5.2rem/1.15 var(--head);font-stretch:112%;color:var(--light);text-align:left;letter-spacing:-.12rem;white-space:nowrap;display:block}
-.t4{left:92rem;top:44.2rem;width:41rem;font:500 2rem/1.5 var(--head);text-wrap:balance}
-.t5{display:none}
-.t6{left:8rem;top:57.4rem;width:29rem;font:900 5.8rem/7rem var(--head);font-stretch:112%;color:#fff;text-align:left;letter-spacing:-.16rem;white-space:nowrap;display:block}
-.t7{left:92rem;top:63.6rem;width:44rem;font:900 5.2rem/1.15 var(--head);font-stretch:112%;color:var(--light);text-align:left;letter-spacing:-.12rem;white-space:nowrap;display:block}
-.t8{left:92rem;top:70.2rem;width:41rem;font:500 2rem/1.5 var(--head);text-wrap:balance}
-.t9{display:none}
-.t10{left:8rem;top:83.8rem;width:29rem;font:900 5.8rem/7rem var(--head);font-stretch:112%;color:#fff;text-align:left;letter-spacing:-.16rem;white-space:nowrap;display:block}
-.t11{left:92rem;top:89.6rem;width:44rem;font:900 5.2rem/1.15 var(--head);font-stretch:112%;color:var(--light);text-align:left;letter-spacing:-.12rem;white-space:nowrap;display:block}
-.t12{left:92rem;top:96.2rem;width:41rem;font:500 2rem/1.5 var(--head);text-wrap:balance}
-.x1{display:none}
-.v3{display:none}
-.t13{display:none}
+.cold{left:60.3rem;top:33rem;width:8.9rem;height:29rem}
+.k1{left:-2.8rem;top:20rem;width:64.2rem;height:42.6rem}.k2{left:-2.8rem;top:77rem;width:64.2rem;height:38rem}.k3{left:82.8rem;top:68rem;width:44rem;height:46rem}
+.h1{left:0;top:7.6rem;width:144rem;font-size:8.2rem;line-height:1.1;letter-spacing:-.24rem}.h1 span{position:absolute;left:8rem;top:0;white-space:nowrap}.h1 span+span{left:92rem}
+.wv{width:144rem;height:112rem}
+dl>div{left:0;top:0;width:100%;display:block}dl>div>*{position:absolute}
+dt{left:8rem;top:var(--ly);font-size:5.8rem;line-height:7rem;font-stretch:112%;letter-spacing:-.16rem}
+.a{left:92rem;top:var(--y);font-size:5.2rem;line-height:1.15;font-stretch:112%;letter-spacing:-.12rem;text-transform:none}.t{left:92rem;top:calc(var(--y) + 6.6rem);width:41rem;margin:0;font-size:2rem;line-height:1.5;text-wrap:balance}
+.c1{display:none!important}
 }
 </style>

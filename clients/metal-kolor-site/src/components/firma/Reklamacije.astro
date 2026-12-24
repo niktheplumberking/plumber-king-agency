@@ -1,22 +1,20 @@
 ---
-// 03 Reklamacije
+// 03 Reklamacije: four questions with their answers, then phone and e-mail.
 import Btn from '../kit/Btn.astro';
 import Icon from '../kit/Icon.astro';
 import { SITE } from '../../data/site';
 ---
 <section class="sec s" id="reklamacije" aria-labelledby="reklamacije-h">
   <div class="stage">
-    <h2 class="h1" id="reklamacije-h">Reklamacije</h2>
-    <p class="t1">Kako</p>
-    <p class="t2">Dođite u radnju, pozovite <b style="white-space:nowrap">064 852 0101</b> ili pišite na <b style="white-space:nowrap">office@metal-kolor.rs</b>. Recite ili napišite šta nije u redu.</p>
-    <p class="t3">Šta da ponesete</p>
-    <p class="t4">Račun ili drugi dokaz o kupovini, i proizvod ili njegovu sliku.</p>
-    <p class="t5">Šta dalje</p>
-    <p class="t6">Odgovaramo u roku koji propisuje Zakon o zaštiti potrošača.</p>
-    <p class="t7">Ako se ne složimo</p>
-    <p class="t8">Možete se obratiti tržišnoj inspekciji ili udruženju za zaštitu potrošača.</p>
-    <Btn href={SITE.tel} kind="p" class="b1"><Icon n="phone" />Pozovite 064 852 0101</Btn>
-    <Btn href={`mailto:${SITE.email}`} kind="w" class="b2">office@metal-kolor.rs</Btn>
+    <h2 class="h1" id="reklamacije-h" data-reveal="1" data-fx="lines">Reklamacije</h2>
+    <dl class="g">
+      <div class="g" data-reveal="2"><dt class="t1">Kako</dt><dd class="t2">Dođite u radnju, pozovite <a href={SITE.tel} data-ev="call">{SITE.phone}</a> ili pišite na <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Recite ili napišite šta nije u redu.</dd></div>
+      <div class="g" data-reveal="2"><dt class="t3">Šta da ponesete</dt><dd class="t4">Račun ili drugi dokaz o kupovini, i proizvod ili njegovu sliku.</dd></div>
+      <div class="g" data-reveal="3"><dt class="t5">Šta dalje</dt><dd class="t6">Odgovaramo u roku koji propisuje Zakon o zaštiti potrošača.</dd></div>
+      <div class="g" data-reveal="3"><dt class="t7">Ako se ne složimo</dt><dd class="t8">Možete se obratiti tržišnoj inspekciji ili udruženju za zaštitu potrošača.</dd></div>
+    </dl>
+    <Btn href={SITE.tel} kind="p" class="b1" data-ev="call"><Icon n="phone" />Pozovite 064 852 0101</Btn>
+    <Btn href={`mailto:${SITE.email}`} kind="w" class="b2">{SITE.email}</Btn>
   </div>
 </section>
 <style>
@@ -32,6 +30,11 @@ import { SITE } from '../../data/site';
 .t8{left:1.6rem;top:56.8rem;width:35rem;font:500 1.8rem/1.5 var(--head);color:var(--ink);text-align:left}
 .b1{left:1.6rem;top:66.4rem;width:35.8rem;height:5.8rem;font-size:1.9rem}
 .b2{left:1.6rem;top:73.4rem;width:35.8rem;height:5.8rem;font-size:1.8rem}
+/* phone sign beside the words */
+.b1>:global(span),.b2>:global(span){display:inline-flex;align-items:center;gap:1rem}.stage :global(.btn .ic){width:2.2rem;height:2.2rem;color:var(--btn)}.stage :global(.btn-p .ic){color:#fff}
+.t2 a{font-weight:700;white-space:nowrap;text-decoration:underline transparent .15rem;text-underline-offset:.4rem;transition:color .35s var(--ease),text-decoration-color .35s var(--ease)}
+@media(hover:hover){.t2 a:hover{color:var(--btn);text-decoration-color:currentColor}}
+dl,dd{margin:0}
 @media(min-width:1000px){
 .s{height:69rem}
 .h1{left:8rem;top:7.6rem;width:128rem;font:900 8rem/1.02 var(--head);letter-spacing:-.16rem;font-stretch:112%}

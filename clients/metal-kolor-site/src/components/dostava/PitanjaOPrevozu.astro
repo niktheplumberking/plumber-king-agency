@@ -1,57 +1,56 @@
 ---
-// 06 PitanjaOPrevozu
-import Btn from '../kit/Btn.astro';
-import Pic from '../kit/Pic.astro';
-import { SITE } from '../../data/site';
+// 06 Questions, all answers open. With the scroll the straps are pulled from both sides into the buckle (scripts/dostava.ts):
+// .bare is the ground without straps, it lies over the picture and is wiped away. Without motion it is not there.
+import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro';
+import { SITE } from '../../data/site'; import { FAQ } from '../../data/faq-dostava';
+/** line breaks of the design: cut the text after these words, a class says on which screen */
+const br = (t: string, ...cuts: [string, string?][]) => cuts.reduce((s, [w, c]) => s.replace(`${w} `, `${w} <br${c ? ` class="${c}"` : ''}>`), t);
+const [where, who, self, cost] = FAQ;
 ---
-<section class="sec s" id="pitanja-o-prevozu" aria-labelledby="pitanja-o-prevozu-h">
+<section class="sec s" id="pitanja" aria-labelledby="pitanja-h" data-belts>
   <div class="stage">
     <Pic d="in/dostava-board7" m="in/dostava-board7-m" w={1440} mw={390} alt="" class="p1" />
-    <i class="x1"></i>
-    <h2 class="h1" id="pitanja-o-prevozu-h">Pitanja o prevozu</h2>
-    <h2 class="h2">Do kojih mesta vozite?</h2>
-    <p class="t1">Recite nam mesto,<br />pa dogovaramo prevoz.</p>
-    <h2 class="h3">Ko istovara?</h2>
-    <p class="t2">I to dogovaramo unapred. <br class="bd" /> Recite ima li ko <br class="bd" /> da prihvati.</p>
-    <h2 class="h4">Mogu li sam <br class="bd" /> da <br class="bm" />dođem <br class="bd" /> po robu?</h2>
-    <p class="t3">Da. Augusta Cesarca 50k, <br /> pon–pet 7–16, <br class="bd" /> subota 7–13.</p>
-    <Btn href={SITE.tel} kind="p" class="b1">Pozovite 064 852 0101</Btn>
-    <h2 class="h5"><span style="display:block;font-size:13.2rem;line-height:18.2rem;letter-spacing:-.4rem">Koliko</span><span style="display:block">košta prevoz?</span></h2>
-    <p class="t4">Zavisi od količine i&nbsp;mesta. Pozovite, pa&nbsp;dogovaramo.</p>
+    <svg class="bare only-d" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true" data-bare><defs><clipPath id="buckle-d"><path clip-rule="evenodd" d="M0 0H1000V700H0ZM352 376Q342 376 342 388V474H658V388Q658 376 648 376Z" /></clipPath></defs><g clip-path="url(#buckle-d)"><path fill="#A9DCF9" d="M0 0H1000V204L500 418L0 204Z" /><path fill="#125FB4" d="M0 204L500 418L0 632Z" /><path fill="#1E2128" d="M1000 204L500 418L1000 632Z" /><path fill="#E8E8E3" d="M0 632L500 418L1000 632V700H0Z" /></g></svg>
+    <svg class="bare only-m" viewBox="0 0 542 1000" preserveAspectRatio="none" aria-hidden="true" data-bare><defs><clipPath id="buckle-m"><path clip-rule="evenodd" d="M0 0H542V1000H0ZM48 794Q33 794 33 810V950H509V810Q509 794 494 794Z" /></clipPath></defs><g clip-path="url(#buckle-m)"><path fill="#A9DCF9" d="M0 0H542V259L0 328Z" /><path fill="#125FB4" d="M0 328L542 259V589L0 517Z" /><path fill="#1E2128" d="M0 517L542 589V818L0 888Z" /><path fill="#E8E8E3" d="M0 888L542 818V1000H0Z" /></g></svg>
+    <h2 id="pitanja-h">Pitanja o prevozu</h2>
+    <ul class="g">
+      <li class="g"><h3 class="h2">{where.q}</h3><p class="q t1" set:html={br(where.a, ['mesto,'])} /></li>
+      <li class="g on-dark"><h3 class="h3">{who.q}</h3><p class="q t2" set:html={br(who.a, ['unapred.', 'bd'], ['li ko', 'bd'])} /></li>
+      <li class="g on-dark"><h3 class="h4" set:html={br(self.q, ['li sam', 'bd'], ['da', 'bm'], ['dođem', 'bd'])} /><p class="q t3" set:html={br(self.a, ['50k,'], ['7–16,', 'bd'])} /></li>
+      <li class="g"><h3 class="h5" set:html={br(cost.q, ['Koliko'], ['košta', 'bm'])} /><p class="q t4" set:html={cost.a.replace('i mesta', 'i&nbsp;mesta').replace('pa d', 'pa&nbsp;d')} /></li>
+    </ul>
+    <Btn href={SITE.tel} kind="p" class="b1" data-ev="call">Pozovite 064 852 0101</Btn>
     <Pic d="in/dostava-blue-up" m="in/dostava-blue-up-m" w={1440} mw={390} alt="" class="p2" />
   </div>
 </section>
 <style>
 .s{height:117rem;background:#E8E8E3}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:72rem}
-.x1{left:calc(19.5rem - 50vw);top:72rem;width:100vw;height:45rem;background:#E8E8E3}
-.h1{left:calc(19.5rem - 50vw);top:3.4rem;width:100vw;font:900 3.9rem/1 var(--head);font-stretch:112%;letter-spacing:-.078rem;color:var(--ink);text-align:center;white-space:nowrap}
-.h2{left:2rem;top:9.8rem;width:35.6rem;font:900 2.9rem/1 var(--head);font-stretch:112%;letter-spacing:-.058rem;color:var(--ink);text-align:left;white-space:nowrap}
-.t1{left:2rem;top:13.4rem;width:33rem;font:600 1.7rem/1.4 var(--head);color:var(--ink);text-align:left}
-.h3{left:2rem;top:26.2rem;width:35rem;font:900 4.6rem/1 var(--head);font-stretch:112%;letter-spacing:-.092rem;color:#fff;text-align:right;white-space:nowrap}
-.t2{left:11rem;top:31.6rem;width:26rem;font:600 1.7rem/1.4 var(--head);color:#fff;text-align:right}
-.h4{left:2rem;top:43.6rem;width:30rem;font:900 2.4rem/1.05 var(--head);font-stretch:112%;letter-spacing:-.048rem;color:#fff;text-align:left;white-space:nowrap}
-.t3{left:2rem;top:49.4rem;width:33rem;font:600 max(12px,1.6rem)/1.4 var(--head);color:#fff;text-align:left}
-.b1{left:3.6rem;top:58.6rem;width:31.8rem;height:5.6rem;font-size:1.7rem}
-.h5{left:1.7rem;top:71.2rem;width:37.2rem;font:900 9rem/.96 var(--head);font-stretch:112%;letter-spacing:-.32rem;color:var(--ink);text-align:left;white-space:nowrap}
-.t4{left:2rem;top:99rem;width:35rem;font:600 2rem/1.4 var(--head);color:var(--ink);text-align:left}
-.p2{left:calc(19.5rem - 50vw);top:107.4rem;width:100vw;height:9.6rem}
-.p2 :global(img){object-fit:fill}
+.p1,.bare{left:calc(19.5rem - 50vw);top:0;width:100vw;height:72rem}.p1 :global(img){object-fit:fill}
+:global(html:not(.motion)) .bare{display:none!important}
+.bare{--a:0%;--b:0%;--c:0%;clip-path:polygon(var(--a) 0,100% 0,100% 43%,calc(100% - var(--b)) 43%,calc(100% - var(--b)) 70%,calc(100% - var(--c)) 70%,calc(100% - var(--c)) 100%,var(--c) 100%,var(--c) 70%,0 70%,0 43%,var(--a) 43%)}
+h2{left:calc(19.5rem - 50vw);top:3.4rem;width:100vw;font-size:3.9rem;line-height:1;white-space:nowrap}
+h3{font-weight:900;font-stretch:112%;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.q{font:600 1.7rem/1.4 var(--head)}
+.on-dark{color:#fff}
+.h2{left:2rem;top:9.8rem;font-size:2.9rem}.t1{left:2rem;top:13.4rem;width:33rem}
+.h3{left:2rem;top:26.2rem;width:35rem;font-size:4.6rem;text-align:right}.t2{left:11rem;top:31.6rem;width:26rem;text-align:right}
+.h4{left:2rem;top:43.6rem;font-size:2.4rem;line-height:1.05}.t3{left:2rem;top:49.4rem;width:33rem;font-size:max(12px,1.6rem)}
+.h5{left:1.7rem;top:71.2rem;width:37.2rem;font-size:9rem;line-height:.96;letter-spacing:-.32rem}.t4{left:2rem;top:99rem;width:35rem;font-size:2rem}
+/* sits in the buckle of the picture, which is wider on tablets */
+.b1{left:calc(19.5rem - 40.77vw);top:58.6rem;width:81.54vw;height:5.6rem;font-size:1.7rem}
+.p2{left:calc(19.5rem - 50vw);top:107.4rem;width:100vw;height:9.6rem}.p2 :global(img){object-fit:fill}
 @media(min-width:1000px){
 .s{height:129.4rem}
-.p1{left:0;width:144rem;height:101rem}
-.x1{left:0;top:101rem;width:144rem;height:28.4rem}
-.h1{left:0;top:3.6rem;width:144rem;font:900 14.9rem/1 var(--head);letter-spacing:-.5rem;font-stretch:112%}
-.h2{left:32rem;top:23rem;width:80rem;font:900 6.8rem/1 var(--head);letter-spacing:-.136rem;text-align:center;font-stretch:112%}
-.t1{left:42rem;top:31.4rem;width:60rem;font:600 2.4rem/1.35 var(--head);text-align:center}
-.h3{left:7.9rem;top:52.6rem;width:40rem;font:900 5.2rem/1 var(--head);letter-spacing:-.104rem;text-align:left;font-stretch:112%}
-.t2{left:8rem;top:59.4rem;width:35rem;font:600 2rem/1.35 var(--head);text-align:left}
-.h4{left:100rem;top:49.8rem;width:36.1rem;font:900 3.8rem/1.03 var(--head);letter-spacing:-.076rem;text-align:right;font-stretch:112%}
-.t3{left:100rem;top:62.6rem;width:36rem;font:600 1.8rem/1.35 var(--head);text-align:right}
+.p1,.bare{left:0;width:144rem;height:101rem}
+.bare{--x:0%;--t:min(calc(var(--x) + 18%),50%);--u:min(calc(var(--x) + 12%),50%);clip-path:polygon(var(--t) 0,calc(100% - var(--t)) 0,calc(100% - var(--x)) 60%,calc(100% - var(--u)) 100%,var(--u) 100%,var(--x) 60%)}
+h2{left:0;top:3.6rem;width:144rem;font-size:14.9rem;letter-spacing:-.5rem}
+.h2{left:32rem;top:23rem;width:80rem;font-size:6.8rem;text-align:center}.t1{left:42rem;top:31.4rem;width:60rem;font-size:2.4rem;line-height:1.35;text-align:center}
+.h3{left:7.9rem;top:52.6rem;width:40rem;font-size:5.2rem;text-align:left}.t2{left:8rem;top:59.4rem;width:35rem;font-size:2rem;line-height:1.35;text-align:left}
+.h4{left:100rem;top:49.8rem;width:36.1rem;font-size:3.8rem;line-height:1.03;text-align:right}.t3{left:100rem;top:62.6rem;width:36rem;font-size:1.8rem;line-height:1.35;text-align:right}
 .b1{left:51rem;top:55.9rem;width:42rem;height:8.6rem;font-size:2.6rem}
-.h5{left:0;top:70.2rem;width:144rem;font:900 17.6rem/17.6rem var(--head);letter-spacing:-.6rem;text-align:center;font-stretch:112%}
-.t4{left:22rem;top:108rem;width:100rem;font:650 2.8rem/1.35 var(--head);text-align:center}
-.p2{left:0;top:112.4rem;width:144rem;height:17rem}
-.p2 :global(img){object-fit:cover}
+.h5{left:0;top:70.2rem;width:144rem;font-size:17.6rem;line-height:17.6rem;letter-spacing:-.6rem;text-align:center}
+.h5::first-line{font-size:13.2rem;line-height:18.2rem;letter-spacing:-.4rem}
+.t4{left:22rem;top:108rem;width:100rem;font-size:2.8rem;font-weight:650;line-height:1.35;text-align:center}
+.p2{left:0;top:112.4rem;width:144rem;height:17rem}.p2 :global(img){object-fit:cover}
 }
 </style>

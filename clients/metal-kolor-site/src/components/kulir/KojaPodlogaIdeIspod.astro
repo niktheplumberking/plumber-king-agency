@@ -1,23 +1,28 @@
 ---
-// 04 KojaPodlogaIdeIspod
+// 04 What goes under it: the wall gets its coats one after the other while you scroll (scripts/kulir.ts). Finished = the approved picture.
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
+import Shot from './Shot.astro';
+import d0 from '../../assets/in/kulir-layer0-d.webp'; import d1 from '../../assets/in/kulir-layer1-d.webp'; import d2 from '../../assets/in/kulir-layer2-d.webp';
+import m0 from '../../assets/in/kulir-layer0-m.webp'; import m1 from '../../assets/in/kulir-layer1-m.webp'; import m2 from '../../assets/in/kulir-layer2-m.webp';
 import { SITE } from '../../data/site';
+const COATS = [[d0, m0], [d1, m1], [d2, m2]]; // the wall after no, one and two coats
 ---
 <section class="sec s" id="koja-podloga-ide-ispod" aria-labelledby="koja-podloga-ide-ispod-h">
   <div class="stage">
-    <h2 class="h1" id="koja-podloga-ide-ispod-h">Koja podloga <br class="bm" />ide ispod?</h2>
+    <h2 class="h1" id="koja-podloga-ide-ispod-h" data-reveal="1" data-fx="clip">Koja podloga <br class="bm" />ide ispod?</h2>
     <p class="t1">Četiri sloja, ovim redom. <br class="bm" />Kulir dolazi poslednji.</p>
-    <Pic d="in/kulir-strip-d" m="in/kulir-strip-m" w={1440} mw={118} alt="Slojevi: zid, lepak i mrežica, podloga u boji, kulir" class="p1" />
-    <p class="t2">Zid</p>
-    <p class="t3">Ravan, čvrst i suv. Sve što se kruni skida se.</p>
-    <p class="t4">Lepak i mrežica</p>
-    <p class="t5">Kad je ispod stiropor. Mrežica se utapa u lepak.</p>
-    <p class="t6">Podloga u boji</p>
-    <p class="t7">Bliska boji kulira, da se ne vidi između zrna. Mora prvo da se osuši.</p>
-    <p class="t8">Kulir</p>
-    <p class="t9">Nanosi se poslednji i ravna glatkom gletaricom.</p>
-    <Btn href={SITE.tel} kind="p" class="b1">Pitajte za podlogu: 064 852 0101</Btn>
+    <div class="p1" data-layers>
+      {COATS.map(([d, m]) => <Shot d={d} m={m} w={1440} mw={118} alt="" class="ly" data-ly />)}
+      <Pic d="in/kulir-strip-d" m="in/kulir-strip-m" w={1440} mw={118} alt="Isti zid u četiri sloja: goli zid, lepak sa mrežicom, podloga u boji i kulir" class="ly top" data-ly />
+    </div>
+    <ol class="g">
+      <li class="g" data-step><h3 class="t2">Zid</h3><p class="t3">Ravan, čvrst i suv. Sve što se kruni skida se.</p></li>
+      <li class="g" data-step><h3 class="t4">Lepak i mrežica</h3><p class="t5">Kad je ispod stiropor. Mrežica se utapa u lepak.</p></li>
+      <li class="g" data-step><h3 class="t6">Podloga u boji</h3><p class="t7">Bliska boji kulira, da se ne vidi između zrna. Mora prvo da se osuši.</p></li>
+      <li class="g" data-step><h3 class="t8">Kulir</h3><p class="t9">Nanosi se poslednji i ravna glatkom gletaricom.</p></li>
+    </ol>
+    <Btn href={SITE.tel} kind="p" class="b1" data-ev="call">Pitajte za podlogu: 064 852 0101</Btn>
     <a href="/materijal-za-fasadu/" class="a1">Materijal za fasadu →</a>
   </div>
 </section>
@@ -26,6 +31,7 @@ import { SITE } from '../../data/site';
 .h1{left:1rem;top:6rem;width:37rem;font:900 4.4rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.088rem;color:var(--ink);text-align:center}
 .t1{left:2.4rem;top:16.2rem;width:34.2rem;font:600 1.7rem/1.45 var(--head);color:var(--text);text-align:center}
 .p1{left:0;top:23.2rem;width:11.8rem;height:53rem}
+.ly{position:absolute;inset:0}.ly:not(.top){display:none}:global(html.motion) .ly{display:block}
 .t2{left:13.8rem;top:24rem;width:24.8rem;font:900 2.5rem/1.1 var(--head);font-stretch:112%;color:var(--ink);text-align:left;letter-spacing:-.05rem}
 .t3{left:13.8rem;top:27.6rem;width:23.6rem;font:500 max(12px,1.6rem)/1.42 var(--head);color:var(--text);text-align:left}
 .t4{left:13.8rem;top:37.6rem;width:24.8rem;font:900 2.5rem/1.1 var(--head);font-stretch:112%;color:var(--ink);text-align:left;letter-spacing:-.05rem}
@@ -35,7 +41,8 @@ import { SITE } from '../../data/site';
 .t8{left:13.8rem;top:64.2rem;width:24.8rem;font:900 2.5rem/1.1 var(--head);font-stretch:112%;color:var(--ink);text-align:left;letter-spacing:-.05rem}
 .t9{left:13.8rem;top:67.8rem;width:23.6rem;font:500 max(12px,1.6rem)/1.42 var(--head);color:var(--text);text-align:left}
 .b1{left:2rem;top:78.6rem;width:35rem;height:5.6rem;font-size:1.7rem}
-.a1{left:2rem;top:84.8rem;width:35rem;font:800 1.7rem/4.4rem var(--head);color:var(--btn);text-align:center}
+.a1{left:2rem;top:84.8rem;width:35rem;font:800 1.7rem/4.4rem var(--head);color:var(--btn);text-align:center;text-decoration:underline transparent;text-underline-offset:.5rem;text-decoration-thickness:.2rem;transition:text-decoration-color .35s var(--ease)}
+@media(hover:hover){.a1:hover{text-decoration-color:currentColor}}
 @media(min-width:1000px){
 .s{height:93.6rem}
 .h1{left:12rem;top:8.4rem;width:120rem;font:900 7.6rem/1.02 var(--head);letter-spacing:-.152rem;font-stretch:112%}
@@ -52,4 +59,5 @@ import { SITE } from '../../data/site';
 .b1{left:50rem;top:78.4rem;width:44rem;height:6rem;font-size:1.8rem}
 .a1{left:57rem;top:85rem;width:30rem;font:800 1.8rem/4.4rem var(--head)}
 }
+@media(min-width:1000px) and (max-width:1359px){.t2,.t3{left:7rem}}
 </style>

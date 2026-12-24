@@ -1,72 +1,46 @@
 ---
-// 03 KakoIdeRedom
+// 3 Order of work: a closed wall is pulled apart, layer by layer, with the scroll (scripts/fasada.ts). The approved picture, cut into its layers;
+// at rest they lie exactly as in the design. L: file, left, top, width, height on the desktop (px of the 1440 frame) and the same for the phone.
 import Pic from '../kit/Pic.astro';
+const D = [[394, 546, 1046, 194], [89, 18, 399, 646], [226, 33, 363, 637], [395, 48, 377, 641], [683, 78, 367, 637], [849, 93, 353, 635], [997, 108, 361, 636]];
+const M = [[84, 53, 303, 901], [0, 9, 174, 189], [0, 122, 182, 191], [0, 246, 189, 259], [20, 464, 184, 200], [30, 607, 182, 182], [36, 717, 183, 238]];
+const K = 0.8602, r = (n: number) => `${+(n / 10).toFixed(3)}rem`; // the phone picture stands at 86 % in the design
+const css = (i: number) => ['l', 't', 'w', 'h'].map((k, j) => `--d${k}:${r(D[i][j])};--m${k}:${r(M[i][j] * K)}`).join(';');
+const STEPS: [string, string][] = [
+  ['Zid', 'Čist, suv i ravan.'], ['Lepak', 'Na ploču, pa sa pločom na\u00a0zid.'], ['Stiropor', 'Ploča do ploče, bez rupa\u00a0između.'], ['Tiplovi', 'Drže ploče uz zid.'],
+  ['Lepak i mrežica', 'Mrežica se utapa u drugi sloj\u00a0lepka.'], ['Podloga', 'Da se malter lepo\u00a0primi.'], ['Završni malter', 'Ono što se vidi sa\u00a0ulice.']];
 ---
 <section class="sec s on-dark" id="kako-ide-redom" aria-labelledby="kako-ide-redom-h">
   <div class="stage">
-    <svg class="v1" viewBox="0 0 390 1010" fill="none" aria-hidden="true"><defs><radialGradient id="m3_g3"><stop offset="0" stop-color="#3E5470" stop-opacity="0.7"/><stop offset="0.6" stop-color="#2A3648" stop-opacity="0.4"/><stop offset="1" stop-color="#1E2128" stop-opacity="0"/></radialGradient></defs><ellipse cx="195" cy="560" fill="url(#m3_g3)" rx="330" ry="500"/></svg>
-    <svg class="v2" viewBox="0 0 1440 1230" fill="none" aria-hidden="true"><defs><radialGradient id="d3_g3"><stop offset="0" stop-color="#3E5470" stop-opacity="0.75"/><stop offset="0.6" stop-color="#2A3648" stop-opacity="0.4"/><stop offset="1" stop-color="#1E2128" stop-opacity="0"/></radialGradient></defs><ellipse cx="760" cy="620" fill="url(#d3_g3)" rx="820" ry="470"/></svg>
-    <h2 class="h1" id="kako-ide-redom-h">Kako ide redom</h2>
-    <p class="t1">Svaki sloj drži sledeći. <br class="bm" />Zato se nijedan ne preskače.</p>
-    <Pic d="in/fasada-b-ex" m="in/fasada-b-exm" w={1440} mw={335} alt="Slojevi fasade: zid, lepak, stiropor, tiplovi, lepak i mrežica, podloga, završni malter" class="p1" />
-    <p class="t2">Zid</p>
-    <p class="t3">Čist, suv i ravan.</p>
-    <p class="t4">Lepak</p>
-    <p class="t5">Na ploču, pa sa pločom na&nbsp;zid.</p>
-    <p class="t6">Stiropor</p>
-    <p class="t7">Ploča do ploče, bez rupa&nbsp;između.</p>
-    <p class="t8">Tiplovi</p>
-    <p class="t9">Drže ploče uz zid.</p>
-    <p class="t10">Lepak i mrežica</p>
-    <p class="t11">Mrežica se utapa u drugi sloj&nbsp;lepka.</p>
-    <p class="t12">Podloga</p>
-    <p class="t13">Da se malter lepo&nbsp;primi.</p>
-    <p class="t14">Završni malter</p>
-    <p class="t15">Ono što se vidi sa&nbsp;ulice.</p>
+    <i class="glow"></i>
+    <h2 class="h1" id="kako-ide-redom-h" data-reveal="1" data-fx="lines">Kako ide redom</h2>
+    <p class="t1" data-reveal="2" data-fx="fade">Svaki sloj drži sledeći. <br class="bm" />Zato se nijedan ne preskače.</p>
+    <div class="ex" role="img" aria-label="Slojevi fasade: zid, lepak, stiropor, tiplovi, lepak i mrežica, podloga, završni malter" data-ex>
+      {D.map((_, i) => <Pic d={`in/fasada-ex${i}`} m={`in/fasada-exm${i}`} w={D[i][2]} mw={M[i][2]} alt="" class="ly" data-ly={i} style={css(i)} />)}
+    </div>
+    <ol class="g">
+      {STEPS.map(([h, p], i) => <li class:list={['st', `s${i}`]} data-step><h3>{h}</h3><p>{p}</p></li>)}
+    </ol>
   </div>
 </section>
 <style>
-.s{height:101.5rem;background:var(--ink)}.stage{height:100%}.stage>*{position:absolute}
-.v1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:101rem}
-.v2{display:none}
-.h1{left:1rem;top:4.4rem;width:37rem;font:900 4.4rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.088rem;color:#fff;text-align:center}
-.t1{left:1rem;top:9.4rem;width:37rem;font:500 1.7rem/1.4 var(--head);color:#fff;text-align:center}
-.p1{left:0;top:14.6rem;width:33.5rem;height:84.3rem}
-.p1 :global(img){object-fit:cover}
-.t2{left:16.3rem;top:21rem;width:21.7rem;font:900 2rem/1.2 var(--head);font-stretch:104%;color:#fff;text-align:left}
-.t3{left:16.3rem;top:23.5rem;width:21.9rem;font:500 max(12px,1.6rem)/1.32 var(--head);color:var(--mute);text-align:left}
-.t4{left:16.3rem;top:31.6rem;width:21.7rem;font:900 2rem/1.2 var(--head);font-stretch:104%;color:#fff;text-align:left}
-.t5{left:16.3rem;top:34.1rem;width:21.9rem;font:500 max(12px,1.6rem)/1.32 var(--head);color:var(--mute);text-align:left}
-.t6{left:17rem;top:41.4rem;width:21rem;font:900 2rem/1.2 var(--head);font-stretch:104%;color:#fff;text-align:left}
-.t7{left:17rem;top:43.9rem;width:21.2rem;font:500 max(12px,1.6rem)/1.32 var(--head);color:var(--mute);text-align:left}
-.t8{left:17.7rem;top:51.2rem;width:20.3rem;font:900 2rem/1.2 var(--head);font-stretch:104%;color:#fff;text-align:left}
-.t9{left:17.7rem;top:53.7rem;width:20.5rem;font:500 max(12px,1.6rem)/1.32 var(--head);color:var(--mute);text-align:left}
-.t10{left:18.7rem;top:61.9rem;width:19.3rem;font:900 2rem/1.2 var(--head);font-stretch:104%;color:#fff;text-align:left}
-.t11{left:18.7rem;top:64.4rem;width:19.5rem;font:500 max(12px,1.6rem)/1.32 var(--head);color:var(--mute);text-align:left}
-.t12{left:19.4rem;top:72rem;width:18.6rem;font:900 2rem/1.2 var(--head);font-stretch:104%;color:#fff;text-align:left}
-.t13{left:19.4rem;top:74.5rem;width:18.8rem;font:500 max(12px,1.6rem)/1.32 var(--head);color:var(--mute);text-align:left}
-.t14{left:19.9rem;top:82.5rem;width:18.1rem;font:900 2rem/1.2 var(--head);font-stretch:104%;color:#fff;text-align:left}
-.t15{left:19.9rem;top:85rem;width:18.3rem;font:500 max(12px,1.6rem)/1.32 var(--head);color:var(--mute);text-align:left}
+.s{height:101.5rem;background:var(--ink);color:#fff}.stage{height:100%}.stage>*{position:absolute}
+.glow{left:-13.5rem;top:6rem;width:66rem;height:100rem;background:radial-gradient(closest-side,rgba(62,84,112,.7),rgba(42,54,72,.4) 60%,rgba(30,33,40,0))}
+.h1{left:1rem;top:4.4rem;width:37rem;font-size:4.4rem}
+.t1{left:1rem;top:9.4rem;width:37rem;font:500 1.7rem/1.4 var(--head);text-align:center}
+.ex{left:0;top:14.6rem;width:33.5rem;height:84.3rem}
+.ly{position:absolute;left:var(--ml);top:var(--mt);width:var(--mw);height:var(--mh)}
+.st h3{font:900 2rem/1.2 var(--head);font-stretch:104%}.st p{margin-top:.1rem;font:500 max(12px,1.6rem)/1.32 var(--head);color:var(--mute)}
+.st{left:16.3rem;width:21.9rem}
+.s0{top:21rem}.s1{top:31.6rem}.s2{left:17rem;top:41.4rem;width:21.2rem}.s3{left:17.7rem;top:51.2rem;width:20.5rem}.s4{left:18.7rem;top:61.9rem;width:19.5rem}.s5{left:19.4rem;top:72rem;width:18.8rem}.s6{left:19.9rem;top:82.5rem;width:18.3rem}
 @media(min-width:1000px){
 .s{height:120rem}
-.v1{display:none}
-.v2{left:0;top:-.8rem;width:144rem;height:123rem;display:block}
-.h1{left:12rem;top:5.8rem;width:120rem;font:900 9.2rem/1.02 var(--head);letter-spacing:-.184rem;font-stretch:112%}
+.glow{left:-6rem;top:14.2rem;width:164rem;height:94rem;background:radial-gradient(closest-side,rgba(62,84,112,.75),rgba(42,54,72,.4) 60%,rgba(30,33,40,0))}
+.h1{left:12rem;top:5.8rem;width:120rem;font-size:9.2rem}
 .t1{left:32rem;top:16.2rem;width:80rem;font:500 2.2rem/1.45 var(--head)}
-.p1{top:22.4rem;width:144rem;height:76rem}
-.t2{left:9.4rem;top:89.4rem;width:13.6rem;font:900 2rem/1.18 var(--head);font-stretch:108%}
-.t3{left:9.4rem;top:91.8rem;width:13.8rem;font:500 max(12px,1.55rem)/1.4 var(--head)}
-.t4{left:24.8rem;top:90.9rem;width:13.6rem;font:900 2rem/1.18 var(--head);font-stretch:108%}
-.t5{left:24.8rem;top:93.3rem;width:13.8rem;font:500 max(12px,1.55rem)/1.4 var(--head)}
-.t6{left:40.1rem;top:92.4rem;width:13.6rem;font:900 2rem/1.18 var(--head);font-stretch:108%}
-.t7{left:40.1rem;top:94.8rem;width:13.8rem;font:500 max(12px,1.55rem)/1.4 var(--head)}
-.t8{left:55.5rem;top:93.9rem;width:13.6rem;font:900 2rem/1.18 var(--head);font-stretch:108%}
-.t9{left:55.5rem;top:96.3rem;width:13.8rem;font:500 max(12px,1.55rem)/1.4 var(--head)}
-.t10{left:70.8rem;top:95.4rem;width:13.6rem;font:900 2rem/1.18 var(--head);font-stretch:108%}
-.t11{left:70.8rem;top:100.2rem;width:13.8rem;font:500 max(12px,1.55rem)/1.4 var(--head)}
-.t12{left:86.2rem;top:96.9rem;width:13.6rem;font:900 2rem/1.18 var(--head);font-stretch:108%}
-.t13{left:86.2rem;top:99.3rem;width:13.8rem;font:500 max(12px,1.55rem)/1.4 var(--head)}
-.t14{left:101.5rem;top:98.4rem;width:33rem;font:900 2rem/1.18 var(--head);font-stretch:108%}
-.t15{left:101.5rem;top:100.8rem;width:33rem;font:500 max(12px,1.55rem)/1.4 var(--head)}
+.ex{top:22.4rem;width:144rem;height:76rem}
+.ly{left:var(--dl);top:var(--dt);width:var(--dw);height:var(--dh)}
+.st{width:13.8rem}.st h3{font:900 2rem/1.18 var(--head);font-stretch:108%}.st p{margin-top:0;font:500 max(12px,1.55rem)/1.4 var(--head)}
+.s0{left:9.4rem;top:89.4rem}.s1{left:24.8rem;top:90.9rem}.s2{left:40.1rem;top:92.4rem}.s3{left:55.5rem;top:93.9rem}.s4{left:70.8rem;top:95.4rem}.s5{left:86.2rem;top:96.9rem}.s6{left:101.5rem;top:98.4rem;width:33rem}
 }
 </style>

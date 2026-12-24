@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'; import Join from '../components/kit/Join.astro'; import Ask from '../components/home/Ask.astro';
+import { faqLd } from '../lib'; import { FAQ } from '../data/faq-lepak';
 import Hero from '../components/lepak/Hero.astro';
 import KojaVreca from '../components/lepak/KojaVreca.astro';
 import PetSlicnihVrecaPetPoslova from '../components/lepak/PetSlicnihVrecaPetPoslova.astro';
@@ -8,14 +9,16 @@ import KolikoKostaVreca from '../components/lepak/KolikoKostaVreca.astro';
 import PitanjaOLepkuIGlet from '../components/lepak/PitanjaOLepkuIGlet.astro';
 import UzVrecuObicnoIduI from '../components/lepak/UzVrecuObicnoIduI.astro';
 ---
-<Base title="Glet masa i lepak za pločice | Metal Kolor Ruma" description="Glet masa, lepak za pločice, fug masa i masa za nivelaciju u Rumi. Recite podlogu i dobijate pravu vreću. Metal Kolor, 064 852 0101." crumb="Lepak i glet masa">
+<Base title="Glet masa i lepak za pločice | Metal Kolor Ruma" description="Glet masa, lepak za pločice, fug masa i masa za nivelaciju u Rumi. Recite podlogu i dobijate pravu vreću. Metal Kolor, 064 852 0101." crumb="Lepak i glet masa" jsonld={[faqLd(FAQ, Astro.url.pathname, Astro.site!)]}>
   <Hero />
   <KojaVreca />
   <Join d="in/lepak-join-desk0" dt={0} dh={66} m="in/lepak-join-mob0" mt={0} mh={48} />
   <Join d="in/lepak-join-desk1" dt={0} dh={52} m="in/lepak-join-mob1" mt={0} mh={33} />
   <PetSlicnihVrecaPetPoslova />
-  <Join d="in/lepak-join-desk2" dt={-72} dh={132} m="in/lepak-join-mob2" mt={-48} mh={90} />
-  <Join d="in/lepak-join-desk3" dt={-94} dh={209} dx={1126} dw={284} m="in/lepak-join-mob3" mt={-64} mh={128.5} mx={232} mw={166} />
+  <div class="ridges" data-ridges>
+    <Join d="in/lepak-join-desk2" dt={-72} dh={132} m="in/lepak-join-mob2" mt={-48} mh={90} />
+    <Join d="in/lepak-join-desk3" dt={-94} dh={209} dx={1126} dw={284} m="in/lepak-join-mob3" mt={-64} mh={128.5} mx={232} mw={166} />
+  </div>
   <Recenzija />
   <Join d="in/lepak-join-desk4" dt={0} dh={62} m="in/lepak-join-mob4" mt={0} mh={44} />
   <KolikoKostaVreca />
@@ -24,3 +27,7 @@ import UzVrecuObicnoIduI from '../components/lepak/UzVrecuObicnoIduI.astro';
   <UzVrecuObicnoIduI />
   <Ask quote="„Sjajna usluga […]“" by="Danilo Bokić, 2018. · Google" topic="lepak i glet masa" />
 </Base>
+
+<style>/* the trowel stands over the right edge on the phone: cut there, not a wider page */
+.ridges{position:relative;overflow-x:clip;z-index:3}.ridges :global(.join){z-index:auto}
+</style>

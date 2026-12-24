@@ -1,89 +1,51 @@
 ---
-// 04 PrvoPodlogaPaPremaz
+// 04 Five steps; every number stands on its place in the photo
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
+import Roll from './Roll.astro';
+/* x, y = middle of the number on the photo in %, phone / desktop */
+const S = [
+  { n: 'Očistite', t: 'Prašina, masnoća i\u00a0stara boja moraju dole.', m: [6.7, 61.9], d: [11.7, 55.6] },
+  { n: 'Sačekajte', t: 'Nov beton i\u00a0malter moraju da odleže. Podlogu zatim premažite kako piše na pakovanju.', m: [34.1, 59.6], d: [23.4, 72.2] },
+  { n: 'Uglovi prvi', t: 'Ugao, slivnik i\u00a0cev idu pre velike površine.', m: [46.9, 32.3], d: [43.4, 14.4] },
+  { n: 'Dva sloja', t: 'Drugi tek kad prvi očvrsne.', m: [79.5, 42.7], d: [78.1, 25.9] },
+  { n: 'Pregledajte', t: 'Pre pločica i\u00a0pre nego što se rupa zatrpa.', m: [92.8, 75], d: [78.9, 70.4] },
+];
 ---
 <section class="sec s" id="prvo-podloga-pa-premaz" aria-labelledby="prvo-podloga-pa-premaz-h">
   <div class="stage">
-    <Pic d="in/hidro-h4-roll" m="in/hidro-h4-roll-m" w={1440} mw={390} alt="" class="p1" />
-    <h2 class="h1" id="prvo-podloga-pa-premaz-h">Prvo podloga, <br class="bm" />pa premaz</h2>
+    <Roll class="p1" />
+    <h2 class="h1" id="prvo-podloga-pa-premaz-h" data-reveal="1" data-fx="lines">Prvo podloga, <br class="bm" />pa premaz</h2>
+    <div class="ph"><Pic d="in/hidro-h4-steps" m="in/hidro-h4-steps-m" w={1280} mw={390} alt="Ugao kupatila sa slivnikom: levo goli beton, desno plavi premaz" class="p2" />
+      {S.map((x, i) => <span class="dot" style={`--mx:${x.m[0]}%;--my:${x.m[1]}%;--dx:${x.d[0]}%;--dy:${x.d[1]}%`} aria-hidden="true" data-reveal={i + 1} data-fx="fade">{i + 1}</span>)}</div>
+    <ol class="g">
+      {S.map((x, i) => <li class={`k k${i + 1}`} style={`--i:${i}`} data-reveal={i + 1} data-fx="fade"><h3><span class="n">{i + 1}</span>{x.n}</h3><p>{x.t}</p></li>)}
+    </ol>
     <Btn href="#upit" kind="p" class="b1">Pitajte za cenu i stanje</Btn>
-    <Pic d="in/hidro-h4-steps" m="in/hidro-h4-steps-m" w={1280} mw={390} alt="" class="p2" />
-    <p class="t1">1</p>
-    <p class="t2">2</p>
-    <p class="t3">3</p>
-    <p class="t4">4</p>
-    <p class="t5">5</p>
-    <p class="t6">1</p>
-    <p class="t7"><span style="color:var(--btn)">1</span>&nbsp; Očistite</p>
-    <p class="t8">Prašina, masnoća i&nbsp;stara boja moraju dole.</p>
-    <p class="t9">2</p>
-    <p class="t10"><span style="color:var(--btn)">2</span>&nbsp; Sačekajte</p>
-    <p class="t11">Nov beton i&nbsp;malter moraju da odleže. Podlogu zatim premažite kako piše na pakovanju.</p>
-    <p class="t12">3</p>
-    <p class="t13"><span style="color:var(--btn)">3</span>&nbsp; Uglovi prvi</p>
-    <p class="t14">Ugao, slivnik i&nbsp;cev idu pre velike površine.</p>
-    <p class="t15">4</p>
-    <p class="t16"><span style="color:var(--btn)">4</span>&nbsp; Dva sloja</p>
-    <p class="t17">Drugi tek kad prvi očvrsne.</p>
-    <p class="t18">5</p>
-    <p class="t19"><span style="color:var(--btn)">5</span>&nbsp; Pregledajte</p>
-    <p class="t20">Pre pločica i&nbsp;pre nego što se rupa zatrpa.</p>
   </div>
 </section>
 <style>
 .s{height:102.3rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:-10rem;width:100vw;height:18rem}
-.p1 :global(img){object-fit:fill}
 .h1{left:1.6rem;top:8.8rem;width:36.6rem;font:900 4.2rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.084rem;color:var(--ink);text-align:left}
+.ph{left:calc(19.5rem - 50vw);top:19.2rem;width:100vw;height:26rem}.p2{position:absolute;inset:0}
+.dot{position:absolute;left:var(--mx);top:var(--my);width:3rem;height:3rem;margin:-1.5rem 0 0 -1.5rem;border-radius:50%;background:#fff;border:.2rem solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 max(12px,1.5rem)/1 var(--head);color:var(--ink)}
+.k{left:1.6rem;width:36rem}.k1{top:47.2rem}.k2{top:56.1rem}.k3{top:67.5rem}.k4{top:76.4rem}.k5{top:83rem}
+h3{height:3.3rem;padding-left:4.2rem;font:850 2.4rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.029rem;white-space:nowrap}
+.n{position:absolute;left:0;top:-.3rem;font:900 3.4rem/4rem var(--head);font-stretch:112%;letter-spacing:0;color:var(--btn)}
+.k p{padding-left:4.2rem;font:500 1.7rem/1.42 var(--head);color:var(--text);text-align:left}
 .b1{left:1.6rem;top:93.1rem;width:35.8rem;height:5.6rem;font-size:1.8rem}
-.p2{left:calc(19.5rem - 50vw);top:19.2rem;width:100vw;height:26rem}
-.t1{left:1.1rem;top:33.8rem;width:3rem;height:3rem;border-radius:50%;background:#fff;border:.2rem solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 max(12px,1.5rem)/1 var(--head);color:var(--ink)}
-.t2{left:11.8rem;top:33.2rem;width:3rem;height:3rem;border-radius:50%;background:#fff;border:.2rem solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 max(12px,1.5rem)/1 var(--head);color:var(--ink)}
-.t3{left:16.8rem;top:26.1rem;width:3rem;height:3rem;border-radius:50%;background:#fff;border:.2rem solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 max(12px,1.5rem)/1 var(--head);color:var(--ink)}
-.t4{left:29.5rem;top:28.8rem;width:3rem;height:3rem;border-radius:50%;background:#fff;border:.2rem solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 max(12px,1.5rem)/1 var(--head);color:var(--ink)}
-.t5{left:34.7rem;top:37.2rem;width:3rem;height:3rem;border-radius:50%;background:#fff;border:.2rem solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 max(12px,1.5rem)/1 var(--head);color:var(--ink)}
-.t6{left:1.6rem;top:46.9rem;width:4rem;font:900 3.4rem/4rem var(--head);font-stretch:112%;color:var(--btn);text-align:left}
-.t7{left:5.8rem;top:47.2rem;width:30rem;font:850 2.4rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.029rem;white-space:nowrap}
-.t8{left:5.8rem;top:50.5rem;width:31.6rem;font:500 1.7rem/1.42 var(--head);color:var(--text);text-align:left}
-.t9{left:1.6rem;top:55.8rem;width:4rem;font:900 3.4rem/4rem var(--head);font-stretch:112%;color:var(--btn);text-align:left}
-.t10{left:5.8rem;top:56.1rem;width:30rem;font:850 2.4rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.029rem;white-space:nowrap}
-.t11{left:5.8rem;top:59.4rem;width:31.6rem;font:500 1.7rem/1.42 var(--head);color:var(--text);text-align:left}
-.t12{left:1.6rem;top:67.2rem;width:4rem;font:900 3.4rem/4rem var(--head);font-stretch:112%;color:var(--btn);text-align:left}
-.t13{left:5.8rem;top:67.5rem;width:30rem;font:850 2.4rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.029rem;white-space:nowrap}
-.t14{left:5.8rem;top:70.8rem;width:31.6rem;font:500 1.7rem/1.42 var(--head);color:var(--text);text-align:left}
-.t15{left:1.6rem;top:76.1rem;width:4rem;font:900 3.4rem/4rem var(--head);font-stretch:112%;color:var(--btn);text-align:left}
-.t16{left:5.8rem;top:76.4rem;width:30rem;font:850 2.4rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.029rem;white-space:nowrap}
-.t17{left:5.8rem;top:79.7rem;width:31.6rem;font:500 1.7rem/1.42 var(--head);color:var(--text);text-align:left}
-.t18{left:1.6rem;top:82.7rem;width:4rem;font:900 3.4rem/4rem var(--head);font-stretch:112%;color:var(--btn);text-align:left}
-.t19{left:5.8rem;top:83rem;width:30rem;font:850 2.4rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.029rem;white-space:nowrap}
-.t20{left:5.8rem;top:86.3rem;width:31.6rem;font:500 1.7rem/1.42 var(--head);color:var(--text);text-align:left}
+@media(max-width:999px){.p2 :global(img){object-fit:fill}}
 @media(min-width:1000px){
 .s{height:110.8rem}
 .p1{left:0;top:-16rem;width:144rem;height:34.8rem}
-.p1 :global(img){object-fit:cover}
 .h1{left:8rem;top:20.6rem;width:90rem;font:900 7.6rem/1.02 var(--head);letter-spacing:-.152rem;white-space:nowrap;font-stretch:112%}
 .b1{left:110rem;top:21.2rem;width:26rem;height:6.2rem}
-.p2{left:8rem;top:32.4rem;width:128rem;height:54rem}
-.t1{left:20.6rem;top:60rem;width:4.8rem;height:4.8rem;border:.3rem solid var(--ink);font:900 2.4rem/1 var(--head)}
-.t2{left:35.6rem;top:69rem;width:4.8rem;height:4.8rem;border:.3rem solid var(--ink);font:900 2.4rem/1 var(--head)}
-.t3{left:61.2rem;top:37.8rem;width:4.8rem;height:4.8rem;border:.3rem solid var(--ink);font:900 2.4rem/1 var(--head)}
-.t4{left:105.6rem;top:44rem;width:4.8rem;height:4.8rem;border:.3rem solid var(--ink);font:900 2.4rem/1 var(--head)}
-.t5{left:106.6rem;top:68rem;width:4.8rem;height:4.8rem;border:.3rem solid var(--ink);font:900 2.4rem/1 var(--head)}
-.t6{display:none}
-.t7{left:8rem;top:89.6rem;width:24rem;font:850 2.8rem/1.2 var(--head);letter-spacing:-.034rem;font-stretch:108%}
-.t8{left:8rem;top:94.2rem;width:22.6rem;font:500 1.8rem/1.5 var(--head)}
-.t9{display:none}
-.t10{left:34.2rem;top:89.6rem;width:24rem;font:850 2.8rem/1.2 var(--head);letter-spacing:-.034rem;font-stretch:108%}
-.t11{left:34.2rem;top:94.2rem;width:22.6rem;font:500 1.8rem/1.5 var(--head)}
-.t12{display:none}
-.t13{left:60.4rem;top:89.6rem;width:24rem;font:850 2.8rem/1.2 var(--head);letter-spacing:-.034rem;font-stretch:108%}
-.t14{left:60.4rem;top:94.2rem;width:22.6rem;font:500 1.8rem/1.5 var(--head)}
-.t15{display:none}
-.t16{left:86.6rem;top:89.6rem;width:24rem;font:850 2.8rem/1.2 var(--head);letter-spacing:-.034rem;font-stretch:108%}
-.t17{left:86.6rem;top:94.2rem;width:22.6rem;font:500 1.8rem/1.5 var(--head)}
-.t18{display:none}
-.t19{left:112.8rem;top:89.6rem;width:24rem;font:850 2.8rem/1.2 var(--head);letter-spacing:-.034rem;font-stretch:108%}
-.t20{left:112.8rem;top:94.2rem;width:22.6rem;font:500 1.8rem/1.5 var(--head)}
+.ph{left:8rem;top:32.4rem;width:128rem;height:54rem}
+.dot{left:var(--dx);top:var(--dy);width:4.8rem;height:4.8rem;margin:-2.4rem 0 0 -2.4rem;border-width:.3rem;font:900 2.4rem/1 var(--head)}
+.k{left:calc(8rem + var(--i)*26.2rem);top:89.6rem;width:24rem}
+h3{height:4.6rem;padding:0;font:850 2.8rem/1.2 var(--head);letter-spacing:-.034rem;font-stretch:108%}
+.n{position:static;margin-right:1.35rem;font:inherit;font-stretch:inherit;letter-spacing:inherit}
+.k p{width:22.6rem;padding:0;font:500 1.8rem/1.5 var(--head)}
 }
 </style>

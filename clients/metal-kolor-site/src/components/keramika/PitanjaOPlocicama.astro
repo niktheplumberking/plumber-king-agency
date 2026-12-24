@@ -1,82 +1,53 @@
 ---
-// 08 PitanjaOPlocicama
+// 08 Questions (scripts/acc.ts, texts in data/faq-keramika.ts) and three ways on
 import Pic from '../kit/Pic.astro';
+import { FAQ } from '../../data/faq-keramika';
+const L = [['bags', 'Lepak i glet masa', '/lepak-i-glet-masa/'], ['tools', 'Alat i pribor', '/alat-i-pribor/'], ['gips', 'Gips ploče', '/gips-ploce-i-suva-gradnja/']];
 ---
-<section class="sec s" id="pitanja-o-plocicama" aria-labelledby="pitanja-o-plocicama-h">
+<section class="sec s flow" id="pitanja" aria-labelledby="pitanja-h">
+  <Pic d="in/keramika-blue-up" m="in/keramika-blue-up-m" w={1440} mw={390} alt="" class="p1" />
   <div class="stage">
-    <Pic d="in/keramika-blue-up" m="in/keramika-blue-up-m" w={1440} mw={390} alt="" class="p1" />
-    <h2 class="h1" id="pitanja-o-plocicama-h">Pitanja <br class="bm" />o pločicama</h2>
-    <i class="x1"></i>
-    <p class="t1">Koliko rezerve da uzmem?</p>
-    <p class="t2">Za ravan slog obično 10 odsto više, a za riblju kost oko 15. Sačuvajte i nekoliko celih za popravke, jer se ista serija kasnije teško nađe.</p>
-    <svg class="v1" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10.0H17" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3.0"/></svg>
-    <svg class="v2" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 14.0H25" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4.2"/></svg>
-    <i class="x2"></i>
-    <p class="t3">Koji lepak ide u kupatilo?</p>
-    <svg class="v3" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10.0H17M10.0 3V17" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="3.0"/></svg>
-    <svg class="v4" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 14.0H25M14.0 3V25" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="4.2"/></svg>
-    <i class="x3"></i>
-    <p class="t4">Da li imate izložene pločice?</p>
-    <svg class="v5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10.0H17M10.0 3V17" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="3.0"/></svg>
-    <svg class="v6" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 14.0H25M14.0 3V25" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="4.2"/></svg>
-    <h2 class="h2">Treba vam i ovo?</h2>
-    <Pic d="in/keramika-r-bags" m="in/keramika-r-bags" w={472} mw={154} alt="" class="p2" />
-    <a href="/lepak-i-glet-masa/" class="t5"><u style="text-decoration-thickness:.2rem;text-underline-offset:.5rem">Lepak i glet masa</u> →</a>
-    <Pic d="in/keramika-r-tools" m="in/keramika-r-tools" w={472} mw={154} alt="" class="p3" />
-    <a href="/alat-i-pribor/" class="t6"><u style="text-decoration-thickness:.2rem;text-underline-offset:.5rem">Alat i pribor</u> →</a>
-    <Pic d="in/keramika-r-gips" m="in/keramika-r-gips" w={472} mw={154} alt="" class="p4" />
-    <a href="/gips-ploce-i-suva-gradnja/" class="t7"><u style="text-decoration-thickness:.2rem;text-underline-offset:.5rem">Gips ploče</u> →</a>
+    <h2 class="h1" id="pitanja-h" data-reveal="1">Pitanja <br class="bm" />o pločicama</h2>
+    <ul class="list" data-acc data-reveal="2">
+      {FAQ.map((f, i) => (
+        <li class:list={{ open: i === 0 }}>
+          <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`o${i}`}>{f.q}<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.2" aria-hidden="true"><path d="M3 14H25" /><path class="up" d="M14 3V25" /></svg></button></h3>
+          <div class="ans" id={`o${i}`}><div><p>{f.a}</p></div></div>
+        </li>))}
+    </ul>
+    <h2 class="h2" data-reveal="1">Treba vam i ovo?</h2>
+    <ul class="ways">{L.map(([k, t, h]) => <li><a href={h}><span class="im"><Pic d={`in/keramika-r-${k}`} m={`in/keramika-r-${k}`} w={472} mw={154} alt="" /></span><span class="nm"><u>{t}</u> <span class="ar">→</span></span></a></li>)}</ul>
   </div>
 </section>
+<script>import '../../scripts/acc';</script>
 <style>
-.s{height:98.2rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:88.6rem;width:100vw;height:9.6rem}
-.p1 :global(img){object-fit:fill}
-.h1{left:1.6rem;top:2.4rem;width:36.6rem;font:900 4.4rem/1.04 var(--head);font-stretch:112%;letter-spacing:-.088rem;color:var(--ink);text-align:left}
-.x1{left:1.6rem;top:13.8rem;width:35.8rem;height:17.2rem;background:var(--btn);border-radius:.6rem}
-.t1{left:3.2rem;top:14.4rem;width:29.6rem;font:800 1.7rem/5.2rem var(--head);color:#fff;text-align:left;white-space:nowrap;letter-spacing:-.02rem}
-.t2{left:3.2rem;top:19.4rem;width:32.6rem;font:500 1.65rem/1.45 var(--head);color:#fff;text-align:left}
-.v1{left:34rem;top:16rem;width:2rem;height:2rem}
-.v2{display:none}
-.x2{left:1.6rem;top:31.8rem;width:35.8rem;height:6rem;background:#EEF6FD;border-radius:.6rem}
-.t3{left:3.2rem;top:31.8rem;width:29.6rem;font:800 1.7rem/6rem var(--head);color:var(--ink);text-align:left;white-space:nowrap;letter-spacing:-.02rem}
-.v3{left:34rem;top:33.8rem;width:2rem;height:2rem}
-.v4{display:none}
-.x3{left:1.6rem;top:38.6rem;width:35.8rem;height:6rem;background:#EEF6FD;border-radius:.6rem}
-.t4{left:3.2rem;top:38.6rem;width:29.6rem;font:800 1.7rem/6rem var(--head);color:var(--ink);text-align:left;white-space:nowrap;letter-spacing:-.02rem}
-.v5{left:34rem;top:40.6rem;width:2rem;height:2rem}
-.v6{display:none}
-.h2{left:1.6rem;top:49.4rem;width:36.6rem;font:900 3.2rem/1.04 var(--head);font-stretch:112%;letter-spacing:-.064rem;color:var(--ink);text-align:left;white-space:nowrap}
-.p2{left:0;top:54.8rem;width:15.4rem;height:9.8rem}
-.t5{left:17.2rem;top:57.5rem;width:19rem;font:800 1.8rem/4.4rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.p3{left:0;top:65.4rem;width:15.4rem;height:9.8rem}
-.t6{left:17.2rem;top:68.1rem;width:19rem;font:800 1.8rem/4.4rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.p4{left:0;top:76rem;width:15.4rem;height:9.8rem}
-.t7{left:17.2rem;top:78.7rem;width:19rem;font:800 1.8rem/4.4rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
+.s{min-height:98.2rem;background:#fff}
+.stage{padding:2.4rem 0 12.4rem}
+.p1{position:absolute;left:0;bottom:0;width:100%;height:9.6rem}.p1 :global(img){object-fit:fill}
+.h1{margin-left:1.6rem;height:11.4rem;font:900 4.4rem/1.04 var(--head);font-stretch:112%;letter-spacing:-.088rem;text-align:left}
+.list{display:grid;gap:.8rem;padding:0 1.6rem}
+.list li{background:#EEF6FD;border-radius:.6rem;transition:background-color .6s var(--ease)}.list li.open{background:var(--btn);color:#fff}
+button{position:relative;display:block;width:100%;height:6rem;padding:0 4.4rem 0 1.6rem;text-align:left;font:800 1.7rem/1.2 var(--head);letter-spacing:-.02rem;white-space:nowrap;color:inherit;transition:height .6s var(--ease)}.open button{height:5.6rem}
+button svg{position:absolute;right:1.4rem;top:50%;width:2rem;height:2rem;margin-top:-1rem;color:var(--btn);transition:color .6s var(--ease)}.open button svg{color:#fff}.open button svg{margin-top:-.8rem}
+.up{transition:transform .6s var(--ease);transform-origin:50% 50%}.live .open .up{transform:scaleY(0)}
+.ans p{padding:0 1.6rem 2.03rem;font:500 1.65rem/1.45 var(--head)}
+.h2{margin:4.8rem 0 0 1.6rem;height:5.4rem;font:900 3.2rem/1.04 var(--head);font-stretch:112%;letter-spacing:-.064rem;text-align:left;white-space:nowrap}
+.ways{display:grid;gap:.8rem}.ways a{display:flex;align-items:center;gap:1.8rem;height:9.8rem}
+.im{display:block;flex:none;width:15.4rem;height:9.8rem;overflow:hidden}.im :global(.pic){display:block;width:100%;height:100%}.im :global(img){transition:transform .7s var(--ease)}
+.nm{font:800 1.8rem/4.4rem var(--head);white-space:nowrap}u{text-decoration-thickness:.2rem;text-underline-offset:.5rem}
+.ar{display:inline-block;transition:transform .35s var(--ease)}
+@media(hover:hover){.list li:not(.open):hover{background:#D5EAFC}.ways a:hover :global(img){transform:scale(1.04)}.ways a:hover .ar{transform:translateX(.5rem)}.ways a:hover{color:var(--btn-d)}}
 @media(min-width:1000px){
-.s{height:120rem}
-.p1{left:0;top:103rem;width:144rem;height:17rem}
-.p1 :global(img){object-fit:cover}
-.h1{left:16rem;top:2rem;width:112rem;font:900 7.6rem/1.02 var(--head);letter-spacing:-.152rem;text-align:center;font-stretch:112%}
-.x1{left:16rem;top:13.6rem;width:112rem;height:15.8rem}
-.t1{left:19.6rem;top:15.4rem;width:98rem;font:800 2.5rem/4.6rem var(--head);white-space:normal;letter-spacing:normal;font-stretch:104%}
-.t2{left:19.6rem;top:20.8rem;width:98rem;font:500 2.1rem/1.5 var(--head)}
-.v1{display:none}
-.v2{left:121.6rem;top:16.3rem;width:2.8rem;height:2.8rem;display:block}
-.x2{left:16rem;top:30.6rem;width:112rem;height:8rem}
-.t3{left:19.6rem;top:30.6rem;width:98rem;font:800 2.5rem/8rem var(--head);white-space:normal;letter-spacing:normal;font-stretch:104%}
-.v3{display:none}
-.v4{left:121.6rem;top:33.2rem;width:2.8rem;height:2.8rem;display:block}
-.x3{left:16rem;top:39.8rem;width:112rem;height:8rem}
-.t4{left:19.6rem;top:39.8rem;width:98rem;font:800 2.5rem/8rem var(--head);white-space:normal;letter-spacing:normal;font-stretch:104%}
-.v5{display:none}
-.v6{left:121.6rem;top:42.4rem;width:2.8rem;height:2.8rem;display:block}
-.h2{left:8rem;top:55.4rem;width:128rem;font:900 5.2rem/1.02 var(--head);letter-spacing:-.104rem;white-space:normal;font-stretch:112%}
-.p2{top:64rem;width:47.2rem;height:30rem}
-.t5{left:8rem;top:95.4rem;width:38rem;font:800 2.4rem/4.4rem var(--head)}
-.p3{left:48.4rem;top:64rem;width:47.2rem;height:30rem}
-.t6{left:48.4rem;top:95.4rem;width:38rem;font:800 2.4rem/4.4rem var(--head)}
-.p4{left:96.8rem;top:64rem;width:47.2rem;height:30rem}
-.t7{left:96.8rem;top:95.4rem;width:38rem;font:800 2.4rem/4.4rem var(--head)}
+.s{min-height:120rem}
+.stage{padding:2rem 0 20.2rem}
+.p1{height:17rem}.p1 :global(img){object-fit:cover}
+.h1{margin:0;height:11.6rem;font-size:7.6rem;line-height:1.02;letter-spacing:-.152rem;text-align:center}
+.list{gap:1.2rem;padding:0 16rem}
+button{height:8rem;padding:0 9rem 0 3.6rem;font-size:2.5rem;letter-spacing:normal;font-stretch:104%}.open button{height:7.2rem;padding-top:.6rem}
+button svg{right:3.6rem;width:2.8rem;height:2.8rem;margin-top:-1.4rem}.open button svg{margin-top:-1.1rem}
+.ans p{padding:0 10.4rem 2.3rem 3.6rem;font-size:2.1rem;line-height:1.5}
+.h2{margin:7.6rem 0 0 8rem;height:8.6rem;font-size:5.2rem;line-height:1.02;letter-spacing:-.104rem}
+.ways{grid-template-columns:47.2rem 47.2rem 47.2rem;gap:1.2rem}.ways a{display:block;height:35.8rem}.im{width:47.2rem;height:30rem}
+.nm{display:block;margin-top:1.4rem;font-size:2.4rem}.ways li:first-child .nm{padding-left:8rem}
 }
 </style>

@@ -1,156 +1,63 @@
 ---
-// 09 StaVamTreba
+// 09 Shopping list: tick what you do not have, the list goes into the enquiry (scripts/vodic.ts). The litres follow the calculator above.
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
 import { SITE } from '../../data/site';
+import Row from './Row.astro'; import { Q } from '../../data/faq-vodic';
+// d / m = words on the desktop / on the phone, p = place on the phone (column, row)
+const L = [
+  { d: 'Boja za zidove, 6,5 l', p: 'c1 r1', live: 'walls' }, { d: 'Boja za plafon, 2,4 l', p: 'c1 r2', live: 'top' }, { d: 'Podloga za zid koji upija', m: 'Podloga', p: 'c1 r3' }, { d: 'Glet masa za rupe', m: 'Glet masa', p: 'c2 r4' }, { d: 'Šmirgla', p: 'c1 r4' },
+  { d: 'Broj nijanse', p: 'c2 r5' }, { d: 'Valjak i rešetka', p: 'c2 r6' }, { d: 'Četka za uglove', p: 'c1 r6' }, { d: 'Krep traka', p: 'c1 r5' }, { d: 'Folija za nameštaj', m: 'Folija', p: 'c2 r3' },
+];
 ---
-<section class="sec s" id="sta-vam-treba" aria-labelledby="sta-vam-treba-h">
+<section class="sec s flow" id="sta-vam-treba" aria-labelledby="sta-vam-treba-h" data-list>
   <div class="stage">
-    <Pic d="in/vodic-p9" m="in/vodic-p9m" w={560} mw={390} alt="" class="p1" />
-    <h2 class="h1" id="sta-vam-treba-h">Šta vam treba</h2>
-    <i class="x1"></i>
-    <p class="t1">Označite ono što nemate, pa nam pošaljite spisak.</p>
-    <i class="x2"></i>
-    <p class="t2">Boja za zidove, 6,5 l</p>
-    <i class="x3"></i>
-    <i class="x4"></i>
-    <p class="t3">Boja za plafon, 2,4 l</p>
-    <i class="x5"></i>
-    <p class="t4">Podloga</p>
-    <i class="x6"></i>
-    <p class="t5">Folija</p>
-    <i class="x7"></i>
-    <i class="x8"></i>
-    <p class="t6">Podloga za zid koji upija</p>
-    <i class="x9"></i>
-    <p class="t7">Glet masa za rupe</p>
-    <i class="x10"></i>
-    <p class="t8">Šmirgla</p>
-    <i class="x11"></i>
-    <p class="t9">Glet masa</p>
-    <i class="x12"></i>
-    <i class="x13"></i>
-    <p class="t10">Broj nijanse</p>
-    <i class="x14"></i>
-    <i class="x15"></i>
-    <p class="t11">Valjak i rešetka</p>
-    <i class="x16"></i>
-    <p class="t12">Četka za uglove</p>
-    <i class="x17"></i>
-    <i class="x18"></i>
-    <p class="t13">Krep traka</p>
-    <i class="x19"></i>
-    <i class="x20"></i>
-    <p class="t14">Folija za nameštaj</p>
-    <Btn href="#upit" kind="p" class="b1">Pošaljite spisak</Btn>
-    <Btn href={SITE.tel} kind="k" class="b2">Pozovite 064 852 0101</Btn>
-    <i class="x21"></i>
-    <p class="t15">Šta da uradim pre krečenja?</p>
-    <svg class="v1" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1V15M1 8H15" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="2.8"/></svg>
-    <i class="x22"></i>
-    <p class="t16">Kako da pošaljem proračun?</p>
-    <svg class="v2" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1V15M1 8H15" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="2.8"/></svg>
-    <a href="#TODO Buđ na zidu? Buđ i vlaga" class="t17">Buđ na zidu? <u style="color:var(--btn);font-weight:800;text-decoration-thickness:.2rem;text-underline-offset:.4rem">Buđ i vlaga</u> →</a>
-    <a href="#TODO Na zidu je buđ ili vlaga? Buđ i vlaga" class="t18">Na zidu je buđ ili vlaga? <u style="color:var(--btn);font-weight:800;text-decoration-thickness:.2rem;text-underline-offset:.4rem">Buđ i vlaga</u> →</a>
+    <Pic d="in/vodic-p9" m="in/vodic-p9m" w={560} mw={390} alt="Zid sa četkama, valjcima i sprejevima u radnji" class="p1" />
+    <h2 class="h1" id="sta-vam-treba-h" data-reveal="1" data-fx="lines">Šta vam treba</h2>
+    <p class="t1" data-reveal="2">Označite ono što nemate, pa nam pošaljite spisak.</p>
+    <ul class="list" aria-labelledby="sta-vam-treba-h">
+      {L.map((x, i) => <li class={`${x.p} d${i}`}><label><input type="checkbox" value={x.d} data-item={x.live ?? ''} /><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.500L10 17.500L19.500 7" /></svg></i>{x.m ? <span><span class="bm">{x.m}</span><span class="bd">{x.d}</span></span> : <span data-t>{x.d}</span>}</label></li>)}
+    </ul>
+    <Btn href="#upit" kind="p" class="b1" data-send-list>Pošaljite spisak</Btn>
+    <Btn href={SITE.tel} kind="k" class="b2" data-ev="call">Pozovite 064 852 0101</Btn>
+    <ul class="qa" data-acc id="pitanja">
+      <Row id="pre-krecenja" q={Q.pre.q} a={Q.pre.a} />
+      <Row id="kako-saljem" q={Q.saljem.q} a={Q.saljem.a} />
+    </ul>
+    <p class="t17"><span class="bm">Buđ na zidu? </span><span class="bd">Na zidu je buđ ili vlaga? </span><a href="/saveti/bud-i-vlaga-na-zidu/"><u>Buđ i vlaga</u> →</a></p>
   </div>
 </section>
 <style>
-.s{height:73.4rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
+.s{min-height:73.4rem;background:#fff}.stage{padding:57.4rem 2rem 1rem}.stage>:not(.qa,.t17){position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:16rem}
-.p1 :global(img){object-fit:fill}
 .h1{left:2rem;top:18.8rem;width:35rem;font:900 3.8rem/1.08 var(--head);font-stretch:112%;letter-spacing:-.076rem;color:var(--ink);text-align:left;white-space:nowrap}
-.x1{left:2rem;top:24.2rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem}
 .t1{display:none}
-.x2{display:none}
-.t2{left:6.2rem;top:24rem;width:30rem;font:700 1.7rem/3.2rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.x3{left:2rem;top:28.6rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem}
-.x4{display:none}
-.t3{left:6.2rem;top:28.4rem;width:30rem;font:700 1.7rem/3.2rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.x5{left:2rem;top:33rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem}
-.t4{left:6.2rem;top:32.8rem;width:15rem;font:700 max(12px,1.6rem)/3.2rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.x6{left:20.4rem;top:33rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem}
-.t5{left:24.6rem;top:32.8rem;width:15rem;font:700 max(12px,1.6rem)/3.2rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.x7{left:2rem;top:37.4rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem}
-.x8{display:none}
-.t6{display:none}
-.x9{display:none}
-.t7{display:none}
-.x10{display:none}
-.t8{left:6.2rem;top:37.2rem;width:15rem;font:700 max(12px,1.6rem)/3.2rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.x11{left:20.4rem;top:37.4rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem}
-.t9{left:24.6rem;top:37.2rem;width:15rem;font:700 max(12px,1.6rem)/3.2rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.x12{left:2rem;top:41.8rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem}
-.x13{display:none}
-.t10{left:24.6rem;top:41.6rem;width:15rem;font:700 max(12px,1.6rem)/3.2rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.x14{left:2rem;top:46.2rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem}
-.x15{display:none}
-.t11{left:24.6rem;top:46rem;width:15rem;font:700 max(12px,1.6rem)/3.2rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.x16{display:none}
-.t12{left:6.2rem;top:46rem;width:15rem;font:700 max(12px,1.6rem)/3.2rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.x17{left:20.4rem;top:46.2rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem}
-.x18{display:none}
-.t13{left:6.2rem;top:41.6rem;width:15rem;font:700 max(12px,1.6rem)/3.2rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.x19{left:20.4rem;top:41.8rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem}
-.x20{display:none}
-.t14{display:none}
+.list{left:0;top:0}.list li{position:absolute}
+.c1{left:2rem}.c2{left:20.4rem}.r1{top:23.4rem}.r2{top:27.8rem}.r3{top:32.2rem}.r4{top:36.6rem}.r5{top:41rem}.r6{top:45.4rem}
+label{display:flex;align-items:center;gap:1.4rem;height:4.4rem;font:700 max(12px,1.6rem)/1 var(--head);color:var(--ink);white-space:nowrap;cursor:pointer;padding-right:.8rem}
+.r1 label,.r2 label{font-size:1.7rem}
+input{position:absolute;width:2.8rem;height:2.8rem;margin:0;opacity:0;cursor:pointer}
+i{width:2.8rem;height:2.8rem;border:.2rem solid var(--btn);border-radius:.5rem;background:#fff;flex:none;transition:background-color .35s var(--ease)}
+i svg{width:100%;height:100%}i path{stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:23;transition:stroke-dashoffset .4s var(--ease)}
+input:checked+i{background:var(--btn)}input:checked+i path{stroke-dashoffset:0}
+input:focus-visible+i{outline:.3rem solid var(--btn);outline-offset:.3rem}
 .b1{left:2rem;top:50.8rem;width:35rem;height:5.6rem;font-size:1.7rem}
 .b2{display:none}
-.x21{left:2rem;top:57.4rem;width:35rem;height:4.8rem;background:#EDF5FD;border-radius:.6rem}
-.t15{left:4rem;top:57.4rem;width:28.4rem;font:700 1.7rem/4.8rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.v1{left:33.4rem;top:59rem;width:1.6rem;height:1.6rem}
-.x22{left:2rem;top:62.8rem;width:35rem;height:4.8rem;background:#EDF5FD;border-radius:.6rem}
-.t16{left:4rem;top:62.8rem;width:28.4rem;font:700 1.7rem/4.8rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.v2{left:33.4rem;top:64.4rem;width:1.6rem;height:1.6rem}
-.t17{left:2rem;top:68rem;width:35rem;font:600 1.7rem/4.4rem var(--head);color:var(--ink);text-align:left}
-.t18{display:none}
+.qa{position:relative;display:grid;gap:.6rem}
+.t17{margin-top:.4rem;font:600 1.7rem/4.4rem var(--head);color:var(--ink)}
+.t17 a{display:inline-block}.t17 u{color:var(--btn);font-weight:800;text-decoration-thickness:.2rem;text-underline-offset:.4rem}
 @media(min-width:1000px){
-.s{height:72rem}
-.p1{left:0;width:56rem;height:72rem}
-.p1 :global(img){object-fit:cover}
-.h1{left:64rem;top:4.8rem;width:72rem;font:900 6.2rem/1.08 var(--head);letter-spacing:-.124rem;font-stretch:112%}
-.x1{display:none}
-.t1{left:64.2rem;top:13rem;width:70rem;font:500 2rem/1.45 var(--head);color:var(--text);text-align:left;display:block}
-.x2{left:64.2rem;top:18.4rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem;display:block}
-.t2{left:68.4rem;top:18.2rem;font:700 1.9rem/3.2rem var(--head)}
-.x3{display:none}
-.x4{left:64.2rem;top:23.4rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem;display:block}
-.t3{left:68.4rem;top:23.2rem;font:700 1.9rem/3.2rem var(--head)}
-.x5{display:none}
-.t4{display:none}
-.x6{display:none}
-.t5{display:none}
-.x7{display:none}
-.x8{left:64.2rem;top:28.4rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem;display:block}
-.t6{left:68.4rem;top:28.2rem;width:30rem;font:700 1.9rem/3.2rem var(--head);color:var(--ink);text-align:left;white-space:nowrap;display:block}
-.x9{left:64.2rem;top:33.4rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem;display:block}
-.t7{left:68.4rem;top:33.2rem;width:30rem;font:700 1.9rem/3.2rem var(--head);color:var(--ink);text-align:left;white-space:nowrap;display:block}
-.x10{left:64.2rem;top:38.4rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem;display:block}
-.t8{left:68.4rem;top:38.2rem;width:30rem;font:700 1.9rem/3.2rem var(--head)}
-.x11{display:none}
-.t9{display:none}
-.x12{display:none}
-.x13{left:101.2rem;top:18.4rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem;display:block}
-.t10{left:105.4rem;top:18.2rem;width:30rem;font:700 1.9rem/3.2rem var(--head)}
-.x14{display:none}
-.x15{left:101.2rem;top:23.4rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem;display:block}
-.t11{left:105.4rem;top:23.2rem;width:30rem;font:700 1.9rem/3.2rem var(--head)}
-.x16{left:101.2rem;top:28.4rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem;display:block}
-.t12{left:105.4rem;top:28.2rem;width:30rem;font:700 1.9rem/3.2rem var(--head)}
-.x17{display:none}
-.x18{left:101.2rem;top:33.4rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem;display:block}
-.t13{left:105.4rem;top:33.2rem;width:30rem;font:700 1.9rem/3.2rem var(--head)}
-.x19{display:none}
-.x20{left:101.2rem;top:38.4rem;width:2.8rem;height:2.8rem;background:#fff;border:.2rem solid var(--btn);border-radius:.5rem;display:block}
-.t14{left:105.4rem;top:38.2rem;width:30rem;font:700 1.9rem/3.2rem var(--head);color:var(--ink);text-align:left;white-space:nowrap;display:block}
+.s{min-height:72rem}.stage{padding:53.8rem 8rem 1.2rem 64rem}
+.p1{left:0;width:56rem;height:100%}
+.h1{left:64rem;top:4.8rem;width:72rem;font-size:6.2rem;letter-spacing:-.124rem}
+.t1{display:block;left:64.2rem;top:13rem;width:70rem;font:500 2rem/1.45 var(--head);color:var(--text)}
+label,.r1 label,.r2 label{font-size:1.9rem;height:5rem}
+.d0,.d1,.d2,.d3,.d4{left:64.2rem}.d5,.d6,.d7,.d8,.d9{left:101.2rem}
+.d0,.d5{top:17.3rem}.d1,.d6{top:22.3rem}.d2,.d7{top:27.3rem}.d3,.d8{top:32.3rem}.d4,.d9{top:37.3rem}
 .b1{left:64rem;top:45.2rem;height:6.2rem;font-size:1.9rem}
-.b2{left:100.6rem;top:45.2rem;width:35.4rem;height:6.2rem;font-size:1.9rem;display:inline-flex}
-.x21{left:64rem;top:53.8rem;width:72rem;height:5.6rem}
-.t15{left:66rem;top:53.8rem;width:65.4rem;font:700 1.9rem/5.6rem var(--head)}
-.v1{left:132.4rem;top:55.8rem}
-.x22{left:64rem;top:60.2rem;width:72rem;height:5.6rem}
-.t16{left:66rem;top:60.2rem;width:65.4rem;font:700 1.9rem/5.6rem var(--head)}
-.v2{left:132.4rem;top:62.2rem}
-.t17{display:none}
-.t18{left:64.2rem;top:66.4rem;width:71.6rem;font:600 1.8rem/4.4rem var(--head);color:var(--ink);text-align:left;display:block}
+.b2{display:inline-flex;left:100.6rem;top:45.2rem;width:35.4rem;height:6.2rem;font-size:1.9rem}
+.qa{gap:.8rem;--rh:5.6rem;--rf:1.9rem}
+.t17{margin:.6rem 0 0 .2rem;font-size:1.8rem}
 }
+@media(hover:hover){label:hover i{background:var(--pale)}label:hover input:checked+i{background:var(--btn-d)}.t17 a:hover{color:var(--btn)}}
 </style>

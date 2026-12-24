@@ -1,158 +1,66 @@
 ---
-// 06 StaJosIdeUzStiropor
-import Btn from '../kit/Btn.astro';
-import Pic from '../kit/Pic.astro';
-import Stars from '../kit/Stars.astro';
+// 6 Five things that go with the boards, on one ground line at one scale. Tick what you need, the button carries the list to the enquiry (scripts/stiropor.ts).
+import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro'; import Stars5 from '../fasada/Stars5.astro';
+// x, w, h = place on the desktop; mw, mh = size on the phone (design px)
+const L = [
+  { n: 'Lepak', t: 'Drži ploču na zidu, a u drugom sloju drži mrežicu.', g: 'bag', x: 24, w: 177, h: 294, mw: 46, mh: 76 },
+  { n: 'Mrežica', t: 'Utapa se u drugi sloj lepka i čuva fasadu od pukotina.', g: 'mesh', x: 74, w: 77, h: 342, mw: 19, mh: 83 },
+  { n: 'Tiplovi', t: 'Dodatno drže ploče, a dužina prati debljinu.', g: 'box', x: -11, w: 246, h: 195, mw: 64, mh: 51 },
+  { n: 'Podloga', t: 'Ide preko osušenog lepka, pre maltera.', g: 'pod', x: 26, w: 171, h: 166, mw: 45, mh: 43 },
+  { n: 'Završni malter', t: 'Poslednji sloj, onaj koji se vidi sa ulice.', g: 'mal', x: 9, w: 206, h: 200, mw: 54, mh: 52 },
+];
+const r = (n: number) => `${+(n / 10).toFixed(2)}rem`;
 ---
-<section class="sec s" id="sta-jos-ide-uz-stiropor" aria-labelledby="sta-jos-ide-uz-stiropor-h">
+<section class="sec s" id="sta-jos-ide-uz-stiropor" aria-labelledby="sta-jos-ide-uz-stiropor-h" data-uz>
+  <Pic d="in/stiropor-bg-d6" m="in/stiropor-bg-m6" w={1440} mw={390} alt="" class="p1" />
   <div class="stage">
-    <Pic d="in/stiropor-bg-d6" m="in/stiropor-bg-m6" w={1440} mw={390} alt="" class="p1" />
-    <h2 class="h1" id="sta-jos-ide-uz-stiropor-h">Šta još ide <br class="bm" />uz stiropor</h2>
-    <p class="t1">Označite šta vam treba i pošaljite spisak. Javljamo se u radno vreme.</p>
-    <i class="x1"></i>
-    <svg class="v1" viewBox="0 0 106 40" fill="none" aria-hidden="true"><defs><radialGradient id="m6_gs20"><stop offset="0" stop-color="#0b1420" stop-opacity="0.5"/><stop offset="0.55" stop-color="#0b1420" stop-opacity="0.2"/><stop offset="1" stop-color="#0b1420" stop-opacity="0"/></radialGradient></defs><ellipse cx="53.0" cy="20" fill="url(#m6_gs20)" rx="39.0" ry="13"/></svg>
-    <svg class="v2" viewBox="0 0 237 40" fill="none" aria-hidden="true"><defs><radialGradient id="d6_gs0"><stop offset="0" stop-color="#0b1420" stop-opacity="0.5"/><stop offset="0.55" stop-color="#0b1420" stop-opacity="0.2"/><stop offset="1" stop-color="#0b1420" stop-opacity="0"/></radialGradient></defs><ellipse cx="118.5" cy="20" fill="url(#d6_gs0)" rx="104.5" ry="13"/></svg>
-    <Pic d="in/stiropor-g-bag" m="in/stiropor-g-bag" w={177} mw={46} alt="" class="p2" />
-    <svg class="v3" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect fill="#fff" height="27" rx="6" stroke="#5F6B7A" stroke-width="2.6" width="27" x="1.5" y="1.5"/></svg>
-    <p class="t2">Lepak</p>
-    <svg class="v4" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect fill="#fff" height="29" rx="6" stroke="#5F6B7A" stroke-width="2.6" width="29" x="1.5" y="1.5"/></svg>
-    <p class="t3">Drži ploču na zidu, a u drugom sloju drži mrežicu.</p>
-    <svg class="v5" viewBox="0 0 79 40" fill="none" aria-hidden="true"><defs><radialGradient id="m6_gs21"><stop offset="0" stop-color="#0b1420" stop-opacity="0.5"/><stop offset="0.55" stop-color="#0b1420" stop-opacity="0.2"/><stop offset="1" stop-color="#0b1420" stop-opacity="0"/></radialGradient></defs><ellipse cx="39.5" cy="20" fill="url(#m6_gs21)" rx="25.5" ry="13"/></svg>
-    <svg class="v6" viewBox="0 0 137 40" fill="none" aria-hidden="true"><defs><radialGradient id="d6_gs1"><stop offset="0" stop-color="#0b1420" stop-opacity="0.5"/><stop offset="0.55" stop-color="#0b1420" stop-opacity="0.2"/><stop offset="1" stop-color="#0b1420" stop-opacity="0"/></radialGradient></defs><ellipse cx="68.5" cy="20" fill="url(#d6_gs1)" rx="54.5" ry="13"/></svg>
-    <Pic d="in/stiropor-g-mesh" m="in/stiropor-g-mesh" w={77} mw={19} alt="" class="p3" />
-    <svg class="v7" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect fill="#fff" height="27" rx="6" stroke="#5F6B7A" stroke-width="2.6" width="27" x="1.5" y="1.5"/></svg>
-    <p class="t4">Mrežica</p>
-    <svg class="v8" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect fill="#fff" height="29" rx="6" stroke="#5F6B7A" stroke-width="2.6" width="29" x="1.5" y="1.5"/></svg>
-    <p class="t5">Utapa se u drugi sloj lepka i čuva fasadu od pukotina.</p>
-    <i class="x2"></i>
-    <svg class="v9" viewBox="0 0 124 40" fill="none" aria-hidden="true"><defs><radialGradient id="m6_gs22"><stop offset="0" stop-color="#0b1420" stop-opacity="0.5"/><stop offset="0.55" stop-color="#0b1420" stop-opacity="0.2"/><stop offset="1" stop-color="#0b1420" stop-opacity="0"/></radialGradient></defs><ellipse cx="62.0" cy="20" fill="url(#m6_gs22)" rx="48.0" ry="13"/></svg>
-    <svg class="v10" viewBox="0 0 306 40" fill="none" aria-hidden="true"><defs><radialGradient id="d6_gs2"><stop offset="0" stop-color="#0b1420" stop-opacity="0.5"/><stop offset="0.55" stop-color="#0b1420" stop-opacity="0.2"/><stop offset="1" stop-color="#0b1420" stop-opacity="0"/></radialGradient></defs><ellipse cx="153.0" cy="20" fill="url(#d6_gs2)" rx="139.0" ry="13"/></svg>
-    <Pic d="in/stiropor-g-box" m="in/stiropor-g-box" w={246} mw={64} alt="" class="p4" />
-    <svg class="v11" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect fill="#fff" height="27" rx="6" stroke="#5F6B7A" stroke-width="2.6" width="27" x="1.5" y="1.5"/></svg>
-    <p class="t6">Tiplovi</p>
-    <svg class="v12" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect fill="#fff" height="29" rx="6" stroke="#5F6B7A" stroke-width="2.6" width="29" x="1.5" y="1.5"/></svg>
-    <p class="t7">Dodatno drže ploče, a dužina prati debljinu.</p>
-    <svg class="v13" viewBox="0 0 105 40" fill="none" aria-hidden="true"><defs><radialGradient id="m6_gs23"><stop offset="0" stop-color="#0b1420" stop-opacity="0.5"/><stop offset="0.55" stop-color="#0b1420" stop-opacity="0.2"/><stop offset="1" stop-color="#0b1420" stop-opacity="0"/></radialGradient></defs><ellipse cx="52.5" cy="20" fill="url(#m6_gs23)" rx="38.5" ry="13"/></svg>
-    <svg class="v14" viewBox="0 0 231 40" fill="none" aria-hidden="true"><defs><radialGradient id="d6_gs3"><stop offset="0" stop-color="#0b1420" stop-opacity="0.5"/><stop offset="0.55" stop-color="#0b1420" stop-opacity="0.2"/><stop offset="1" stop-color="#0b1420" stop-opacity="0"/></radialGradient></defs><ellipse cx="115.5" cy="20" fill="url(#d6_gs3)" rx="101.5" ry="13"/></svg>
-    <Pic d="in/stiropor-g-pod" m="in/stiropor-g-pod" w={171} mw={45} alt="" class="p5" />
-    <svg class="v15" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect fill="#fff" height="27" rx="6" stroke="#5F6B7A" stroke-width="2.6" width="27" x="1.5" y="1.5"/></svg>
-    <p class="t8">Podloga</p>
-    <svg class="v16" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect fill="#fff" height="29" rx="6" stroke="#5F6B7A" stroke-width="2.6" width="29" x="1.5" y="1.5"/></svg>
-    <p class="t9">Ide preko osušenog lepka, pre maltera.</p>
-    <i class="x3"></i>
-    <svg class="v17" viewBox="0 0 114 40" fill="none" aria-hidden="true"><defs><radialGradient id="m6_gs24"><stop offset="0" stop-color="#0b1420" stop-opacity="0.5"/><stop offset="0.55" stop-color="#0b1420" stop-opacity="0.2"/><stop offset="1" stop-color="#0b1420" stop-opacity="0"/></radialGradient></defs><ellipse cx="57.0" cy="20" fill="url(#m6_gs24)" rx="43.0" ry="13"/></svg>
-    <svg class="v18" viewBox="0 0 266 40" fill="none" aria-hidden="true"><defs><radialGradient id="d6_gs4"><stop offset="0" stop-color="#0b1420" stop-opacity="0.5"/><stop offset="0.55" stop-color="#0b1420" stop-opacity="0.2"/><stop offset="1" stop-color="#0b1420" stop-opacity="0"/></radialGradient></defs><ellipse cx="133.0" cy="20" fill="url(#d6_gs4)" rx="119.0" ry="13"/></svg>
-    <Pic d="in/stiropor-g-mal" m="in/stiropor-g-mal" w={206} mw={54} alt="" class="p6" />
-    <svg class="v19" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect fill="#fff" height="27" rx="6" stroke="#5F6B7A" stroke-width="2.6" width="27" x="1.5" y="1.5"/></svg>
-    <p class="t10">Završni malter</p>
-    <svg class="v20" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect fill="#fff" height="29" rx="6" stroke="#5F6B7A" stroke-width="2.6" width="29" x="1.5" y="1.5"/></svg>
-    <p class="t11">Poslednji sloj, onaj koji se vidi sa ulice.</p>
-    <Btn href="#upit" kind="p" class="b1">Pošaljite spisak kao upit</Btn>
-    <Stars n={5} class="v21" />
-    <Stars n={5} class="v22" />
-    <p class="t12">„Raznovrsnost robe osoblje ljubazno. Cene na nivou. […]“</p>
-    <p class="t13">Bosko Jovanovic o radnji, 14. 3. 2025. · Google</p>
+    <h2 class="h1" id="sta-jos-ide-uz-stiropor-h" data-reveal="1" data-fx="up">Šta još ide <br class="bm" />uz stiropor</h2>
+    <p class="t1" id="uz-t" data-reveal="2">Označite šta vam treba i pošaljite spisak. Javljamo se u radno vreme.</p>
+    <ul class="list" aria-labelledby="uz-t">
+      {L.map((l) => <li style={`--x:${r(l.x)};--w:${r(l.w)};--h:${r(l.h)};--mw:${r(l.mw)};--mh:${r(l.mh)}`}><label>
+        <i class="sh"></i><Pic d={`in/stiropor-g-${l.g}`} m={`in/stiropor-g-${l.g}`} w={l.w} mw={l.mw} alt="" class="im" />
+        <input type="checkbox" value={l.n} /><svg class="bx" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="6" stroke-width="2.6" /><path d="M8 16.800L13.800 22.400L24.400 10.200" pathLength="1" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <b>{l.n}</b><span class="t">{l.t}</span>
+      </label></li>)}
+    </ul>
+    <Btn kind="p" class="b1" data-uz-send>Pošaljite spisak kao upit</Btn>
+    <figure class="rev" data-reveal="1" data-fx="fade">
+      <Stars5 class="v1" /><blockquote class="t12">„Raznovrsnost robe osoblje ljubazno. Cene na nivou. […]“</blockquote><figcaption class="t13">Bosko Jovanovic o radnji, 14. 3. 2025. · Google</figcaption>
+    </figure>
   </div>
 </section>
 <style>
 .s{height:93rem;background:#EEF3F8}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:6rem}
-.p1 :global(img){object-fit:fill}
-.h1{left:2rem;top:7.6rem;width:35rem;font:900 4.4rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.088rem;color:var(--ink);text-align:left}
-.t1{left:2rem;top:17.8rem;width:35rem;font:600 1.65rem/1.45 var(--head);color:var(--text);text-align:left}
-.x1{left:calc(19.5rem - 50vw);top:23.2rem;width:100vw;height:9.2rem;background:#fff}
-.v1{left:1.5rem;top:29rem;width:10.6rem;height:4rem}
-.v2{display:none}
-.p2{left:4.5rem;top:23.8rem;width:4.6rem;height:7.6rem}
-.v3{display:none}
-.t2{left:13.6rem;top:23.8rem;width:19rem;font:900 2.2rem/3rem var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.05rem;white-space:nowrap}
-.v4{left:33.8rem;top:26.2rem;width:3.2rem;height:3.2rem}
-.t3{left:13.6rem;top:26.9rem;width:19.4rem;font:500 max(12px,1.55rem)/1.35 var(--head);color:var(--text);text-align:left}
-.v5{left:2.8rem;top:38.2rem;width:7.9rem;height:4rem}
-.v6{display:none}
-.p3{left:5.8rem;top:32.3rem;width:1.9rem;height:8.3rem}
-.v7{display:none}
-.t4{left:13.6rem;top:33rem;width:19rem;font:900 2.2rem/3rem var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.05rem;white-space:nowrap}
-.v8{left:33.8rem;top:35.4rem;width:3.2rem;height:3.2rem}
-.t5{left:13.6rem;top:36.1rem;width:19.4rem;font:500 max(12px,1.55rem)/1.35 var(--head);color:var(--text);text-align:left}
-.x2{left:calc(19.5rem - 50vw);top:41.6rem;width:100vw;height:9.2rem;background:#fff}
-.v9{left:.6rem;top:47.4rem;width:12.4rem;height:4rem}
-.v10{display:none}
-.p4{left:3.6rem;top:44.7rem;width:6.4rem;height:5.1rem}
-.v11{display:none}
-.t6{left:13.6rem;top:42.2rem;width:19rem;font:900 2.2rem/3rem var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.05rem;white-space:nowrap}
-.v12{left:33.8rem;top:44.6rem;width:3.2rem;height:3.2rem}
-.t7{left:13.6rem;top:45.3rem;width:19.4rem;font:500 max(12px,1.55rem)/1.35 var(--head);color:var(--text);text-align:left}
-.v13{left:1.6rem;top:56.6rem;width:10.5rem;height:4rem}
-.v14{display:none}
-.p5{left:4.6rem;top:54.7rem;width:4.5rem;height:4.3rem}
-.v15{display:none}
-.t8{left:13.6rem;top:51.4rem;width:19rem;font:900 2.2rem/3rem var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.05rem;white-space:nowrap}
-.v16{left:33.8rem;top:53.8rem;width:3.2rem;height:3.2rem}
-.t9{left:13.6rem;top:54.5rem;width:19.4rem;font:500 max(12px,1.55rem)/1.35 var(--head);color:var(--text);text-align:left}
-.x3{left:calc(19.5rem - 50vw);top:60rem;width:100vw;height:9.2rem;background:#fff}
-.v17{left:1.1rem;top:65.8rem;width:11.4rem;height:4rem}
-.v18{display:none}
-.p6{left:4.1rem;top:63rem;width:5.4rem;height:5.2rem}
-.v19{display:none}
-.t10{left:13.6rem;top:60.6rem;width:19rem;font:900 2.2rem/3rem var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.05rem;white-space:nowrap}
-.v20{left:33.8rem;top:63rem;width:3.2rem;height:3.2rem}
-.t11{left:13.6rem;top:63.7rem;width:19.4rem;font:500 max(12px,1.55rem)/1.35 var(--head);color:var(--text);text-align:left}
+.p1{position:absolute;left:0;top:0;width:100%;height:6rem}.p1 :global(img){object-fit:fill}
+.h1{left:2rem;top:7.6rem;width:35rem;font-size:4.4rem;text-align:left}
+.t1{left:2rem;top:17.8rem;width:35rem;font:600 1.65rem/1.45 var(--head);color:var(--text)}
+.list{left:calc(19.5rem - 50vw);top:23.2rem;width:100vw}
+li{height:9.2rem;padding-inline:calc(50vw - 19.5rem);transition:background-color .35s var(--ease)}li:nth-child(odd){background:#fff}
+label{position:relative;display:block;width:39rem;height:100%;cursor:pointer}label>*{position:absolute}
+.im{left:calc(6.8rem - var(--mw)/2);bottom:1rem;width:var(--mw);height:var(--mh)}.im :global(img){object-fit:contain;object-position:50% 100%}
+.sh{left:calc(6.8rem - var(--mw)/2 - 1.6rem);width:calc(var(--mw) + 3.2rem);top:6.5rem;height:2.6rem;background:radial-gradient(closest-side,rgba(11,20,32,.5),rgba(11,20,32,.2) 55%,rgba(11,20,32,0))}
+input{inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bx{left:33.8rem;top:3rem;width:3.2rem;height:3.2rem;pointer-events:none}.bx rect{fill:#fff;stroke:#5F6B7A;transition:fill .35s var(--ease),stroke .35s var(--ease)}.bx path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .4s var(--ease),opacity .1s .3s}
+:checked+.bx rect{fill:var(--btn);stroke:var(--btn)}:checked+.bx path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .4s var(--ease),opacity .1s}
+:focus-visible+.bx{outline:.3rem solid var(--btn);outline-offset:.3rem;border-radius:.6rem}
+b{left:13.6rem;top:.6rem;font:900 2.2rem/3rem var(--head);font-stretch:108%;letter-spacing:-.05rem;color:var(--ink);white-space:nowrap}
+.t{left:13.6rem;top:3.7rem;width:19.4rem;font:500 max(12px,1.55rem)/1.35 var(--head);color:var(--text)}
 .b1{left:2rem;top:71.6rem;width:35rem;height:6rem;font-size:1.7rem}
-.v21{left:2rem;top:80rem;width:10.5rem;height:1.8rem}
-.v21 :global(path){fill:var(--yellow)}
-.v22{display:none}
-.v22 :global(path){fill:var(--yellow)}
-.t12{left:2rem;top:82.4rem;width:35rem;font:800 2rem/1.3 var(--head);font-stretch:104%;color:var(--ink);text-align:left}
-.t13{left:2rem;top:88.2rem;width:35rem;font:600 max(12px,1.5rem)/1.5 var(--head);color:var(--text);text-align:left;white-space:nowrap}
+.rev{left:2rem;top:80rem;width:35rem}.rev :global(.v1){display:block;width:10.5rem}
+.t12{margin-top:.6rem;font:800 2rem/1.3 var(--head);font-stretch:104%;color:var(--ink)}.t13{margin-top:.6rem;font:600 max(12px,1.5rem)/1.5 var(--head);color:var(--text);white-space:nowrap}
+@media(hover:hover){label:hover .bx rect{stroke:var(--btn)}}
 @media(min-width:1000px){
 .s{height:95.6rem}
-.p1{left:0;width:144rem;height:9rem}
-.p1 :global(img){object-fit:cover}
-.h1{left:10rem;top:11.6rem;width:90rem;font:900 7.6rem/1.05 var(--head);letter-spacing:-.152rem;white-space:nowrap;font-stretch:112%}
-.t1{left:10.4rem;top:20.8rem;width:90rem;font:600 2.1rem/1.45 var(--head)}
-.x1{display:none}
-.v1{display:none}
-.v2{left:9.4rem;top:59.8rem;width:23.7rem;height:4rem;display:block}
-.p2{left:12.4rem;top:32.8rem;width:17.7rem;height:29.4rem}
-.v3{left:10rem;top:66.6rem;width:3rem;height:3rem;display:block}
-.t2{left:14.2rem;top:66rem;width:20rem;font:900 2.5rem/4.2rem var(--head);font-stretch:108%}
-.v4{display:none}
-.t3{left:10rem;top:71.2rem;width:22rem;font:500 1.7rem/1.45 var(--head)}
-.v5{display:none}
-.v6{left:39.6rem;top:59.8rem;width:13.7rem;height:4rem;display:block}
-.p3{left:42.6rem;top:28rem;width:7.7rem;height:34.2rem}
-.v7{left:35.2rem;top:66.6rem;width:3rem;height:3rem;display:block}
-.t4{left:39.4rem;top:66rem;width:20rem;font:900 2.5rem/4.2rem var(--head);font-stretch:108%}
-.v8{display:none}
-.t5{left:35.2rem;top:71.2rem;width:22rem;font:500 1.7rem/1.45 var(--head)}
-.x2{display:none}
-.v9{display:none}
-.v10{left:56.3rem;top:59.8rem;width:30.6rem;height:4rem;display:block}
-.p4{left:59.3rem;top:42.7rem;width:24.6rem;height:19.5rem}
-.v11{left:60.4rem;top:66.6rem;width:3rem;height:3rem;display:block}
-.t6{left:64.6rem;top:66rem;width:20rem;font:900 2.5rem/4.2rem var(--head);font-stretch:108%}
-.v12{display:none}
-.t7{left:60.4rem;top:71.2rem;width:22rem;font:500 1.7rem/1.45 var(--head)}
-.v13{display:none}
-.v14{left:85.2rem;top:59.8rem;width:23.1rem;height:4rem;display:block}
-.p5{left:88.2rem;top:45.6rem;width:17.1rem;height:16.6rem}
-.v15{left:85.6rem;top:66.6rem;width:3rem;height:3rem;display:block}
-.t8{left:89.8rem;top:66rem;width:20rem;font:900 2.5rem/4.2rem var(--head);font-stretch:108%}
-.v16{display:none}
-.t9{left:85.6rem;top:71.2rem;width:22rem;font:500 1.7rem/1.45 var(--head)}
-.x3{display:none}
-.v17{display:none}
-.v18{left:108.7rem;top:59.8rem;width:26.6rem;height:4rem;display:block}
-.p6{left:111.7rem;top:42.2rem;width:20.6rem;height:20rem}
-.v19{left:110.8rem;top:66.6rem;width:3rem;height:3rem;display:block}
-.t10{left:115rem;top:66rem;width:20rem;font:900 2.5rem/4.2rem var(--head);font-stretch:108%}
-.v20{display:none}
-.t11{left:110.8rem;top:71.2rem;width:22rem;font:500 1.7rem/1.45 var(--head)}
+.p1{height:9rem}.p1 :global(img){object-fit:cover}
+.h1{left:10rem;top:11.6rem;width:90rem;font-size:7.6rem;line-height:1.05;white-space:nowrap}
+.t1{left:10.4rem;top:20.8rem;width:90rem;font-size:2.1rem}
+.list{left:10rem;top:28rem;width:126rem;display:flex}
+li,li:nth-child(odd){width:25.2rem;height:49rem;padding:0;background:none}label{width:22rem}
+.im{left:var(--x);bottom:auto;top:calc(34.2rem - var(--h));width:var(--w);height:var(--h)}
+.sh{left:calc(var(--x) - 1.6rem);width:calc(var(--w) + 3.2rem);top:32.5rem}
+.bx{left:0;top:38.6rem;width:3rem;height:3rem}
+b{left:4.2rem;top:38rem;font-size:2.5rem;line-height:4.2rem}.t{left:0;top:43.2rem;width:22rem;font-size:1.7rem;line-height:1.45}
 .b1{left:10rem;top:81.4rem;width:40rem;height:7.2rem;font-size:2rem}
-.v21{display:none}
-.v22{left:60.4rem;top:81rem;width:11.5rem;height:2rem;display:block}
-.t12{left:60.4rem;top:83.6rem;width:76rem;font:800 2.3rem/1.35 var(--head);white-space:nowrap;font-stretch:104%}
-.t13{left:60.4rem;top:87rem;width:76rem;font:600 max(12px,1.6rem)/1.5 var(--head);white-space:normal}
+.rev{left:60.4rem;top:81rem;width:76rem}.rev :global(.v1){width:11.5rem}.t12{font-size:2.3rem;line-height:1.35;white-space:nowrap}.t13{margin-top:.3rem;font-size:max(12px,1.6rem)}
 }
 </style>

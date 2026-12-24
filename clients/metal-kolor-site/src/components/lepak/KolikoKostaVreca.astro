@@ -1,57 +1,34 @@
 ---
-// 05 KolikoKostaVreca
-import Icon from '../kit/Icon.astro';
-import Pic from '../kit/Pic.astro';
+// 5 Price: no number, but the three things to say on the phone. The shop's own store room beside it.
+import Pic from '../kit/Pic.astro'; import Zovi from './Zovi.astro';
+const L = [['Šta', 'Lepite ili ravnate: pločice, stiropor, vunu, zid ili pod.'], ['Gde', 'Unutra ili napolju, i šta je sada na toj podlozi.'], ['Koliko', 'Kvadrata, i koliko je najveća neravnina.']];
 ---
 <section class="sec s" id="koliko-kosta-vreca" aria-labelledby="koliko-kosta-vreca-h">
   <div class="stage">
-    <Pic m="in/lepak-c-43bfb624" mw={390} alt="" class="p1" />
-    <Pic d="in/lepak-c-d6a26d9e" w={600} alt="" class="p2" />
-    <h2 class="h1" id="koliko-kosta-vreca-h">Koliko košta vreća?</h2>
-    <p class="t1">Zavisi od vrste mase, od površine i od toga koliko debeo sloj treba. Pozovite i recite ove tri stvari, pa ćemo vam reći cenu.</p>
-    <h3 class="h2">Šta</h3>
-    <p class="t2">Lepite ili ravnate: pločice, stiropor, vunu, zid ili pod.</p>
-    <h3 class="h3">Gde</h3>
-    <p class="t3">Unutra ili napolju, i šta je sada na toj podlozi.</p>
-    <h3 class="h4">Koliko</h3>
-    <p class="t4">Kvadrata, i koliko je najveća neravnina.</p>
-    <a class="x1" href="#TODO empty"></a>
-    <Icon n="phone" class="v1" />
-    <p class="t5">Pozovite 064 852 0101</p>
+    <Pic d="in/lepak-c-d6a26d9e" m="in/lepak-c-43bfb624" w={600} mw={390} alt="Vreće lepka i glet mase na paletama u magacinu Metal Kolor" class="p1" />
+    <h2 class="h1" id="koliko-kosta-vreca-h" data-reveal="1" data-fx="right">Koliko košta vreća?</h2>
+    <p class="t1" data-reveal="2" data-fx="fade">Zavisi od vrste mase, od površine i od toga koliko debeo sloj treba. Pozovite i recite ove tri stvari, pa ćemo vam reći cenu.</p>
+    <dl class="list">{L.map(([a, b], i) => <div data-reveal={i + 1}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+    <Zovi class="c1" />
     <p class="t6">Na slici su vreće u našem magacinu.</p>
   </div>
 </section>
 <style>
-.s{height:78.4rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
+.s{height:78.4rem;background:#fff;color:var(--ink)}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:29rem}
-.p2{display:none}
-.h1{left:1.8rem;top:33.4rem;width:37rem;font:900 3.5rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.07rem;color:var(--ink);text-align:left;white-space:nowrap}
-.t1{left:2rem;top:38.2rem;width:35rem;font:600 max(12px,1.6rem)/1.5 var(--head);color:var(--ink);text-align:left}
-.h2{left:1.9rem;top:48.2rem;width:14rem;font:900 3.2rem/1.1 var(--head);font-stretch:112%;letter-spacing:-.064rem;color:var(--btn);text-align:left}
-.t2{left:14.6rem;top:48.3rem;width:22.6rem;font:600 max(12px,1.6rem)/1.4 var(--head);color:var(--ink);text-align:left}
-.h3{left:1.9rem;top:55.2rem;width:14rem;font:900 3.2rem/1.1 var(--head);font-stretch:112%;letter-spacing:-.064rem;color:var(--btn);text-align:left}
-.t3{left:14.6rem;top:55.3rem;width:22.6rem;font:600 max(12px,1.6rem)/1.4 var(--head);color:var(--ink);text-align:left}
-.h4{left:1.9rem;top:62.2rem;width:14rem;font:900 3.2rem/1.1 var(--head);font-stretch:112%;letter-spacing:-.064rem;color:var(--btn);text-align:left}
-.t4{left:14.6rem;top:62.3rem;width:22.6rem;font:600 max(12px,1.6rem)/1.4 var(--head);color:var(--ink);text-align:left}
-.x1{left:2rem;top:69.4rem;width:35rem;height:6rem;border-radius:.6rem;background:var(--btn)}
-.v1{left:4.8rem;top:71.1rem;width:2.6rem;height:2.6rem;color:#fff}
-.t5{left:8.2rem;top:69.4rem;width:26.8rem;font:800 1.9rem/6rem var(--head);font-stretch:104%;color:#fff;text-align:center;white-space:nowrap}
-.t6{left:2rem;top:29.8rem;width:35rem;font:600 max(12px,1.4rem)/1.4 var(--head);color:var(--text);text-align:left}
+.h1{left:1.8rem;top:33.4rem;width:37rem;font-size:3.5rem;text-align:left;white-space:nowrap}
+.t1{left:2rem;top:38.2rem;width:35rem;font:600 max(12px,1.6rem)/1.5 var(--head)}
+.list{left:1.9rem;top:48.2rem;width:35.4rem}.list>div{position:relative;height:7rem;padding:.1rem 0 0 12.7rem}
+dt{position:absolute;left:0;top:0;font:900 3.2rem/1.1 var(--head);font-stretch:112%;letter-spacing:-.02em;color:var(--btn)}dd{font:600 max(12px,1.6rem)/1.4 var(--head)}
+.c1{left:2rem;top:69.4rem;width:35rem}
+.t6{left:2rem;top:29.8rem;width:35rem;font:600 max(12px,1.4rem)/1.4 var(--head);color:var(--text)}
 @media(min-width:1000px){
 .s{height:86rem}
-.p1{display:none}
-.p2{left:0;top:0;width:60rem;height:86rem;display:block}
-.h1{left:68rem;top:7.2rem;width:74rem;font:900 6.2rem/1.02 var(--head);letter-spacing:-.124rem;font-stretch:112%}
-.t1{left:68.2rem;top:16rem;width:66rem;font:600 2.1rem/1.5 var(--head)}
-.h2{left:68rem;top:30.2rem;width:25rem;font:900 5.8rem/1.1 var(--head);letter-spacing:-.116rem;font-stretch:112%}
-.t2{left:93.6rem;top:30.6rem;width:42rem;font:600 2.1rem/1.45 var(--head);text-wrap:balance}
-.h3{left:68rem;top:42rem;width:25rem;font:900 5.8rem/1.1 var(--head);letter-spacing:-.116rem;font-stretch:112%}
-.t3{left:93.6rem;top:42.4rem;width:42rem;font:600 2.1rem/1.45 var(--head);text-wrap:balance}
-.h4{left:68rem;top:53.8rem;width:25rem;font:900 5.8rem/1.1 var(--head);letter-spacing:-.116rem;font-stretch:112%}
-.t4{left:93.6rem;top:55.8rem;width:42rem;font:600 2.1rem/1.45 var(--head);text-wrap:balance}
-.x1{left:68.2rem;top:68.2rem;height:6.4rem}
-.v1{left:71rem;top:70.1rem}
-.t5{left:74.4rem;top:68.2rem;font:800 2rem/6.4rem var(--head);font-stretch:104%}
-.t6{left:68.2rem;top:77.2rem;width:60rem;font:600 max(12px,1.6rem)/1.4 var(--head)}
+.p1{left:0;width:60rem;height:86rem}
+.h1{left:68rem;top:7.2rem;width:74rem;font-size:6.2rem}
+.t1{left:68.2rem;top:16rem;width:66rem;font-size:2.1rem}
+.list{left:68rem;top:30.2rem;width:68rem}.list>div{height:11.8rem;padding:.4rem 0 0 25.6rem}.list>div:last-child{padding-top:2rem}dt{font-size:5.8rem}dd{width:42rem;font-size:2.1rem;line-height:1.45;text-wrap:balance}
+.c1{left:68.2rem;top:68.2rem}
+.t6{left:68.2rem;top:77.2rem;font-size:max(12px,1.6rem)}
 }
 </style>

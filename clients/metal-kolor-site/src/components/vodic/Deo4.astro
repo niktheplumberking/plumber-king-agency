@@ -1,126 +1,52 @@
 ---
-// 04 Deo4
+// 04 Steps 1 and 2: measure the walls, take off windows and doors. The measures are drawn on the photo.
 import Pic from '../kit/Pic.astro';
+import Step from './Step.astro'; import Pill from './Pill.astro'; import { Q } from '../../data/faq-vodic';
 ---
-<section class="sec s">
+<section class="sec s flow">
   <div class="stage">
-    <Pic m="in/vodic-q-1" mw={390} alt="" class="p1" />
-    <svg class="v1" viewBox="0 0 390 185" fill="none" aria-hidden="true"><path d="M76.0 150.0L304.0 150.0" stroke="#fff" stroke-width="2"/><path d="M76.0 145.0L76.0 155.0" stroke="#fff" stroke-width="2"/><path d="M304.0 145.0L304.0 155.0" stroke="#fff" stroke-width="2"/></svg>
-    <Pic d="in/vodic-r-1" w={720} alt="" class="p2" />
-    <svg class="v2" viewBox="0 0 720 382" fill="none" aria-hidden="true"><path d="M140.0 318.0L560.0 318.0" stroke="#fff" stroke-width="3"/><path d="M140.0 310.0L140.0 326.0" stroke="#fff" stroke-width="3"/><path d="M560.0 310.0L560.0 326.0" stroke="#fff" stroke-width="3"/><path d="M546.0 38.0L546.0 314.0" stroke="#fff" stroke-width="3"/><path d="M554.0 38.0L538.0 38.0" stroke="#fff" stroke-width="3"/><path d="M554.0 314.0L538.0 314.0" stroke="#fff" stroke-width="3"/></svg>
-    <i class="x1"></i>
-    <p class="t1">4 m</p>
-    <i class="x2"></i>
-    <p class="t2">2,6 m</p>
-    <i class="x3"></i>
-    <p class="t3">1</p>
-    <h3 class="h1">Kako da izmerim zidove?</h3>
-    <p class="t4">Izmerite dužinu svakog zida pri podu i visinu od poda do plafona. Saberite dužine, pa zbir pomnožite visinom.</p>
-    <p class="t5">14 m × 2,6 m =&nbsp; <span style="font:900 4.6rem/5.4rem var(--head);font-stretch:112%;letter-spacing:-.16rem;color:var(--btn)">36,4 m²</span></p>
-    <p class="t6">14 m × 2,6 m =</p>
-    <p class="t7">36,4 m²</p>
-    <i class="x4"></i>
-    <p class="t8">A ako soba nije pravilna?</p>
-    <svg class="v3" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1V15M1 8H15" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="2.8"/></svg>
-    <Pic m="in/vodic-q-2" mw={390} alt="" class="p3" />
-    <Pic d="in/vodic-r-2" w={720} alt="" class="p4" />
-    <i class="x5"></i>
-    <p class="t9">−2,1 m²</p>
-    <i class="x6"></i>
-    <p class="t10">−1,8 m²</p>
-    <i class="x7"></i>
-    <p class="t11">2</p>
-    <h3 class="h2">Da li se oduzimaju <br class="bm" />prozori i vrata?</h3>
-    <p class="t12">Da, veliki otvori se oduzimaju. Zajedno zauzimaju 3,9 kvadrata.</p>
-    <p class="t13">36,4 − 3,9 =&nbsp; <span style="font:900 4.6rem/5.4rem var(--head);font-stretch:112%;letter-spacing:-.16rem;color:var(--btn)">32,5 m²</span></p>
-    <p class="t14">Da, veliki otvori se oduzimaju. Prozor i vrata zajedno zauzimaju 3,9 kvadrata, pa toliko manje farbate.</p>
-    <p class="t15">36,4 − 3,9 =</p>
-    <p class="t16">32,5 m²</p>
-    <i class="x8"></i>
-    <p class="t17">Zašto ne računamo utičnice?</p>
-    <svg class="v4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1V15M1 8H15" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="2.8"/></svg>
-    <i class="x9"></i>
+    <ol class="pair">
+      <Step n={1} id="mere" class="a" row={Q.pravilna}>
+        <Fragment slot="pic">
+          <Pic d="in/vodic-r-1" m="in/vodic-q-1" w={720} mw={390} alt="Soba sa merama: zid dugačak 4 metra, visok 2,6 metara" class="pp" />
+          <svg class="ms only-m" viewBox="0 0 390 185" preserveAspectRatio="none" fill="none" aria-hidden="true" data-mw><path d="M76 150H304M76 145V155M304 145V155" stroke="#fff" stroke-width="2" /></svg>
+          <svg class="ms only-d" viewBox="0 0 720 382" fill="none" aria-hidden="true" data-mw><path d="M140 318H560M140 310V326M560 310V326" stroke="#fff" stroke-width="3" /></svg>
+          <svg class="ms only-d" viewBox="0 0 720 382" fill="none" aria-hidden="true" data-mh><path d="M546 38V314M554 38H538M554 314H538" stroke="#fff" stroke-width="3" /></svg>
+          <Pill t="4 m" class="k1" /><Pill t="2,6 m" class="k2" />
+        </Fragment>
+        <Fragment slot="h">Kako da izmerim zidove?</Fragment>
+        <Fragment slot="text">Izmerite dužinu svakog zida<span class="bd"> pri podu</span> i visinu <span class="bm">sobe</span><span class="bd">od poda do plafona</span>. Saberite dužine, pa zbir pomnožite visinom.</Fragment>
+        <Fragment slot="sum">14 m × 2,6 m = <b>36,4 m²</b></Fragment>
+      </Step>
+      <Step n={2} id="prozori-i-vrata" class="b" row={Q.uticnice}>
+        <Fragment slot="pic">
+          <Pic d="in/vodic-r-2" m="in/vodic-q-2" w={720} mw={390} alt="Ista soba, prozor i vrata su plavi jer se oduzimaju" class="pp" />
+          <Pill t="−2,1 m²" class="k3" /><Pill t="−1,8 m²" class="k4" />
+        </Fragment>
+        <Fragment slot="h">Da li se oduzimaju <br class="bm" />prozori i vrata?</Fragment>
+        <Fragment slot="text">Da, veliki otvori se oduzimaju. <span class="bm">Zajedno zauzimaju 3,9 kvadrata.</span><span class="bd">Prozor i vrata zajedno zauzimaju 3,9 kvadrata, pa toliko manje farbate.</span></Fragment>
+        <Fragment slot="sum">36,4 − 3,9 = <b>32,5 m²</b></Fragment>
+      </Step>
+    </ol>
   </div>
 </section>
 <style>
-.s{height:94.5rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:18.5rem}
-.p1 :global(img){object-fit:fill}
-.v1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:18.5rem}
-.p2{display:none}
-.v2{display:none}
-.x1{left:16.3rem;top:13.6rem;width:5.4rem;height:2.8rem;background:#fff;border-radius:1.4rem;box-shadow:0 .4rem 1.2rem rgba(4,12,24,.3)}
-.t1{left:16.3rem;top:13.6rem;width:5.4rem;font:900 max(12px,1.6rem)/2.8rem var(--head);font-stretch:108%;color:var(--ink);text-align:center;white-space:nowrap}
-.x2{left:25.9rem;top:6.2rem;width:6.2rem;height:2.8rem;background:#fff;border-radius:1.4rem;box-shadow:0 .4rem 1.2rem rgba(4,12,24,.3)}
-.t2{left:25.9rem;top:6.2rem;width:6.2rem;font:900 max(12px,1.6rem)/2.8rem var(--head);font-stretch:108%;color:var(--ink);text-align:center;white-space:nowrap}
-.x3{left:2rem;top:16.1rem;width:4.8rem;height:4.8rem;background:var(--btn);border-radius:2.4rem;border:.4rem solid #fff}
-.t3{left:2rem;top:16.1rem;width:4.8rem;font:900 2.4rem/4.8rem var(--head);font-stretch:110%;color:#fff;text-align:center}
-.h1{left:2rem;top:22.3rem;width:36rem;font:900 2.8rem/1.12 var(--head);font-stretch:112%;letter-spacing:-.056rem;color:var(--ink);text-align:left;white-space:nowrap}
-.t4{left:2rem;top:26.2rem;width:35rem;font:500 1.7rem/1.5 var(--head);color:var(--text);text-align:left}
-.t5{left:2rem;top:31.9rem;width:35rem;white-space:nowrap;font:800 1.8rem/5.4rem var(--head);color:var(--ink)}
-.t6{display:none}
-.t7{display:none}
-.x4{left:2rem;top:38.3rem;width:35rem;height:4.8rem;background:#EDF5FD;border-radius:.6rem}
-.t8{left:4rem;top:38.3rem;width:28.4rem;font:700 1.7rem/4.8rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.v3{left:33.4rem;top:39.9rem;width:1.6rem;height:1.6rem}
-.p3{left:calc(19.5rem - 50vw);top:45.7rem;width:100vw;height:18.5rem}
-.p3 :global(img){object-fit:fill}
-.p4{display:none}
-.x5{left:.8rem;top:50.2rem;width:8.4rem;height:3rem;background:#fff;border-radius:1.5rem;box-shadow:0 .4rem 1.2rem rgba(4,12,24,.3)}
-.t9{left:.8rem;top:50.2rem;width:8.4rem;font:900 max(12px,1.6rem)/3rem var(--head);font-stretch:108%;color:var(--ink);text-align:center;white-space:nowrap}
-.x6{left:29.2rem;top:53.4rem;width:8.4rem;height:3rem;background:#fff;border-radius:1.5rem;box-shadow:0 .4rem 1.2rem rgba(4,12,24,.3)}
-.t10{left:29.2rem;top:53.4rem;width:8.4rem;font:900 max(12px,1.6rem)/3rem var(--head);font-stretch:108%;color:var(--ink);text-align:center;white-space:nowrap}
-.x7{left:2rem;top:61.8rem;width:4.8rem;height:4.8rem;background:var(--btn);border-radius:2.4rem;border:.4rem solid #fff}
-.t11{left:2rem;top:61.8rem;width:4.8rem;font:900 2.4rem/4.8rem var(--head);font-stretch:110%;color:#fff;text-align:center}
-.h2{left:2rem;top:68rem;width:36rem;font:900 2.8rem/1.12 var(--head);font-stretch:112%;letter-spacing:-.056rem;color:var(--ink);text-align:left;white-space:nowrap}
-.t12{left:2rem;top:75rem;width:35rem;font:500 1.7rem/1.5 var(--head);color:var(--text);text-align:left}
-.t13{left:2rem;top:80.7rem;width:35rem;white-space:nowrap;font:800 1.8rem/5.4rem var(--head);color:var(--ink)}
-.t14{display:none}
-.t15{display:none}
-.t16{display:none}
-.x8{left:2rem;top:87.1rem;width:35rem;height:4.8rem;background:#EDF5FD;border-radius:.6rem}
-.t17{left:4rem;top:87.1rem;width:28.4rem;font:700 1.7rem/4.8rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
-.v4{left:33.4rem;top:88.7rem;width:1.6rem;height:1.6rem}
-.x9{display:none}
+.s{min-height:94.5rem;background:#fff}
+.pair>:global(.a){--tt:26.2rem;--st:31.9rem;--qt:38.3rem;--end:2.6rem;--endd:4.2rem;--px:8rem}
+.pair>:global(.b){--tt:29.3rem;--st:35rem;--qt:41.4rem;--end:2.6rem;--endd:4.2rem;--px:5.6rem}
+.pp{position:absolute;inset:0}.pp :global(img){object-fit:fill}
+.ms{position:absolute;inset:0;width:100%;height:100%}
 @media(min-width:1000px){
-.s{height:78rem}
-.p1{display:none}
-.p1 :global(img){object-fit:cover}
-.v1{display:none}
-.p2{left:0;top:0;width:72rem;height:38.2rem;display:block}
-.v2{left:0;top:0;width:72rem;height:38.2rem;display:block}
-.x1{left:31.4rem;top:30rem;width:7.2rem;height:3.6rem;border-radius:1.8rem}
-.t1{left:31.4rem;top:30rem;width:7.2rem;font:900 1.9rem/3.6rem var(--head);font-stretch:108%}
-.x2{left:50.4rem;top:15.8rem;width:8.4rem;height:3.6rem;border-radius:1.8rem}
-.t2{left:50.4rem;top:15.8rem;width:8.4rem;font:900 1.9rem/3.6rem var(--head);font-stretch:108%}
-.x3{left:8rem;top:35rem;width:6.4rem;height:6.4rem;border-radius:3.2rem}
-.t3{left:8rem;top:35rem;width:6.4rem;font:900 3.2rem/6.4rem var(--head);font-stretch:110%}
-.h1{left:8rem;top:43rem;width:60rem;font:900 3.4rem/1.1 var(--head);letter-spacing:-.068rem;font-stretch:112%}
-.t4{left:8rem;top:47.8rem;width:57rem;font:500 1.9rem/1.5 var(--head)}
-.t5{display:none}
-.t6{left:8rem;top:56rem;width:58rem;font:800 2.2rem/3rem var(--head);color:var(--ink);text-align:left;white-space:nowrap;display:block}
-.t7{left:8rem;top:58.7rem;width:58rem;font:900 7.6rem/8.4rem var(--head);font-stretch:112%;color:var(--btn);text-align:left;letter-spacing:-.28rem;white-space:nowrap;display:block}
-.x4{left:8rem;top:68.6rem;width:56rem;height:5.2rem}
-.t8{left:10rem;top:68.6rem;width:49.4rem;font:700 1.8rem/5.2rem var(--head)}
-.v3{left:60.4rem;top:70.4rem}
-.p3{display:none}
-.p3 :global(img){object-fit:cover}
-.p4{left:72rem;top:0;width:72rem;height:38.2rem;display:block}
-.x5{left:73.5rem;top:11rem;width:11.8rem;height:4rem;border-radius:2rem}
-.t9{left:73.5rem;top:11rem;width:11.8rem;font:900 2.1rem/4rem var(--head);font-stretch:108%}
-.x6{left:127.3rem;top:17.6rem;width:11.8rem;height:4rem;border-radius:2rem}
-.t10{left:127.3rem;top:17.6rem;width:11.8rem;font:900 2.1rem/4rem var(--head);font-stretch:108%}
-.x7{left:77.6rem;top:35rem;width:6.4rem;height:6.4rem;border-radius:3.2rem}
-.t11{left:77.6rem;top:35rem;width:6.4rem;font:900 3.2rem/6.4rem var(--head);font-stretch:110%}
-.h2{left:77.6rem;top:43rem;width:60rem;font:900 3.4rem/1.1 var(--head);letter-spacing:-.068rem;font-stretch:112%}
-.t12{display:none}
-.t13{display:none}
-.t14{left:77.6rem;top:47.8rem;width:57rem;font:500 1.9rem/1.5 var(--head);color:var(--text);text-align:left;display:block}
-.t15{left:77.6rem;top:56rem;width:58rem;font:800 2.2rem/3rem var(--head);color:var(--ink);text-align:left;white-space:nowrap;display:block}
-.t16{left:77.6rem;top:58.7rem;width:58rem;font:900 7.6rem/8.4rem var(--head);font-stretch:112%;color:var(--btn);text-align:left;letter-spacing:-.28rem;white-space:nowrap;display:block}
-.x8{left:77.6rem;top:68.6rem;width:56rem;height:5.2rem}
-.t17{left:79.6rem;top:68.6rem;width:49.4rem;font:700 1.8rem/5.2rem var(--head)}
-.v4{left:130rem;top:70.4rem}
-.x9{left:71.8rem;top:0;width:.4rem;height:38.2rem;background:#fff;display:block}
+.s{min-height:78rem}
+.pair{display:flex;align-items:flex-start}
+.pp :global(img){object-fit:cover}
+.s :global(.b .view){box-shadow:-.2rem 0 0 #fff;left:.2rem;width:71.8rem}
+
+.s :global(.k1){left:31.4rem;top:30rem;width:7.2rem;height:3.6rem}.s :global(.k2){left:50.4rem;top:15.8rem;width:8.4rem;height:3.6rem}
+.s :global(.k3){left:1.3rem;top:11rem;width:11.8rem;height:4rem;font-size:2.1rem}.s :global(.k4){left:55.1rem;top:17.6rem;width:11.8rem;height:4rem;font-size:2.1rem}
+}
+@media(max-width:999px){
+.s :global(.k1){left:calc(50vw - 3.2rem);top:13.6rem;width:5.4rem;height:2.8rem}.s :global(.k2){left:calc(100vw * 25.9 / 39);top:6.2rem;width:6.2rem;height:2.8rem}
+.s :global(.k3){left:.8rem;top:4.5rem;width:8.4rem;height:3rem}.s :global(.k4){right:1.4rem;top:7.7rem;width:8.4rem;height:3rem}
 }
 </style>

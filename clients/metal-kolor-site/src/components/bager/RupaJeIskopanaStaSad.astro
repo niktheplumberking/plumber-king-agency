@@ -1,51 +1,42 @@
 ---
-// 07 RupaJeIskopanaStaSad
-import Btn from '../kit/Btn.astro';
-import Pic from '../kit/Pic.astro';
+// 07 The hole is dug, now the material: the goods stand on steps of earth, each step leads to its page.
+import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro';
+const L = [['Fasadni stiropor', '/fasadni-stiropor/'], ['Lepak i glet masa', '/lepak-i-glet-masa/'], ['Gips ploče', '/gips-ploce-i-suva-gradnja/'], ['Oluci', '/oluci-i-limovi-ruma/']];
 ---
-<section class="sec s on-dark" id="rupa-je-iskopana-sta-sad" aria-labelledby="rupa-je-iskopana-sta-sad-h">
+<section class="sec s" id="rupa-je-iskopana-sta-sad" aria-labelledby="rupa-je-iskopana-sta-sad-h">
+  <Pic d="in/bager-n-steps" m="in/bager-n-steps-m" w={1440} mw={390} alt="Stiropor, lepak i glet na paletama, gips ploče i oluci poređani po stepenicama iskopane zemlje" class="p1" />
   <div class="stage">
-    <Pic d="in/bager-n-steps" m="in/bager-n-steps-m" w={1440} mw={390} alt="" class="p1" />
-    <h2 class="h1" id="rupa-je-iskopana-sta-sad-h">Rupa je iskopana.<br />Šta sad?</h2>
-    <p class="t1">Sad dolazi materijal. Stiropor, lepak, gips i&nbsp;ostalo čeka u&nbsp;radnji.</p>
-    <p class="t2">Fasadni stiropor</p>
-    <svg class="v1" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M2.2 11H18.9M11.9 4L19.4 11L11.9 18" fill="none" stroke="#fff" stroke-width="2.9"/></svg>
-    <p class="t3">Lepak i glet masa</p>
-    <svg class="v2" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M2.2 11H18.9M11.9 4L19.4 11L11.9 18" fill="none" stroke="#fff" stroke-width="2.9"/></svg>
-    <p class="t4">Gips ploče</p>
-    <svg class="v3" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M2.2 11H18.9M11.9 4L19.4 11L11.9 18" fill="none" stroke="#fff" stroke-width="2.9"/></svg>
-    <p class="t5">Oluci</p>
-    <svg class="v4" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M2.2 11H18.9M11.9 4L19.4 11L11.9 18" fill="none" stroke="#fff" stroke-width="2.9"/></svg>
+    <h2 id="rupa-je-iskopana-sta-sad-h" data-reveal="1">Rupa je iskopana.<br /> Šta sad?</h2>
+    <p class="t1" data-reveal="2">Sad dolazi materijal. Stiropor, lepak, gips i&nbsp;ostalo čeka u&nbsp;radnji.</p>
+    <ul class="g on-dark">
+      {L.map(([t, h], i) => <li class={`k${i + 1}`} data-reveal={Math.min(i + 1, 3)} data-fx="left"><a href={h}>{t}<svg viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M2.2 11H18.9M11.9 4L19.4 11L11.9 18" stroke="#fff" stroke-width="2.9" /></svg></a></li>)}
+    </ul>
     <Btn href="/katalog/" kind="w" class="b1">Otvorite katalog</Btn>
   </div>
 </section>
 <style>
 .s{height:90rem;background:#17120E}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:90rem}
-.h1{left:2rem;top:4.4rem;width:37rem;font:900 3.8rem/1.12 var(--head);font-stretch:112%;letter-spacing:-.076rem;color:var(--ink);text-align:left;white-space:nowrap}
-.t1{left:2rem;top:13.8rem;width:35rem;font:600 max(12px,1.6rem)/1.4 var(--head);color:var(--ink);text-align:left}
-.t2{left:2rem;top:31rem;width:19.5rem;font:900 2.3rem/4.6rem var(--head);font-stretch:108%;color:#fff;text-align:left;white-space:nowrap;letter-spacing:-.04rem}
-.v1{left:21.9rem;top:32.49rem;width:1.8rem;height:1.8rem}
-.t3{left:2rem;top:44.8rem;width:20.8rem;font:900 2.3rem/4.6rem var(--head);font-stretch:108%;color:#fff;text-align:left;white-space:nowrap;letter-spacing:-.04rem}
-.v2{left:23.3rem;top:46.29rem;width:1.8rem;height:1.8rem}
-.t4{left:2rem;top:58rem;width:12.6rem;font:900 2.3rem/4.6rem var(--head);font-stretch:108%;color:#fff;text-align:left;white-space:nowrap;letter-spacing:-.04rem}
-.v3{left:15rem;top:59.49rem;width:1.8rem;height:1.8rem}
-.t5{left:2rem;top:71.2rem;width:6.5rem;font:900 2.3rem/4.6rem var(--head);font-stretch:108%;color:#fff;text-align:left;white-space:nowrap;letter-spacing:-.04rem}
-.v4{left:8.9rem;top:72.69rem;width:1.8rem;height:1.8rem}
+.p1{position:absolute;left:0;top:0;width:100%;height:90rem}
+h2{left:2rem;top:4.4rem;width:37rem;font-size:3.8rem;line-height:1.12;text-align:left;white-space:nowrap}
+.t1{left:2rem;top:13.8rem;width:35rem;font-size:max(12px,1.6rem);font-weight:600;line-height:1.4}
+li{left:2rem;width:35rem}
+li a{display:flex;align-items:center;gap:.7rem;position:relative;color:#fff;font:900 2.3rem/4.6rem var(--head);font-stretch:108%;letter-spacing:-.04rem;white-space:nowrap}
+/* the goods beside or above the name belong to the link */
+li a::after{content:'';position:absolute;left:0;top:-4rem;width:35rem;height:11rem}
+li a svg{width:1.8rem;height:1.8rem;transition:transform .35s var(--ease)}
+@media(hover:hover){li a:hover svg{transform:translateX(.6rem)}}
+.k1{top:31rem}.k2{top:44.8rem}.k3{top:58rem}.k4{top:71.2rem}
 .b1{left:2rem;top:81.6rem;width:35rem;height:5.6rem;font-size:1.7rem}
+/* tablets: nothing of the goods is cut */
+@media(min-width:640px) and (max-width:999px){.p1 :global(img){object-fit:fill}}
 @media(min-width:1000px){
-.s{height:100rem}
-.p1{left:0;width:144rem;height:100rem}
-.h1{left:48rem;top:9.2rem;width:88rem;font:900 8.8rem/1.04 var(--head);letter-spacing:-.176rem;font-stretch:112%}
-.t1{left:48.2rem;top:28.8rem;width:87.8rem;font:600 2.2rem/1.45 var(--head)}
-.t2{left:8.4rem;top:48.6rem;width:25.4rem;font:900 3rem/5.2rem var(--head);letter-spacing:-.06rem;font-stretch:110%}
-.v1{left:34.5rem;top:50.27rem;width:2.1rem;height:2.1rem}
-.t3{left:41rem;top:62.6rem;width:27.1rem;font:900 3rem/5.2rem var(--head);letter-spacing:-.06rem;font-stretch:110%}
-.v2{left:68.8rem;top:64.27rem;width:2.1rem;height:2.1rem}
-.t4{left:77.6rem;top:75.6rem;width:16.3rem;font:900 3rem/5.2rem var(--head);letter-spacing:-.06rem;font-stretch:110%}
-.v3{left:94.6rem;top:77.27rem;width:2.1rem;height:2.1rem}
-.t5{left:111.6rem;top:88.6rem;width:8.3rem;font:900 3rem/5.2rem var(--head);letter-spacing:-.06rem;font-stretch:110%}
-.v4{left:120.6rem;top:90.27rem;width:2.1rem;height:2.1rem}
+.s{height:100rem}.p1{width:144rem;height:100rem}
+h2{left:48rem;top:9.2rem;width:88rem;font-size:8.8rem;line-height:1.04}
+.t1{left:48.2rem;top:28.8rem;width:87.8rem;font-size:2.2rem;line-height:1.45}
+li{width:auto}li a{gap:1.1rem;font-size:3rem;line-height:5.2rem;letter-spacing:-.06rem;font-stretch:110%}
+li a::after{left:0;top:-24rem;width:100%;height:29.2rem}li a svg{width:2.1rem;height:2.1rem}
+.k1{left:8.4rem;top:48.6rem}.k2{left:41rem;top:62.6rem}.k3{left:77.6rem;top:75.6rem}.k4{left:111.6rem;top:88.6rem}
+.k4 a::after{top:-13rem;height:18rem;width:24rem}
 .b1{left:8rem;top:88.2rem;width:30rem;height:6rem;font-size:1.8rem}
 }
 </style>

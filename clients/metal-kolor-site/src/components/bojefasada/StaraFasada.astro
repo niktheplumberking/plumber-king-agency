@@ -1,5 +1,5 @@
 ---
-// 03 StaraFasada
+// 03 One wall in four steps, left to right. Its last part is rolled from primer to green on scroll (scripts/bojefasada.ts). Below: a new wall.
 import Btn from '../kit/Btn.astro';
 import Icon from '../kit/Icon.astro';
 import Pic from '../kit/Pic.astro';
@@ -7,31 +7,42 @@ import { SITE } from '../../data/site';
 ---
 <section class="sec s" id="stara-fasada" aria-labelledby="stara-fasada-h">
   <div class="stage">
-    <Pic d="in/bojefasada-house" m="in/bojefasada-bay1" w={1440} mw={390} alt="" class="p1" />
-    <h2 class="h1" id="stara-fasada-h">Stara fasada</h2>
-    <p class="t1">Isti zid u četiri koraka, sleva nadesno.</p>
+    <Pic d="in/bojefasada-house" m="in/bojefasada-bay1" w={1440} mw={390} alt="Isti zid u četiri koraka: ispucao, očišćen i zakrpljen, premazan podlogom, ofarban u zeleno" class="p1" data-house />
+    <Pic d="in/bojefasada-house-primer" w={384} alt="" class="raw rd" data-raw />
+    <h2 class="h1" id="stara-fasada-h" data-reveal="1" data-fx="lines">Stara fasada</h2>
+    <p class="t1" data-reveal="2">Isti zid u četiri koraka, sleva nadesno.</p>
     <i class="x1"></i>
-    <h3 class="h2">Operite</h3>
-    <p class="t2">Prašina i boja koja se ljušti moraju dole. Buđ i alge prvo tretirajte.</p>
-    <Pic m="in/bojefasada-bay2" mw={390} alt="" class="p2" />
-    <h3 class="h3">Zatvorite pukotine</h3>
-    <p class="t3">Sačekajte da se zakrpa osuši.</p>
-    <Pic m="in/bojefasada-bay3" mw={390} alt="" class="p3" />
-    <h3 class="h4">Podloga</h3>
-    <p class="t4">Da stari zid svuda jednako upija.</p>
-    <Pic m="in/bojefasada-bay4" mw={390} alt="" class="p4" />
-    <h3 class="h5">Boja</h3>
-    <p class="t5">Tek kad je podloga suva.</p>
-    <Btn href={SITE.tel} kind="p" class="b1"><Icon n="phone" />Pozovite 064 852 0101</Btn>
+    <ol class="g">
+      <li class="g">
+        <h3 class="h2" data-reveal="1">Operite</h3>
+        <p class="t2" data-reveal="1">Prašina i boja koja se ljušti moraju dole. Buđ i alge prvo tretirajte.</p>
+      </li>
+      <li class="g">
+        <Pic m="in/bojefasada-bay2" mw={390} alt="" class="p2" />
+        <h3 class="h3" data-reveal="2">Zatvorite pukotine</h3>
+        <p class="t3" data-reveal="2">Sačekajte da se zakrpa osuši.</p>
+      </li>
+      <li class="g">
+        <Pic m="in/bojefasada-bay3" mw={390} alt="" class="p3" />
+        <h3 class="h4" data-reveal="3">Podloga</h3>
+        <p class="t4" data-reveal="3">Da stari zid svuda jednako upija.</p>
+      </li>
+      <li class="g">
+        <Pic m="in/bojefasada-bay4" mw={390} alt="" class="p4" data-bay />
+        <Pic m="in/bojefasada-bay4-primer" mw={390} alt="" class="p4 raw" data-raw />
+        <h3 class="h5" data-reveal="4">Boja</h3>
+        <p class="t5" data-reveal="4">Tek kad je podloga suva.</p>
+      </li>
+    </ol>
+    <Btn href={SITE.tel} kind="p" class="b1" data-ev="call"><Icon n="phone" />Pozovite 064 852 0101</Btn>
     <i class="x2"></i>
-    <h2 class="h6">Nova <br class="bd" /> fasada</h2>
-    <a href="/materijal-za-fasadu/" class="t6"><u>Materijal za fasadu</u> →</a>
-    <h3 class="h7">Sačekajte</h3>
-    <p class="t7">Nov malter mora da odstoji i osuši se. Rok piše na vreći.</p>
-    <h3 class="h8">Podloga</h3>
-    <p class="t8">Ona koja ide uz izabranu boju.</p>
-    <h3 class="h9">Boja</h3>
-    <p class="t9">Drugi sloj kad se prvi osuši.</p>
+    <h2 class="h6" data-reveal="1" data-fx="left">Nova <br class="bd" /> fasada</h2>
+    <ol class="g">
+      <li class="g"><h3 class="h7" data-reveal="1">Sačekajte</h3><p class="t7" data-reveal="1">Nov malter mora da odstoji i osuši se. Rok piše na vreći.</p></li>
+      <li class="g"><h3 class="h8" data-reveal="2">Podloga</h3><p class="t8" data-reveal="2">Ona koja ide uz izabranu boju.</p></li>
+      <li class="g"><h3 class="h9" data-reveal="3">Boja</h3><p class="t9" data-reveal="3">Drugi sloj kad se prvi osuši.</p></li>
+    </ol>
+    <a href="/materijal-za-fasadu/" class="t6" data-reveal="3"><u>Materijal za fasadu</u> →</a>
     <Pic d="in/bojefasada-z-fan" w={769} alt="" class="p5" />
   </div>
 </section>
@@ -66,6 +77,8 @@ import { SITE } from '../../data/site';
 .h9{left:1.6rem;top:161.2rem;width:36.6rem;font:900 2.3rem/1.12 var(--head);font-stretch:110%;letter-spacing:-.041rem;color:var(--ink);text-align:left;white-space:nowrap}
 .t9{left:1.7rem;top:163.9rem;width:35rem;font:500 1.7rem/1.42 var(--head);color:var(--ink);text-align:left}
 .p5{display:none}
+.b1 :global(span){display:flex;align-items:center;gap:1.2rem}.b1 :global(.ic){width:2rem;height:2rem}
+.raw{visibility:hidden}.live .raw{visibility:visible}.rd{display:none}
 @media(min-width:1000px){
 .s{height:137rem}
 .p1{left:0;width:144rem;height:95.4rem}
@@ -96,6 +109,7 @@ import { SITE } from '../../data/site';
 .t8{left:74.8rem;top:123.4rem;width:28rem;font:500 1.9rem/1.45 var(--head)}
 .h9{left:111.2rem;top:118.8rem;width:32rem;font:900 3.1rem/1.12 var(--head);letter-spacing:-.056rem;font-stretch:110%}
 .t9{left:111.2rem;top:123.4rem;width:28rem;font:500 1.9rem/1.45 var(--head)}
+.rd{display:block;left:105.6rem;top:29.6rem;width:38.4rem;height:52.8rem}
 .p5{left:61.6rem;top:132.6rem;width:76.9rem;height:44.6rem;display:block}
 }
 </style>

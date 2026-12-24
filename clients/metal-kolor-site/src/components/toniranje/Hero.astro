@@ -1,44 +1,33 @@
 ---
-// 01 Hero
+// 01 Hero: one drop of pigment falls into white paint; the page below takes its colour.
 import Btn from '../kit/Btn.astro';
-import Icon from '../kit/Icon.astro';
 import Pic from '../kit/Pic.astro';
 import Pill from '../kit/Pill.astro';
 ---
-<section class="sec s">
+<section class="sec s" aria-labelledby="hero-h">
   <div class="stage">
-    <Pic d="in/toniranje-bg-d1" m="in/toniranje-bg-m1" w={1440} mw={390} alt="" class="p1" now />
-    <h1 class="h1">Toniranje <br class="bm" />boja <br class="bd" /> u Rumi</h1>
-    <p class="t1">Donesite broj nijanse ili je <br class="bm" />izaberite na ton karti.</p>
-    <a class="x1" href="#TODO empty"></a>
-    <i class="x2"></i>
-    <Icon n="phone" class="v1" />
-    <p class="t2">Pozovite pre dolaska</p>
-    <Pill kind="p" class="c1">Pozovite pre dolaska: 064 852 0101</Pill>
-    <Btn href="/ton-karta-maxima/" kind="k" class="b1">Ton karta</Btn>
+    <Pic d="in/toniranje-bg-d1" m="in/toniranje-bg-m1" w={1440} mw={390} alt="Kap crvene boje pada u belu boju" class="p1" now />
+    <h1 class="h1" id="hero-h" data-enter="1" data-fx="lines">Toniranje <br class="bm" />boja <br class="bd" /> u Rumi</h1>
+    <p class="t1" data-enter="2">Donesite broj nijanse ili je <br class="bm" />izaberite na ton karti.</p>
+    <Pill kind="p" class="c1" data-enter="3">Pozovite pre dolaska<span class="only-d">: 064 852 0101</span></Pill>
+    <Btn href="/ton-karta-maxima/" kind="k" class="b1" data-enter="3">Ton karta</Btn>
   </div>
 </section>
 <style>
+@media(min-width:1000px){span.only-d{display:inline!important;padding:0}}
 .s{height:64rem;background:#EDEBE8}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:64rem}
 .h1{left:1rem;top:25.6rem;width:37rem;font:900 5.8rem/.96 var(--head);font-stretch:112%;letter-spacing:-.116rem;color:var(--ink);text-align:center}
 .t1{left:3rem;top:37.8rem;width:33rem;font:650 1.9rem/1.35 var(--head);color:var(--ink);text-align:center}
-.x1{left:2rem;top:44.2rem;width:35rem;height:6.2rem;border-radius:3.1rem;background:var(--btn)}
-.x2{left:2.8rem;top:45rem;width:4.6rem;height:4.6rem;background:#fff;border-radius:2.3rem}
-.v1{left:3.7rem;top:45.9rem;width:2.8rem;height:2.8rem;color:var(--btn)}
-.t2{left:8rem;top:44.2rem;width:27rem;font:900 2rem/6.2rem var(--head);font-stretch:108%;color:#fff;text-align:center;white-space:nowrap;letter-spacing:-.03rem}
-.c1{display:none}
+.c1{left:2rem;top:44.2rem;width:35rem;height:6.2rem;font-size:2rem;font-stretch:108%}
 .b1{left:2rem;top:51.6rem;width:35rem;height:5.4rem;font-size:1.8rem}
+@media(max-width:999px){.p1 :global(img){object-fit:fill}} /* tablets: picture and text keep their heights */
 @media(min-width:1000px){
 .s{height:89rem}
 .p1{left:0;width:144rem;height:89rem}
 .h1{left:12rem;top:35.6rem;width:120rem;font:900 13.8rem/.96 var(--head);letter-spacing:-.276rem;font-stretch:112%}
 .t1{left:32rem;top:64.2rem;width:80rem;font:650 2.8rem/1.35 var(--head)}
-.x1{display:none}
-.x2{display:none}
-.v1{display:none}
-.t2{display:none}
-.c1{left:36.8rem;top:71.2rem;width:49.4rem;height:7.2rem;font-size:2.1rem;display:flex}
+.c1{left:36.8rem;top:71.2rem;width:49.4rem;height:7.2rem;font-size:2.1rem;font-stretch:112%}
 .b1{left:87.8rem;top:71.2rem;width:19.4rem;height:7.2rem;font-size:1.9rem}
 }
 </style>

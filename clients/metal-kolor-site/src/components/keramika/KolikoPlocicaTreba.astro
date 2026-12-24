@@ -1,86 +1,71 @@
 ---
-// 02 KolikoPlocicaTreba
+// 02 How many tiles: length x width + spare. The floor is a drawing to scale (scripts/keramika.ts). Without a script the example of the design stands here.
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
 ---
-<section class="sec s" id="koliko-plocica-treba" aria-labelledby="koliko-plocica-treba-h">
+<section class="sec s" id="koliko-plocica-treba" aria-labelledby="koliko-plocica-treba-h" data-tiles>
   <div class="stage">
-    <h2 class="h1" id="koliko-plocica-treba-h">Koliko pločica treba?</h2>
-    <p class="t1">Izmerite pod i zidove, oduzmite prozor i vrata, pa dodajte rezervu za sečenje i lom. Uz pločice idu lepak, fug masa, krstići i silikon za uglove.</p>
-    <svg class="v1" viewBox="0 0 317 264" fill="none" aria-hidden="true"><path d="M48.0 24.0L313.0 24.0" stroke="#1E2128" stroke-width="2.5"/><path d="M24.0 48.0L24.0 260.0" stroke="#1E2128" stroke-width="2.5"/><path d="M48.0 16.0L48.0 32.0" stroke="#1E2128" stroke-width="2.5"/><path d="M313.0 16.0L313.0 32.0" stroke="#1E2128" stroke-width="2.5"/><path d="M16.0 48.0L32.0 48.0" stroke="#1E2128" stroke-width="2.5"/><path d="M16.0 260.0L32.0 260.0" stroke="#1E2128" stroke-width="2.5"/></svg>
-    <svg class="v2" viewBox="0 0 476 392" fill="none" aria-hidden="true"><path d="M52.0 26.0L472.0 26.0" stroke="#1E2128" stroke-width="2.5"/><path d="M26.0 52.0L26.0 388.0" stroke="#1E2128" stroke-width="2.5"/><path d="M52.0 18.0L52.0 34.0" stroke="#1E2128" stroke-width="2.5"/><path d="M472.0 18.0L472.0 34.0" stroke="#1E2128" stroke-width="2.5"/><path d="M18.0 52.0L34.0 52.0" stroke="#1E2128" stroke-width="2.5"/><path d="M18.0 388.0L34.0 388.0" stroke="#1E2128" stroke-width="2.5"/></svg>
-    <Pic d="in/keramika-f-top" m="in/keramika-f-top" w={420} mw={265} alt="" class="p1" />
-    <p class="t2">3 m</p>
-    <div class="t3"><span class="w1">2,4 m</span></div>
-    <p class="t4">+</p>
-    <Pic d="in/keramika-stack" m="in/keramika-stack" w={352} mw={170} alt="" class="p2" />
-    <p class="t5">10 odsto <br />rezerve</p>
-    <p class="t6">=</p>
-    <p class="t7">7,92 m²</p>
-    <p class="t8">7,2 m² poda i još 10 odsto <br class="bm" />za ravan slog.</p>
-    <p class="t9">Dužina</p>
-    <i class="x1"></i>
-    <p class="t10">3 m</p>
-    <p class="t11">Širina</p>
-    <i class="x2"></i>
-    <p class="t12">2,4 m</p>
-    <p class="t13">Rezerva</p>
-    <i class="x3"></i>
-    <p class="t14">10 odsto</p>
-    <Btn href="#upit" kind="p" class="b1">Pošaljite mere</Btn>
+    <h2 class="h1" id="koliko-plocica-treba-h" data-reveal="1" data-fx="lines">Koliko pločica treba?</h2>
+    <p class="t1" data-reveal="2">Izmerite pod i zidove, oduzmite prozor i vrata, pa dodajte rezervu za sečenje i lom. Uz pločice idu lepak, fug masa, krstići i silikon za uglove.</p>
+    <div class="plan" aria-hidden="true"><div class="floor" data-floor><i class="tl" data-laid></i><i class="bar bx"></i><i class="bar by"></i><b class="lx" data-lx>3 m</b><b class="ly"><span data-ly>2,4 m</span></b></div></div>
+    <span class="op o1" aria-hidden="true">+</span>
+    <Pic d="in/keramika-stack" m="in/keramika-stack" w={352} mw={170} alt="" class="p2" data-reveal="2" />
+    <p class="t5" aria-hidden="true"><span data-r>10 odsto</span> <br />rezerve</p>
+    <span class="op o2" aria-hidden="true">=</span>
+    <output class="t7" for="pl-l pl-w pl-r" data-total>7,92 m²</output>
+    <p class="t8" data-say>7,2 m² poda i još 10 odsto <br class="bm" />za ravan slog.</p>
+    <form class="g" data-tiles-form novalidate>
+      <label class="f f1" for="pl-l">Dužina<input id="pl-l" value="3 m" inputmode="decimal" autocomplete="off" aria-describedby="pl-e" data-f="l" /></label>
+      <label class="f f2" for="pl-w">Širina<input id="pl-w" value="2,4 m" inputmode="decimal" autocomplete="off" aria-describedby="pl-e" data-f="w" /></label>
+      <label class="f f3" for="pl-r">Rezerva<select id="pl-r" data-f="r"><option value="10" selected>10 odsto</option><option value="15">15 odsto</option></select></label>
+      <p class="e" id="pl-e" role="alert"></p>
+      <Btn href="#upit" kind="p" class="b1" data-tiles-send>Pošaljite mere</Btn>
+    </form>
   </div>
 </section>
+<script>import '../../scripts/keramika';</script>
 <style>
 .s{height:104.8rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:1.6rem;top:1.6rem;width:36.6rem;font:900 4.4rem/1.04 var(--head);font-stretch:112%;letter-spacing:-.088rem;color:var(--ink);text-align:left}
-.t1{left:1.6rem;top:11.8rem;width:35.8rem;font:500 1.8rem/1.45 var(--head);color:var(--text);text-align:left}
-.v1{left:3.4rem;top:25.2rem;width:31.7rem;height:26.4rem}
-.v2{display:none}
-.p1{left:8.2rem;top:30rem;width:26.5rem;height:21.2rem}
-.t2{left:18.35rem;top:26.2rem;width:6.2rem;font:900 2rem/1.4 var(--head);color:var(--ink);text-align:center;background:#fff;white-space:nowrap}
-.t3{left:4.3rem;top:37.5rem;width:3rem;font:900 2rem/1.4 var(--head);color:var(--ink);text-align:center;height:6.2rem;background:#fff;white-space:nowrap}
-.w1{position:absolute;left:-1.6rem;top:1.7rem;width:6.2rem;transform:rotate(-90deg)}
-.t4{left:1.6rem;top:55.6rem;width:5rem;font:800 6.4rem/1 var(--head);font-stretch:110%;color:var(--btn);text-align:center}
+.h1{left:1.6rem;top:1.6rem;width:36.6rem;font:900 4.4rem/1.04 var(--head);font-stretch:112%;letter-spacing:-.088rem;text-align:left}
+.t1{left:1.6rem;top:11.8rem;width:35.8rem;font:500 1.8rem/1.45 var(--head);color:var(--text)}
+.plan{left:8.2rem;top:30rem;width:26.5rem;height:21.2rem;--u:26.5rem;--g:2.4rem;--fs:2rem;display:grid;place-items:center}
+.floor{position:relative;width:calc(var(--u)*var(--x,1));height:calc(var(--u)*var(--y,.8));transition:width .6s var(--ease),height .6s var(--ease)}
+.tl{position:absolute;inset:0;background:url(../../assets/in/keramika-f-top.webp) 0 0/calc(var(--u)*var(--k,1)) auto;transition:background-size .6s var(--ease)}
+.bar{position:absolute;color:var(--ink)}
+.bx{left:0;right:0;top:calc(-1*var(--g) - .8rem);height:1.6rem;border:solid;border-width:0 .25rem;background:linear-gradient(currentColor,currentColor) 0 50%/100% .25rem no-repeat}
+.by{top:0;bottom:0;left:calc(-1*var(--g) - .8rem);width:1.6rem;border:solid;border-width:.25rem 0;background:linear-gradient(currentColor,currentColor) 50% 0/.25rem 100% no-repeat}
+.lx,.ly{position:absolute;font:900 var(--fs)/1.4 var(--head);white-space:nowrap}.lx,.ly span{background:#fff;padding:0 .8rem}
+.lx{left:50%;top:calc(-1*var(--g));transform:translate(-50%,-50%)}
+.ly{top:50%;left:calc(-1*var(--g))}.ly span{display:block;transform:translate(-50%,-50%) rotate(-90deg);position:absolute}
+.op{width:5rem;font:800 6.4rem/1 var(--head);font-stretch:110%;color:var(--btn);text-align:center}.o1{left:1.6rem;top:55.6rem}.o2{left:1.6rem;top:67rem}
 .p2{left:7.4rem;top:52.2rem;width:17rem;height:13.1rem}
-.t5{left:25.4rem;top:56.4rem;width:13rem;font:800 1.8rem/1.3 var(--head);color:var(--ink);text-align:left}
-.t6{left:1.6rem;top:67rem;width:5rem;font:800 6.4rem/1 var(--head);font-stretch:110%;color:var(--btn);text-align:center}
-.t7{left:7.4rem;top:66.2rem;width:30rem;font:900 6.2rem/1.15 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.2rem;white-space:nowrap}
-.t8{left:7.5rem;top:73.6rem;width:29rem;font:500 1.7rem/1.45 var(--head);color:var(--text);text-align:left}
-.t9{left:1.6rem;top:79.8rem;width:11rem;font:700 max(12px,1.6rem)/2.6rem var(--head);color:var(--ink);text-align:left}
-.x1{left:1.6rem;top:83rem;width:11rem;height:5.6rem;background:#fff;border-radius:.6rem;border:.2rem solid #9DB8D3}
-.t10{left:3.4rem;top:83rem;width:8rem;font:800 2rem/5.6rem var(--head);color:var(--ink);text-align:left}
-.t11{left:13.4rem;top:79.8rem;width:11rem;font:700 max(12px,1.6rem)/2.6rem var(--head);color:var(--ink);text-align:left}
-.x2{left:13.4rem;top:83rem;width:11rem;height:5.6rem;background:#fff;border-radius:.6rem;border:.2rem solid #9DB8D3}
-.t12{left:15.2rem;top:83rem;width:8rem;font:800 2rem/5.6rem var(--head);color:var(--ink);text-align:left}
-.t13{left:25.2rem;top:79.8rem;width:12.2rem;font:700 max(12px,1.6rem)/2.6rem var(--head);color:var(--ink);text-align:left}
-.x3{left:25.2rem;top:83rem;width:12.2rem;height:5.6rem;background:#fff;border-radius:.6rem;border:.2rem solid #9DB8D3}
-.t14{left:27rem;top:83rem;width:9.2rem;font:800 2rem/5.6rem var(--head);color:var(--ink);text-align:left}
+.t5{left:25.4rem;top:56.4rem;width:13rem;font:800 1.8rem/1.3 var(--head)}
+.t7{left:7.4rem;top:66.2rem;width:30rem;font:900 6.2rem/7.13rem var(--head);font-stretch:108%;letter-spacing:-.2rem;white-space:nowrap}
+.t8{left:7.5rem;top:73.6rem;width:29rem;font:500 1.7rem/1.45 var(--head);color:var(--text)}
+.f{top:79.8rem;font:700 max(12px,1.6rem)/2.6rem var(--head)}
+.f input,.f select{display:block;width:100%;height:5.6rem;margin-top:.6rem;padding:0 1.6rem;appearance:none;background:#fff;border:.2rem solid #9DB8D3;border-radius:.6rem;font:800 2rem/1 var(--head);color:var(--ink);transition:border-color .3s var(--ease);cursor:text}
+.f select{cursor:pointer;text-overflow:clip;padding-right:.4rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23125FB4' stroke-width='2'/%3E%3C/svg%3E") right .5rem top .5rem/1rem auto no-repeat #fff}
+.f input:hover,.f select:hover{border-color:var(--btn)}.f input:focus-visible,.f select:focus-visible{border-color:var(--btn);outline-offset:0}
+.f input[aria-invalid]{border-color:#C0392B}
+.f1{left:1.6rem;width:11rem}.f2{left:13.4rem;width:11rem}.f3{left:25.2rem;width:12.2rem}
+.e{left:1.6rem;top:89rem;width:35.8rem;font:700 max(12px,1.4rem)/1.8rem var(--head);color:#B3261E}
 .b1{left:1.6rem;top:90.2rem;width:35.8rem;height:5.6rem;font-size:1.8rem}
+.e:not(:empty)~.b1{top:91.4rem}
+.pop{animation:pop .5s var(--out)}@keyframes pop{from{transform:translateY(.8rem);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.floor,.tl{transition:none}}
 @media(min-width:1000px){
 .s{height:87.4rem}
-.h1{left:8rem;top:2.4rem;width:128rem;font:900 8.4rem/1.02 var(--head);letter-spacing:-.168rem;text-align:center;font-stretch:112%}
-.t1{left:20rem;top:12.6rem;width:104rem;font:500 2.3rem/1.45 var(--head);text-align:center}
-.v1{display:none}
-.v2{left:9.8rem;top:23.4rem;width:47.6rem;height:39.2rem;display:block}
-.p1{left:15rem;top:28.6rem;width:42rem;height:33.6rem}
-.t2{left:32.28rem;top:24.32rem;width:7.44rem;font:900 2.4rem/1.4 var(--head)}
-.t3{left:10.6rem;top:41.68rem;width:3.6rem;font:900 2.4rem/1.4 var(--head);height:7.44rem}
-.w1{left:-1.92rem;top:2.04rem;width:7.44rem}
-.t4{left:59rem;top:39.8rem;width:8rem;font:800 9rem/1 var(--head);font-stretch:110%}
+.h1{left:8rem;top:2.4rem;width:128rem;font-size:8.4rem;line-height:1.02;letter-spacing:-.168rem;text-align:center}
+.t1{left:20rem;top:12.6rem;width:104rem;font-size:2.3rem;text-align:center}
+.plan{left:15rem;top:28.6rem;width:42rem;height:33.6rem;--u:42rem;--g:2.6rem;--fs:2.4rem}
+.op{font-size:9rem}.o1{left:59rem;top:39.8rem;width:8rem}.o2{left:101.6rem;top:39.8rem;width:7rem}
 .p2{left:67.2rem;top:32rem;width:35.2rem;height:27.2rem}
 .t5{display:none}
-.t6{left:101.6rem;top:39.8rem;width:7rem;font:800 9rem/1 var(--head);font-stretch:110%}
-.t7{left:109rem;top:36.2rem;width:29rem;font:900 7.6rem/1.05 var(--head);letter-spacing:-.26rem;font-stretch:108%}
-.t8{left:109.4rem;top:45.4rem;width:27rem;font:500 2rem/1.45 var(--head)}
-.t9{left:15rem;top:65.4rem;width:20.2rem;font:700 1.7rem/2.6rem var(--head)}
-.x1{left:15rem;top:68.6rem;width:20.2rem;height:6.4rem}
-.t10{left:16.8rem;top:68.6rem;width:17.2rem;font:800 2.4rem/6.4rem var(--head)}
-.t11{left:36.8rem;top:65.4rem;width:20.2rem;font:700 1.7rem/2.6rem var(--head)}
-.x2{left:36.8rem;top:68.6rem;width:20.2rem;height:6.4rem}
-.t12{left:38.6rem;top:68.6rem;width:17.2rem;font:800 2.4rem/6.4rem var(--head)}
-.t13{left:70.6rem;top:65.4rem;width:28.4rem;font:700 1.7rem/2.6rem var(--head)}
-.x3{left:70.6rem;top:68.6rem;width:28.4rem;height:6.4rem}
-.t14{left:72.4rem;top:68.6rem;width:25.4rem;font:800 2.4rem/6.4rem var(--head)}
-.b1{left:109.2rem;top:68.6rem;width:26.8rem;height:6.4rem;font-size:2rem}
+.t7{left:109rem;top:36.2rem;width:29rem;font-size:7.6rem;line-height:7.98rem;letter-spacing:-.26rem}
+.t8{left:109.4rem;top:45.4rem;width:27rem;font-size:2rem}
+.f{top:65.4rem;font-size:1.7rem}.f input,.f select{height:6.4rem;font-size:2.4rem}.f select{background-size:1.4rem auto;background-position:right 1.6rem center}
+.f1{left:15rem;width:20.2rem}.f2{left:36.8rem;width:20.2rem}.f3{left:70.6rem;width:28.4rem}
+.e{left:15rem;top:63rem;width:60rem;font-size:1.6rem;line-height:2.4rem}
+.b1,.e:not(:empty)~.b1{left:109.2rem;top:68.6rem;width:26.8rem;height:6.4rem;font-size:2rem}
 }
 </style>

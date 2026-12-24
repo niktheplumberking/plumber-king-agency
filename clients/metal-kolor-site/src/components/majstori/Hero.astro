@@ -1,22 +1,21 @@
 ---
-// 01 Hero
+// 01 Hero: the loaded van before the shop opens
 import Btn from '../kit/Btn.astro';
-import Icon from '../kit/Icon.astro';
 import Pic from '../kit/Pic.astro';
-import { SITE } from '../../data/site';
+import Tel from '../keramika/Tel.astro';
 ---
-<section class="sec s on-dark">
+<section class="sec s on-dark" aria-labelledby="hero-h">
   <div class="stage">
-    <Pic d="in/majstori-bg-d1" m="in/majstori-bg-m1" w={1440} mw={390} alt="" class="p1" now />
-    <h1 class="h1">Za majstore</h1>
-    <p class="t1">Kod nas kupuju majstori! <br class="bm" />Radnja se otvara u 7. <br /> Spisak može da stigne pre vas.</p>
-    <Btn href="#upit" kind="p" class="b1">Pošaljite spisak</Btn>
-    <Btn href={SITE.tel} kind="w" class="b2"><Icon n="phone" />Pozovite 064 852 0101</Btn>
+    <Pic d="in/majstori-bg-d1" m="in/majstori-bg-m1" w={1440} mw={390} alt="Kamionet sa spuštenom stranicom, natovaren džakovima, stiroporom i profilima, u zoru" class="p1" now data-enter="1" data-fx="settle" />
+    <h1 class="h1" id="hero-h" data-enter="1" data-fx="lines">Za majstore</h1>
+    <p class="t1" data-enter="2">Kod nas kupuju majstori! <br class="bm" />Radnja se otvara u 7. <br />Spisak može da stigne pre vas.</p>
+    <Btn href="#upit" kind="p" class="b1" data-enter="3" data-to-list>Pošaljite spisak</Btn>
+    <Tel class="b2" data-enter="3" />
   </div>
 </section>
 <style>
 .s{height:81.2rem;background:var(--ink)}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:85rem}
+.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:85rem;transform-origin:50% 100%}
 .h1{left:calc(19.5rem - 50vw);top:14.4rem;width:100vw;font:900 5.6rem/1 var(--head);font-stretch:112%;letter-spacing:-.112rem;color:#fff;text-align:center}
 .t1{left:2rem;top:21.4rem;width:35rem;font:600 1.8rem/1.42 var(--head);color:#fff;text-align:center}
 .b1{left:1.6rem;top:30.8rem;width:35.8rem;height:5.6rem;font-size:1.8rem}

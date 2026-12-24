@@ -1,45 +1,45 @@
 ---
-// 01 Hero
-import Icon from '../kit/Icon.astro';
-import Pic from '../kit/Pic.astro';
+// 01 Hero: the road seen from the van. With the scroll we drive a little further: only the view behind the glass comes closer (scripts/dostava.ts).
+import Pic from '../kit/Pic.astro'; import Pill from '../kit/Pill.astro';
 ---
 <section class="sec s on-dark">
   <div class="stage">
     <i class="x1"></i>
-    <Pic d="in/dostava-cab" m="in/dostava-cab-m" w={1440} mw={486} alt="" class="p1" now />
-    <h1 class="h1">Dostava<span style="display:block;font-size:7.8rem;letter-spacing:-.18rem;line-height:8.4rem;color:var(--light);white-space:nowrap">građevinskog <br class="bm" />materijala</span></h1>
-    <p class="t1">Recite šta vam treba i gde. <br class="bm" />Prevoz dogovaramo.</p>
-    <i class="x2"></i>
-    <Icon n="phone" class="v1" />
-    <Icon n="phone" class="v2" />
-    <p class="t2">Dogovorite prevoz</p>
-    <svg class="v3" viewBox="0 0 390 170" fill="none" aria-hidden="true"><defs><linearGradient id="m1_n1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#04060F" stop-opacity="0"/><stop offset="0.7" stop-color="#04060F" stop-opacity="0.75"/><stop offset="1" stop-color="#04060F" stop-opacity="1"/></linearGradient></defs><rect fill="url(#m1_n1)" height="170.0" width="390.0" x="0.0" y="0.0"/></svg>
-    <svg class="v4" viewBox="0 0 1440 150" fill="none" aria-hidden="true"><defs><linearGradient id="d1_n1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#04060F" stop-opacity="0"/><stop offset="0.55" stop-color="#04060F" stop-opacity="0.35"/><stop offset="0.88" stop-color="#04060F" stop-opacity="0.95"/><stop offset="1" stop-color="#04060F" stop-opacity="1"/></linearGradient></defs><rect fill="url(#d1_n1)" height="150.0" width="1440.0" x="0.0" y="0.0"/></svg>
+    <Pic d="in/dostava-cab" m="in/dostava-cab-m" w={1440} mw={486} alt="Pogled iz kabine kombija na ulicu sa kućama i gradilištem" class="cab" now />
+    <div class="cab glass" data-glass aria-hidden="true"><Pic d="in/dostava-cab" m="in/dostava-cab-m" w={1440} mw={486} alt="" class="view" data-view /></div>
+    <h1><span class="a" data-enter="1" data-fx="lines">Dostava</span> <span class="b" data-enter="2" data-fx="lines">građevinskog <br class="bm" />materijala</span></h1>
+    <p class="t1" data-enter="3">Recite šta vam treba i gde. <br class="bm" />Prevoz dogovaramo.</p>
+    <div class="go" data-enter="4"><Pill kind="w" class="c1">Dogovorite prevoz</Pill></div>
+    <i class="low"></i>
   </div>
 </section>
+<script>import '../../scripts/dostava';</script>
 <style>
-.s{height:93.7rem;background:#04060F}.stage{height:100%}.stage>*{position:absolute}
+.s{height:93.7rem;background:#04060F;color:#fff}.stage{height:100%}.stage>*{position:absolute}
 .x1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:13rem;background:#1B1613}
-.p1{left:calc(19.5rem - 50vw);top:6.6rem;width:100vw;height:105.1rem}
-.h1{left:calc(19.5rem - 50vw);top:16.6rem;width:100vw;font:900 8rem/1 var(--head);font-stretch:112%;letter-spacing:-.16rem;color:#fff;text-align:center}
-.t1{left:2rem;top:35rem;width:35rem;font:650 1.8rem/1.4 var(--head);color:#fff;text-align:center}
-.x2{left:2rem;top:41.8rem;width:35rem;height:8rem;background:#fff;border-radius:4rem;box-shadow:0 1.8rem 4.4rem rgba(3,16,36,.5)}
-.v1{left:3.2rem;top:43rem;width:5.6rem;height:5.6rem;color:#fff}
-.v2{display:none}
-.t2{left:8.8rem;top:41.8rem;width:25.8rem;font:900 2.5rem/8rem var(--head);font-stretch:108%;color:var(--ink);text-align:center;letter-spacing:-.06rem;white-space:nowrap}
-.v3{left:calc(19.5rem - 50vw);top:76.7rem;width:100vw;height:17rem}
-.v4{display:none}
+/* the picture keeps its shape on tablets, so the glass and the picture always fit */
+.cab{--W:max(48.6rem,100vw);left:calc(19.5rem - var(--W) / 2);top:calc(59.15rem - var(--W) * 1.0813);width:var(--W);height:calc(var(--W) * 2.1626)}
+.glass{display:none;overflow:hidden;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 667 1442' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-20%25' width='140%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M-60 140H727V1084L430 1086L180 1074L-60 1100Z'/%3E%3C/svg%3E");-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+:global(html.motion) .glass{display:block}
+.view{width:100%;height:100%;transform-origin:39.6% 61.7%}
+h1{left:calc(19.5rem - 50vw);top:16.6rem;width:100vw;font-size:8rem;line-height:1;letter-spacing:-.16rem}
+h1 span{display:block}
+.b{font-size:4.2rem;line-height:4.4rem;letter-spacing:-.1rem;color:var(--light)}
+.t1{left:2rem;top:35rem;width:35rem;font:650 1.8rem/1.4 var(--head);text-align:center}
+.go{left:2rem;top:41.8rem;width:35rem;height:8rem}
+.c1{width:100%;height:100%;padding:1.2rem;font-size:2.5rem;font-stretch:108%;letter-spacing:-.06rem;box-shadow:0 1.8rem 4.4rem rgba(3,16,36,.5)}
+.c1 :global(span){padding:0 1.2rem 0 0}.c1 :global(i svg){width:56%;height:56%}
+.low{left:calc(19.5rem - 50vw);top:76.7rem;width:100vw;height:17rem;background:linear-gradient(rgba(4,6,15,0),rgba(4,6,15,.75) 70%,#04060F)}
 @media(min-width:1000px){
 .s{height:126rem}
 .x1{left:0;width:144rem;height:20rem}
-.p1{left:0;top:7rem;width:144rem;height:124.5rem}
-.h1{left:12rem;top:18.6rem;width:120rem;font:900 18.4rem/1 var(--head);letter-spacing:-.368rem;font-stretch:112%}
-.t1{left:32rem;top:47.6rem;width:80rem;font:650 2.4rem/1.45 var(--head)}
-.x2{left:46rem;top:53.4rem;width:52rem;height:9.2rem;border-radius:4.6rem}
-.v1{display:none}
-.v2{left:47.2rem;top:54.6rem;width:6.8rem;height:6.8rem;color:#fff;display:block}
-.t2{left:54rem;top:53.4rem;width:41.6rem;font:900 3.4rem/9.2rem var(--head);font-stretch:108%}
-.v3{display:none}
-.v4{left:0;top:111rem;width:144rem;height:15rem;display:block}
+.cab{left:0;top:7rem;width:144rem;height:124.5rem}
+.glass{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 1211' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-20%25' width='140%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M-60 122L700 118L1460 128V395H1388L1362 500L1330 625L1280 800L1226 936L1180 932L1000 914L840 916L580 902L420 928L380 945L186 950L130 800L74 620L38 500L16 400H-60Z'/%3E%3C/svg%3E")}
+.view{transform-origin:49.6% 61.5%}
+h1{left:12rem;top:18.6rem;width:120rem;font-size:18.4rem;letter-spacing:-.368rem}
+.b{font-size:7.8rem;line-height:8.4rem;letter-spacing:-.18rem;white-space:nowrap}
+.t1{left:32rem;top:47.6rem;width:80rem;font-size:2.4rem;line-height:1.45}
+.go{left:46rem;top:53.4rem;width:52rem;height:9.2rem}.c1{font-size:3.4rem}
+.low{left:0;top:111rem;width:144rem;height:15rem;background:linear-gradient(rgba(4,6,15,0),rgba(4,6,15,.35) 55%,rgba(4,6,15,.95) 88%,#04060F)}
 }
 </style>

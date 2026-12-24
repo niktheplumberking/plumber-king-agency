@@ -6,8 +6,10 @@ import Recenzija from '../components/galerija/Recenzija.astro';
 import SaPoliceISaPalete from '../components/galerija/SaPoliceISaPalete.astro';
 import DostavaIBager from '../components/galerija/DostavaIBager.astro';
 import UradiliSteNestoNasimMaterijalo from '../components/galerija/UradiliSteNestoNasimMaterijalo.astro';
+import { abs } from '../lib';
+const page = { '@type': 'ImageGallery', '@id': abs('/galerija/#galerija', Astro.site!), url: abs('/galerija/', Astro.site!), about: { '@id': abs('/#farbara', Astro.site!) } };
 ---
-<Base title="Galerija: radnja, roba i radovi | Metal Kolor Ruma" description="Slike iz farbare Metal Kolor u Rumi: asortiman, magacin, dostava i bager na terenu. Sve su naše, bez slika iz kataloga." crumb="Galerija">
+<Base title="Galerija: radnja, roba i radovi | Metal Kolor Ruma" description="Slike iz farbare Metal Kolor u Rumi: asortiman, magacin, dostava i bager na terenu. Sve su naše, bez slika iz kataloga." crumb="Galerija" jsonld={[page]}>
   <Hero />
   <RadnjaIRoba />
   <Join d="in/galerija-join-desk0" dt={0} dh={62} m="in/galerija-join-mob0" mt={0} mh={38} />

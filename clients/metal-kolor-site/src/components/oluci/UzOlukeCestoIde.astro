@@ -1,58 +1,44 @@
 ---
-// 09 UzOlukeCestoIde
+// 09 What goes with gutters: three links, each one card
 import Pic from '../kit/Pic.astro';
+import Arrow from '../lajsne/Arrow.astro';
+const CARDS = [
+  { h: '/materijal-za-fasadu/', n: 'Fasada', t: 'Lepak, stiropor, mrežica i\u00a0završni sloj.', d: 'in/oluci-c-2ae18f9f', m: 'in/oluci-c-f34c4b24', w: 600, alt: 'Kante sa malterom na paletama' },
+  { h: '/boje-za-drvo-metal-i-beton/', n: 'Boje za drvo i\u00a0metal', t: 'Lazure, lakovi i\u00a0osnovne boje.', d: 'in/oluci-c-5785c2ac', m: 'in/oluci-c-633ac31b', w: 420, alt: 'Kante lazure za drvo' },
+  { h: '/dostava/', n: 'Dostava', t: 'Recite šta vam treba i\u00a0gde. Prevoz dogovaramo.', d: 'in/oluci-c-526f2798', m: 'in/oluci-c-ae0e09cb', w: 420, alt: 'Kombi farbare' },
+];
 ---
 <section class="sec s" id="uz-oluke-cesto-ide" aria-labelledby="uz-oluke-cesto-ide-h">
   <div class="stage">
-    <h2 class="h1" id="uz-oluke-cesto-ide-h">Uz oluke <br class="bm" />često ide</h2>
-    <Pic m="in/oluci-c-f34c4b24" mw={166} alt="" class="p1" />
-    <Pic d="in/oluci-c-2ae18f9f" w={600} alt="" class="p2" />
-    <a href="/materijal-za-fasadu/" class="t1">Fasada <span style="color:var(--btn)">→</span></a>
-    <p class="t2">Lepak, stiropor, mrežica i&nbsp;završni sloj.</p>
-    <Pic m="in/oluci-c-633ac31b" mw={166} alt="" class="p3" />
-    <Pic d="in/oluci-c-5785c2ac" w={420} alt="" class="p4" />
-    <a href="/boje-za-drvo-metal-i-beton/" class="t3">Boje za drvo i&nbsp;metal <span style="color:var(--btn)">→</span></a>
-    <p class="t4">Lazure, lakovi i&nbsp;osnovne boje.</p>
-    <Pic m="in/oluci-c-ae0e09cb" mw={166} alt="" class="p5" />
-    <Pic d="in/oluci-c-526f2798" w={420} alt="" class="p6" />
-    <a href="/dostava/" class="t5">Dostava <span style="color:var(--btn)">→</span></a>
-    <p class="t6">Recite šta vam treba i&nbsp;gde. Prevoz dogovaramo.</p>
+    <h2 class="h1" id="uz-oluke-cesto-ide-h" data-reveal="1" data-fx="lines">Uz oluke <br class="bm" />često ide</h2>
     <Pic d="in/oluci-blue-up" m="in/oluci-blue-up-m" w={1440} mw={390} alt="" class="p7" />
+    <ul class="g">
+      {CARDS.map((c, i) => (
+        <li class="g" data-reveal={i + 1} data-fx="fade"><a class={`card c${i + 1}`} href={c.h}><span class="ph"><Pic d={c.d} m={c.m} w={c.w} mw={166} alt={c.alt} class="pp" /></span><h3>{c.n} <Arrow /></h3><p>{c.t}</p></a></li>
+      ))}
+    </ul>
   </div>
 </section>
 <style>
 .s{height:65.2rem;background:#E8E8E3}.stage{height:100%}.stage>*{position:absolute}
 .h1{left:1.6rem;top:4rem;width:35.8rem;font:900 4.2rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.084rem;color:var(--ink);text-align:left}
-.p1{left:0;top:14.2rem;width:16.6rem;height:12.6rem}
-.p2{display:none}
-.t1{left:18.4rem;top:15rem;width:20rem;font:850 2.2rem/1.2 var(--head);font-stretch:106%;color:var(--ink);text-align:left}
-.t2{left:18.4rem;top:18rem;width:19.4rem;font:500 1.65rem/1.4 var(--head);color:var(--text);text-align:left}
-.p3{left:0;top:27.6rem;width:16.6rem;height:12.6rem}
-.p4{display:none}
-.t3{left:18.4rem;top:28rem;width:20rem;font:850 2.2rem/1.2 var(--head);font-stretch:106%;color:var(--ink);text-align:left}
-.t4{left:18.4rem;top:33.6rem;width:19.4rem;font:500 1.65rem/1.4 var(--head);color:var(--text);text-align:left}
-.p5{left:0;top:41rem;width:16.6rem;height:12.6rem}
-.p6{display:none}
-.t5{left:18.4rem;top:41.8rem;width:20rem;font:850 2.2rem/1.2 var(--head);font-stretch:106%;color:var(--ink);text-align:left}
-.t6{left:18.4rem;top:44.8rem;width:19.4rem;font:500 1.65rem/1.4 var(--head);color:var(--text);text-align:left}
+.card{left:0;width:38.4rem;height:12.6rem;color:var(--ink);text-align:left}.card>*{position:absolute}
+.c1{top:14.2rem}.c2{top:27.6rem}.c3{top:41rem}
+.ph{left:0;top:0;width:16.6rem;height:12.6rem;overflow:hidden}.pp{width:100%;height:100%;transition:transform .7s var(--ease)}
+.card h3{left:18.4rem;top:.8rem;width:20rem;font:850 2.2rem/1.2 var(--head);font-stretch:106%;text-align:left}.c2 h3{top:.4rem}
+.card p{left:18.4rem;top:3.8rem;width:19.4rem;font:500 1.65rem/1.4 var(--head);color:var(--text)}.c2 p{top:6rem}
+@media(hover:hover){.card h3{transition:color .35s var(--ease)}.card:hover h3{color:var(--btn)}.card:hover .pp{transform:scale(1.04)}}
 .p7{left:calc(19.5rem - 50vw);top:55.6rem;width:100vw;height:9.6rem}
 .p7 :global(img){object-fit:fill}
 @media(min-width:1000px){
 .s{height:87.2rem}
 .h1{left:8rem;top:6rem;width:120rem;font:900 6rem/1.02 var(--head);letter-spacing:-.12rem;font-stretch:112%}
-.p1{display:none}
-.p2{left:0;top:15.2rem;width:60rem;height:39rem;display:block}
-.t1{left:8rem;top:56.6rem;width:42rem;font:850 3rem/1.2 var(--head);letter-spacing:-.036rem;white-space:nowrap;font-stretch:108%}
-.t2{left:8rem;top:61rem;width:37rem;font:500 1.9rem/1.45 var(--head)}
-.p3{display:none}
-.p4{left:60rem;top:15.2rem;width:42rem;height:39rem;display:block}
-.t3{left:62.8rem;top:56.6rem;width:42rem;font:850 3rem/1.2 var(--head);letter-spacing:-.036rem;white-space:nowrap;font-stretch:108%}
-.t4{left:62.8rem;top:61rem;width:37rem;font:500 1.9rem/1.45 var(--head)}
-.p5{display:none}
-.p6{left:102rem;top:15.2rem;width:42rem;height:39rem;display:block}
-.t5{left:104.8rem;top:56.6rem;width:42rem;font:850 3rem/1.2 var(--head);letter-spacing:-.036rem;white-space:nowrap;font-stretch:108%}
-.t6{left:104.8rem;top:61rem;width:37rem;font:500 1.9rem/1.45 var(--head)}
+.card{--l:2.8rem;top:15.2rem;width:42rem;height:52rem}.c1{--l:8rem;left:0;width:60rem}.c2{left:60rem}.c3{left:102rem}
+.ph{width:100%;height:39rem}
+.card h3,.c2 h3{left:var(--l);top:41.4rem;width:42rem;font:850 3rem/1.2 var(--head);letter-spacing:-.036rem;white-space:nowrap;font-stretch:108%}
+.card p,.c2 p{left:var(--l);top:45.8rem;width:37rem;font:500 1.9rem/1.45 var(--head)}
 .p7{left:0;top:70.2rem;width:144rem;height:17rem}
 .p7 :global(img){object-fit:cover}
 }
+@media(min-width:1000px) and (max-width:1359px){.c3 p{width:33rem}}
 </style>

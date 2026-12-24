@@ -1,5 +1,5 @@
 ---
-// 02 OvakoKazeBojan
+// 02 The longest review, in Cyrillic as he wrote it, then in Latin, then the answer of the shop.
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
 import Stars from '../kit/Stars.astro';
@@ -7,28 +7,31 @@ import { SITE } from '../../data/site';
 ---
 <section class="sec s" id="ovako-kaze-bojan" aria-labelledby="ovako-kaze-bojan-h">
   <div class="stage">
-    <Pic d="in/recenzije-f-shelf" m="in/recenzije-f-shelf-m" w={540} mw={390} alt="Police u radnji" class="p1" />
-    <h2 class="h1" id="ovako-kaze-bojan-h">Ovako kaže Bojan</h2>
-    <p class="t1">B</p>
-    <p class="t2">Bojan Bojan</p>
-    <p class="t3">6. 1. 2025. · Google</p>
-    <Stars n={5} class="v1" />
-    <Stars n={5} class="v2" />
-    <p class="t4">„Једна од најбоље снабдевених фарбара у околини, цене и услуге топ!! <span style="font-size:.6em;letter-spacing:.06em">💪🏻</span></p>
-    <p class="t5">Власник радње као и његови радници су увек на висини задатка, заиста све похвале од АБЛ ПАРКЕТА! Свака препорука за ово место!! <span style="font-size:.6em;letter-spacing:.06em">👏🏻👏🏻🇷🇸</span>“</p>
-    <p class="t6">„Jedna od najbolje snabdevenih farbara u okolini, cene i usluge top!! <span style="font-size:.6em;letter-spacing:.06em">💪🏻</span> Vlasnik radnje kao i njegovi radnici su uvek na visini zadatka, zaista sve pohvale od ABL PARKETA! Svaka preporuka za ovo mesto!! <span style="font-size:.6em;letter-spacing:.06em">👏🏻👏🏻🇷🇸</span>“</p>
-    <p class="t7">prebačeno u latinicu</p>
-    <i class="x1"></i>
-    <svg class="v3" viewBox="0 0 48 20" fill="none" aria-hidden="true"><path d="M3 15.0L24.0 5L45 15.0" fill="none" stroke="#1E2128" stroke-width="5"/><path d="M9 19.0L24.0 12L39 19.0" fill="none" stroke="#2FA3DC" stroke-width="2.4"/></svg>
-    <svg class="v4" viewBox="0 0 64 22" fill="none" aria-hidden="true"><path d="M3 17.0L32.0 5L61 17.0" fill="none" stroke="#1E2128" stroke-width="5"/><path d="M9 21.0L32.0 12L55 21.0" fill="none" stroke="#2FA3DC" stroke-width="2.4"/></svg>
-    <p class="t8">Odgovor farbare</p>
-    <p class="t9">„Lepo je pročitati ovako nešto. A ako pohvala dolazi od kvalitetne osobe i majstora - to zadovoljstvo čini još većim. Radujemo se što ćemo vas uskoro videti!“</p>
-    <p class="t10">Google · prebačeno u latinicu</p>
-    <Btn href={SITE.tel} kind="p" class="b1">Pozovite 064 852 0101</Btn>
+    <Pic d="in/recenzije-f-shelf" m="in/recenzije-f-shelf-m" w={540} mw={390} alt="Police u radnji" class="p1" data-reveal="1" data-fx="settle" />
+    <h2 class="h1" id="ovako-kaze-bojan-h" data-reveal="1" data-fx="lines">Ovako kaže Bojan</h2>
+    <figure class="g">
+      <figcaption class="g"><span class="t1" aria-hidden="true">B</span><b class="t2">Bojan Bojan</b><span class="t3">6. 1. 2025. · Google</span></figcaption>
+      <Stars n={5} class="v1" />
+      <blockquote class="g" lang="sr-Cyrl">
+        <p class="t4" data-reveal="1" data-fx="fade">„Једна од најбоље снабдевених фарбара у околини, цене и услуге топ!! <span class="em">💪🏻</span></p>
+        <p class="t5" data-reveal="2" data-fx="fade">Власник радње као и његови радници су увек на висини задатка, заиста све похвале од АБЛ ПАРКЕТА! Свака препорука за ово место!! <span class="em">👏🏻👏🏻🇷🇸</span>“</p>
+      </blockquote>
+      <blockquote class="t6" data-reveal="3" data-fx="fade">„Jedna od najbolje snabdevenih farbara u okolini, cene i usluge top!! <span class="em">💪🏻</span> Vlasnik radnje kao i njegovi radnici su uvek na visini zadatka, zaista sve pohvale od ABL PARKETA! Svaka preporuka za ovo mesto!! <span class="em">👏🏻👏🏻🇷🇸</span>“</blockquote>
+      <p class="t7">prebačeno u latinicu</p>
+    </figure>
+    <div class="g" data-reveal="1">
+      <i class="x1" aria-hidden="true"></i>
+      <svg class="v3" viewBox="0 0 64 22" fill="none" aria-hidden="true"><path d="M3 17L32 5L61 17" stroke="#1E2128" stroke-width="5" /><path d="M9 21L32 12L55 21" stroke="#2FA3DC" stroke-width="2.4" /></svg>
+      <h3 class="t8">Odgovor farbare</h3>
+      <blockquote class="t9">„Lepo je pročitati ovako nešto. A ako pohvala dolazi od kvalitetne osobe i majstora - to zadovoljstvo čini još većim. Radujemo se što ćemo vas uskoro videti!“</blockquote>
+      <p class="t10">Google · prebačeno u latinicu</p>
+    </div>
+    <Btn href={SITE.tel} kind="p" class="b1" data-ev="call">Pozovite 064 852 0101</Btn>
   </div>
 </section>
 <style>
-.s{height:106.2rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
+/* Mona Sans has no Cyrillic: the heavy system face of each phone or computer has */
+.s{--cyr:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,Inter,sans-serif;height:106.2rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:89.2rem;width:100vw;height:17rem}
 .p1 :global(img){object-fit:fill}
 .h1{left:2rem;top:2.6rem;width:35rem;font:900 3.7rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.074rem;color:var(--ink);text-align:left}
@@ -37,19 +40,17 @@ import { SITE } from '../../data/site';
 .t3{left:8.2rem;top:11.1rem;width:20rem;font:500 max(12px,1.5rem)/2.2rem var(--head);color:var(--text);text-align:left}
 .v1{left:26.2rem;top:9.8rem;width:10.62rem;height:1.8rem}
 .v1 :global(path){fill:var(--yellow)}
-.v2{display:none}
-.v2 :global(path){fill:var(--yellow)}
-.t4{left:2rem;top:15.4rem;width:35.4rem;font:900 2.9rem/1.18 var(--head);color:var(--ink);text-align:left;letter-spacing:-.07rem}
-.t5{left:2rem;top:30.2rem;width:35rem;font:600 1.8rem/1.45 var(--head);color:var(--ink);text-align:left}
+.t4{left:2rem;top:15.4rem;width:35.4rem;font:900 2.9rem/1.18 var(--cyr);color:var(--ink);text-align:left;letter-spacing:-.07rem}
+.t5{left:2rem;top:30.2rem;width:35rem;font:600 1.8rem/1.45 var(--cyr);color:var(--ink);text-align:left}
 .t6{left:2rem;top:42rem;width:35rem;font:500 max(12px,1.5rem)/1.5 var(--head);color:var(--text);text-align:left}
 .t7{left:2rem;top:53.6rem;width:35rem;font:600 max(12px,1.5rem)/1.45 var(--head);color:var(--btn);text-align:left}
 .x1{left:1.2rem;top:57.4rem;width:36.6rem;height:21.8rem;background:var(--pale);border-radius:.8rem}
 .v3{left:2.8rem;top:59.2rem;width:4.8rem;height:2rem}
-.v4{display:none}
 .t8{left:9rem;top:58.6rem;width:25rem;font:900 1.9rem/3.2rem var(--head);font-stretch:106%;color:var(--ink);text-align:left}
 .t9{left:2.8rem;top:62.6rem;width:33.6rem;font:600 1.7rem/1.47 var(--head);color:var(--ink);text-align:left}
 .t10{left:2.8rem;top:75.7rem;width:33rem;font:500 max(12px,1.5rem)/1.45 var(--head);color:var(--text);text-align:left}
 .b1{left:2rem;top:81.2rem;width:35rem;height:5.6rem;font-size:1.7rem;display:inline-flex}
+.em{font-size:.6em;letter-spacing:.06em}
 @media(min-width:1000px){
 .s{height:98rem}
 .p1{left:0;top:5.2rem;width:54rem;height:92.8rem}
@@ -58,18 +59,16 @@ import { SITE } from '../../data/site';
 .t1{left:62rem;top:17.2rem;width:6.4rem;height:6.4rem;border-radius:3.2rem;font:700 2.9rem/6.4rem var(--head)}
 .t2{left:70.2rem;top:17.4rem;width:36rem;font:900 2.4rem/3.2rem var(--head);font-stretch:108%}
 .t3{left:70.2rem;top:20.6rem;width:36rem;font:500 1.8rem/2.6rem var(--head)}
-.v1{display:none}
-.v2{left:119rem;top:18.6rem;width:17.4rem;height:3rem;display:block}
-.t4{left:62rem;top:26.6rem;width:74rem;font:900 4.4rem/1.16 var(--head);letter-spacing:-.1rem}
-.t5{left:62rem;top:43.4rem;width:74rem;font:600 2.5rem/1.44 var(--head)}
+.t4{left:62rem;top:26.6rem;width:74rem;font:900 4.4rem/1.16 var(--cyr);letter-spacing:-.1rem}
+.t5{left:62rem;top:43.4rem;width:74rem;font:600 2.5rem/1.44 var(--cyr)}
 .t6{left:62rem;top:56.6rem;width:74rem;font:500 1.8rem/1.55 var(--head)}
 .t7{left:62rem;top:65.6rem;width:40rem;font:600 max(12px,1.6rem)/1.45 var(--head)}
 .x1{left:62rem;top:71.4rem;width:74rem;height:21.4rem}
-.v3{display:none}
-.v4{left:65.2rem;top:74.4rem;width:6.4rem;height:2.2rem;display:block}
 .t8{left:73.2rem;top:74rem;width:40rem;font:900 2.2rem/3.2rem var(--head);font-stretch:108%}
 .t9{left:65.2rem;top:78.4rem;width:68rem;font:600 2rem/1.5 var(--head)}
 .t10{left:65.2rem;top:88.4rem;width:50rem;font:500 max(12px,1.6rem)/1.45 var(--head)}
 .b1{display:none}
+.v1{left:119rem;top:18.6rem;width:17.4rem;height:3rem;display:block}
+.v3{left:65.2rem;top:74.4rem;width:6.4rem;height:2.2rem;display:block}
 }
 </style>

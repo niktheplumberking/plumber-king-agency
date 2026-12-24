@@ -1,17 +1,18 @@
 ---
-// 04 Recenzija
+// 04 Recenzija: one Google review, word for word, then phone and all reviews.
 import Btn from '../kit/Btn.astro';
 import Icon from '../kit/Icon.astro';
 import Stars from '../kit/Stars.astro';
 import { SITE } from '../../data/site';
 ---
-<section class="sec s on-dark">
+<section class="sec s on-dark" aria-label="Recenzija">
   <div class="stage">
-    <Stars n={5} class="v1" />
-    <Stars n={5} class="v2" />
-    <blockquote class="t1">„Ozbiljna farbara,širok asortiman robe i dobra usluga. Preporuke&nbsp;!“</blockquote>
-    <p class="t2"><b>Lazar Tadic</b> o radnji, 22. 12. 2023. · Google</p>
-    <Btn href={SITE.tel} kind="w" class="b1"><Icon n="phone" />Pozovite 064 852 0101</Btn>
+    <figure class="g">
+      <Stars n={5} class="v1" data-reveal="2" data-fx="clip" />
+      <blockquote class="t1" data-reveal="1" data-fx="lines">„Ozbiljna farbara,širok asortiman robe i dobra usluga. Preporuke&nbsp;!“</blockquote>
+      <figcaption class="t2" data-reveal="3" data-fx="fade"><b>Lazar Tadic</b> o radnji<span class="bd">, </span><br class="bm" />22. 12. 2023. · Google</figcaption>
+    </figure>
+    <Btn href={SITE.tel} kind="w" class="b1" data-ev="call"><Icon n="phone" />Pozovite 064 852 0101</Btn>
     <a href="/recenzije/" class="a1">Sve recenzije →</a>
     <p class="t3">Recenzije prenosimo sa Google-a. Ne proveravamo da li je svaki autor kupovao kod nas. Prikazujemo izbor.</p>
   </div>
@@ -20,21 +21,22 @@ import { SITE } from '../../data/site';
 .s{height:57.2rem;background:var(--btn)}.stage{height:100%}.stage>*{position:absolute}
 .v1{left:1.6rem;top:3.8rem;width:15.5rem;height:2.8rem}
 .v1 :global(path){fill:var(--yellow)}
-.v2{display:none}
-.v2 :global(path){fill:var(--yellow)}
 .t1{left:1.6rem;top:8.2rem;width:36.2rem;font:800 3.4rem/1.17 var(--head);font-stretch:106%;letter-spacing:-.07rem;color:#fff}
 .t2{left:1.6rem;top:29.6rem;width:35.8rem;font:500 1.7rem/1.45 var(--head);color:#fff;text-align:left}
 .b1{left:1.6rem;top:36.4rem;width:35.8rem;height:6rem;font-size:1.9rem}
-.a1{left:1.6rem;top:43.2rem;width:35.8rem;font:700 1.8rem/4.8rem var(--head);color:#fff;text-align:left;white-space:nowrap}
+.a1{left:1.6rem;top:43.2rem;font:700 1.8rem/4.8rem var(--head);color:#fff;text-align:left;white-space:nowrap}
 .t3{left:1.6rem;top:48.4rem;width:35.8rem;font:500 max(12px,1.4rem)/1.45 var(--head);color:#fff;text-align:left}
+/* phone sign beside the words */
+.b1>:global(span),.b2>:global(span){display:inline-flex;align-items:center;gap:1rem}.stage :global(.btn .ic){width:2.2rem;height:2.2rem;color:var(--btn)}.stage :global(.btn-p .ic){color:#fff}
+figure,blockquote{margin:0}.t2 b{font-weight:700}
+@media(hover:hover){.a1:hover{text-decoration:underline .2rem;text-underline-offset:.5rem}}
 @media(min-width:1000px){
 .s{height:49.6rem}
-.v1{display:none}
-.v2{left:8rem;top:5.6rem;width:20.5rem;height:3.8rem;display:block}
+.v1{left:8rem;top:5.6rem;width:20.5rem;height:3.8rem}
 .t1{left:7.6rem;top:12rem;width:129rem;font:800 7.2rem/1.12 var(--head);letter-spacing:-.16rem;font-stretch:110%}
 .t2{left:8rem;top:30.4rem;width:70rem;font:500 2.1rem/1.45 var(--head)}
 .b1{left:8rem;top:36.6rem;width:33rem;height:6.4rem;font-size:2rem}
-.a1{left:44.6rem;top:37.4rem;width:20rem;font:700 2rem/4.8rem var(--head)}
+.a1{left:44.6rem;top:37.4rem;font:700 2rem/4.8rem var(--head)}
 .t3{left:90rem;top:37.2rem;width:46rem;font:500 max(12px,1.5rem)/1.5 var(--head);text-align:right}
 }
 </style>

@@ -1,112 +1,32 @@
 ---
-// 03 PetSlicnihVrecaPetPoslova
+// 3 The five jobs side by side: a photo of the work, then what it does, on what, and the one thing to watch. The photos open the way each mass is spread (scripts/lepak.ts).
 import Pic from '../kit/Pic.astro';
+const L = [
+  ['Glet masa', 'Ravna zid pred krečenje.', 'Na malter, beton i gips ploče.', 'Obična glet masa je za unutra.', 13.8, 'up', 'Glet masa razvučena preko zida'],
+  ['Lepak za pločice', 'Drži keramiku na zidu i podu.', 'Na beton, estrih i malter.', 'Za napolju i preko starih pločica treba elastičan.', 13.8, 'right', 'Lepak u brazdama pored postavljene pločice'],
+  ['Lepak za stiropor i&nbsp;vunu', 'Drži ploče na fasadi.', 'Na ciglu, blok i beton.', 'Za vunu proverite da na vreći piše da je i za&nbsp;vunu.', 16.2, 'down', 'Lepak razvučen preko mrežice'],
+  ['Masa za nivelaciju', 'Ravna pod pre pločica ili laminata.', 'Na beton i estrih.', 'Pod prvo mora biti čvrst i čist.', 13.8, 'pour', 'Masa za nivelaciju se sipa na pod'],
+  ['Fug masa', 'Puni spojeve između pločica.', 'Na zidu i na podu.', 'U uglovima i uz kadu ide silikon.', 13, 'right', 'Fug masa u spojevima tamnih pločica'],
+] as const;
 ---
 <section class="sec s" id="pet-slicnih-vreca-pet-poslova" aria-labelledby="pet-slicnih-vreca-pet-poslova-h">
   <div class="stage">
-    <h2 class="h1" id="pet-slicnih-vreca-pet-poslova-h">Pet sličnih vreća, <br class="bm" />pet poslova</h2>
-    <Pic d="in/lepak-g6-1" m="in/lepak-g6-m1" w={244} mw={108} alt="" class="p1" />
-    <div class="g1">
-      <h3 class="h2">Glet masa</h3>
-      <p class="t1">Ravna zid pred krečenje.</p>
-      <p class="t2">Na malter, beton i gips ploče.</p>
-      <p class="t3">Obična glet masa je za unutra.</p>
-    </div>
-    <Pic d="in/lepak-g6-2" m="in/lepak-g6-m2" w={244} mw={108} alt="" class="p2" />
-    <div class="g2">
-      <h3 class="h3">Lepak za pločice</h3>
-      <p class="t4">Drži keramiku na zidu i podu.</p>
-      <p class="t5">Na beton, estrih i malter.</p>
-      <p class="t6">Za napolju i preko starih pločica treba elastičan.</p>
-    </div>
-    <Pic d="in/lepak-g6-3" m="in/lepak-g6-m3" w={244} mw={108} alt="" class="p3" />
-    <div class="g3">
-      <h3 class="h4">Lepak za stiropor i&nbsp;vunu</h3>
-      <p class="t7">Drži ploče na fasadi.</p>
-      <p class="t8">Na ciglu, blok i beton.</p>
-      <p class="t9">Za vunu proverite da na vreći piše da je i za&nbsp;vunu.</p>
-    </div>
-    <Pic d="in/lepak-g6-4" m="in/lepak-g6-m4" w={244} mw={108} alt="" class="p4" />
-    <div class="g4">
-      <h3 class="h5">Masa za nivelaciju</h3>
-      <p class="t10">Ravna pod pre pločica ili laminata.</p>
-      <p class="t11">Na beton i estrih.</p>
-      <p class="t12">Pod prvo mora biti čvrst i čist.</p>
-    </div>
-    <Pic d="in/lepak-g6-5" m="in/lepak-g6-m5" w={244} mw={108} alt="" class="p5" />
-    <div class="g5">
-      <h3 class="h6">Fug masa</h3>
-      <p class="t13">Puni spojeve između pločica.</p>
-      <p class="t14">Na zidu i na podu.</p>
-      <p class="t15">U uglovima i uz kadu ide silikon.</p>
-    </div>
+    <h2 class="h1" id="pet-slicnih-vreca-pet-poslova-h" data-reveal="1" data-fx="lines">Pet sličnih vreća, <br class="bm" />pet poslova</h2>
+    <ul class="list" data-five>
+      {L.map(([n, a, b, c, h, fx, alt], i) => <li style={`--h:${h}rem`}><Pic d={`in/lepak-g6-${i + 1}`} m={`in/lepak-g6-m${i + 1}`} w={244} mw={108} alt={alt} class="im" data-spread={fx} />
+        <div><h3 set:html={n} /><p class="a">{a}</p><p>{b}</p><p set:html={c} /></div></li>)}
+    </ul>
   </div>
 </section>
 <style>
-.s{height:97rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:1rem;top:4rem;width:37rem;font:900 3.7rem/1.08 var(--head);font-stretch:112%;letter-spacing:-.074rem;color:var(--ink);text-align:center}
-.p1{left:2rem;top:14rem;width:10.8rem;height:13.8rem}
-.g1{left:14.2rem;top:13.6rem;width:23.6rem;color:var(--ink)}
-.h2{font:900 2.1rem/1.15 var(--head);font-stretch:104%;letter-spacing:-.04rem}
-.t1{margin:.4rem 0 0;font:700 max(12px,1.6rem)/1.36 var(--head)}
-.t2{margin:.2rem 0 0;font:500 max(12px,1.6rem)/1.36 var(--head)}
-.t3{margin:.2rem 0 0;font:500 max(12px,1.6rem)/1.36 var(--head)}
-.p2{left:2rem;top:29.8rem;width:10.8rem;height:13.8rem}
-.g2{left:14.2rem;top:29.4rem;width:23.6rem;color:var(--ink)}
-.h3{font:900 2.1rem/1.15 var(--head);font-stretch:104%;letter-spacing:-.04rem}
-.t4{margin:.4rem 0 0;font:700 max(12px,1.6rem)/1.36 var(--head)}
-.t5{margin:.2rem 0 0;font:500 max(12px,1.6rem)/1.36 var(--head)}
-.t6{margin:.2rem 0 0;font:500 max(12px,1.6rem)/1.36 var(--head)}
-.p3{left:2rem;top:45.6rem;width:10.8rem;height:16.2rem}
-.g3{left:14.2rem;top:45.2rem;width:23.6rem;color:var(--ink)}
-.h4{font:900 2.1rem/1.15 var(--head);font-stretch:104%;letter-spacing:-.04rem}
-.t7{margin:.4rem 0 0;font:700 max(12px,1.6rem)/1.36 var(--head)}
-.t8{margin:.2rem 0 0;font:500 max(12px,1.6rem)/1.36 var(--head)}
-.t9{margin:.2rem 0 0;font:500 max(12px,1.6rem)/1.36 var(--head)}
-.p4{left:2rem;top:63.8rem;width:10.8rem;height:13.8rem}
-.g4{left:14.2rem;top:63.4rem;width:23.6rem;color:var(--ink)}
-.h5{font:900 2.1rem/1.15 var(--head);font-stretch:104%;letter-spacing:-.04rem}
-.t10{margin:.4rem 0 0;font:700 max(12px,1.6rem)/1.36 var(--head)}
-.t11{margin:.2rem 0 0;font:500 max(12px,1.6rem)/1.36 var(--head)}
-.t12{margin:.2rem 0 0;font:500 max(12px,1.6rem)/1.36 var(--head)}
-.p5{left:2rem;top:79.6rem;width:10.8rem;height:13rem}
-.g5{left:14.2rem;top:79.2rem;width:23.6rem;color:var(--ink)}
-.h6{font:900 2.1rem/1.15 var(--head);font-stretch:104%;letter-spacing:-.04rem}
-.t13{margin:.4rem 0 0;font:700 max(12px,1.6rem)/1.36 var(--head)}
-.t14{margin:.2rem 0 0;font:500 max(12px,1.6rem)/1.36 var(--head)}
-.t15{margin:.2rem 0 0;font:500 max(12px,1.6rem)/1.36 var(--head)}
+.s{height:97rem;background:#fff;color:var(--ink)}.stage{height:100%}.stage>*{position:absolute}
+.h1{left:1rem;top:4rem;width:37rem;font-size:3.7rem;line-height:1.08}
+.list{left:2rem;top:14rem;width:36.6rem}li{position:relative;height:calc(var(--h) + 2rem);padding-left:12.2rem}.im{position:absolute;left:0;top:0;width:10.8rem;height:var(--h)}
+li>div{position:relative;top:-.4rem;width:23.6rem}h3{font:900 2.1rem/1.15 var(--head);font-stretch:104%;letter-spacing:-.04rem}p{margin-top:.2rem;font:500 max(12px,1.6rem)/1.36 var(--head)}.a{margin-top:.4rem;font-weight:700}
 @media(min-width:1000px){
 .s{height:83rem}
-.h1{left:6rem;top:8rem;width:132rem;font:900 7.6rem/1.02 var(--head);letter-spacing:-.152rem;font-stretch:112%}
-.p1{left:8rem;top:19.6rem;width:24.4rem;height:34rem}
-.g1{left:8rem;top:55.8rem;width:24.4rem}
-.h2{font:900 2.5rem/1.14 var(--head);letter-spacing:-.05rem;min-height:5.7rem;font-stretch:106%}
-.t1{margin:.8rem 0 0;font:700 1.8rem/1.4 var(--head)}
-.t2{margin:.6rem 0 0;font:500 1.7rem/1.4 var(--head)}
-.t3{margin:.6rem 0 0;font:500 1.7rem/1.4 var(--head)}
-.p2{left:33.9rem;top:19.6rem;width:24.4rem;height:34rem}
-.g2{left:33.9rem;top:55.8rem;width:24.4rem}
-.h3{font:900 2.5rem/1.14 var(--head);letter-spacing:-.05rem;min-height:5.7rem;font-stretch:106%}
-.t4{margin:.8rem 0 0;font:700 1.8rem/1.4 var(--head)}
-.t5{margin:.6rem 0 0;font:500 1.7rem/1.4 var(--head)}
-.t6{margin:.6rem 0 0;font:500 1.7rem/1.4 var(--head)}
-.p3{left:59.8rem;top:19.6rem;width:24.4rem;height:34rem}
-.g3{left:59.8rem;top:55.8rem;width:24.4rem}
-.h4{font:900 2.5rem/1.14 var(--head);letter-spacing:-.05rem;min-height:5.7rem;font-stretch:106%}
-.t7{margin:.8rem 0 0;font:700 1.8rem/1.4 var(--head)}
-.t8{margin:.6rem 0 0;font:500 1.7rem/1.4 var(--head)}
-.t9{margin:.6rem 0 0;font:500 1.7rem/1.4 var(--head)}
-.p4{left:85.7rem;top:19.6rem;width:24.4rem;height:34rem}
-.g4{left:85.7rem;top:55.8rem;width:24.4rem}
-.h5{font:900 2.5rem/1.14 var(--head);letter-spacing:-.05rem;min-height:5.7rem;font-stretch:106%}
-.t10{margin:.8rem 0 0;font:700 1.8rem/1.4 var(--head)}
-.t11{margin:.6rem 0 0;font:500 1.7rem/1.4 var(--head)}
-.t12{margin:.6rem 0 0;font:500 1.7rem/1.4 var(--head)}
-.p5{left:111.6rem;top:19.6rem;width:24.4rem;height:34rem}
-.g5{left:111.6rem;top:55.8rem;width:24.4rem}
-.h6{font:900 2.5rem/1.14 var(--head);letter-spacing:-.05rem;min-height:5.7rem;font-stretch:106%}
-.t13{margin:.8rem 0 0;font:700 1.8rem/1.4 var(--head)}
-.t14{margin:.6rem 0 0;font:500 1.7rem/1.4 var(--head)}
-.t15{margin:.6rem 0 0;font:500 1.7rem/1.4 var(--head)}
+.h1{left:6rem;top:8rem;width:132rem;font-size:7.6rem;line-height:1.02}
+.list{left:8rem;top:19.6rem;width:130rem;display:flex;gap:1.5rem}li{width:24.4rem;height:auto;padding:0}.im{position:static;width:24.4rem;height:34rem;display:block}
+li>div{top:0;width:24.4rem;margin-top:2.2rem}h3{min-height:5.7rem;font-size:2.5rem;line-height:1.14;font-stretch:106%;letter-spacing:-.05rem}p{margin-top:.6rem;font-size:1.7rem;line-height:1.4}.a{margin-top:.8rem;font-size:1.8rem}
 }
 </style>

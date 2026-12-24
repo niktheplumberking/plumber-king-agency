@@ -6,8 +6,10 @@ import OFarbariKazu from '../components/dostava/OFarbariKazu.astro';
 import IstovarDogovaramoUnapred from '../components/dostava/IstovarDogovaramoUnapred.astro';
 import RumaIOkolina from '../components/dostava/RumaIOkolina.astro';
 import PitanjaOPrevozu from '../components/dostava/PitanjaOPrevozu.astro';
+import { FAQ } from '../data/faq-dostava'; import { faqLd, abs } from '../lib';
+const service = { '@type': 'Service', name: 'Dostava građevinskog materijala', areaServed: { '@type': 'City', name: 'Ruma' }, provider: { '@id': abs('/#farbara', Astro.site!) } };
 ---
-<Base title="Dostava građevinskog materijala | Metal Kolor Ruma" description="Dostava građevinskog materijala iz Rume: recite šta vam treba i gde, pa dogovaramo prevoz. Farbara Metal Kolor, pozovite 064 852 0101." crumb="Dostava">
+<Base title="Dostava građevinskog materijala | Metal Kolor Ruma" description="Dostava građevinskog materijala iz Rume: recite šta vam treba i gde, pa dogovaramo prevoz. Farbara Metal Kolor, pozovite 064 852 0101." crumb="Dostava" jsonld={[service, faqLd(FAQ, Astro.url.pathname, Astro.site!)]}>
   <Hero />
   <StaDaVamDovezemo />
   <OFarbariKazu />

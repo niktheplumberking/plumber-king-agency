@@ -1,104 +1,43 @@
 ---
-// 02 StaRadite
-
+// 02 Pick the job: its tab grows into the tool board below and the board shows its tools (scripts/alat.ts)
+import { JOBS, line } from './jobs';
+const slot = [3, 0, 1, 2]; // phone: the picked one stands last, on the board
 ---
 <section class="sec s" id="sta-radite" aria-labelledby="sta-radite-h">
   <div class="stage">
-    <h2 class="h1" id="sta-radite-h">Šta radite?</h2>
-    <p class="t1">Za krečenje sobe treba vam <b style="font-weight:800">valjak sa drškom</b>, <b style="font-weight:800">rešetka</b> ili posuda, <b style="font-weight:800">četka za uglove</b>, <b style="font-weight:800">krep traka</b> i&nbsp;<b style="font-weight:800">folija</b>. Za glet dodajte <b style="font-weight:800">špahtle</b> i&nbsp;<b style="font-weight:800">šmirglu</b>.</p>
-    <i class="x1"></i>
-    <p class="t2">Krečim</p>
-    <p class="t3">Valjak, rešetka, četka, krep traka, folija</p>
-    <p class="t4">Valjak</p>
-    <p class="t5">Rešetka</p>
-    <p class="t6">Četka</p>
-    <p class="t7">Krep traka</p>
-    <p class="t8">Folija</p>
-    <i class="x2"></i>
-    <p class="t9">Gletujem</p>
-    <p class="t10">Špahtle, gletarica, šmirgla, kofa</p>
-    <p class="t11">Špahtle</p>
-    <p class="t12">Gletarica</p>
-    <p class="t13">Šmirgla</p>
-    <p class="t14">Kofa</p>
-    <i class="x3"></i>
-    <p class="t15">Lepim pločice</p>
-    <p class="t16">Nazubljena gletarica, krstići, gumeni čekić</p>
-    <p class="t17">Nazubljena gletarica</p>
-    <p class="t18">Krstići</p>
-    <p class="t19">Gumeni čekić</p>
-    <i class="x4"></i>
-    <p class="t20">Zaptivam</p>
-    <p class="t21">Pištolj, silikon, nož, krpa</p>
-    <p class="t22">Pištolj</p>
-    <p class="t23">Silikon</p>
-    <p class="t24">Nož</p>
-    <p class="t25">Krpa</p>
+    <h2 class="h1" id="sta-radite-h" data-reveal="1" data-fx="lines">Šta radite?</h2>
+    <p class="t1" data-reveal="2">Za krečenje sobe treba vam <b>valjak sa drškom</b>, <b>rešetka</b> ili posuda, <b>četka za uglove</b>, <b>krep traka</b> i&nbsp;<b>folija</b>. Za glet dodajte <b>špahtle</b> i&nbsp;<b>šmirglu</b>.</p>
+    <div class="jobs" role="group" aria-labelledby="sta-radite-h" data-jobs>
+      {JOBS.map((j, i) => (
+        <button type="button" style={`--i:${i}`} data-slot={slot[i]} data-job={j.id} data-line={line(j)} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="tabla">
+          <span class="n">{j.t}</span>
+          <span class="it">{j.tools.map((t) => <span>{t}</span>)}</span>
+        </button>))}
+    </div>
   </div>
 </section>
+<script>import '../../scripts/alat';</script>
 <style>
-.s{height:65.4rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:1.6rem;top:4.8rem;width:35.8rem;font:900 5.8rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.116rem;color:var(--ink);text-align:left}
-.t1{left:1.6rem;top:12rem;width:35.6rem;font:500 1.9rem/1.48 var(--head);color:var(--ink);text-align:left}
-.x1{left:1.2rem;top:54.6rem;width:36.6rem;height:10.8rem;background:var(--btn);border-radius:.6rem .6rem 0 0}
-.t2{left:2.8rem;top:56.2rem;width:33.4rem;font:850 2.7rem/1.2 var(--head);font-stretch:108%;color:#fff;text-align:left;letter-spacing:-.032rem;white-space:nowrap}
-.t3{left:2.8rem;top:60rem;width:33.4rem;font:600 1.7rem/1.45 var(--head);color:#fff;text-align:left}
-.t4{display:none}
-.t5{display:none}
-.t6{display:none}
-.t7{display:none}
-.t8{display:none}
-.x2{left:1.2rem;top:28.8rem;width:36.6rem;height:8rem;background:#EAF3FC;border-radius:.6rem}
-.t9{left:2.8rem;top:29.9rem;width:33.4rem;font:850 2.4rem/1.2 var(--head);font-stretch:108%;color:var(--btn);text-align:left;letter-spacing:-.029rem;white-space:nowrap}
-.t10{left:2.8rem;top:33rem;width:34rem;font:600 max(12px,1.6rem)/1.45 var(--head);color:var(--ink);text-align:left}
-.t11{display:none}
-.t12{display:none}
-.t13{display:none}
-.t14{display:none}
-.x3{left:1.2rem;top:37.4rem;width:36.6rem;height:8rem;background:#EAF3FC;border-radius:.6rem}
-.t15{left:2.8rem;top:38.5rem;width:33.4rem;font:850 2.4rem/1.2 var(--head);font-stretch:108%;color:var(--btn);text-align:left;letter-spacing:-.029rem;white-space:nowrap}
-.t16{left:2.8rem;top:41.6rem;width:34rem;font:600 max(12px,1.6rem)/1.45 var(--head);color:var(--ink);text-align:left}
-.t17{display:none}
-.t18{display:none}
-.t19{display:none}
-.x4{left:1.2rem;top:46rem;width:36.6rem;height:8rem;background:#EAF3FC;border-radius:.6rem}
-.t20{left:2.8rem;top:47.1rem;width:33.4rem;font:850 2.4rem/1.2 var(--head);font-stretch:108%;color:var(--btn);text-align:left;letter-spacing:-.029rem;white-space:nowrap}
-.t21{left:2.8rem;top:50.2rem;width:34rem;font:600 max(12px,1.6rem)/1.45 var(--head);color:var(--ink);text-align:left}
-.t22{display:none}
-.t23{display:none}
-.t24{display:none}
-.t25{display:none}
+.s{height:65.4rem;background:#fff}.stage{height:100%}.h1,.t1,button{position:absolute}
+.h1{left:1.6rem;top:4.8rem;text-align:left;width:35.8rem;font:900 5.8rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.116rem}
+.t1{left:1.6rem;top:12rem;width:35.6rem;font:500 1.9rem/1.48 var(--head)}.t1 b{font-weight:800}
+button{left:1.2rem;top:calc(28.8rem + var(--at,0)*8.6rem);width:36.6rem;height:8rem;padding:1.1rem 1.6rem 0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;border-radius:.6rem;background:#EAF3FC;color:var(--ink);transition:background-color .45s var(--ease),color .45s var(--ease),top .6s var(--ease),height .6s var(--ease),padding .6s var(--ease)}
+[data-slot="1"]{--at:1}[data-slot="2"]{--at:2}[data-slot="3"]{--at:3}
+.n{display:block;font:850 2.4rem/1.2 var(--head);font-stretch:108%;letter-spacing:-.029rem;white-space:nowrap;color:var(--btn);transition:color .45s var(--ease)}
+.it{display:block;margin-top:.2rem;font:600 max(12px,1.6rem)/1.45 var(--head)}
+.it span:not(:last-child)::after{content:", "}
+[aria-pressed=true]{background:var(--btn);color:#fff;height:10.8rem;padding-top:1.6rem;border-radius:.6rem .6rem 0 0;z-index:1}
+[aria-pressed=true] .n{color:#fff;font-size:2.7rem}[aria-pressed=true] .it{margin-top:.6rem;font-size:1.7rem}
+[data-job=lepim][aria-pressed=true] .it{font-size:max(12px,1.6rem)}
+@media(hover:hover){button:not([aria-pressed=true]):hover{background:#CFE4FA}}
 @media(min-width:1000px){
 .s{height:65rem}
-.h1{left:8rem;top:7.2rem;width:90rem;font:900 9.6rem/1.02 var(--head);letter-spacing:-.192rem;font-stretch:112%}
-.t1{left:8.3rem;top:19rem;width:113rem;font:500 3rem/1.46 var(--head)}
-.x1{left:8rem;top:35.6rem;width:30.8rem;height:29.4rem}
-.t2{left:10.6rem;top:38rem;width:27rem;font:850 3.1rem/1.2 var(--head);letter-spacing:-.037rem;font-stretch:108%}
-.t3{display:none}
-.t4{left:10.6rem;top:43.2rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:#fff;text-align:left;display:block}
-.t5{left:10.6rem;top:46.8rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:#fff;text-align:left;display:block}
-.t6{left:10.6rem;top:50.4rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:#fff;text-align:left;display:block}
-.t7{left:10.6rem;top:54rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:#fff;text-align:left;display:block}
-.t8{left:10.6rem;top:57.6rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:#fff;text-align:left;display:block}
-.x2{left:40.4rem;top:35.6rem;width:30.8rem;height:27.8rem}
-.t9{left:43rem;top:38rem;width:27rem;font:850 3.1rem/1.2 var(--head);letter-spacing:-.037rem;font-stretch:108%}
-.t10{display:none}
-.t11{left:43rem;top:43.2rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:var(--ink);text-align:left;display:block}
-.t12{left:43rem;top:46.8rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:var(--ink);text-align:left;display:block}
-.t13{left:43rem;top:50.4rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:var(--ink);text-align:left;display:block}
-.t14{left:43rem;top:54rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:var(--ink);text-align:left;display:block}
-.x3{left:72.8rem;top:35.6rem;width:30.8rem;height:27.8rem}
-.t15{left:75.4rem;top:38rem;width:27rem;font:850 3.1rem/1.2 var(--head);letter-spacing:-.037rem;font-stretch:108%}
-.t16{display:none}
-.t17{left:75.4rem;top:43.2rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:var(--ink);text-align:left;display:block}
-.t18{left:75.4rem;top:46.8rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:var(--ink);text-align:left;display:block}
-.t19{left:75.4rem;top:50.4rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:var(--ink);text-align:left;display:block}
-.x4{left:105.2rem;top:35.6rem;width:30.8rem;height:27.8rem}
-.t20{left:107.8rem;top:38rem;width:27rem;font:850 3.1rem/1.2 var(--head);letter-spacing:-.037rem;font-stretch:108%}
-.t21{display:none}
-.t22{left:107.8rem;top:43.2rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:var(--ink);text-align:left;display:block}
-.t23{left:107.8rem;top:46.8rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:var(--ink);text-align:left;display:block}
-.t24{left:107.8rem;top:50.4rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:var(--ink);text-align:left;display:block}
-.t25{left:107.8rem;top:54rem;width:27.4rem;font:600 2rem/3.4rem var(--head);color:var(--ink);text-align:left;display:block}
+.h1{left:8rem;top:7.2rem;width:90rem;font-size:9.6rem;letter-spacing:-.192rem}
+.t1{left:8.3rem;top:19rem;width:113rem;font-size:3rem;line-height:1.46}
+button,[aria-pressed=true]{left:calc(8rem + var(--i)*32.4rem);top:35.6rem;width:30.8rem;padding:2.4rem 2.6rem 0}
+button{height:27.8rem}[aria-pressed=true]{height:29.4rem}
+.n,[aria-pressed=true] .n{font-size:3.1rem;letter-spacing:-.037rem}
+.it,button[data-job][aria-pressed=true] .it{margin-top:1.3rem;font-size:2rem;line-height:3.6rem}
+.it span{display:block}.it span::first-letter{text-transform:uppercase}.it span:not(:last-child)::after{content:none}
 }
 </style>

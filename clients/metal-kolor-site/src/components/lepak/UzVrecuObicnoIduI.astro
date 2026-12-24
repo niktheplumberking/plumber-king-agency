@@ -1,59 +1,31 @@
 ---
-// 07 UzVrecuObicnoIduI
-import Btn from '../kit/Btn.astro';
+// 7 Four next pages, each a photo of the goods with its name.
 import Pic from '../kit/Pic.astro';
+// [link, name, line break on the phone, desktop left, width, phone left, top, width]
+const L: [string, string, string | null, number, number, number, number, number][] = [
+  ['/materijal-za-fasadu/', 'Materijal za fasadu', 'Materijal<br>za fasadu', 44, 350, 12, 134, 175], ['/fasadni-stiropor/', 'Fasadni stiropor', 'Fasadni<br>stiropor', 424, 300, 212, 134, 150],
+  ['/gips-ploce-i-suva-gradnja/', 'Gips ploče', null, 742, 340, 14, 340, 170], ['/boje-za-zidove/', 'Boje za zidove', null, 1104, 290, 214, 340, 145]];
 ---
 <section class="sec s" id="uz-vrecu-obicno-idu-i" aria-labelledby="uz-vrecu-obicno-idu-i-h">
   <div class="stage">
-    <h2 class="h1" id="uz-vrecu-obicno-idu-i-h">Uz vreću <br class="bm" />obično idu i</h2>
-    <Pic d="in/lepak-q-g1" m="in/lepak-q-g1" w={350} mw={175} alt="" class="p1" />
-    <a href="/materijal-za-fasadu/" class="a1"><u style="text-decoration-thickness:.2rem;text-underline-offset:.5rem">Materijal <br />za fasadu</u></a>
-    <a href="/materijal-za-fasadu/" class="t1"><u style="text-decoration-thickness:.3rem;text-underline-offset:.7rem">Materijal za fasadu</u>&nbsp;<span style="color:var(--btn)">→</span></a>
-    <Pic d="in/lepak-q-g2" m="in/lepak-q-g2" w={300} mw={150} alt="" class="p2" />
-    <a href="/fasadni-stiropor/" class="a2"><u style="text-decoration-thickness:.2rem;text-underline-offset:.5rem">Fasadni <br />stiropor</u></a>
-    <a href="/fasadni-stiropor/" class="t2"><u style="text-decoration-thickness:.3rem;text-underline-offset:.7rem">Fasadni stiropor</u>&nbsp;<span style="color:var(--btn)">→</span></a>
-    <Pic d="in/lepak-q-g3" m="in/lepak-q-g3" w={340} mw={170} alt="" class="p3" />
-    <a href="/gips-ploce-i-suva-gradnja/" class="a3"><u style="text-decoration-thickness:.2rem;text-underline-offset:.5rem">Gips ploče</u></a>
-    <a href="/gips-ploce-i-suva-gradnja/" class="t3"><u style="text-decoration-thickness:.3rem;text-underline-offset:.7rem">Gips ploče</u>&nbsp;<span style="color:var(--btn)">→</span></a>
-    <Pic d="in/lepak-q-g4" m="in/lepak-q-g4" w={290} mw={145} alt="" class="p4" />
-    <a href="/boje-za-zidove/" class="a4"><u style="text-decoration-thickness:.2rem;text-underline-offset:.5rem">Boje za zidove</u></a>
-    <a href="/boje-za-zidove/" class="t4"><u style="text-decoration-thickness:.3rem;text-underline-offset:.7rem">Boje za zidove</u>&nbsp;<span style="color:var(--btn)">→</span></a>
-    <Pic d="in/lepak-blue-up" m="in/lepak-blue-up-m" w={1440} mw={390} alt="" class="p5" />
+    <h2 class="h1" id="uz-vrecu-obicno-idu-i-h" data-reveal="1" data-fx="up">Uz vreću <br class="bm" />obično idu i</h2>
+    <ul>{L.map(([h, t, b, x, w, mx, my, mw], i) => <li style={`--x:${x / 10}rem;--w:${w / 10}rem;--mx:${mx / 10}rem;--my:${my / 10}rem;--mw:${mw / 10}rem`} data-reveal={(i % 3) + 1} data-fx="fade">
+      <a href={h}><Pic d={`in/lepak-q-g${i + 1}`} m={`in/lepak-q-g${i + 1}`} w={w} mw={mw} alt="" class="im" /><span class="n"><u class="d">{t}</u><u class="m" set:html={b ?? t} /><i class="d" aria-hidden="true">&nbsp;→</i></span></a></li>)}</ul>
   </div>
+  <Pic d="in/lepak-blue-up" m="in/lepak-blue-up-m" w={1440} mw={390} alt="" class="p5" />
 </section>
 <style>
-.s{height:63.4rem;background:#E8E8E3}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:.6rem;top:3.6rem;width:37.8rem;font:900 3.9rem/1.05 var(--head);font-stretch:112%;letter-spacing:-.078rem;color:var(--ink);text-align:center}
-.p1{left:1.2rem;top:13.4rem;width:17.5rem;height:15rem}
-.a1{left:.8rem;top:28.6rem;width:18.4rem;height:5.4rem;font:900 1.8rem/1.3 var(--head);font-stretch:104%;letter-spacing:-.02rem;color:var(--ink);text-align:center;padding-top:.2rem}
-.t1{display:none}
-.p2{left:21.2rem;top:13.4rem;width:15rem;height:15rem}
-.a2{left:19.8rem;top:28.6rem;width:18.4rem;height:5.4rem;font:900 1.8rem/1.3 var(--head);font-stretch:104%;letter-spacing:-.02rem;color:var(--ink);text-align:center;padding-top:.2rem}
-.t2{display:none}
-.p3{left:1.4rem;top:34rem;width:17rem;height:15rem}
-.a3{left:.8rem;top:48.8rem;width:18.4rem;height:4.4rem;font:900 1.8rem/1.3 var(--head);font-stretch:104%;letter-spacing:-.02rem;color:var(--ink);text-align:center;padding-top:1rem}
-.t3{display:none}
-.p4{left:21.4rem;top:34rem;width:14.5rem;height:15rem}
-.a4{left:19.8rem;top:48.8rem;width:18.4rem;height:4.4rem;font:900 1.8rem/1.3 var(--head);font-stretch:104%;letter-spacing:-.02rem;color:var(--ink);text-align:center;padding-top:1rem}
-.t4{display:none}
-.p5{left:calc(19.5rem - 50vw);top:53.8rem;width:100vw;height:9.6rem}
-.p5 :global(img){object-fit:fill}
+.s{height:63.4rem;background:#E8E8E3;color:var(--ink)}.stage{height:100%;z-index:1}.h1{position:absolute;left:.6rem;top:3.6rem;width:37.8rem;font-size:3.9rem;line-height:1.05}
+li{position:absolute;left:var(--mx);top:var(--my);width:var(--mw)}a{display:block;min-height:19rem}.im{display:block;width:100%;height:15rem;transition:scale .6s var(--out)}.im :global(img){object-fit:contain}
+.n{display:block;margin:.4rem -1rem 0;font:900 1.8rem/1.3 var(--head);font-stretch:104%;letter-spacing:-.02rem;text-align:center;transition:color .3s var(--ease)}li:nth-child(n+3) .n{margin-top:.8rem}
+u{text-decoration-thickness:.2rem;text-underline-offset:.5rem}.n i{font-style:normal;color:var(--btn);transition:transform .45s var(--ease)}
+.d{display:none}
+.p5{position:absolute;left:0;bottom:0;width:100%;height:9.6rem}.p5 :global(img){object-fit:fill}
+@media(hover:hover){a:hover .im{scale:1.03}a:hover .n{color:var(--btn)}a:hover .n i{transform:translateX(.35em)}}
 @media(min-width:1000px){
-.s{height:76rem}
-.h1{left:6rem;top:7.2rem;width:132rem;font:900 6.8rem/1.02 var(--head);letter-spacing:-.136rem;font-stretch:112%}
-.p1{left:4.4rem;top:17.6rem;width:35rem;height:30rem}
-.a1{display:none}
-.t1{left:3rem;top:48.6rem;width:39rem;font:900 2.6rem/4.8rem var(--head);font-stretch:108%;color:var(--ink);text-align:center;letter-spacing:-.04rem;white-space:nowrap;display:block}
-.p2{left:42.4rem;top:17.6rem;width:30rem;height:30rem}
-.a2{display:none}
-.t2{left:41.8rem;top:48.6rem;width:31rem;font:900 2.6rem/4.8rem var(--head);font-stretch:108%;color:var(--ink);text-align:center;letter-spacing:-.04rem;white-space:nowrap;display:block}
-.p3{left:74.2rem;top:17.6rem;width:34rem;height:30rem}
-.a3{display:none}
-.t3{left:74rem;top:48.6rem;width:34rem;font:900 2.6rem/4.8rem var(--head);font-stretch:108%;color:var(--ink);text-align:center;letter-spacing:-.04rem;white-space:nowrap;display:block}
-.p4{left:110.4rem;top:17.6rem;width:29rem;height:30rem}
-.a4{display:none}
-.t4{left:109rem;top:48.6rem;width:32rem;font:900 2.6rem/4.8rem var(--head);font-stretch:108%;color:var(--ink);text-align:center;letter-spacing:-.04rem;white-space:nowrap;display:block}
-.p5{left:0;top:59rem;width:144rem;height:17rem}
-.p5 :global(img){object-fit:cover}
+.d{display:inline}.n i.d{display:inline-block}.m{display:none}
+.s{height:76rem}.h1{left:6rem;top:7.2rem;width:132rem;font-size:6.8rem;line-height:1.02}
+li{left:var(--x);top:17.6rem;width:var(--w)}.im{height:30rem}.n,li:nth-child(n+3) .n{margin:1rem -3rem 0;font-size:2.6rem;line-height:4.8rem;font-stretch:108%;letter-spacing:-.04rem;white-space:nowrap}u{text-decoration-thickness:.3rem;text-underline-offset:.7rem}
+.p5{height:17rem}.p5 :global(img){object-fit:cover}
 }
 </style>

@@ -1,5 +1,7 @@
 ---
+import '../../components/saveti/center.css';
 import Base from '../../layouts/Base.astro'; import Join from '../../components/kit/Join.astro'; import Ask from '../../components/home/Ask.astro';
+import { faqLd, abs } from '../../lib'; import { FAQ } from '../../data/faq-vodic';
 import Hero from '../../components/vodic/Hero.astro';
 import IzracunajteZaSvojuSobu from '../../components/vodic/IzracunajteZaSvojuSobu.astro';
 import KakoSmoDobili65 from '../../components/vodic/KakoSmoDobili65.astro';
@@ -11,8 +13,10 @@ import TriCesteGreske from '../../components/vodic/TriCesteGreske.astro';
 import StaVamTreba from '../../components/vodic/StaVamTreba.astro';
 import Recenzija from '../../components/vodic/Recenzija.astro';
 import KojaDebljinaStiroporaVamTreba from '../../components/vodic/KojaDebljinaStiroporaVamTreba.astro';
+const site = Astro.site!, url = abs(Astro.url.pathname, site), shop = { '@id': abs('/#farbara', site) };
+const jsonld = [faqLd(FAQ, Astro.url.pathname, site), { '@type': 'Article', '@id': `${url}#clanak`, headline: 'Koliko boje treba za sobu?', datePublished: '2026-12-23', inLanguage: 'sr-Latn-RS', author: shop, publisher: shop, mainEntityOfPage: url }];
 ---
-<Base title="Koliko boje treba: kalkulator | Metal Kolor Ruma" description="Izračunajte koliko boje treba za zidove i plafon: površina, slojevi i izdašnost sa kante. Proračun pošaljite u radnju." crumb="Koliko boje treba">
+<Base title="Koliko boje treba: kalkulator | Metal Kolor Ruma" description="Izračunajte koliko boje treba za zidove i plafon: površina, slojevi i izdašnost sa kante. Proračun pošaljite u radnju." crumb="Koliko boje treba" jsonld={jsonld}>
   <Hero />
   <Join d="in/vodic-join-desk0" dt={0} dh={56} m="in/vodic-join-mob0" mt={0} mh={42} />
   <IzracunajteZaSvojuSobu />

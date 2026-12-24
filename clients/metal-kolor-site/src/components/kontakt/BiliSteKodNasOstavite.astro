@@ -1,100 +1,59 @@
 ---
-// 04 BiliSteKodNasOstavite
+// 04 Reviews. The five stars fill up to 4,8 while you scroll (scripts/kontakt.ts).
 import Btn from '../kit/Btn.astro';
 import Stars from '../kit/Stars.astro';
 import { SITE } from '../../data/site';
+const STAR = 'L175.44 91.8L266.56 103.36L199.24 165.92L216.92 257.04L136 212.16L55.08 257.04L72.76 165.92L5.44 103.36L96.56 91.8Z';
+const five = [0, 1, 2, 3, 4].map((i) => STAR.replace(/([\d.]+) ([\d.]+)/g, (_, x, y) => `${(+x + i * 285.5).toFixed(1)} ${y}`).replace(/^/, `M${136 + i * 285.5} 8.16`)).join('');
 ---
 <section class="sec s on-dark" id="bili-ste-kod-nas-ostavite-ocenu" aria-labelledby="bili-ste-kod-nas-ostavite-ocenu-h">
   <div class="stage">
-    <h2 class="h1" id="bili-ste-kod-nas-ostavite-ocenu-h">Bili ste <br class="bm" />kod nas? <br class="bm" />Ostavite ocenu.</h2>
-    <svg class="v1" viewBox="0 0 75 75" fill="none" aria-hidden="true"><path d="M37.50 2.25L48.38 25.31L73.50 28.50L54.94 45.75L59.81 70.88L37.50 58.50L15.19 70.88L20.06 45.75L1.50 28.50L26.62 25.31Z" fill="#F2B233"/></svg>
-    <svg class="v2" viewBox="0 0 75 75" fill="none" aria-hidden="true"><path d="M37.50 2.25L48.38 25.31L73.50 28.50L54.94 45.75L59.81 70.88L37.50 58.50L15.19 70.88L20.06 45.75L1.50 28.50L26.62 25.31Z" fill="#F2B233"/></svg>
-    <svg class="v3" viewBox="0 0 75 75" fill="none" aria-hidden="true"><path d="M37.50 2.25L48.38 25.31L73.50 28.50L54.94 45.75L59.81 70.88L37.50 58.50L15.19 70.88L20.06 45.75L1.50 28.50L26.62 25.31Z" fill="#F2B233"/></svg>
-    <svg class="v4" viewBox="0 0 75 75" fill="none" aria-hidden="true"><path d="M37.50 2.25L48.38 25.31L73.50 28.50L54.94 45.75L59.81 70.88L37.50 58.50L15.19 70.88L20.06 45.75L1.50 28.50L26.62 25.31Z" fill="#F2B233"/></svg>
-    <svg class="v5" viewBox="0 0 75 75" fill="none" aria-hidden="true"><path d="M37.50 2.25L48.38 25.31L60.00 26.79L60.00 41.05L54.94 45.75L59.81 70.88L37.50 58.50L15.19 70.88L20.06 45.75L1.50 28.50L26.62 25.31Z" fill="#F2B233"/><path d="M60.00 26.79L73.50 28.50L60.00 41.05Z" fill="#697184"/></svg>
-    <Btn href={SITE.maps} kind="p" class="b1">Ocenite nas na Google-u</Btn>
-    <svg class="v6" viewBox="0 0 272 272" fill="none" aria-hidden="true"><path d="M136.00 8.16L175.44 91.80L266.56 103.36L199.24 165.92L216.92 257.04L136.00 212.16L55.08 257.04L72.76 165.92L5.44 103.36L96.56 91.80Z" fill="#F2B233"/></svg>
-    <svg class="v7" viewBox="0 0 272 272" fill="none" aria-hidden="true"><path d="M136.00 8.16L175.44 91.80L266.56 103.36L199.24 165.92L216.92 257.04L136.00 212.16L55.08 257.04L72.76 165.92L5.44 103.36L96.56 91.80Z" fill="#F2B233"/></svg>
-    <svg class="v8" viewBox="0 0 272 272" fill="none" aria-hidden="true"><path d="M136.00 8.16L175.44 91.80L266.56 103.36L199.24 165.92L216.92 257.04L136.00 212.16L55.08 257.04L72.76 165.92L5.44 103.36L96.56 91.80Z" fill="#F2B233"/></svg>
-    <svg class="v9" viewBox="0 0 272 272" fill="none" aria-hidden="true"><path d="M136.00 8.16L175.44 91.80L266.56 103.36L199.24 165.92L216.92 257.04L136.00 212.16L55.08 257.04L72.76 165.92L5.44 103.36L96.56 91.80Z" fill="#F2B233"/></svg>
-    <svg class="v10" viewBox="0 0 272 272" fill="none" aria-hidden="true"><path d="M136.00 8.16L175.44 91.80L217.60 97.15L217.60 148.86L199.24 165.92L216.92 257.04L136.00 212.16L55.08 257.04L72.76 165.92L5.44 103.36L96.56 91.80Z" fill="#F2B233"/><path d="M217.60 97.15L266.56 103.36L217.60 148.86Z" fill="#697184"/></svg>
-    <p class="t1">4,8</p>
-    <p class="t2"><b style="font-weight:900">52 ocene</b><br />na Google-u,<br />stanje 22. 12. 2026.</p>
-    <p class="t3">„Sjajna usluga, <br class="bm" />cene <br class="bd" /> najpovoljnije <br class="bm" />u Rumi <br class="bd" /> i okolini!“</p>
-    <Stars n={5} class="v11" />
-    <p class="t4"><b style="font-weight:800;color:#fff">Danilo Bokić</b> · 9. 7. 2018. · Google</p>
-    <p class="t5">„Super</p>
-    <p class="t6">saradnja“</p>
-    <p class="t7">„Super saradnja“</p>
-    <Stars n={5} class="v12" />
-    <p class="t8"><b style="font-weight:800;color:#fff">Joca Joca</b> · 8. 9. 2025. · Google</p>
-    <p class="t9">„Odlična usluga...“</p>
-    <Stars n={5} class="v13" />
-    <p class="t10"><b style="font-weight:800;color:#fff">Dalibor Bajić</b> · 9. 6. 2025. · Google</p>
-    <p class="t11"><b style="font-weight:800;color:#fff">4,8 · 52 ocene na Google-u, stanje 22. 12. 2026.</b> Recenzije prenosimo sa Google-a. Ne proveravamo da li je svaki autor kupovao kod nas. Prikazujemo izbor.</p>
-    <Btn href={SITE.tel} kind="w" class="b2">Pozovite 064 852 0101</Btn>
+    <h2 id="bili-ste-kod-nas-ostavite-ocenu-h" data-reveal="1" data-fx="lines">Bili ste <br class="bm" />kod nas? <br class="bm" />Ostavite ocenu.</h2>
+    <div class="row5" aria-hidden="true"><svg viewBox="0 0 1414 272"><path d={five} fill="#697184" /></svg><svg class="full" viewBox="0 0 1414 272" data-fill><path d={five} fill="#F2B233" /></svg></div>
+    <p class="t1">{SITE.rating.value}</p>
+    <p class="t2 only-m"><b>{SITE.rating.count} ocene</b><br />na Google-u,<br />stanje {SITE.rating.date}</p>
+    <Btn href={SITE.maps} kind="p" class="b1" data-reveal="2">Ocenite nas na Google-u</Btn>
+    <figure class="g">
+      <blockquote class="t3" data-reveal="1" data-fx="lines">„Sjajna usluga, <br class="bm" />cene <br class="bd" />najpovoljnije <br class="bm" />u Rumi <br class="bd" />i okolini!“</blockquote>
+      <figcaption class="by y1" data-reveal="2"><Stars n={5} class="st" /><b>Danilo Bokić</b> · 9. 7. 2018. · Google</figcaption>
+    </figure>
+    <figure class="g">
+      <blockquote class="t5" data-reveal="1">„Super <span>saradnja“</span></blockquote>
+      <figcaption class="by y2" data-reveal="2"><Stars n={5} class="st" /><b>Joca Joca</b> · 8. 9. 2025. · Google</figcaption>
+    </figure>
+    <figure class="g">
+      <blockquote class="t9" data-reveal="2">„Odlična usluga...“</blockquote>
+      <figcaption class="by y3" data-reveal="2"><Stars n={5} class="st" /><b>Dalibor Bajić</b> · 9. 6. 2025. · Google</figcaption>
+    </figure>
+    <p class="t11"><b>{SITE.rating.value} · {SITE.rating.count} ocene na Google-u, stanje {SITE.rating.date}</b> Recenzije prenosimo sa Google-a. Ne proveravamo da li je svaki autor kupovao kod nas. Prikazujemo izbor.</p>
+    <Btn href={SITE.tel} kind="w" class="b2 only-m">Pozovite {SITE.phone}</Btn>
   </div>
 </section>
 <style>
-.s{height:132rem;background:var(--ink)}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:1.6rem;top:5.6rem;width:36rem;font:900 4.3rem/1.04 var(--head);font-stretch:112%;letter-spacing:-.086rem;color:#fff;text-align:left;white-space:nowrap}
-.v1{left:.4rem;top:22.2rem;width:7.5rem;height:7.5rem}
-.v2{left:8.1rem;top:22.2rem;width:7.5rem;height:7.5rem}
-.v3{left:15.8rem;top:22.2rem;width:7.5rem;height:7.5rem}
-.v4{left:23.4rem;top:22.2rem;width:7.5rem;height:7.5rem}
-.v5{left:31.1rem;top:22.2rem;width:7.5rem;height:7.5rem}
+.s{height:132rem;background:var(--ink);color:#fff}.stage{height:100%}.stage>*,.g>*{position:absolute}
+h2{left:1.6rem;top:5.6rem;font-size:4.3rem;line-height:1.04;text-align:left;white-space:nowrap}
+.row5{left:.4rem;top:22.3rem;width:38.2rem;aspect-ratio:1414/272}.row5 svg{position:absolute;inset:0;width:100%;height:100%}.full{clip-path:inset(0% 3.85% 0% 0%)}
+.t1{left:1.4rem;top:32.4rem;font:900 11.2rem/1 var(--head);font-stretch:112%;letter-spacing:-.45rem}
+.t2{left:20.6rem;top:33.6rem;font-size:1.7rem;font-weight:600;line-height:1.5}.t2 b{font-weight:900}
 .b1{left:1.6rem;top:46.2rem;width:35.8rem;height:5.6rem;font-size:1.7rem}
-.v6{display:none}
-.v7{display:none}
-.v8{display:none}
-.v9{display:none}
-.v10{display:none}
-.t1{left:1.4rem;top:32.4rem;width:140rem;font:900 11.2rem/1 var(--head);font-stretch:112%;color:#fff;text-align:left;letter-spacing:-.45rem;white-space:nowrap}
-.t2{left:20.6rem;top:33.6rem;width:18rem;font:600 1.7rem/1.5 var(--head);color:#fff;text-align:left}
-.t3{left:1.7rem;top:55rem;width:37.2rem;font:900 3.6rem/1.12 var(--head);font-stretch:108%;color:#fff;text-align:left;letter-spacing:-.12rem;white-space:nowrap}
-.v11{left:1.6rem;top:70.6rem;width:9rem;height:1.5rem}
-.v11 :global(path){fill:var(--yellow)}
-.t4{left:11.6rem;top:70.2rem;width:27rem;font:500 max(12px,1.5rem)/2.6rem var(--head);color:var(--mute);text-align:left;white-space:nowrap}
-.t5{left:1.8rem;top:77.4rem;width:37rem;font:900 6.4rem/1 var(--head);font-stretch:110%;color:var(--light);text-align:left;letter-spacing:-.22rem;white-space:nowrap}
-.t6{left:1.6rem;top:83.4rem;width:35.6rem;font:900 6.4rem/1 var(--head);font-stretch:110%;color:var(--light);text-align:right;letter-spacing:-.22rem;white-space:nowrap}
-.t7{display:none}
-.v12{left:1.6rem;top:94.4rem;width:9rem;height:1.5rem}
-.v12 :global(path){fill:var(--yellow)}
-.t8{left:11.6rem;top:94rem;width:27rem;font:500 max(12px,1.5rem)/2.6rem var(--head);color:var(--mute);text-align:left;white-space:nowrap}
-.t9{left:1.7rem;top:101rem;width:35.8rem;font:700 3.7rem/1.2 var(--head);color:#fff;text-align:left;letter-spacing:-.06rem;white-space:nowrap}
-.v13{left:1.6rem;top:109.2rem;width:9rem;height:1.5rem}
-.v13 :global(path){fill:var(--yellow)}
-.t10{left:11.6rem;top:108.8rem;width:27rem;font:500 max(12px,1.5rem)/2.6rem var(--head);color:var(--mute);text-align:left;white-space:nowrap}
-.t11{left:1.6rem;top:114.6rem;width:35.8rem;font:500 max(12px,1.4rem)/1.45 var(--head);color:var(--mute);text-align:left}
-.b2{left:1.6rem;top:122.4rem;width:35.8rem;height:5.6rem;font-size:1.7rem;display:inline-flex}
+.t3{left:1.7rem;top:55rem;font:900 3.6rem/1.12 var(--head);font-stretch:108%;letter-spacing:-.12rem;white-space:nowrap}
+.by{left:1.6rem;font-size:max(12px,1.5rem);font-weight:500;line-height:2.6rem;color:var(--mute);white-space:nowrap}.by b{font-weight:800;color:#fff}
+.st{display:inline-block;width:9rem;height:1.5rem;margin-right:.7rem;vertical-align:-.2rem}.st :global(path){fill:var(--yellow)}
+.y1{top:70.2rem}.y2{top:94rem}.y3{top:108.8rem}
+.t5{left:1.8rem;top:77.4rem;width:35.4rem;font:900 6.4rem/6rem var(--head);font-stretch:110%;letter-spacing:-.22rem;color:var(--light);white-space:nowrap}.t5 span{display:block;text-align:right}
+.t9{left:1.7rem;top:101rem;font:700 3.7rem/1.2 var(--head);letter-spacing:-.06rem;white-space:nowrap}
+.t11{left:1.6rem;top:114.6rem;width:35.8rem;font-size:max(12px,1.4rem);font-weight:500;line-height:1.45;color:var(--mute)}.t11 b{display:none;font-weight:800;color:#fff}
+.b2{left:1.6rem;top:122.4rem;width:35.8rem;height:5.6rem;font-size:1.7rem}
 @media(min-width:1000px){
 .s{height:127.2rem}
-.h1{left:8rem;top:9.5rem;width:92rem;font:900 5.6rem/1.02 var(--head);letter-spacing:-.112rem;font-stretch:112%}
-.v1{display:none}
-.v2{display:none}
-.v3{display:none}
-.v4{display:none}
-.v5{display:none}
+h2{left:8rem;top:9.5rem;font-size:5.6rem;line-height:1.02}
 .b1{left:106rem;top:9rem;width:30rem;height:6.4rem;font-size:1.9rem}
-.v6{left:1.3rem;top:19.2rem;width:27.2rem;height:27.2rem;display:block}
-.v7{left:29.9rem;top:19.2rem;width:27.2rem;height:27.2rem;display:block}
-.v8{left:58.4rem;top:19.2rem;width:27.2rem;height:27.2rem;display:block}
-.v9{left:86.9rem;top:19.2rem;width:27.2rem;height:27.2rem;display:block}
-.v10{left:115.5rem;top:19.2rem;width:27.2rem;height:27.2rem;display:block}
-.t1{left:115.5rem;top:30.4rem;width:27.2rem;font:900 7.2rem/1 var(--head);color:var(--ink);text-align:center;letter-spacing:-.29rem;font-stretch:112%}
-.t2{display:none}
-.t3{left:8.2rem;top:47.8rem;width:130rem;font:900 12.5rem/1.04 var(--head);letter-spacing:-.3rem;font-stretch:110%}
-.v11{left:8rem;top:90.2rem}
-.t4{left:18rem;top:89.8rem;width:60rem;font:500 max(12px,1.6rem)/2.6rem var(--head)}
-.t5{display:none}
-.t6{display:none}
-.t7{left:8.2rem;top:97.8rem;width:80rem;font:900 8.8rem/1 var(--head);font-stretch:110%;color:var(--light);text-align:left;letter-spacing:-.24rem;white-space:nowrap;display:block}
-.v12{left:8rem;top:112.2rem}
-.t8{left:18rem;top:111.8rem;width:40rem;font:500 max(12px,1.6rem)/2.6rem var(--head)}
-.t9{left:90.6rem;top:100.788rem;width:47rem;font:700 5.2rem/1 var(--head);letter-spacing:-.09rem}
-.v13{left:90.4rem;top:112.2rem}
-.t10{left:100.4rem;top:111.8rem;width:44rem;font:500 max(12px,1.6rem)/2.6rem var(--head)}
-.t11{left:8rem;top:119.2rem;width:128rem;font:500 max(12px,1.4rem)/2.2rem var(--head)}
-.b2{display:none}
+.row5{left:1.3rem;top:19.2rem;width:141.4rem}
+.t1{left:115.5rem;top:30.4rem;width:27.2rem;font-size:7.2rem;letter-spacing:-.29rem;color:var(--ink);text-align:center}
+.t3{left:8.2rem;top:47.8rem;font-size:12.5rem;line-height:1.04;font-stretch:110%;letter-spacing:-.3rem}
+.by{left:8rem;font-size:max(12px,1.6rem)}.y1{top:89.8rem}.y2,.y3{top:111.8rem}.y3{left:90.4rem}
+.t5{left:8.2rem;top:97.8rem;width:auto;font-size:8.8rem;line-height:1;letter-spacing:-.24rem}.t5 span{display:inline}
+.t9{left:90.6rem;top:100.8rem;font-size:5.2rem;line-height:1;letter-spacing:-.09rem}
+.t11{left:8rem;top:119.2rem;width:128rem;line-height:2.2rem}.t11 b{display:inline}
 }
 </style>

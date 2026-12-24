@@ -1,59 +1,46 @@
 ---
-// 07 PitanjaODrvetuIMetalu
-
+// 07 Questions, one open at a time (scripts/acc.ts). Texts: data/faq-drvo.ts
+import { FAQ } from '../../data/faq-drvo';
 ---
-<section class="sec s" id="pitanja-o-drvetu-i-metalu" aria-labelledby="pitanja-o-drvetu-i-metalu-h">
+<section class="sec s flow" id="pitanja" aria-labelledby="pitanja-h">
   <div class="stage">
-    <h2 class="h1" id="pitanja-o-drvetu-i-metalu-h">Pitanja o drvetu <br class="bm" />i metalu</h2>
-    <i class="x1"></i>
-    <p class="t1">Mogu li da farbam preko rđe?</p>
-    <svg class="v1" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M6 14H22" fill="none" stroke="#fff" stroke-width="3"/></svg>
-    <svg class="v2" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M4 14H24" fill="none" stroke="#fff" stroke-width="4"/></svg>
-    <p class="t2">Rđu koja se kruni prvo skinite žičanom četkom, pa nanesite osnovnu boju za metal. Boja preko neočišćene rđe brzo se ljušti. Ako je rđa duboka, pitajte nas pre farbanja.</p>
-    <i class="x2"></i>
-    <p class="t3">Lazura ili boja za drvo?</p>
-    <svg class="v3" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 6V22M6 14H22" fill="none" stroke="#125FB4" stroke-width="3"/></svg>
-    <svg class="v4" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4V24M4 14H24" fill="none" stroke="#125FB4" stroke-width="4"/></svg>
-    <i class="x3"></i>
-    <p class="t4">Koja boja ide na pocinkovani lim?</p>
-    <svg class="v5" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 6V22M6 14H22" fill="none" stroke="#125FB4" stroke-width="3"/></svg>
-    <svg class="v6" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4V24M4 14H24" fill="none" stroke="#125FB4" stroke-width="4"/></svg>
+    <h2 class="h1" id="pitanja-h" data-reveal="1" data-fx="lines">Pitanja o drvetu <br class="bm" />i metalu</h2>
+    <ul class="list" data-acc data-reveal="2">
+      {FAQ.map((f, i) => (
+        <li class:list={{ open: i === 0 }}>
+          <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`o${i}`}><span>{f.q}</span><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 14H22" /><path class="up" d="M14 6V22" /></svg></button></h3>
+          <div class="ans" id={`o${i}`}><div><p>{f.a}</p></div></div>
+        </li>))}
+    </ul>
     <p class="t5">Recenzije prenosimo sa Google-a. Ne proveravamo da li je svaki autor kupovao kod nas. Prikazujemo izbor.</p>
   </div>
 </section>
+<script>import '../../scripts/acc';</script>
 <style>
-.s{height:61.8rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:2rem;top:2.4rem;width:35rem;font:900 3.7rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.074rem;color:var(--ink);text-align:left}
-.x1{left:1.6rem;top:11.8rem;width:35.8rem;height:21.2rem;border-radius:.6rem;background:var(--btn)}
-.t1{left:3.2rem;top:11.8rem;width:28.4rem;height:7.6rem;display:flex;align-items:center;font:800 1.8rem/1.3 var(--head);color:#fff}
-.v1{left:33.2rem;top:14.2rem;width:2.8rem;height:2.8rem}
-.v2{display:none}
-.t2{left:3.2rem;top:19rem;width:32.6rem;font:500 1.7rem/1.45 var(--head);color:#fff;text-align:left}
-.x2{left:1.6rem;top:33.8rem;width:35.8rem;height:7.6rem;border-radius:.6rem;background:var(--pale)}
-.t3{left:3.2rem;top:33.8rem;width:28.4rem;height:7.6rem;display:flex;align-items:center;font:800 1.8rem/1.3 var(--head);color:var(--ink)}
-.v3{left:33.2rem;top:36.2rem;width:2.8rem;height:2.8rem}
-.v4{display:none}
-.x3{left:1.6rem;top:42.2rem;width:35.8rem;height:7.6rem;border-radius:.6rem;background:var(--pale)}
-.t4{left:3.2rem;top:42.2rem;width:28.4rem;height:7.6rem;display:flex;align-items:center;font:800 1.8rem/1.3 var(--head);color:var(--ink)}
-.v5{left:33.2rem;top:44.6rem;width:2.8rem;height:2.8rem}
-.v6{display:none}
-.t5{left:2rem;top:51.8rem;width:35rem;font:500 max(12px,1.4rem)/1.5 var(--head);color:var(--text);text-align:left}
+.s{min-height:61.8rem;background:#fff}
+.stage{padding:2.4rem 1.6rem 3.6rem}
+.h1{height:9.4rem;padding-left:.4rem;font:900 3.7rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.074rem;text-align:left}
+.list{display:grid;gap:.8rem}
+.list li{border-radius:.6rem;background:var(--pale);color:var(--ink);transition:background-color .6s var(--ease),color .6s var(--ease)}
+.list li.open{background:var(--btn);color:#fff}
+button{display:flex;align-items:center;justify-content:space-between;width:100%;height:7.6rem;margin-bottom:-.4rem;padding:0 1.4rem 0 1.6rem;text-align:left;font:800 1.8rem/1.3 var(--head);color:inherit}
+button span{max-width:28.4rem}
+button svg{flex:none;width:2.8rem;height:2.8rem;color:var(--btn);stroke-width:3;transition:color .6s var(--ease)}
+.open button svg{color:#fff}
+.up{transform-origin:50% 50%;transition:transform .6s var(--ease)}.live .open .up{transform:scaleY(0)}
+.list li{padding-bottom:.4rem}
+.ans p{padding:0 1.6rem 1.35rem;font:500 1.7rem/1.45 var(--head)}
+.t5{margin-top:2rem;padding:0 .4rem;font:500 max(12px,1.4rem)/1.5 var(--head);color:var(--text)}
+@media(hover:hover){.list li:not(.open):hover{background:#D5EAFC}}
 @media(min-width:1000px){
-.s{height:56.8rem}
-.h1{left:16rem;top:2rem;width:112rem;font:900 6rem/1.02 var(--head);letter-spacing:-.12rem;text-align:center;font-stretch:112%}
-.x1{left:16rem;top:12.2rem;width:112rem;height:17.2rem}
-.t1{left:20rem;top:12.2rem;width:96rem;font:800 2.3rem/8.4rem var(--head);text-align:left;height:auto;display:block}
-.v1{display:none}
-.v2{left:121.2rem;top:15rem;width:2.8rem;height:2.8rem;display:block}
-.t2{left:20rem;top:19.4rem;width:94rem;font:500 1.9rem/1.5 var(--head)}
-.x2{left:16rem;top:30.6rem;width:112rem;height:8.4rem}
-.t3{left:20rem;top:30.6rem;width:96rem;font:800 2.3rem/8.4rem var(--head);text-align:left;height:auto;display:block}
-.v3{display:none}
-.v4{left:121.2rem;top:33.4rem;width:2.8rem;height:2.8rem;display:block}
-.x3{left:16rem;top:40.2rem;width:112rem;height:8.4rem}
-.t4{left:20rem;top:40.2rem;width:96rem;font:800 2.3rem/8.4rem var(--head);text-align:left;height:auto;display:block}
-.v5{display:none}
-.v6{left:121.2rem;top:43rem;width:2.8rem;height:2.8rem;display:block}
-.t5{left:16rem;top:51.4rem;width:112rem;font:500 max(12px,1.4rem)/2.2rem var(--head);text-align:center}
+.s{min-height:56.8rem}
+.stage{padding:2rem 16rem 3.2rem}
+.h1{height:10.2rem;padding:0;font-size:6rem;letter-spacing:-.12rem;text-align:center}
+.list{gap:1.2rem}.list li{padding-bottom:1.2rem}
+button{height:8.4rem;margin-bottom:-1.2rem;padding:0 4rem;font-size:2.3rem}
+button span{max-width:none}
+button svg{stroke-width:4;transform:scale(1.25)}
+.ans p{padding:0 14rem 3.1rem 4rem;font-size:1.9rem;line-height:1.5}
+.t5{margin-top:2.8rem;line-height:2.2rem;text-align:center}
 }
 </style>

@@ -1,0 +1,11 @@
+---
+// The square call button of this page: phone on the left, words centred in the rest. Place, height (--h) and font-size from your class. on = blue, else white.
+import Icon from '../kit/Icon.astro'; import { SITE } from '../../data/site';
+const { on = true, class: c, ...rest } = Astro.props;
+---
+<a href={SITE.tel} class:list={['btn', on ? 'btn-p' : 'btn-w', 'zovi', c]} data-ev="call" {...rest}><Icon n="phone" class="zi" /><span>Pozovite {SITE.phone}</span></a>
+<style is:global>
+.zovi{height:var(--h);padding:0 calc(var(--h)*.2) 0 calc(var(--h)*.34);justify-content:flex-start;font-weight:900;font-stretch:108%;letter-spacing:-.04rem;border:0}
+.zovi .zi{width:calc(var(--h)*.42);height:calc(var(--h)*.42);transition:transform .35s var(--ease)}.zovi span{flex:1;padding-left:calc(var(--h)*.04)}.zovi.btn-w .zi{color:var(--btn)}
+@media(hover:hover){.zovi:hover .zi{transform:rotate(-12deg)}}
+</style>

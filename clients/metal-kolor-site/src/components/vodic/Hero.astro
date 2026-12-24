@@ -1,55 +1,52 @@
 ---
-// 01 Hero
+// 01 Hero: the empty room of the example. The measures are drawn on the wall and on the floor after the headline (scripts/vodic.ts).
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
 import { SITE } from '../../data/site';
 ---
-<section class="sec s">
+<section class="sec s" data-room>
   <div class="stage">
     <Pic d="in/vodic-h-d" m="in/vodic-h-m" w={1440} mw={390} alt="" class="p1" now />
-    <svg class="v1" viewBox="0 0 1440 920" fill="none" aria-hidden="true"><path d="M284.0 824.0L1124.0 824.0" stroke="#fff" stroke-width="3"/><path d="M284.0 815.0L284.0 833.0" stroke="#fff" stroke-width="3"/><path d="M1124.0 815.0L1124.0 833.0" stroke="#fff" stroke-width="3"/></svg>
-    <svg class="v2" viewBox="0 0 1440 920" fill="none" aria-hidden="true"><path d="M1104.0 186.0L1104.0 762.0" stroke="#1E2128" stroke-width="3"/><path d="M1113.0 186.0L1095.0 186.0" stroke="#1E2128" stroke-width="3"/><path d="M1113.0 762.0L1095.0 762.0" stroke="#1E2128" stroke-width="3"/></svg>
-    <i class="x1"></i>
-    <p class="t1">2,6 m</p>
-    <h1 class="h1">Koliko boje <br />treba za sobu?</h1>
-    <p class="t2">Saberite površinu zidova, oduzmite prozore i vrata, pa pomnožite brojem slojeva. Dobijeni broj podelite izdašnošću koja piše na kanti. Za sobu od 4&nbsp;×&nbsp;3 metra, visoku 2,6 metara, sa dva sloja i izdašnošću od 10 kvadrata po litru, to je 6,5 litara za zidove.</p>
-    <Btn href="/saveti/koliko-boje-treba/" kind="p" class="b1">Izračunajte za svoju sobu</Btn>
-    <Btn href={SITE.tel} kind="k" class="b2">Pozovite 064 852 0101</Btn>
-    <p class="t3">Piše: Farbara Metal Kolor, Ruma · Napisano 23. 12. 2026.</p>
-    <svg class="v3" viewBox="0 0 390 736" fill="none" aria-hidden="true"><path d="M26.0 678.0L364.0 678.0" stroke="#fff" stroke-width="2.5"/><path d="M26.0 671.0L26.0 685.0" stroke="#fff" stroke-width="2.5"/><path d="M364.0 671.0L364.0 685.0" stroke="#fff" stroke-width="2.5"/></svg>
-    <i class="x2"></i>
-    <p class="t4">4 m</p>
+    <h1 class="h1" data-enter="1" data-fx="lines">Koliko boje <br />treba za sobu?</h1>
+    <p class="t2" data-enter="2">Saberite površinu zidova, oduzmite prozore i vrata, pa pomnožite brojem slojeva. Dobijeni broj podelite izdašnošću koja piše na kanti. Za sobu od 4&nbsp;×&nbsp;3 metra, visoku 2,6 metara, sa dva sloja i izdašnošću od 10 kvadrata po litru, to je 6,5 litara za zidove.</p>
+    <Btn href="#racunica" kind="p" class="b1" data-enter="3">Izračunajte za svoju sobu</Btn>
+    <Btn href={SITE.tel} kind="k" class="b2" data-ev="call" data-enter="3">Pozovite 064 852 0101</Btn>
+    <p class="t3" data-enter="4" data-fx="fade">Piše: Farbara Metal Kolor, Ruma <span class="bd">· </span><br class="bm" />Napisano <time datetime="2026-12-23">23. 12. 2026.</time></p>
+    <svg class="v1" viewBox="0 0 1440 920" fill="none" aria-hidden="true" data-wide><path d="M284 824H1124M284 815V833M1124 815V833" stroke="#fff" stroke-width="3" /></svg>
+    <svg class="v2" viewBox="0 0 1440 920" fill="none" aria-hidden="true" data-high><path d="M1104 186V762M1113 186H1095M1113 762H1095" stroke="#1E2128" stroke-width="3" /></svg>
+    <svg class="v3" viewBox="0 0 390 736" fill="none" aria-hidden="true" data-wide><path d="M26 678H364M26 671V685M364 671V685" stroke="#fff" stroke-width="2.5" /></svg>
+    <span class="pl" data-enter="5" data-fx="scale">2,6 m</span>
+    <span class="pw" data-enter="5" data-fx="scale">4 m</span>
   </div>
 </section>
+<script>import '../../scripts/vodic';</script>
 <style>
 .s{height:73.6rem;background:#EDEBE7}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:6.4rem;width:100vw;height:67.2rem}
 .v1{display:none}
+@media(max-width:999px){.p1 :global(img){object-fit:fill}}
 .v2{display:none}
-.x1{display:none}
-.t1{display:none}
 .h1{left:1.8rem;top:14rem;width:35.4rem;font:900 4.5rem/1.03 var(--head);font-stretch:112%;letter-spacing:-.09rem;color:var(--ink);text-align:center;white-space:nowrap}
 .t2{left:2.6rem;top:24.6rem;width:33.8rem;font:600 1.7rem/1.5 var(--head);color:var(--ink);text-align:center}
 .b1{left:3.4rem;top:44rem;width:32.2rem;height:5.6rem;font-size:1.7rem}
 .b2{left:3.4rem;top:50.6rem;width:32.2rem;height:5.6rem;font-size:1.7rem}
 .t3{left:3rem;top:57rem;width:33rem;font:500 max(12px,1.6rem)/2.3rem var(--head);color:var(--text);text-align:center}
 .v3{left:calc(19.5rem - 50vw);top:0;width:100vw;height:73.6rem}
-.x2{left:16.2rem;top:66.2rem;width:6.6rem;height:3.2rem;background:#fff;border-radius:1.6rem;box-shadow:0 .4rem 1.2rem rgba(4,12,24,.3)}
-.t4{left:16.2rem;top:66.2rem;width:6.6rem;font:900 1.7rem/3.2rem var(--head);font-stretch:108%;color:var(--ink);text-align:center;white-space:nowrap}
+.v1,.v2{transform-origin:50% 50%}
+.pl{display:none}.pl,.pw{position:absolute;place-items:center;border-radius:9rem;background:#fff;color:var(--ink);box-shadow:0 .4rem 1.2rem rgba(4,12,24,.3);font-weight:900;font-stretch:108%;line-height:1;white-space:nowrap}.pw{display:grid}
+.pw{left:16.2rem;top:66.2rem;width:6.6rem;height:3.2rem;font-size:1.7rem}
 @media(min-width:1000px){
 .s{height:92rem}
 .p1{left:0;top:5rem;width:144rem;height:90rem}
 .v1{left:0;top:0;width:144rem;height:92rem;display:block}
 .v2{left:0;top:0;width:144rem;height:92rem;display:block}
-.x1{left:105.6rem;top:22.8rem;width:9.6rem;height:4rem;background:#fff;border-radius:2rem;box-shadow:0 .4rem 1.2rem rgba(4,12,24,.3);display:block}
-.t1{left:105.6rem;top:22.8rem;width:9.6rem;font:900 2.1rem/4rem var(--head);font-stretch:108%;color:var(--ink);text-align:center;white-space:nowrap;display:block}
 .h1{left:29rem;top:20.6rem;width:82.6rem;font:900 9.8rem/1.02 var(--head);letter-spacing:-.196rem;font-stretch:112%}
 .t2{left:35.2rem;top:42.4rem;width:70.2rem;font:600 1.9rem/1.5 var(--head)}
 .b1{left:40.2rem;top:59rem;width:29rem;height:6.2rem;font-size:1.9rem}
 .b2{left:70.8rem;top:59rem;width:29rem;height:6.2rem;font-size:1.9rem}
 .t3{left:33.8rem;top:66.8rem;width:73rem;font:500 max(12px,1.6rem)/2.6rem var(--head)}
 .v3{display:none}
-.x2{left:66.2rem;top:80.4rem;width:8.4rem;height:4rem;border-radius:2rem}
-.t4{left:66.2rem;top:80.4rem;width:8.4rem;font:900 2.1rem/4rem var(--head);font-stretch:108%}
+.pl{display:grid;left:105.6rem;top:22.8rem;width:9.6rem;height:4rem;font-size:2.1rem}
+.pw{left:66.2rem;top:80.4rem;width:8.4rem;height:4rem;font-size:2.1rem}
 }
 </style>

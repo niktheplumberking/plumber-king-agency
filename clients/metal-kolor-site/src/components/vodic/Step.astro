@@ -1,0 +1,36 @@
+---
+// One numbered step of the sum: picture, number, question, short answer, the calculation, and one question that opens. A card in the flow,
+// so an opened answer pushes down what follows. Phone: under each other; desktop: two side by side (.pair in the section).
+//   --tt / --st / --qt = where text, sum and question stand on the phone, --end = room under it. Slots: pic (picture + measures), h, text, sum.
+import Row from './Row.astro';
+interface Props { n: number; id: string; row: { q: string; a: string }; class?: string }
+const { n, id, row, class: c } = Astro.props;
+---
+<li class:list={['step', c]} id={id}>
+  <div class="view"><slot name="pic" /></div>
+  <span class="no" data-reveal="1" data-fx="scale"><span class="sr">Korak </span>{n}</span>
+  <h3 data-reveal="1" data-fx="fade"><slot name="h" /></h3>
+  <p class="tx"><slot name="text" /></p>
+  <p class="sum" data-reveal="2" data-fx="left"><slot name="sum" /></p>
+  <ul data-acc><Row id={`${id}-odgovor`} q={row.q} a={row.a} /></ul>
+</li>
+<style>
+.step{position:relative;padding:var(--qt) 2rem var(--end)}
+.step>:not(ul){position:absolute}
+.view{left:calc(19.5rem - 50vw);top:0;width:100vw;height:18.5rem;overflow:clip}
+.no{left:2rem;top:16.1rem;width:4.8rem;height:4.8rem;border-radius:50%;border:.4rem solid #fff;background:var(--btn);font:900 2.4rem/4rem var(--head);font-stretch:110%;color:#fff;text-align:center}
+h3{left:2rem;top:22.3rem;width:36rem;font:900 2.8rem/1.12 var(--head);font-stretch:112%;letter-spacing:-.056rem;color:var(--ink);white-space:nowrap}
+.tx{left:2rem;top:var(--tt);width:35rem;font:500 1.7rem/1.5 var(--head);color:var(--text)}
+.sum{left:2rem;top:var(--st);width:35rem;font:800 1.8rem/5.4rem var(--head);color:var(--ink);white-space:nowrap}
+.sum :global(b){font:900 4.6rem/5.4rem var(--head);font-stretch:112%;letter-spacing:-.16rem;color:var(--btn);margin-left:.5rem}
+@media(min-width:1000px){
+.step{width:72rem;padding:68.6rem 0 var(--endd) var(--px)}
+.view{left:0;width:72rem;height:38.2rem}
+.no{left:var(--px);top:35rem;width:6.4rem;height:6.4rem;font-size:3.2rem;line-height:5.6rem}
+h3{left:var(--px);top:43rem;width:60rem;font-size:3.4rem;line-height:1.1;letter-spacing:-.068rem}
+.tx{left:var(--px);top:47.8rem;width:57rem;font-size:1.9rem}
+.sum{left:var(--px);top:56rem;width:58rem;font-size:2.2rem;line-height:3rem}
+.sum :global(b){position:absolute;left:0;top:2.7rem;margin:0;font-size:7.6rem;line-height:8.4rem;letter-spacing:-.28rem}
+ul{width:56rem}
+}
+</style>

@@ -1,5 +1,5 @@
 ---
-// 01 Hero
+// 01 Hero: a wall that is not finished yet. Two ways on: catalogue and phone.
 import Btn from '../kit/Btn.astro';
 import Icon from '../kit/Icon.astro';
 import Pic from '../kit/Pic.astro';
@@ -8,10 +8,10 @@ import { SITE } from '../../data/site';
 <section class="sec s">
   <div class="stage">
     <Pic d="in/nema-n-hero" m="in/nema-n-hero-m" w={1440} mw={390} alt="" class="p1" now />
-    <h1 class="h1">Ovde još <br />nema zida.</h1>
-    <p class="t1">Strana koju tražite <br class="bm" />ne postoji ili je premeštena.</p>
-    <Btn href="/katalog/" kind="p" class="b1">Otvorite katalog</Btn>
-    <Btn href={SITE.tel} kind="w" class="b2"><Icon n="phone" />Pozovite 064 852 0101</Btn>
+    <h1 class="h1" data-enter="1" data-fx="lines">Ovde još <br />nema zida.</h1>
+    <p class="t1" data-enter="2">Strana koju tražite <br class="bm" />ne postoji ili je premeštena.</p>
+    <Btn href="/katalog/" kind="p" class="b1" data-enter="3">Otvorite katalog</Btn>
+    <Btn href={SITE.tel} kind="w" class="b2" data-ev="call" data-enter="3"><Icon n="phone" />Pozovite 064 852 0101</Btn>
   </div>
 </section>
 <style>
@@ -21,6 +21,8 @@ import { SITE } from '../../data/site';
 .t1{left:1.6rem;top:28.8rem;width:35.8rem;font:600 1.8rem/1.45 var(--head);color:var(--ink);text-align:center}
 .b1{left:2.8rem;top:35.6rem;width:33.4rem;height:5.8rem;font-size:1.8rem}
 .b2{left:2.8rem;top:42.4rem;width:33.4rem;height:5.8rem;font-size:1.8rem}
+/* phone sign beside the words */
+.b1>:global(span),.b2>:global(span){display:inline-flex;align-items:center;gap:1rem}.stage :global(.btn .ic){width:2.2rem;height:2.2rem;color:var(--btn)}.stage :global(.btn-p .ic){color:#fff}
 @media(min-width:1000px){
 .s{height:94rem}
 .p1{left:0;width:144rem;height:94rem}

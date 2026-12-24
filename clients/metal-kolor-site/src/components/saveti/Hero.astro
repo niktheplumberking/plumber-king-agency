@@ -1,47 +1,51 @@
 ---
-// 01 Hero
+// 01 Hero: the open notebook. The six strips that stick out are links to the guides; on hover a strip is pulled a little further out.
+// Desktop: the sketch and the sum on the right page are written in after the headline (scripts/saveti.ts).
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
 import Stars from '../kit/Stars.astro';
 import { SITE } from '../../data/site';
+const STRIPS = [
+  { t: 'Cena fasade po m²', h: '/saveti/cena-fasade-po-m2/' },
+  { t: 'Boja za sobu', h: '/saveti/koliko-boje-treba/' },
+  { t: 'Debljina stiropora', h: '/saveti/koja-debljina-stiropora/', white: true },
+  { t: 'Buđ i vlaga', h: '/saveti/bud-i-vlaga-na-zidu/' },
+  { t: 'Cena rada bagera', h: '/saveti/cena-rada-bagera/', white: true },
+  { t: 'Mere sobnih vrata', h: '/saveti/mere-i-ugradnja-sobnih-vrata/' },
+];
 ---
-<section class="sec s on-dark">
+<section class="sec s on-dark" id="saveti-vrh" data-notes>
   <div class="stage">
     <Pic d="in/saveti-bg-d1" m="in/saveti-bg-m1" w={1440} mw={390} alt="" class="p1" now />
-    <h1 class="h1"><span class="w1">Saveti</span> <span class="w2">iz farbare</span> <span class="w3">Saveti<br />iz farbare</span></h1>
-    <p class="t1">Pročitajte pre nego što krenete u&nbsp;kupovinu.</p>
-    <Btn href={SITE.tel} kind="p" class="b1">Pozovite 064 852 0101</Btn>
-    <Btn href="#upit" kind="k" class="b2">Pošaljite pitanje</Btn>
-    <Stars n={4.8} class="v1" />
-    <p class="t2">4,8 na Google-u, 52 ocene</p>
+    <h1 class="h1"><span class="w1" data-enter="1" data-fx="lines">Saveti</span> <br class="bm" /><span class="w2" data-enter="1" data-fx="lines">iz farbare</span></h1>
+    <p class="t1" data-enter="2">Pročitajte pre nego što krenete u&nbsp;kupovinu.</p>
+    <Btn href={SITE.tel} kind="p" class="b1" data-ev="call" data-enter="3">Pozovite 064 852 0101</Btn>
+    <Btn href="#upit" kind="k" class="b2" data-enter="3">Pošaljite pitanje</Btn>
+    <Stars n={4.8} class="v1" data-enter="4" data-fx="fade" />
+    <p class="t2" data-enter="4" data-fx="fade">4,8 na Google-u, 52 ocene</p>
     <svg class="v2" viewBox="0 0 460 330" fill="none" aria-hidden="true"><path d="M42 60L318 57L320 263L40 266Z" fill="none" stroke="#2B3A55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M46 64L314 61" fill="none" opacity=".6" stroke="#2B3A55" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/><path d="M128 58L230 57" fill="none" stroke="#EFEBE0" stroke-width="7"/><path d="M128 53L230 52M128 63L230 62M128 52V64M230 51V63" fill="none" stroke="#2B3A55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M40 176L40 238" fill="none" stroke="#EFEBE0" stroke-width="7"/><path d="M40 238C72 238 100 212 101 177L40 176" fill="none" stroke="#2B3A55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M44 28L316 25M52 21L43 28L53 35M308 18L317 25L309 32" fill="none" stroke="#2B3A55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M348 60L350 262M341 69L348 59L356 68M342 253L350 263L357 252" fill="none" stroke="#2B3A55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
-    <p class="t3">4 m</p>
-    <p class="t4">3 m</p>
-    <p class="t5">visina 2,6</p>
-    <p class="t6">zidovi: 36,4 m²</p>
-    <p class="t7">minus prozor i vrata: 32,5 m²</p>
-    <p class="t8">dva sloja, 10 m² po litru</p>
-    <p class="t9">6,5 litara</p>
-    <p class="t10">Cena fasade po m²</p>
-    <p class="t11">Boja za sobu</p>
-    <p class="t12">Debljina stiropora</p>
-    <p class="t13">Buđ i vlaga</p>
-    <p class="t14">Cena rada bagera</p>
-    <p class="t15">Mere sobnih vrata</p>
+    <p class="t3 hw">4 m</p>
+    <p class="t4 hw">3 m</p>
+    <p class="t5 hw">visina 2,6</p>
+    <p class="t6 hw">zidovi: 36,4 m²</p>
+    <p class="t7 hw">minus prozor i vrata: 32,5 m²</p>
+    <p class="t8 hw">dva sloja, 10 m² po litru</p>
+    <p class="t9 hw">6,5 litara</p>
+    <ul class="g">
+      {STRIPS.map((s, i) => <li class="g"><a href={s.h} class:list={['st', `st${i + 1}`, s.white && 'wh']}><span class="pull" aria-hidden="true"><Pic d="in/saveti-bg-d1" w={1440} alt="" /></span><span class="tx">{s.t}</span></a></li>)}
+    </ul>
   </div>
 </section>
+<script>import '../../scripts/saveti';</script>
 <style>
 .s{height:101rem;background:#2B2F36}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:101rem}
+/* tablet: the picture gets wider, not taller, so it still fits what lies on it */
+@media(max-width:999px){.p1 :global(img){object-fit:fill}}
 .h1{left:2.4rem;top:15rem;width:32rem;font:900 5.2rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.104rem;color:var(--ink);text-align:left;white-space:nowrap}
-.w1{display:none}
-.w2{display:none}
-.w3{display:inline}
 .t1{left:2.4rem;top:27.2rem;width:30rem;font:600 1.9rem/1.4 var(--head);color:var(--ink);text-align:left}
 .b1{left:2.4rem;top:37.6rem;width:30.2rem;height:5.6rem;font-size:1.7rem}
 .b2{left:2.4rem;top:44rem;width:30.2rem;height:5.6rem;font-size:1.7rem}
-.v1{display:none}
-.v1 :global(path){fill:var(--yellow)}
 .t2{display:none}
 .v2{display:none}
 .t3{display:none}
@@ -51,23 +55,20 @@ import { SITE } from '../../data/site';
 .t7{display:none}
 .t8{display:none}
 .t9{display:none}
-.t10{left:8rem;top:57rem;width:29rem;font:800 1.9rem/5.4rem var(--head);font-stretch:104%;color:var(--ink);text-align:left;white-space:nowrap}
-.t11{left:8rem;top:63.7rem;width:29rem;font:800 1.9rem/5.4rem var(--head);font-stretch:104%;color:var(--ink);text-align:left;white-space:nowrap}
-.t12{left:8rem;top:70.4rem;width:29rem;font:800 1.9rem/5.4rem var(--head);font-stretch:104%;color:#fff;text-align:left;white-space:nowrap}
-.t13{left:8rem;top:77.1rem;width:29rem;font:800 1.9rem/5.4rem var(--head);font-stretch:104%;color:var(--ink);text-align:left;white-space:nowrap}
-.t14{left:8rem;top:83.8rem;width:29rem;font:800 1.9rem/5.4rem var(--head);font-stretch:104%;color:#fff;text-align:left;white-space:nowrap}
-.t15{left:8rem;top:90.5rem;width:29rem;font:800 1.9rem/5.4rem var(--head);font-stretch:104%;color:var(--ink);text-align:left;white-space:nowrap}
+.w1,.w2{display:inline-block}
+.v1{display:none}
+/* the strips of the notebook: the photo has them, each link lies over its own */
+.st{left:6rem;right:calc(19.5rem - 50vw);height:5.4rem;padding-left:2rem;font:800 1.9rem/5.4rem var(--head);font-stretch:104%;color:var(--ink);white-space:nowrap}
+.wh{color:#fff}.pull{display:none}
+.st1{top:57rem}.st2{top:63.7rem}.st3{top:70.4rem}.st4{top:77.1rem}.st5{top:83.8rem}.st6{top:90.5rem}
+.st:active .tx{text-decoration:underline;text-underline-offset:.4rem}
 @media(min-width:1000px){
 .s{height:93rem}
 .p1{left:0;width:144rem;height:93rem}
-.h1{left:0;top:22.6rem;width:110rem;height:11.2rem;font:900 9.2rem/11.2rem var(--head);letter-spacing:-.28rem;font-stretch:112%}
-.w1{position:absolute;left:8rem;top:0;width:44rem;display:block}
-.w2{position:absolute;left:59rem;top:0;width:51rem;display:block}
-.w3{display:none}
+.h1{left:8rem;top:22.6rem;width:110rem;height:11.2rem;font:900 9.2rem/11.2rem var(--head);letter-spacing:-.28rem;font-stretch:112%}
 .t1{left:8.2rem;top:36.6rem;width:41rem;font:600 2.6rem/1.4 var(--head)}
 .b1{left:8.2rem;top:49.4rem;width:30rem;height:6.2rem;font-size:1.9rem}
 .b2{left:8.2rem;top:57rem;width:30rem;height:6.2rem;font-size:1.9rem}
-.v1{left:8.2rem;top:69rem;width:15.5rem;height:2.6rem;display:block}
 .t2{left:8.2rem;top:72.6rem;width:40rem;font:700 1.9rem/1.45 var(--head);color:var(--ink);text-align:left;display:block}
 .v2{left:59.6rem;top:38.4rem;width:45.1rem;height:32.3rem;display:block}
 .t3{left:70rem;top:36.6rem;width:13rem;font:500 2.7rem/1.3 var(--hand);color:#2B3A55;text-align:center;white-space:nowrap;display:block}
@@ -77,11 +78,17 @@ import { SITE } from '../../data/site';
 .t7{left:60.4rem;top:72.4rem;width:47rem;font:500 2.9rem/1.3 var(--hand);color:#2B3A55;text-align:left;white-space:nowrap;display:block}
 .t8{left:60.4rem;top:76.8rem;width:42rem;font:500 2.9rem/1.3 var(--hand);color:#2B3A55;text-align:left;white-space:nowrap;display:block}
 .t9{left:60.4rem;top:82.2rem;width:42rem;font:500 4.4rem/1.3 var(--hand);color:var(--btn);text-align:left;white-space:nowrap;transform:rotate(-2deg);display:block}
-.t10{left:110.4rem;top:22.1rem;width:28rem;font:800 2.2rem/5.2rem var(--head);font-stretch:104%}
-.t11{left:110.4rem;top:34.1rem;width:28rem;font:800 2.2rem/5.2rem var(--head);font-stretch:104%}
-.t12{left:110.4rem;top:46.2rem;width:28rem;font:800 2.2rem/5.2rem var(--head);font-stretch:104%}
-.t13{left:110.4rem;top:57rem;width:28rem;font:800 2.2rem/5.2rem var(--head);font-stretch:104%}
-.t14{left:110.4rem;top:67.4rem;width:28rem;font:800 2.2rem/5.2rem var(--head);font-stretch:104%}
-.t15{left:110.4rem;top:78.1rem;width:28rem;font:800 2.2rem/5.2rem var(--head);font-stretch:104%}
+.w1{width:51rem;margin-right:-1.6rem}
+.v1{left:8.2rem;top:69rem;width:15.5rem;height:2.6rem;display:block}
+.v1 :global(path:nth-of-type(-n+4)){fill:var(--yellow)}.v1 :global(stop:first-child){stop-color:var(--yellow)}.v1 :global(stop:last-child){stop-color:transparent}
+.st{left:108.5rem;right:auto;width:30.3rem;height:7.6rem;padding-left:1.9rem;font-size:2.2rem;line-height:7.6rem}
+.st1{top:20.9rem}.st2{top:32.9rem}.st3{top:45rem}.st4{top:55.8rem}.st5{top:66.2rem}.st6{top:76.9rem}
+.pull{display:block;position:absolute;inset:0;overflow:clip}.pull :global(.pic){position:absolute;left:-108.5rem;width:144rem;height:93rem}
+.st1 :global(.pic){top:-20.9rem}.st2 :global(.pic){top:-32.9rem}.st3 :global(.pic){top:-45rem}.st4 :global(.pic){top:-55.8rem}.st5 :global(.pic){top:-66.2rem}.st6 :global(.pic){top:-76.9rem}
+.tx{position:relative;display:block}
+.pull,.tx{transition:transform .5s var(--ease)}
+:global(html.motion) .v2,:global(html.motion) .hw{visibility:hidden}
 }
+@media(min-width:1000px) and (hover:hover){.st:hover .pull,.st:hover .tx{transform:translateX(1.4rem)}}
+@media(min-width:1000px){.st:focus-visible .pull,.st:focus-visible .tx{transform:translateX(1.4rem)}}
 </style>

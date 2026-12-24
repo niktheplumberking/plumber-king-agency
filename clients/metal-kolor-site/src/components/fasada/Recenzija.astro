@@ -1,45 +1,37 @@
 ---
-// 05 Recenzija
-import Pic from '../kit/Pic.astro';
+// 5 Review: written on the last coat of render, the coat ends where the words end. Word for word from Google.
+import Pic from '../kit/Pic.astro'; import Stars5 from './Stars5.astro'; import Arr from './Arr.astro';
+import { SITE } from '../../data/site';
 ---
-<section class="sec s on-dark">
-  <div class="stage">
-    <Pic d="in/fasada-w-d" m="in/fasada-w-m" w={1440} mw={390} alt="" class="p1" />
-    <blockquote class="t1">„Dobro <br class="bm" />snabdevena <br /> radnja za <br class="bm" />potrebe <br /> gradjevinske <br class="bm" />struke. <br /> Ljubazno i <br class="bm" />profesionalno <br /> osoblje.“</blockquote>
-    <p class="t2">Nebojša Jović</p>
-    <svg class="v1" viewBox="0 0 115 20" fill="none" aria-hidden="true"><path d="M10.00 1.00L12.70 6.80L19.00 7.50L14.30 11.80L15.60 18.00L10.00 14.90L4.40 18.00L5.70 11.80L1.00 7.50L7.30 6.80Z" fill="#F2B233"/><path d="M33.00 1.00L35.70 6.80L42.00 7.50L37.30 11.80L38.60 18.00L33.00 14.90L27.40 18.00L28.70 11.80L24.00 7.50L30.30 6.80Z" fill="#F2B233"/><path d="M56.00 1.00L58.70 6.80L65.00 7.50L60.30 11.80L61.60 18.00L56.00 14.90L50.40 18.00L51.70 11.80L47.00 7.50L53.30 6.80Z" fill="#F2B233"/><path d="M79.00 1.00L81.70 6.80L88.00 7.50L83.30 11.80L84.60 18.00L79.00 14.90L73.40 18.00L74.70 11.80L70.00 7.50L76.30 6.80Z" fill="#F2B233"/><path d="M102.00 1.00L104.70 6.80L111.00 7.50L106.30 11.80L107.60 18.00L102.00 14.90L96.40 18.00L97.70 11.80L93.00 7.50L99.30 6.80Z" fill="#F2B233"/></svg>
-    <svg class="v2" viewBox="0 0 125 22" fill="none" aria-hidden="true"><path d="M11.00 1.10L13.97 7.48L20.90 8.25L15.73 12.98L17.16 19.80L11.00 16.39L4.84 19.80L6.27 12.98L1.10 8.25L8.03 7.48Z" fill="#F2B233"/><path d="M36.00 1.10L38.97 7.48L45.90 8.25L40.73 12.98L42.16 19.80L36.00 16.39L29.84 19.80L31.27 12.98L26.10 8.25L33.03 7.48Z" fill="#F2B233"/><path d="M61.00 1.10L63.97 7.48L70.90 8.25L65.73 12.98L67.16 19.80L61.00 16.39L54.84 19.80L56.27 12.98L51.10 8.25L58.03 7.48Z" fill="#F2B233"/><path d="M86.00 1.10L88.97 7.48L95.90 8.25L90.73 12.98L92.16 19.80L86.00 16.39L79.84 19.80L81.27 12.98L76.10 8.25L83.03 7.48Z" fill="#F2B233"/><path d="M111.00 1.10L113.97 7.48L120.90 8.25L115.73 12.98L117.16 19.80L111.00 16.39L104.84 19.80L106.27 12.98L101.10 8.25L108.03 7.48Z" fill="#F2B233"/></svg>
-    <p class="t3">o radnji, 6. 11. 2025. · Google</p>
-    <p class="t4"><u>Pogledajte sve 52 ocene na Google-u</u></p>
-    <svg class="v3" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1.3 6.5H11.2M7.0 2.3L11.4 6.5L7.0 10.7" fill="none" stroke="#fff" stroke-width="1.7"/></svg>
-    <svg class="v4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.6 8.0H13.8M8.6 2.9L14.1 8.0L8.6 13.1" fill="none" stroke="#fff" stroke-width="2.1"/></svg>
+<section class="sec s on-dark" aria-label="Recenzija">
+  <Pic d="in/fasada-w-d" m="in/fasada-w-m" w={1440} mw={390} alt="" class="p1" />
+  <figure class="stage">
+    <blockquote class="t1" data-reveal="1" data-fx="lines">„Dobro <br class="bm" />snabdevena <br /> radnja za <br class="bm" />potrebe <br /> gradjevinske <br class="bm" />struke. <br /> Ljubazno i <br class="bm" />profesionalno <br /> osoblje.“</blockquote>
+    <figcaption class="g by" data-reveal="2" data-fx="fade">
+      <cite class="t2">Nebojša Jović</cite><Stars5 class="v1" /><span class="t3">o radnji, 6. 11. 2025. · Google</span>
+    </figcaption>
+    <a class="t4" href={SITE.maps} target="_blank" rel="noopener"><u>Pogledajte sve 52 ocene na Google-u</u><Arr class="ar" /></a>
     <p class="t5">Recenzije prenosimo sa Google-a. Ne proveravamo da li je svaki autor kupovao kod nas. Prikazujemo izbor.</p>
-  </div>
+  </figure>
 </section>
 <style>
-.s{height:70.6rem;background:var(--ink)}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:70.6rem}
-.p1 :global(img){object-fit:cover}
-.t1{left:1.9rem;top:3.6rem;width:37rem;font:900 4.5rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.09rem;color:var(--ink);text-align:left;white-space:nowrap;text-shadow:.1rem .2rem 0 #FBEBC8}
-.t2{left:2rem;top:52rem;width:35rem;font:900 2.4rem/3rem var(--head);font-stretch:110%;color:#fff;text-align:left}
-.v1{left:2rem;top:55.6rem;width:11.5rem;height:2rem}
-.v2{display:none}
-.t3{left:14rem;top:55.4rem;width:24rem;font:600 max(12px,1.6rem)/2.6rem var(--head);color:#fff;text-align:left;white-space:nowrap;letter-spacing:-.03rem}
-.t4{left:2rem;top:58.4rem;width:31.3rem;font:700 1.7rem/4.8rem var(--head);color:#fff;text-align:left;letter-spacing:0;white-space:nowrap}
-.v3{left:33.3rem;top:60.2rem;width:1.3rem;height:1.3rem}
-.v4{display:none}
-.t5{left:2rem;top:63rem;width:31rem;font:500 max(12px,1.4rem)/1.4 var(--head);color:var(--mute);text-align:left}
+.s{height:70.6rem;background:var(--ink);color:#fff}.stage{height:100%}.stage>*{position:absolute}
+.p1{position:absolute;left:0;top:0;width:100%;height:70.6rem}
+.t1{left:1.9rem;top:3.6rem;width:37rem;font:900 4.5rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;text-shadow:.1rem .2rem 0 #FBEBC8}
+.t2{left:2rem;top:52rem;font:900 2.4rem/3rem var(--head);font-stretch:110%}
+.by :global(.v1){left:2rem;top:55.6rem;width:11.5rem}
+.t3{left:14rem;top:55.4rem;font:600 max(12px,1.6rem)/2.6rem var(--head);letter-spacing:-.03rem;white-space:nowrap}
+.t4{left:2rem;top:58.4rem;display:flex;align-items:center;gap:.6rem;font:700 1.7rem/4.8rem var(--head);white-space:nowrap}
+.t4 u{text-decoration-color:currentColor;text-underline-offset:.15em;transition:text-decoration-color .35s var(--ease)}.t4 :global(.ar){width:1.3rem;height:1.3rem}
+.t5{left:2rem;top:63rem;width:31rem;font:500 max(12px,1.4rem)/1.4 var(--head);color:var(--mute)}
+@media(hover:hover){.t4:hover u{text-decoration-color:transparent}}
 @media(min-width:1000px){
-.s{height:88.4rem}
-.p1{left:0;width:144rem;height:90rem}
-.t1{left:7.8rem;top:6.4rem;width:129rem;font:900 10.15rem/1.06 var(--head);letter-spacing:-.203rem;text-shadow:.2rem .3rem 0 #FBEBC8;font-stretch:112%}
-.t2{left:8rem;top:74.2rem;width:42rem;font:900 3rem/3.6rem var(--head);font-stretch:110%}
-.v1{display:none}
-.v2{left:8rem;top:78.6rem;width:12.5rem;height:2.2rem;display:block}
-.t3{left:21.2rem;top:78.4rem;width:36rem;font:600 1.7rem/2.8rem var(--head);letter-spacing:normal}
-.t4{left:97.6rem;top:74.6rem;width:36.7rem;font:700 2rem/4.8rem var(--head)}
-.v3{display:none}
-.v4{left:134.4rem;top:76.3rem;width:1.6rem;height:1.6rem;display:block}
-.t5{left:8rem;top:83.6rem;width:128rem;font:500 max(12px,1.5rem)/1.45 var(--head)}
+.s{height:88.4rem}.p1{height:90rem}
+.t1{left:7.8rem;top:6.4rem;width:129rem;font-size:10.15rem;line-height:1.06;text-shadow:.2rem .3rem 0 #FBEBC8}
+.t2{left:8rem;top:74.2rem;font:900 3rem/3.6rem var(--head);font-stretch:110%}
+.by :global(.v1){left:8rem;top:78.6rem;width:12.5rem}
+.t3{left:21.2rem;top:78.4rem;font:600 1.7rem/2.8rem var(--head);letter-spacing:0}
+.t4{left:97.6rem;top:74.6rem;gap:.7rem;font-size:2rem}.t4 :global(.ar){width:1.6rem;height:1.6rem}
+.t5{left:8rem;top:83.6rem;width:128rem;font-size:max(12px,1.5rem);line-height:1.45}
 }
 </style>

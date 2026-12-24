@@ -1,0 +1,108 @@
+/* /materijal-za-fasadu/ : 1) strips of material laid under the words, 2) a closed wall pulled apart into its layers (both follow the scroll),
+ * 3) the sentence that turns three measures into square metres and a list for the enquiry. */
+import gsap from 'gsap';
+import { ready } from './site';
+import { scrollMoment } from './motion';
+import { addToAsk, goToAsk } from './ask';
+
+const motion = () => document.documentElement.classList.contains('motion');
+const seen = (e: Element) => e.getClientRects().length > 0;
+const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+
+/* ---------- 1 the strips, in working order. The plug is pushed in from the side, it is not unrolled. ---------- */
+ready.then(() => {
+  const sec = document.querySelector('[data-strips]')!, list = [...sec.querySelectorAll<HTMLElement>('[data-strip]')].filter(seen);
+  scrollMoment(sec.querySelector('.mat [data-strip]')!, (tl) => list.forEach((s, i) => {
+    if (s.dataset.strip === 'plug') tl.fromTo(s, { x: () => -s.getBoundingClientRect().width * 0.42 }, { x: 0, duration: 1.4, ease: 'power1.out' }, i * 0.8);
+    else tl.fromTo(s, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power1.inOut' }, i * 0.8);
+  }), 'top 82%', matchMedia('(min-width:1000px)').matches ? '+=62%' : '+=75%');
+});
+
+/* ---------- 2 the wall. At 0 every layer lies on the brick, at 1 they stand as in the design. ---------- */
+ready.then(() => {
+  const ex = document.querySelector<HTMLElement>('[data-ex]')!, ly = [...ex.querySelectorAll<HTMLElement>('[data-ly]')], st = [...document.querySelectorAll<HTMLElement>('[data-step]')];
+  const at = [0, 0, 1, 2, 4, 5, 6], wide = matchMedia('(min-width:1000px)').matches;
+  const [vx, vy] = wide ? [15.35, 1.5] : [0.64, 10.2]; // from one layer to the next, in rem (measured on the picture)
+  scrollMoment(ex, (tl) => {
+    tl.fromTo(ly[0], { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.5); // the shadow on the floor
+    ly.slice(1).forEach((l, i) => { const n = at[i + 1]; if (n) tl.fromTo(l, { x: () => -n * vx * 0.9 * rem(), y: () => -n * vy * 0.9 * rem() }, { x: 0, y: 0, duration: 1, ease: 'sine.inOut' }, 0); });
+    st.forEach((s, i) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.35 + i * 0.075));
+  }, wide ? 'top 70%' : 'top 62%', wide ? 'bottom 96%' : 'bottom 88%');
+});
+
+/* the pins on the yard photo drop once */
+ready.then(() => {
+  if (!motion()) return;
+  document.querySelectorAll<HTMLElement>('[data-pin]').forEach((p) => {
+    gsap.fromTo(p, { clipPath: 'inset(0% -2rem 100% -2rem)' }, { clipPath: 'inset(0% -2rem -10% -2rem)', duration: 1, ease: 'power2.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: p, start: 'top 72%', once: true } });
+  });
+});
+
+/* ---------- 3 square metres ---------- */
+type K = 'h' | 'l' | 'o';
+const kv = document.querySelector<HTMLElement>('[data-kv]')!, q = <T extends HTMLElement = HTMLElement>(s: string) => kv.querySelector<T>(s)!;
+const inp = { h: q<HTMLInputElement>('[data-in-kv=h]'), l: q<HTMLInputElement>('[data-in-kv=l]'), o: q<HTMLInputElement>('[data-in-kv=o]') };
+const KEYS: K[] = ['h', 'l', 'o'], LIM = { h: [1, 20], l: [1, 200], o: [0, 3999] } as Record<K, number[]>;
+const big = q('[data-kbig]'), nEl = q('[data-n]'), uEl = q('[data-u]'), fo = q('[data-fo]'), wide = matchMedia('(min-width:1000px)');
+let val: Record<K, number> = { h: 6, l: 18, o: 12 }, added = false;
+const r1 = (n: number) => Math.round((n + 1e-9) * 10) / 10, txt = (n: number) => String(r1(n)).replace('.', ',');
+const parse = (s: string) => { const t = s.trim().replace(/\s|m²?$/g, '').replace(',', '.'); return /^\d+\.?\d*$|^\.\d+$/.test(t) ? r1(Number(t)) : NaN; };
+const area = (v = val) => r1(v.h * v.l - v.o);
+const cur = { a: 96 };
+
+/** The number keeps its foot on the list: long numbers get smaller, the sum above the "m" goes along. */
+function fit() {
+  const R = rem();
+  nEl.style.transform = big.style.transform = fo.style.transform = '';
+  if (wide.matches) {
+    const k = Math.min(1, (129.5 * R) / big.offsetWidth), f = Math.min(1, (41 * R * k) / fo.offsetWidth);
+    const m = uEl.offsetLeft + 0.2295 * parseFloat(getComputedStyle(uEl).fontSize); // left edge of the m, after its space
+    big.style.transform = k < 1 ? `scale(${k})` : '';
+    fo.style.transform = `translate(${(6.2 * R + m * k - 75.7 * R).toFixed(1)}px,${(25.4 * R * (1 - k)).toFixed(1)}px) scale(${f})`;
+  } else {
+    const k = Math.min(1, (26.4 * R) / nEl.offsetWidth); nEl.style.transform = k < 1 ? `scale(${k})` : '';
+    fo.style.transform = `scale(${Math.min(1, (9.2 * R) / fo.offsetWidth)})`;
+  }
+}
+function paint() { const t = Number.isInteger(area()) ? String(Math.round(cur.a)) : txt(cur.a); nEl.textContent = t; kv.querySelectorAll('[data-a]').forEach((a) => (a.textContent = t)); fit(); }
+const line = () => `Spisak za fasadu: zid ${txt(val.h)} × ${txt(val.l)} m, prozori i vrata ${txt(val.o)} m², ukupno ${txt(area())} m². ${[...kv.querySelectorAll('.list h3')].map((h) => h.textContent).join(', ')}.`;
+let say = 0;
+function set(v: typeof val) {
+  if (KEYS.every((k) => v[k] === val[k])) return; val = v;
+  fo.innerHTML = `${txt(v.h)} × ${txt(v.l)} <br class="bm">− ${txt(v.o)}`;
+  gsap.killTweensOf(cur);
+  if (motion()) gsap.to(cur, { a: area(), duration: 0.6, ease: 'power2.inOut', onUpdate: paint, onComplete: paint }); else { cur.a = area(); paint(); }
+  if (added) addToAsk('fasada', line());
+  clearTimeout(say); say = window.setTimeout(() => { q('[data-kv-live]').textContent = `${txt(area())} m²`; }, 900);
+}
+/** The number and its unit stay centred together: the field starts where the hidden copy starts. */
+const lay = (k: K) => {
+  const i = inp[k], b = i.parentElement!; b.dataset.v = i.value || ' ';
+  const u = b.querySelector('i')!, cs = getComputedStyle(b, '::before').width; i.style.setProperty('--x', `${u.offsetLeft - parseFloat(cs) - 0.24 * parseFloat(getComputedStyle(b).fontSize)}px`);
+};
+const ok = (k: K, n: number, v: typeof val) => !Number.isNaN(n) && n >= LIM[k][0] && n <= LIM[k][1] && (k !== 'o' || n < v.h * v.l);
+/** While typing: a field that makes no sense yet turns red and the last good result stays. */
+function read() {
+  const v = { h: parse(inp.h.value), l: parse(inp.l.value), o: parse(inp.o.value) }; let good = true;
+  KEYS.forEach((k) => { const g = ok(k, v[k], { h: ok('h', v.h, val) ? v.h : val.h, l: ok('l', v.l, val) ? v.l : val.l, o: 0 }); good &&= g; inp[k].parentElement!.classList.toggle('no', !g); inp[k].toggleAttribute('aria-invalid', !g); if (!g) inp[k].setAttribute('aria-invalid', 'true'); lay(k); });
+  if (good) set(v); return good;
+}
+/** Leaving a field: the nearest number that is possible. */
+function tidy(k: K) {
+  const n = parse(inp[k].value), top = k === 'o' ? r1(val.h * val.l - 1) : LIM[k][1];
+  inp[k].value = txt(Number.isNaN(n) ? val[k] : Math.min(Math.max(n, LIM[k][0]), Math.max(0, top)));
+  if (k !== 'o') { const w = (parse(inp.h.value) || val.h) * (parse(inp.l.value) || val.l); if ((parse(inp.o.value) || 0) >= w) inp.o.value = '0'; }
+  read();
+}
+KEYS.forEach((k) => {
+  const i = inp[k];
+  i.addEventListener('input', read); i.addEventListener('focus', () => i.select()); i.addEventListener('blur', () => tidy(k));
+  i.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') i.blur();
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault(); i.value = txt((parse(i.value) || 0) + (e.key === 'ArrowUp' ? 1 : -1) * (k === 'h' ? 0.5 : 1)); tidy(k);
+  });
+});
+q('[data-kv-send]').addEventListener('click', () => { KEYS.forEach(tidy); added = true; addToAsk('fasada', line()); goToAsk(); });
+const place = () => { KEYS.forEach(lay); fit(); };
+document.fonts.ready.then(place); wide.addEventListener('change', place); addEventListener('resize', place);

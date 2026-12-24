@@ -5,8 +5,10 @@ import KadRadimo from '../components/kontakt/KadRadimo.astro';
 import KakoDaNasNadete from '../components/kontakt/KakoDaNasNadete.astro';
 import BiliSteKodNasOstavite from '../components/kontakt/BiliSteKodNasOstavite.astro';
 import StaDaPonesete from '../components/kontakt/StaDaPonesete.astro';
+import { abs } from '../lib';
+const page = { '@type': 'ContactPage', '@id': abs('/kontakt/#kontakt', Astro.site!), url: abs('/kontakt/', Astro.site!), mainEntity: { '@id': abs('/#farbara', Astro.site!) } };
 ---
-<Base title="Kontakt i radno vreme | Farbara Metal Kolor Ruma" description="Farbara Metal Kolor, Augusta Cesarca 50k, 22400 Ruma. Radnim danima 7–16, subotom 7–13. Telefon 064 852 0101. Pogledajte mapu i pišite nam." crumb="Kontakt">
+<Base title="Kontakt i radno vreme | Farbara Metal Kolor Ruma" description="Farbara Metal Kolor, Augusta Cesarca 50k, 22400 Ruma. Radnim danima 7–16, subotom 7–13. Telefon 064 852 0101. Pogledajte mapu i pišite nam." crumb="Kontakt" jsonld={[page]}>
   <Hero />
   <KadRadimo />
   <KakoDaNasNadete />

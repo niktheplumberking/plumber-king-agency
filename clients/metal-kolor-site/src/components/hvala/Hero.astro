@@ -1,5 +1,5 @@
 ---
-// 01 Hero
+// 01 Hero: the message has arrived. The phone on the table lights up after the headline.
 import Btn from '../kit/Btn.astro';
 import Icon from '../kit/Icon.astro';
 import Pic from '../kit/Pic.astro';
@@ -8,10 +8,12 @@ import { SITE } from '../../data/site';
 <section class="sec s on-dark">
   <div class="stage">
     <Pic d="in/hvala-h-hero" m="in/hvala-h-hero-m" w={1440} mw={488} alt="" class="p1" now />
-    <h1 class="h1">Stiglo je.</h1>
-    <p class="t1">Javljamo se <br class="bm" />u radno vreme.</p>
-    <p class="t2">Pon–pet 7–16, subota 7–13. <br class="bm" />Ako je hitno, pozovite.</p>
-    <Btn href={SITE.tel} kind="w" class="b1"><Icon n="phone" />Pozovite 064 852 0101</Btn>
+    <svg class="wake wm" viewBox="0 0 390 712" aria-hidden="true"><path d="M6 541L123 525L263 581L136 603Z" fill="#0D1420"/></svg>
+    <svg class="wake wd" viewBox="0 0 1440 860" aria-hidden="true"><path d="M791 647L942 625.500L1125 701L960 728Z" fill="#0D1420"/></svg>
+    <h1 class="h1" data-enter="1" data-fx="lines">Stiglo je.</h1>
+    <p class="t1" data-enter="2">Javljamo se <br class="bm" />u radno vreme.</p>
+    <p class="t2" data-enter="3">Pon–pet 7–16, subota 7–13. <br class="bm" />Ako je hitno, pozovite.</p>
+    <Btn href={SITE.tel} kind="w" class="b1" data-ev="call" data-enter="4"><Icon n="phone" />Pozovite 064 852 0101</Btn>
   </div>
 </section>
 <style>
@@ -21,6 +23,12 @@ import { SITE } from '../../data/site';
 .t1{left:1.6rem;top:23.4rem;width:35.8rem;font:850 3rem/1.15 var(--head);font-stretch:110%;color:#fff;text-align:left;letter-spacing:-.042rem}
 .t2{left:1.6rem;top:31.4rem;width:35.8rem;font:500 1.8rem/1.45 var(--head);color:#fff;text-align:left}
 .b1{left:1.6rem;top:62.8rem;width:35.8rem;height:6rem;font-size:1.9rem}
+/* phone sign beside the words */
+.b1>:global(span),.b2>:global(span){display:inline-flex;align-items:center;gap:1rem}.stage :global(.btn .ic){width:2.2rem;height:2.2rem;color:var(--btn)}.stage :global(.btn-p .ic){color:#fff}
+/* the screen of the phone on the table wakes up: dark at first, then lit as in the photo. Plain CSS, so it is dark from the first frame */
+.wake{display:none;left:0;top:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:640px){:global(html.motion) .wm{display:block;animation:wake .9s 1s var(--ease) both}}
+@keyframes wake{from{opacity:.86}60%{opacity:.12}75%{opacity:.3}to{opacity:0}}
 @media(min-width:1000px){
 .s{height:86rem}
 .p1{left:0;top:0;width:144rem;height:86rem}
@@ -28,5 +36,6 @@ import { SITE } from '../../data/site';
 .t1{left:8rem;top:41.2rem;width:90rem;font:850 4.4rem/1.15 var(--head);letter-spacing:-.062rem;font-stretch:110%}
 .t2{left:8rem;top:47.6rem;width:70rem;font:500 2.4rem/1.45 var(--head)}
 .b1{left:8rem;top:54.8rem;width:37rem;height:7.2rem;font-size:2.2rem}
+:global(html.motion) .wd{display:block;animation:wake .9s 1s var(--ease) both}
 }
 </style>

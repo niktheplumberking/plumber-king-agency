@@ -1,81 +1,52 @@
 ---
-// 07 PitanjaOFasadi
-import Btn from '../kit/Btn.astro';
-import Icon from '../kit/Icon.astro';
-import Pic from '../kit/Pic.astro';
-import { SITE } from '../../data/site';
+// 7 Questions: three open answers as steps of the wall, wider and bigger on the way down. All of them are always readable (design).
+import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro'; import Pill from '../kit/Pill.astro'; import Arr from './Arr.astro';
+import { SITE } from '../../data/site'; import { FAQ } from '../../data/faq-fasada';
+const [a, b, c] = FAQ, cut = b.a.indexOf('.') + 1;
 ---
-<section class="sec s" id="pitanja-o-fasadi" aria-labelledby="pitanja-o-fasadi-h">
+<section class="sec s" id="pitanja" aria-labelledby="pitanja-h">
   <div class="stage">
-    <div class="g1">
-      <h2 class="h1" id="pitanja-o-fasadi-h">Pitanja<br />o fasadi</h2>
-      <i class="x1"></i>
-    </div>
     <Pic d="in/fasada-q1" m="in/fasada-q1m" w={660} mw={318} alt="" class="p1" />
     <Pic d="in/fasada-q2" m="in/fasada-q2m" w={1060} mw={356} alt="" class="p2" />
     <Pic d="in/fasada-q3" m="in/fasada-q3m" w={1440} mw={390} alt="" class="p3" />
-    <p class="t1">Šta je bavalit?</p>
-    <p class="t2">Završni malter za fasadu. Ide preko podloge, a dok je svež zaribava se, pa zid dobije sitnu šaru.</p>
-    <p class="t3">Da li mi trebaju tiplovi?</p>
-    <p class="t4"><b style="font-weight:900">Za većinu fasada da.</b> Vrsta, dužina i broj zavise od zida, visine i debljine stiropora. Recite nam od čega je zid i koliko je&nbsp;visok.</p>
-    <p class="t5">Nema vašeg pitanja?</p>
-    <Btn href={SITE.tel} kind="p" class="b1">064 852 0101</Btn>
-    <p class="t6">Koliko košta fasada <br class="bm" />po kvadratu?</p>
-    <p class="t7">Zavisi od debljine stiropora, završnog sloja i stanja zida. Izmerite zid i pozovite, pa ćete čuti cenu materijala za svoju&nbsp;kuću.</p>
-    <Btn href="/saveti/cena-fasade-po-m2/" kind="w" class="b2"><span style="margin-right:2.8rem;white-space:nowrap">Vodič: cena fasade po kvadratu</span></Btn>
-    <svg class="v1" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1.3 6.5H11.2M7.0 2.3L11.4 6.5L7.0 10.7" fill="none" stroke="#fff" stroke-width="1.7"/></svg>
-    <i class="x2"></i>
-    <Icon n="phone" class="v2" />
-    <p class="t8">Pozovite 064 852 0101</p>
-    <svg class="v3" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1.8 9.0H15.5M9.7 3.2L15.8 9.0L9.7 14.8" fill="none" stroke="#1E2128" stroke-width="2.3"/></svg>
+    <h2 class="h1" id="pitanja-h" data-reveal="1" data-fx="lines">Pitanja<br />o fasadi</h2>
+    <ul class="g">
+      <li class="q q1" data-reveal="2"><h3>{a.q}</h3><p>{a.a}</p></li>
+      <li class="q q2" data-reveal="1"><h3>{b.q}</h3><p><b>{b.a.slice(0, cut)}</b>{b.a.slice(cut)}</p></li>
+      <li class="g">
+        <div class="q q3" data-reveal="1"><h3>{c.q}</h3><p>{c.a}</p></div>
+        <a class="vod" href="/saveti/cena-fasade-po-m2/" data-reveal="2"><span>Vodič: cena fasade po kvadratu</span><Arr class="ar" /></a>
+      </li>
+    </ul>
+    <div class="nema only-d" data-reveal="3"><p>Nema vašeg pitanja?</p><Btn href={SITE.tel} kind="p" class="b1" data-ev="call">{SITE.phone}</Btn></div>
+    <Pill kind="w" class="call">Pozovite {SITE.phone}</Pill>
   </div>
 </section>
 <style>
 .s{height:84.2rem;background:#D3E8FC}.stage{height:100%}.stage>*{position:absolute}
-.g1{left:2rem;top:5.4rem;width:35rem;font:900 7.8rem/.93 var(--head);font-stretch:112%;letter-spacing:-.156rem;color:var(--ink);text-align:right}
-.h1{display:none}
-.x1{}
-.p1{left:0;top:20rem;width:31.8rem;height:15rem}
-.p1 :global(img){object-fit:cover}
-.p2{left:0;top:35rem;width:35.6rem;height:18.2rem}
-.p2 :global(img){object-fit:cover}
-.p3{left:calc(19.5rem - 50vw);top:53.2rem;width:100vw;height:33rem}
-.p3 :global(img){object-fit:cover}
-.t1{left:2rem;top:21.8rem;width:26rem;font:900 2.6rem/1.08 var(--head);font-stretch:110%;color:var(--ink);text-align:left;letter-spacing:-.05rem}
-.t2{left:2rem;top:25.4rem;width:26.4rem;font:500 max(12px,1.6rem)/1.45 var(--head);color:var(--ink);text-align:left}
-.t3{left:2rem;top:36.8rem;width:30rem;font:900 2.6rem/1.08 var(--head);font-stretch:110%;color:var(--ink);text-align:left;white-space:nowrap;letter-spacing:-.05rem}
-.t4{left:2rem;top:40.4rem;width:30.6rem;font:500 1.65rem/1.45 var(--head);color:var(--ink);text-align:left}
-.t5{display:none}
-.b1{display:none}
-.t6{left:2rem;top:55.6rem;width:36rem;font:900 3.3rem/1.08 var(--head);font-stretch:110%;color:#fff;text-align:left;letter-spacing:-.07rem}
-.t7{left:2rem;top:63.6rem;width:35rem;font:500 1.75rem/1.45 var(--head);color:#fff;text-align:left}
-.b2{left:2rem;top:71.4rem;width:26.9rem;text-align:left;letter-spacing:0;font-size:1.7rem;background:none;color:#fff;border-color:transparent}
-.v1{left:28.9rem;top:73rem;width:1.3rem;height:1.3rem}
-.x2{left:2rem;top:76rem;width:35rem;height:6.4rem;background:#fff;border-radius:3.2rem}
-.v2{left:2.8rem;top:76.8rem;width:4.8rem;height:4.8rem;color:#fff}
-.t8{left:7.6rem;top:76rem;width:28.2rem;font:900 2.2rem/6.4rem var(--head);font-stretch:108%;color:var(--ink);text-align:center;letter-spacing:-.04rem;white-space:nowrap}
-.v3{display:none}
+.h1{left:2rem;top:5.4rem;width:35rem;font-size:7.8rem;line-height:.93;text-align:right;white-space:nowrap}
+/* on a tablet the steps still start at the window's edge */
+.p1{left:calc(19.5rem - 50vw);top:20rem;width:calc(50vw + 12.3rem);height:15rem}.p2{left:calc(19.5rem - 50vw);top:35rem;width:calc(50vw + 16.1rem);height:18.2rem}.p3{left:calc(19.5rem - 50vw);top:53.2rem;width:100vw;height:33rem}
+.p1 :global(img),.p2 :global(img){object-position:100% 50%}
+.q h3{font:900 2.6rem/1.08 var(--head);font-stretch:110%;letter-spacing:-.05rem}.q p{font:500 max(12px,1.6rem)/1.45 var(--head)}.q b{font-weight:900}
+.q1{left:2rem;top:21.8rem;width:26.4rem}.q1 p{margin-top:.8rem}
+.q2{left:2rem;top:36.8rem;width:30.6rem}.q2 h3{white-space:nowrap}.q2 p{margin-top:.8rem;font-size:1.65rem}
+.q3{left:2rem;top:55.6rem;width:35rem;color:#fff}.q3 h3{font-size:3.3rem;letter-spacing:-.07rem}.q3 p{margin-top:.9rem;font-size:1.75rem}
+.vod{left:2rem;top:71rem;height:4.8rem;display:flex;align-items:center;gap:.6rem;color:#fff;font:700 1.7rem/1 var(--head);white-space:nowrap}
+.vod span{text-decoration:underline;text-underline-offset:.15em}.vod :global(.ar){width:1.3rem;height:1.3rem}
+.call{left:2rem;top:76rem;width:35rem;font-size:2.2rem;font-stretch:108%;letter-spacing:-.04rem}
 @media(min-width:1000px){
 .s{height:89.9rem}
-.g1{left:70rem;top:8.7rem;width:66rem;font:900 14.8rem/.92 var(--head);letter-spacing:-.3rem;font-stretch:112%}
-.h1{font:inherit;letter-spacing:inherit;text-align:left;display:block}
-.x1{display:none}
-.p1{top:10rem;width:66rem;height:24.9rem}
-.p2{top:34.9rem;width:106rem;height:25rem}
-.p3{left:0;top:59.9rem;width:144rem;height:30rem}
-.t1{left:8rem;top:13.4rem;width:56rem;font:900 4.2rem/1.1 var(--head);letter-spacing:-.08rem;font-stretch:112%}
-.t2{left:8rem;top:19.6rem;width:54rem;font:500 2.1rem/1.5 var(--head)}
-.t3{left:8rem;top:38.1rem;width:94rem;font:900 5.4rem/1.1 var(--head);letter-spacing:-.11rem;white-space:normal;font-stretch:112%}
-.t4{left:8rem;top:45.9rem;width:86rem;font:500 2.3rem/1.5 var(--head)}
-.t5{left:110rem;top:41.5rem;width:26rem;font:800 2rem/3rem var(--head);color:var(--ink);text-align:right;display:block}
-.b1{left:110rem;top:45.7rem;width:26rem;height:6.4rem;font-size:2.4rem;display:inline-flex}
-.t6{left:8rem;top:63.7rem;width:130rem;font:900 6.8rem/1.1 var(--head);white-space:nowrap;letter-spacing:-.14rem;font-stretch:112%}
-.t7{left:8rem;top:73.3rem;width:82rem;font:500 2.6rem/1.5 var(--head)}
-.b2{left:98rem;top:74.7rem;width:38rem;height:6.4rem;font-size:1.8rem;background:#fff;color:var(--ink);letter-spacing:normal}
-.v1{display:none}
-.x2{display:none}
-.v2{display:none}
-.t8{display:none}
-.v3{left:130.5rem;top:77rem;width:1.8rem;height:1.8rem;display:block}
+.h1{left:70rem;top:8.7rem;width:66rem;font-size:14.8rem;line-height:.92;letter-spacing:-.3rem}
+.p1{left:0;top:10rem;width:66rem;height:24.9rem}.p2{left:0;top:34.9rem;width:106rem;height:25rem}.p3{left:0;top:59.9rem;width:144rem;height:30rem}
+.q1{left:8rem;top:13.4rem;width:54rem}.q1 h3{font-size:4.2rem;line-height:1.1;letter-spacing:-.08rem;font-stretch:112%}.q1 p{margin-top:1.6rem;font-size:2.1rem;line-height:1.5}
+.q2{left:8rem;top:38.1rem;width:86rem}.q2 h3{font-size:5.4rem;line-height:1.1;letter-spacing:-.11rem;font-stretch:112%}.q2 p{margin-top:1.9rem;font-size:2.3rem;line-height:1.5}
+.q3{left:8rem;top:63.7rem;width:82rem}.q3 h3{font-size:6.8rem;line-height:1.1;letter-spacing:-.14rem;font-stretch:112%;white-space:nowrap}.q3 p{margin-top:2.1rem;font-size:2.6rem;line-height:1.5}
+.vod{left:98rem;top:74.7rem;width:38rem;height:6.4rem;justify-content:center;gap:1rem;background:#fff;color:var(--ink);border-radius:.6rem;font-size:1.8rem;transition:background-color .35s var(--ease),box-shadow .35s var(--ease)}
+.vod span{text-decoration:none}.vod :global(.ar){width:1.8rem;height:1.8rem}
+.nema{left:110rem;top:41.5rem;width:26rem;font:800 2rem/3rem var(--head);text-align:right}.nema :global(.b1){width:100%;height:6.4rem;margin-top:1.2rem;font-size:2.4rem}
+.call{display:none}
 }
+@media(hover:hover){.vod:hover span{text-decoration-color:transparent}}
+@media(hover:hover) and (min-width:1000px){.vod:hover{background:var(--pale);box-shadow:0 1rem 2.2rem rgba(4,24,47,.28)}}
 </style>

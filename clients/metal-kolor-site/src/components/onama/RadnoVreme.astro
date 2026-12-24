@@ -1,62 +1,63 @@
 ---
-// 06 RadnoVreme
+// 06 The shop at dusk. On scroll the lights come on: the sign, the door, the window. Without motion they are on.
 import Btn from '../kit/Btn.astro';
 import Icon from '../kit/Icon.astro';
 import Pic from '../kit/Pic.astro';
 import { SITE } from '../../data/site';
+const h = (a: readonly number[]) => `${a.join('–')} h`;
 ---
 <section class="sec s on-dark" id="radno-vreme" aria-labelledby="radno-vreme-h">
   <div class="stage">
-    <Pic d="in/onama-bg-d6" m="in/onama-bg-m6" w={1440} mw={390} alt="" class="p1" />
-    <svg class="v1" viewBox="0 0 390 940" fill="none" aria-hidden="true"><path d="M0 0H390V46.0L210 1L0 53.5Z" fill="#125FB4"/><path d="M0 52.5L210 0L390 45.0V59.0L210 14L0 66.5Z" fill="#D9DEE6"/><path d="M0 66.5L210 14L390 59.0V64.0L210 19L0 71.5Z" fill="#2FA3DC"/></svg>
-    <svg class="v2" viewBox="0 0 1440 974" fill="none" aria-hidden="true"><path d="M0 0H1440V141.0L880 1L0 221.0Z" fill="#125FB4"/><path d="M0 220.0L880 0L1440 140.0V168.0L880 28L0 248.0Z" fill="#D9DEE6"/><path d="M0 248.0L880 28L1440 168.0V177.0L880 37L0 257.0Z" fill="#2FA3DC"/></svg>
-    <h2 class="h1" id="radno-vreme-h">Radno vreme</h2>
-    <p class="t1">Pon–pet</p>
-    <p class="t2">Ponedeljak–petak</p>
-    <p class="t3">7–16 h</p>
-    <p class="t4">Subota</p>
-    <p class="t5">7–13 h</p>
-    <p class="t6">Nedelja: zatvoreno</p>
-    <p class="t7">Augusta Cesarca 50k, Ruma</p>
-    <p class="t8">Tražite plavo-sivi znak sa krovom <br class="bm" />iznad ulaznih vrata.</p>
-    <Btn href={SITE.nav} kind="p" class="b1">Pokrenite navigaciju</Btn>
-    <Btn href={SITE.tel} kind="w" class="b2"><Icon n="phone" /><span>Pozovite</span></Btn>
-    <Btn href={SITE.tel} kind="w" class="b3"><Icon n="phone" /><span>064 852 0101</span></Btn>
+    <div class="view" data-lights>
+      <Pic d="in/onama-bg-d6" m="in/onama-bg-m6" w={1440} mw={390} alt="Ulaz u farbaru Metal Kolor uveče: osvetljen znak iznad vrata" class="photo" />
+      <i class="off window"></i><i class="off entry"></i><i class="off sign"></i>
+      <svg class="roof only-m" viewBox="0 0 390 72" fill="none" aria-hidden="true"><path d="M0 0H390V46L210 1L0 53.5Z" fill="#125FB4"/><path d="M0 52.5L210 0L390 45V59L210 14L0 66.5Z" fill="#D9DEE6"/><path d="M0 66.5L210 14L390 59V64L210 19L0 71.5Z" fill="#2FA3DC"/></svg>
+      <svg class="roof only-d" viewBox="0 0 1440 257" fill="none" aria-hidden="true"><path d="M0 0H1440V141L880 1L0 221Z" fill="#125FB4"/><path d="M0 220L880 0L1440 140V168L880 28L0 248Z" fill="#D9DEE6"/><path d="M0 248L880 28L1440 168V177L880 37L0 257Z" fill="#2FA3DC"/></svg>
+    </div>
+    <div class="info">
+      <h2 id="radno-vreme-h" data-reveal="1" data-fx="lines">Radno vreme</h2>
+      <dl>
+        <div class="d1"><dt><span class="bm">Pon–pet</span><span class="bd">Ponedeljak–petak</span></dt><dd>{h(SITE.hours.week)}</dd></div>
+        <div class="d2"><dt>Subota</dt><dd>{h(SITE.hours.sat)}</dd></div>
+      </dl>
+      <p class="sun">Nedelja: zatvoreno</p>
+      <p class="adr">{SITE.street}, {SITE.city}</p>
+      <p class="find">Tražite plavo-sivi znak sa krovom <br class="bm" />iznad ulaznih vrata.</p>
+      <Btn href={SITE.nav} kind="p" class="go" target="_blank" rel="noopener">Pokrenite navigaciju</Btn>
+      <Btn href={SITE.tel} kind="w" class="call" aria-label={`Pozovite ${SITE.phone}`}><Icon n="phone" /><b class="bm">Pozovite</b><b class="bd">{SITE.phone}</b></Btn>
+    </div>
   </div>
 </section>
 <style>
-.s{height:92.6rem;background:var(--deep)}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:1rem;width:100vw;height:54.1rem}
-.v1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:94rem}
-.v2{display:none}
-.h1{left:2rem;top:54rem;width:35rem;font:900 4.4rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.088rem;color:#fff;text-align:left}
-.t1{left:2.1rem;top:60rem;width:17rem;font:700 1.8rem/2.6rem var(--head);color:#fff;text-align:left}
-.t2{display:none}
-.t3{left:2rem;top:62.4rem;width:18rem;font:900 4.7rem/5.8rem var(--head);font-stretch:104%;color:#FFE3B0;text-align:left;letter-spacing:-.16rem;white-space:nowrap}
-.t4{left:20.5rem;top:60rem;width:17rem;font:700 1.8rem/2.6rem var(--head);color:#fff;text-align:left}
-.t5{left:20.4rem;top:62.4rem;width:18rem;font:900 4.7rem/5.8rem var(--head);font-stretch:104%;color:#FFE3B0;text-align:left;letter-spacing:-.16rem;white-space:nowrap}
-.t6{left:2.1rem;top:68.6rem;width:34rem;font:700 1.8rem/2.6rem var(--head);color:#fff;text-align:left}
-.t7{left:2rem;top:73rem;width:36rem;font:900 2.4rem/3.2rem var(--head);font-stretch:104%;color:#fff;text-align:left;letter-spacing:-.04rem;white-space:nowrap}
-.t8{left:2.1rem;top:76.4rem;width:35rem;font:500 1.7rem/1.42 var(--head);color:#fff;text-align:left}
-.b1{left:2rem;top:83.6rem;width:20.6rem;height:5.8rem;font-size:1.7rem}
-.b2{left:23.6rem;top:83.6rem;width:13.4rem;height:5.8rem;font-size:1.7rem;display:inline-flex}
-.b3{display:none}
+/* --k = how much taller the picture is than on the phone (tablets); the words move down with it */
+.s{--k:calc(54.1*100vw/39 - 54.1rem);height:calc(92.6rem + var(--k));background:var(--deep);color:#fff}.stage{height:100%}.stage>*{position:absolute}
+.view{left:calc(19.5rem - 50vw);top:0;width:100vw;height:calc(55.1rem + var(--k))}.view>*{position:absolute;left:0}
+.photo{top:1rem;width:100%;bottom:0}.photo :global(img){width:100%;height:100%;object-fit:cover}
+.roof{top:0;width:100%;height:auto}
+.off{opacity:0;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(20,18,24,.96) 55%,rgba(20,18,24,0))}
+.view .sign{left:48%;top:16%;width:62%;height:28%}.view .entry{left:47%;top:56%;width:58%;height:88%}.view .window{left:92%;top:44%;width:44%;height:50%}
+.info{left:0;top:var(--k);width:39rem;height:92.6rem}.info>*{position:absolute}
+h2{left:2rem;top:54rem;font-size:4.4rem;text-align:left;white-space:nowrap}
+dl{left:2rem;top:60rem;margin:0}dl div{position:absolute;top:0;left:0;white-space:nowrap}.d2{left:18.4rem!important}
+dt,.sun{font-weight:700;line-height:2.6rem}.bd{display:none}
+dd{margin:-.2rem 0 0;font:900 4.7rem/5.8rem var(--head);font-stretch:104%;letter-spacing:-.16rem;color:#FFE3B0}
+.sun{left:2.1rem;top:68.6rem}
+.adr{left:2rem;top:73rem;font:900 2.4rem/3.2rem var(--head);font-stretch:104%;letter-spacing:-.04rem;white-space:nowrap}
+.find{left:2.1rem;top:76.4rem;width:35rem;font-size:1.7rem;line-height:1.42}
+.go,.call{top:83.6rem;height:5.8rem;font-size:1.7rem;padding:0 1rem}.go{left:2rem;width:20.6rem}.call{left:23.6rem;width:13.4rem}
+.call :global(>span){display:flex;align-items:center;gap:1rem}.call :global(.ic){color:var(--btn);font-size:2.2rem}.call b{font-weight:inherit}
 @media(min-width:1000px){
-.s{height:97.4rem;background:var(--ink)}
-.p1{left:0;top:1.4rem;width:144rem;height:96rem}
-.v1{display:none}
-.v2{left:0;top:0;width:144rem;height:97.4rem;display:block}
-.h1{left:8rem;top:27.6rem;width:64rem;font:900 7.2rem/1.02 var(--head);letter-spacing:-.144rem;font-stretch:112%}
-.t1{display:none}
-.t2{left:8.3rem;top:37.8rem;width:32rem;font:700 2.2rem/3rem var(--head);color:#fff;text-align:left;display:block}
-.t3{left:8rem;top:40.4rem;width:34rem;font:900 8.4rem/10rem var(--head);letter-spacing:-.3rem;font-stretch:108%}
-.t4{left:42.7rem;top:37.8rem;width:32rem;font:700 2.2rem/3rem var(--head)}
-.t5{left:42.4rem;top:40.4rem;width:34rem;font:900 8.4rem/10rem var(--head);letter-spacing:-.3rem;font-stretch:108%}
-.t6{left:8.3rem;top:51.2rem;width:60rem;font:700 2.2rem/3rem var(--head)}
-.t7{left:8rem;top:59.4rem;width:66rem;font:900 4.2rem/5.2rem var(--head);letter-spacing:-.08rem;font-stretch:108%}
-.t8{left:8.2rem;top:65.2rem;width:62rem;font:500 2rem/3rem var(--head)}
-.b1{left:8rem;top:80.6rem;width:30rem;height:6.2rem;font-size:1.9rem}
-.b2{display:none}
-.b3{left:39.6rem;top:80.6rem;width:26rem;height:6.2rem;font-size:2rem;display:inline-flex}
+.s{--k:0rem;height:97.4rem;background:var(--ink)}
+.view{left:0;width:144rem;height:97.4rem}.photo{top:1.4rem}
+.view .sign{left:61%;top:16%;width:27%;height:27%}.view .entry{left:60%;top:55%;width:25%;height:86%}.view .window{left:81.5%;top:45%;width:20%;height:54%}
+.info{width:144rem;height:97.4rem}
+h2{left:8rem;top:27.6rem;font-size:7.2rem}
+dl{left:8rem;top:37.8rem}.d2{left:34.4rem!important}
+dt,.sun{font-size:2.2rem;line-height:3rem}dt{margin-left:.3rem}.bm{display:none}.bd{display:inline}
+dd{margin-top:-.4rem;font-size:8.4rem;line-height:10rem;font-stretch:108%;letter-spacing:-.3rem}
+.sun{left:8.3rem;top:51.2rem}
+.adr{left:8rem;top:59.4rem;font-size:4.2rem;line-height:5.2rem;font-stretch:108%;letter-spacing:-.08rem}
+.find{left:8.2rem;top:65.2rem;width:62rem;font-size:2rem;line-height:3rem}
+.go,.call{top:80.6rem;height:6.2rem}.go{left:8rem;width:30rem;font-size:1.9rem}.call{left:39.6rem;width:26rem;font-size:2rem}
 }
 </style>

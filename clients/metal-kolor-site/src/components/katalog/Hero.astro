@@ -1,108 +1,117 @@
 ---
-// 01 Hero
-import Btn from '../kit/Btn.astro';
+// 01 Hero: a sign on two rods. Two pickers build a sentence, the card under it shows the chapter for it (scripts/katalog.ts).
 import Icon from '../kit/Icon.astro';
 import Pic from '../kit/Pic.astro';
+import { SITE } from '../../data/site';
+// Chapters: names and lines as they stand further down this page and in the catalogue menu.
+const CARDS = [
+  { k: 'stiropor', img: 'in/katalog-k-eps', t: 'Fasadni stiropor', s: 'Table iz magacina, uz lepak i mrežicu.', m: 'Table, uz lepak i mrežicu.', h: '/fasadni-stiropor/' },
+  { k: 'fasada', img: 'goods-bags', t: 'Materijal za fasadu', s: 'Lepak, mrežica, podloga.', h: '/materijal-za-fasadu/' },
+  { k: 'bojafasada', img: 'goods-buckets', t: 'Boje za fasadu', s: 'Za spoljne zidove.', h: '/boje-za-fasadu/' },
+  { k: 'zidovi', img: 'goods-pails', t: 'Boje za zidove', s: 'Boja, glet, ton karta.', h: '/boje-za-zidove/' },
+  { k: 'glet', img: 'goods-bags', t: 'Lepak i glet masa', s: 'U džakovima.', h: '/lepak-i-glet-masa/' },
+  { k: 'lajsne', img: 'goods-doorset', t: 'Zidne lajsne', s: 'Za zid i oko vrata.', h: '/zidne-lajsne/' },
+  { k: 'gips', img: 'goods-boards', t: 'Gips ploče i suva gradnja', s: 'Ploče i profili.', h: '/gips-ploce-i-suva-gradnja/' },
+  { k: 'drvo', img: 'goods-cans', t: 'Boje za drvo i metal', s: 'Lazure, lakovi, osnovne boje.', h: '/boje-za-drvo-metal-i-beton/' },
+  { k: 'vrata', img: 'goods-doorset', t: 'Sobna vrata', s: 'Krilo, štok, lajsne.', h: '/sobna-vrata-ruma/' },
+  { k: 'pena', img: 'in/katalog-kfoam', t: 'Pur pena i silikoni', s: 'Za fuge i spojeve.', h: '#tehnicka-hemija' },
+  { k: 'oluci', img: 'goods-gutter', t: 'Oluci i limovi', s: 'Oluci, kolena, nosači.', h: '/oluci-i-limovi-ruma/' },
+  { k: 'alat', img: 'goods-tools', t: 'Alat', s: 'Ručni i molerski.', h: '/alat-i-pribor/' },
+];
+const MAP: Record<string, [string, string][]> = {
+  fasadu: [['stiropor', 'stiropor'], ['lepak', 'fasada'], ['mrežica', 'fasada'], ['boja', 'bojafasada']],
+  zidove: [['boja', 'zidovi'], ['glet masa', 'glet'], ['krep traka', 'alat'], ['lajsna', 'lajsne']],
+  plafon: [['gips ploča', 'gips'], ['glet masa', 'glet'], ['boja', 'zidovi']],
+  drvo: [['lazura', 'drvo'], ['lak', 'drvo'], ['šmirgla', 'alat']],
+  vrata: [['krilo', 'vrata'], ['pur pena', 'pena'], ['lajsna', 'lajsne']],
+  oluke: [['koleno', 'oluci'], ['nosač', 'oluci'], ['silikon', 'pena']],
+};
+const Rod = [0, 1];
 ---
-<section class="sec s on-dark">
+<section class="sec s on-dark" data-kat-hero data-map={JSON.stringify(MAP)}>
   <div class="stage">
-    <Pic d="in/katalog-kh" m="in/katalog-kh-m" w={1440} mw={390} alt="" class="p1" now />
-    <svg class="v1" viewBox="0 0 360 264" fill="none" aria-hidden="true"><rect fill="#A9B3C0" height="264.0" width="4.0" x="8.0" y="0.0"/><rect fill="#E9EEF4" height="264.0" width="1.4" x="8.0" y="0.0"/><rect fill="#A9B3C0" height="264.0" width="4.0" x="338.0" y="0.0"/><rect fill="#E9EEF4" height="264.0" width="1.4" x="338.0" y="0.0"/></svg>
-    <svg class="v2" viewBox="0 0 1214 232" fill="none" aria-hidden="true"><rect fill="#A9B3C0" height="232.0" width="6.0" x="7.0" y="0.0"/><rect fill="#E9EEF4" height="232.0" width="2.1" x="7.0" y="0.0"/><rect fill="#A9B3C0" height="232.0" width="6.0" x="1191.0" y="0.0"/><rect fill="#E9EEF4" height="232.0" width="2.1" x="1191.0" y="0.0"/></svg>
-    <h1 class="h1">Građevinski <br class="bm" />materijal <br class="bm" />u Rumi</h1>
-    <p class="t1">Recite šta radite, a mi ćemo vam <br class="bm" />pokazati šta za to imamo.</p>
-    <svg class="v3" viewBox="0 0 378 178" fill="none" aria-hidden="true"><defs><linearGradient id="m1_sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F4F7FA" stop-opacity="1"/><stop offset="0.5" stop-color="#B9C2CD" stop-opacity="1"/><stop offset="1" stop-color="#E3E8EE" stop-opacity="1"/></linearGradient></defs><rect fill="#000" height="162.0" opacity=".35" rx="10" width="366.0" x="6.0" y="10.0"/><rect fill="url(#m1_sg)" height="162.0" rx="10" width="366.0" x="0.0" y="0.0"/><rect fill="#125FB4" height="148.0" rx="6" width="352.0" x="7.0" y="7.0"/></svg>
-    <svg class="v4" viewBox="0 0 710 30" fill="none" aria-hidden="true"><rect fill="#A9B3C0" height="30.0" width="5.0" x="7.5" y="0.0"/><rect fill="#E9EEF4" height="30.0" width="1.8" x="7.5" y="0.0"/><rect fill="#A9B3C0" height="30.0" width="5.0" x="687.5" y="0.0"/><rect fill="#E9EEF4" height="30.0" width="1.8" x="687.5" y="0.0"/></svg>
-    <svg class="v5" viewBox="0 0 1292 186" fill="none" aria-hidden="true"><defs><linearGradient id="d1_sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F4F7FA" stop-opacity="1"/><stop offset="0.5" stop-color="#B9C2CD" stop-opacity="1"/><stop offset="1" stop-color="#E3E8EE" stop-opacity="1"/></linearGradient></defs><rect fill="#000" height="170.0" opacity=".35" rx="10" width="1280.0" x="6.0" y="10.0"/><rect fill="url(#d1_sg)" height="170.0" rx="10" width="1280.0" x="0.0" y="0.0"/><rect fill="#125FB4" height="156.0" rx="6" width="1266.0" x="7.0" y="7.0"/><rect fill="#fff" height="71.4" opacity=".06" rx="6" width="1266.0" x="7.0" y="7.0"/><circle cx="16" cy="16" fill="#C3CAD6" r="4"/><circle cx="1264" cy="16" fill="#C3CAD6" r="4"/><circle cx="16" cy="154" fill="#C3CAD6" r="4"/><circle cx="1264" cy="154" fill="#C3CAD6" r="4"/></svg>
-    <p class="t2">Radim</p>
-    <i class="x1"></i>
-    <p class="t3">fasadu</p>
-    <svg class="v6" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9L12 16L19 9" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/></svg>
-    <p class="t4">i treba mi</p>
-    <i class="x2"></i>
-    <p class="t5">stiropor</p>
-    <svg class="v7" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9L12 16L19 9" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/></svg>
-    <svg class="v8" viewBox="0 0 340 22" fill="none" aria-hidden="true"><rect fill="#A9B3C0" height="22.0" width="4.0" x="8.0" y="0.0"/><rect fill="#E9EEF4" height="22.0" width="1.4" x="8.0" y="0.0"/><rect fill="#A9B3C0" height="22.0" width="4.0" x="318.0" y="0.0"/><rect fill="#E9EEF4" height="22.0" width="1.4" x="318.0" y="0.0"/></svg>
-    <i class="x3"></i>
-    <Pic d="in/katalog-k-eps" m="in/katalog-k-eps" w={97} mw={60} alt="" class="p2" />
-    <p class="t6">Fasadni stiropor</p>
-    <p class="t7">Table iz magacina, uz lepak i mrežicu.</p>
-    <Btn href="#TODO Prikaži" kind="p" class="b1">Prikaži</Btn>
-    <i class="x4"></i>
-    <Icon n="phone" class="v9" />
-    <p class="t8">Pozovite 064 852 0101</p>
-    <i class="x5"></i>
-    <Icon n="phone" class="v10" />
-    <p class="t9">Pozovite</p>
-    <p class="t10">064 852 0101</p>
-    <Pic d="in/katalog-ktear" m="in/katalog-ktear-m" w={1440} mw={390} alt="" class="p3" now />
+    <Pic d="in/katalog-kh" m="in/katalog-kh-m" w={1440} mw={390} alt="Magacin Metal Kolora: džakovi, stiropor i kutije na paletama" class="p1" now />
+    {Rod.map((i) => <i class={`rod r${i}`}></i>)}
+    <h1 class="h1" data-enter="1" data-fx="lines">Građevinski <br class="bm" />materijal <br class="bm" />u Rumi</h1>
+    <p class="t1" data-enter="2">Recite šta radite, a mi ćemo vam <br class="bm" />pokazati šta za to imamo.</p>
+    {Rod.map((i) => <i class={`rod q${i}`}></i>)}
+    <div class="sign" aria-hidden="true"><i></i><b></b><b></b><b></b><b></b></div>
+    <p class="t2" id="k-radim">Radim</p>
+    <div class="pick x1" data-pick="job"><button type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="k-job-l" aria-labelledby="k-radim k-job"><span class="w"><span id="k-job" data-word>fasadu</span></span><Icon n="down" class="ar" /></button><ul role="listbox" id="k-job-l" aria-labelledby="k-radim" hidden></ul></div>
+    <p class="t4" id="k-treba">i treba mi</p>
+    <div class="pick x2" data-pick="need"><button type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="k-need-l" aria-labelledby="k-treba k-need"><span class="w"><span id="k-need" data-word>stiropor</span></span><Icon n="down" class="ar" /></button><ul role="listbox" id="k-need-l" aria-labelledby="k-treba" hidden></ul></div>
+    <div class="x3" data-cards>
+      {CARDS.map((c, i) => <a href={c.h} class:list={['card', { on: !i }]} data-card={c.k}><Pic d={c.img} m={c.img} w={97} mw={60} alt="" class="g1" /><strong>{c.t}</strong><span class="ln2">{c.m ? <><span class="only-d-i">{c.s}</span><span class="only-m-i">{c.m}</span></> : c.s}</span><span class="btn btn-p go"><span>Prikaži</span></span></a>)}
+    </div>
+    <p class="sr" role="status" data-card-say></p>
+    <a href={SITE.tel} class="call" data-ev="call"><i><Icon n="phone" /></i><span><span class="cl">Pozovite</span> <span class="cn">{SITE.phone}</span></span></a>
   </div>
+  <Pic d="in/katalog-ktear" m="in/katalog-ktear-m" w={1440} mw={390} alt="" class="p3" now="low" />
 </section>
+<script>import '../../scripts/katalog';</script>
 <style>
 .s{height:84.6rem;background:var(--ink)}.stage{height:100%}.stage>*{position:absolute}
+.only-d-i{display:none}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:111rem}
-.v1{left:2rem;top:8rem;width:36rem;height:26.4rem}
-.v2{display:none}
-.h1{left:calc(19.5rem - 50vw);top:13rem;width:100vw;font:900 4.6rem/1 var(--head);font-stretch:112%;letter-spacing:-.092rem;color:#fff;text-align:center}
+.rod{width:.4rem;background:linear-gradient(90deg,#E9EEF4 35%,#A9B3C0 35%)}
+.r0,.r1{top:8rem;height:26.4rem}.r0{left:2.8rem}.r1{left:35.8rem}
+.q0,.q1{top:49.8rem;height:2.2rem}.q0{left:3.8rem}.q1{left:34.8rem}
+.h1{left:0;top:13rem;width:39rem;font:900 4.6rem/1 var(--head);font-stretch:112%;letter-spacing:-.092rem;color:#fff}
 .t1{left:4rem;top:27.6rem;width:31rem;font:500 max(12px,1.6rem)/1.4 var(--head);color:#fff;text-align:center}
-.v3{left:1.2rem;top:33.8rem;width:37.8rem;height:17.8rem}
-.v4{display:none}
-.v5{display:none}
-.t2{left:3rem;top:35.8rem;width:12rem;font:900 2.3rem/5.6rem var(--head);font-stretch:112%;color:#fff;text-align:left;letter-spacing:-.06rem}
-.x1{left:15.8rem;top:36rem;width:19rem;height:5.2rem;background:#fff;border-radius:.6rem;box-shadow:0 .6rem 0 #0B3F7A,0 1.4rem 2.2rem rgba(3,16,36,.4)}
-.t3{left:17.2rem;top:36rem;width:13.8rem;font:900 2.5rem/5.2rem var(--head);font-stretch:112%;color:var(--ink);text-align:left;letter-spacing:-.05rem;white-space:nowrap}
-.v6{left:31.6rem;top:37.6rem;width:2.2rem;height:2.2rem}
-.t4{left:3rem;top:42.4rem;width:13rem;font:900 2.3rem/5.6rem var(--head);font-stretch:112%;color:#fff;text-align:left;letter-spacing:-.06rem;white-space:nowrap}
-.x2{left:15.8rem;top:42.6rem;width:19rem;height:5.2rem;background:#fff;border-radius:.6rem;box-shadow:0 .6rem 0 #0B3F7A,0 1.4rem 2.2rem rgba(3,16,36,.4)}
-.t5{left:17.2rem;top:42.6rem;width:13.8rem;font:900 2.5rem/5.2rem var(--head);font-stretch:112%;color:var(--ink);text-align:left;letter-spacing:-.05rem;white-space:nowrap}
-.v7{left:31.6rem;top:44.2rem;width:2.2rem;height:2.2rem}
-.v8{left:3rem;top:49.8rem;width:34rem;height:2.2rem}
-.x3{left:1.2rem;top:51.8rem;width:36.6rem;height:13.6rem;background:#fff;border-radius:.8rem;box-shadow:0 1.2rem 2.6rem rgba(3,16,36,.5)}
-.p2{left:2.6rem;top:53rem;width:6rem;height:5.2rem}
-.t6{left:9.8rem;top:52.8rem;width:27rem;font:900 2.3rem/3rem var(--head);font-stretch:110%;color:var(--ink);text-align:left;letter-spacing:-.05rem;white-space:nowrap}
-.t7{left:9.8rem;top:55.7rem;width:27rem;font:500 max(12px,1.6rem)/2.4rem var(--head);color:var(--text);text-align:left;white-space:nowrap}
-.b1{left:2.4rem;top:59.2rem;width:34.2rem;height:5rem;font-size:1.8rem}
-.x4{left:1.2rem;top:67.2rem;width:36.6rem;height:7.6rem;background:#fff;border-radius:3.8rem;box-shadow:0 1.8rem 4.4rem rgba(3,16,36,.5)}
-.v9{left:2.4rem;top:68.4rem;width:5.2rem;height:5.2rem;color:#fff}
-.t8{left:7.6rem;top:67.2rem;width:27.8rem;font:900 2.3rem/7.6rem var(--head);font-stretch:108%;color:var(--ink);text-align:center;letter-spacing:-.06rem;white-space:nowrap}
-.x5{display:none}
-.v10{display:none}
-.t9{display:none}
-.t10{display:none}
-.p3{left:calc(19.5rem - 50vw);top:76.6rem;width:100vw;height:8rem}
-.p3 :global(img){object-fit:fill}
+.sign{left:1.2rem;top:33.8rem;width:36.6rem;height:16.2rem;border-radius:1rem;background:linear-gradient(#F4F7FA,#B9C2CD 50%,#E3E8EE);box-shadow:.6rem 1rem 0 rgba(0,0,0,.35)}
+.sign i{position:absolute;inset:.7rem;border-radius:.6rem;background:var(--btn)}.sign b{display:none}
+.t2,.t4{left:3rem;font:900 2.3rem/5.6rem var(--head);font-stretch:112%;color:#fff;letter-spacing:-.06rem;white-space:nowrap}.t2{top:35.8rem}.t4{top:42.4rem}
+.pick{left:15.8rem;width:19rem;height:5.2rem;font:900 2.5rem/5.2rem var(--head);font-stretch:112%;letter-spacing:-.05rem;color:var(--ink)}
+.x1{top:36rem}.x2{top:42.6rem}
+.pick button{position:relative;display:block;width:100%;height:100%;background:#fff;border-radius:.6rem;box-shadow:0 .6rem 0 #0B3F7A,0 1.4rem 2.2rem rgba(3,16,36,.4);text-align:left;transition:background-color .35s var(--ease)}
+.w{position:absolute;left:1.4rem;top:0;bottom:0;right:3.6rem;overflow:hidden;white-space:nowrap}.w :global(span){display:block}
+.ar{position:absolute;right:1rem;top:1.6rem;width:2.2rem;height:2.2rem;color:var(--btn);transition:transform .45s var(--ease)}
+[aria-expanded=true] .ar{transform:rotate(180deg)}
+.pick ul{position:absolute;z-index:6;left:0;top:calc(100% + .8rem);width:100%;padding:.6rem;background:#fff;border-radius:.6rem;box-shadow:0 1.6rem 4rem rgba(3,16,36,.55);font-size:2.1rem;line-height:4.6rem}
+.pick:has([aria-expanded=true]){z-index:6}
+.pick ul[hidden]{display:none}
+:global(html.motion) .pick ul:not([hidden]){animation:drop .4s var(--ease)}
+@keyframes drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 -4rem -6rem -4rem)}}
+.pick :global(li){padding:0 .8rem;border-radius:.4rem;cursor:pointer;white-space:nowrap;transition:background-color .25s var(--ease)}
+.pick :global(li[aria-selected=true]){color:var(--btn)}.pick :global(li.at){background:var(--pale)}
+.x3{left:1.2rem;top:51.8rem;width:36.6rem;height:13.6rem;background:#fff;border-radius:.8rem;box-shadow:0 1.2rem 2.6rem rgba(3,16,36,.5);overflow:hidden}
+.card{position:absolute;inset:0;background:#fff;color:var(--ink);visibility:hidden;border-radius:.8rem}.card>*{position:absolute}
+.card:not(.on,.out) .g1{display:none}
+.card.on{visibility:visible;z-index:2}.card.out{visibility:visible;z-index:1}
+.g1{left:1.4rem;top:1.2rem;width:6rem;height:5.2rem}.g1 :global(img){object-fit:contain}
+.card strong{left:8.6rem;top:1rem;font:900 2.3rem/3rem var(--head);font-stretch:110%;letter-spacing:-.05rem;white-space:nowrap}
+.card[data-card=gips] strong{font-size:1.9rem}
+.ln2{left:8.6rem;top:3.9rem;font:500 max(12px,1.6rem)/2.4rem var(--head);color:var(--text);white-space:nowrap}
+.go{left:1.2rem;top:7.4rem;width:34.2rem;height:5rem;font-size:1.8rem}
+.call{left:1.2rem;top:67.2rem;width:36.6rem;height:7.6rem;display:flex;align-items:center;padding:1.2rem;background:#fff;color:var(--ink);border-radius:3.8rem;box-shadow:0 1.8rem 4.4rem rgba(3,16,36,.5);transition:background-color .35s var(--ease)}
+.call i{width:5.2rem;height:5.2rem;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:2.8rem;flex:none;transition:background-color .35s var(--ease)}
+.call>span{flex:1;text-align:center;padding-right:2.3rem;font:900 2.3rem/1 var(--head);font-stretch:108%;letter-spacing:-.06rem;white-space:nowrap}
+.p3{position:absolute;left:0;top:76.6rem;width:100%;height:8rem}.p3 :global(img){object-fit:fill}
+@media(hover:hover){.pick button:hover,.call:hover{background:var(--pale)}.call:hover i,.card:hover .go{background:var(--btn-d)}}
 @media(min-width:1000px){
+.only-d-i{display:inline}.only-m-i{display:none}
 .s{height:113rem}
 .p1{left:0;width:144rem;height:114rem}
-.v1{display:none}
-.v2{left:11.8rem;top:12rem;width:121.4rem;height:23.2rem;display:block}
+.rod{width:.6rem}.r0,.r1{top:12rem;height:23.2rem}.r0{left:12.5rem}.r1{left:130.9rem}
+.q0,.q1{width:.5rem;top:50.6rem;height:3rem}.q0{left:16.75rem}.q1{left:84.75rem}
 .h1{left:11rem;top:18.8rem;width:122rem;font:900 7.4rem/1.02 var(--head);letter-spacing:-.148rem;white-space:nowrap;font-stretch:112%}
 .t1{left:27rem;top:27.8rem;width:90rem;font:500 2.1rem/1.45 var(--head)}
-.v3{display:none}
-.v4{left:16rem;top:50.6rem;width:71rem;height:3rem;display:block}
-.v5{left:8rem;top:34.2rem;width:129.2rem;height:18.6rem;display:block}
-.t2{left:12.4rem;top:34.2rem;width:20rem;font:900 5.4rem/17rem var(--head);letter-spacing:-.1rem;font-stretch:112%}
-.x1{left:33rem;top:38.2rem;width:30rem;height:8.8rem}
-.t3{left:35.3rem;top:38.2rem;width:21.2rem;font:900 4.6rem/8.8rem var(--head);font-stretch:112%}
-.v6{left:57.5rem;top:40.9rem;width:3.7rem;height:3.7rem}
-.t4{left:66rem;top:34.2rem;width:34rem;font:900 5.4rem/17rem var(--head);letter-spacing:-.1rem;font-stretch:112%}
-.x2{left:94.6rem;top:38.2rem;width:37rem;height:8.8rem}
-.t5{left:96.9rem;top:38.2rem;width:28.2rem;font:900 4.6rem/8.8rem var(--head);font-stretch:112%}
-.v7{left:126.1rem;top:40.9rem;width:3.7rem;height:3.7rem}
-.v8{display:none}
+.sign{left:8rem;top:34.2rem;width:128rem;height:17rem}.sign i{background:linear-gradient(#2068B8 46%,#125FB4 46%)}
+.sign b{display:block;position:absolute;width:.8rem;height:.8rem;border-radius:50%;background:var(--mute);left:1.2rem;top:1.2rem}.sign b:nth-of-type(2n){left:auto;right:1.2rem}.sign b:nth-of-type(n+3){top:auto;bottom:1.2rem}
+.t2,.t4{top:34.2rem;font:900 5.4rem/17rem var(--head);letter-spacing:-.1rem;font-stretch:112%}.t2{left:12.4rem}.t4{left:66rem}
+.pick{top:38.2rem;height:8.8rem;font:900 4.6rem/8.8rem var(--head);font-stretch:112%;letter-spacing:-.05rem}
+.x1{left:33rem;width:30rem}.x2{left:94.6rem;width:37rem}
+.w{left:2.3rem;right:6.2rem}.ar{right:1.8rem;top:2.7rem;width:3.7rem;height:3.7rem}
+.pick ul{font-size:3rem;line-height:5.6rem;padding:.8rem}.pick :global(li){padding:0 1.5rem}
 .x3{left:8rem;top:53.4rem;width:86rem;height:10.8rem;box-shadow:0 1.6rem 3.4rem rgba(3,16,36,.5)}
-.p2{left:10.4rem;top:54.6rem;width:9.7rem;height:8.4rem}
-.t6{left:22.8rem;top:55.4rem;width:38rem;font:900 3rem/3.6rem var(--head);letter-spacing:-.06rem;font-stretch:112%}
-.t7{left:22.8rem;top:59.2rem;width:38rem}
-.b1{left:73.2rem;top:55.8rem;width:18.4rem;height:6rem}
-.x4{display:none}
-.v9{display:none}
-.t8{display:none}
-.x5{left:96.4rem;top:53.4rem;width:39.6rem;height:10.8rem;background:#fff;border-radius:5.4rem;box-shadow:0 1.8rem 4.4rem rgba(3,16,36,.5);display:block}
-.v10{left:97.6rem;top:54.6rem;width:8.4rem;height:8.4rem;color:#fff;display:block}
-.t9{left:108rem;top:55.6rem;width:26rem;font:700 1.7rem/2.4rem var(--head);color:var(--text);text-align:left;display:block}
-.t10{left:108rem;top:58rem;width:27rem;font:900 3.3rem/3.8rem var(--head);font-stretch:110%;color:var(--ink);text-align:left;letter-spacing:-.08rem;white-space:nowrap;display:block}
-.p3{left:0;top:100rem;width:144rem;height:13rem}
-.p3 :global(img){object-fit:cover}
+.g1{left:2.4rem;width:9.7rem;height:8.4rem}
+.card strong,.card[data-card=gips] strong{left:14.8rem;top:2rem;font:900 3rem/3.6rem var(--head);letter-spacing:-.06rem;font-stretch:112%}
+.ln2{left:14.8rem;top:5.8rem}
+.go{left:65.2rem;top:2.4rem;width:18.4rem;height:6rem}
+.call{left:96.4rem;top:53.4rem;width:39.6rem;height:10.8rem;border-radius:5.4rem}
+.call i{width:8.4rem;height:8.4rem;font-size:4.6rem}
+.call>span{text-align:left;padding:0 0 0 2rem}.call .cl,.call .cn{display:block}
+.cl{font:700 1.7rem/2.4rem var(--head);letter-spacing:0;color:var(--text)}.cn{font:900 3.3rem/3.8rem var(--head);font-stretch:110%;letter-spacing:-.08rem}
+.p3{top:100rem;height:13rem}
 }
 </style>

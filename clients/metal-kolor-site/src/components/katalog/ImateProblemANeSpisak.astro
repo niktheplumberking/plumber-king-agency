@@ -1,51 +1,83 @@
 ---
-// 03 ImateProblemANeSpisak
+// 03 A wall of problems. One is open: its own surface runs across the whole window, the right half already treated, the answer stands on it.
+// The others wait in five places around it; the one you open changes places with the one that was open (scripts/katalog.ts).
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
+const ARROW = 'M2.2 11H18.9M11.9 4L19.4 11L11.9 18';
+// t = name (| = line break when it is open), n = its place when closed (0 = open first)
+const LIST = [
+  { n: 1, t: 'Buđ |na zidu', a: 'Prvo nađite odakle dolazi vlaga. Dok se ne reši, ne kreči se.', img: 'in/katalog-p-bud', l: [['Boje za zidove', '/boje-za-zidove/']] },
+  { n: 2, t: 'Farba |se ljušti', a: 'Skinite sve što se ljušti, obrišite prašinu, pa podloga i tek onda boja.', img: 'in/katalog-p-ljusti', l: [['Boje za zidove', '/boje-za-zidove/'], ['Alat i pribor', '/alat-i-pribor/']] },
+  { n: 0, t: 'Drvo je |posivelo', a: 'Šmirglom skinite posiveli sloj i obrišite prašinu. Onda ide impregnacija, pa lazura ili lak.', l: [['Drvo, metal i beton', '/boje-za-drvo-metal-i-beton/'], ['Alat i pribor', '/alat-i-pribor/']] },
+  { n: 3, t: 'Zid nije |ravan', a: 'Glet masa, pa šmirgla, pa podloga i boja.', img: 'in/katalog-p-ravan', l: [['Lepak i glet masa', '/lepak-i-glet-masa/'], ['Alat i pribor', '/alat-i-pribor/']] },
+  { n: 4, t: 'Čuje se |kroz zid', a: 'Opišite nam zid, pa ćemo vam reći.', img: 'in/katalog-p-zvuk', l: [['Gips ploče i suva gradnja', '/gips-ploce-i-suva-gradnja/']] },
+  { n: 5, t: 'Voda curi |niz fasadu', a: 'Pogledajte prvo oluk, spojeve i solbank. Opišite nam gde curi.', img: 'in/katalog-p-voda', l: [['Oluci i limovi', '/oluci-i-limovi-ruma/'], ['Materijal za fasadu', '/materijal-za-fasadu/']] },
+];
 ---
-<section class="sec s" id="imate-problem-a-ne-spisak" aria-labelledby="imate-problem-a-ne-spisak-h">
+<section class="sec s" id="imate-problem-a-ne-spisak" aria-labelledby="imate-problem-a-ne-spisak-h" data-problems>
   <div class="stage">
-    <h2 class="h1" id="imate-problem-a-ne-spisak-h">Imate problem, <br class="bm" />a ne spisak?</h2>
-    <a href="#TODO Buđ na zidu +" class="a1">Buđ na zidu <span style="color:var(--btn);font-weight:700">+</span></a>
-    <a href="#TODO Farba se ljušti +" class="a2">Farba se ljušti <span style="color:var(--btn);font-weight:700">+</span></a>
-    <Pic d="in/katalog-w7" m="in/katalog-c-369e3ac9" w={1440} mw={390} alt="" class="p1" />
-    <p class="t1">Drvo je<br />posivelo</p>
-    <p class="t2">Šmirglom skinite posiveli sloj i obrišite prašinu. Onda ide impregnacija, pa lazura ili lak.</p>
-    <a href="/boje-za-drvo-metal-i-beton/" class="a3">Drvo, metal i beton<svg fill="none" height="17" style="display:inline-block;vertical-align:-1.7px;margin-left:3.1px" viewBox="0 0 22 22" width="17"><path d="M2.2 11H18.9M11.9 4L19.4 11L11.9 18" fill="none" stroke="#fff" stroke-width="3.2"/></svg></a>
-    <a href="/alat-i-pribor/" class="a4">Alat i pribor<svg fill="none" height="17" style="display:inline-block;vertical-align:-1.7px;margin-left:3.1px" viewBox="0 0 22 22" width="17"><path d="M2.2 11H18.9M11.9 4L19.4 11L11.9 18" fill="none" stroke="#fff" stroke-width="3.2"/></svg></a>
-    <Btn href="#upit" kind="w" class="b1">Pitajte nas šta dalje</Btn>
-    <a href="#TODO Zid nije ravan +" class="a5">Zid nije ravan <span style="color:var(--btn);font-weight:700">+</span></a>
-    <a href="#TODO Čuje se kroz zid +" class="a6">Čuje se kroz zid <span style="color:var(--btn);font-weight:700">+</span></a>
-    <a href="#TODO Voda curi niz fasadu +" class="a7">Voda curi niz fasadu <span style="color:var(--btn);font-weight:700">+</span></a>
+    <h2 class="h1" id="imate-problem-a-ne-spisak-h" data-reveal="1" data-fx="up">Imate problem, <br class="bm" />a ne spisak?</h2>
+    <ul class="ls">
+      {LIST.map((p, i) => (
+        <li class:list={['it', { open: !p.n }]} data-home={p.n} data-slot={p.n}>
+          <div class="band" aria-hidden="true">{p.img ? <><Pic d={p.img} m={p.img} w={960} mw={390} alt="" class="sf" /><div class="roll"><Pic d="st_wall" m="st_wall" w={760} mw={390} alt="" class="bl" /></div></> : <Pic d="in/katalog-w7" m="in/katalog-c-369e3ac9" w={1440} mw={390} alt="" class="wood" />}</div>
+          <h3><button type="button" aria-expanded={p.n ? 'false' : 'true'} aria-controls={`pr-${i}`}><span class="nm">{p.t.split('|').map((x, k) => <>{k > 0 && <br />}{x}</>)}</span><span class="pl" aria-hidden="true"> +</span></button></h3>
+          <div class="ans" id={`pr-${i}`}>
+            <p>{p.a}</p>
+            <div class="lk">{p.l.map(([t, h]) => <a href={h}>{t}<svg viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d={ARROW} stroke="currentColor" stroke-width="3.2" /></svg></a>)}</div>
+            <Btn href="#upit" kind="w" class="b1" data-ask-line={`problem|${p.t.replace('|', '')}`}>Pitajte nas šta dalje</Btn>
+          </div>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
+<noscript><style is:inline>[data-problems]{height:auto!important}[data-problems] .stage{height:auto!important;padding:12rem 2rem 8rem}[data-problems] .ls,[data-problems] .it :not(svg,path){position:static!important;width:auto!important;height:auto!important}[data-problems] .it{margin-bottom:3rem}[data-problems] .band,[data-problems] .pl{display:none!important}[data-problems] .ans{visibility:visible!important;color:#1E2128!important}[data-problems] h3 button{font-size:4rem!important}</style></noscript>
 <style>
 .s{height:90.7rem;background:var(--pale)}.stage{height:100%}.stage>*{position:absolute}
-.h1{left:.5rem;top:3rem;width:38rem;font:900 3.4rem/1.05 var(--head);font-stretch:112%;letter-spacing:-.068rem;color:var(--ink);text-align:center}
-.a1{left:2rem;top:11.2rem;width:35rem;height:5rem;font:900 4.6rem/5rem var(--head);font-stretch:108%;letter-spacing:-.14rem;color:#53687F;white-space:nowrap}
-.a2{left:2rem;top:16.3rem;width:35rem;height:4.8rem;font:900 4.2rem/4.8rem var(--head);font-stretch:108%;letter-spacing:-.13rem;color:#53687F;white-space:nowrap}
-.p1{left:calc(19.5rem - 50vw);top:23.6rem;width:100vw;height:43.6rem}
-.t1{left:1.8rem;top:25.2rem;width:37rem;font:900 7.1rem/.92 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.28rem;white-space:nowrap}
-.t2{left:2rem;top:47.4rem;width:35rem;font:700 1.8rem/1.35 var(--head);color:#fff;text-align:left}
-.a3{left:2rem;top:55.4rem;height:4.4rem;padding-top:0;font:800 1.7rem/4.4rem var(--head);font-stretch:106%;letter-spacing:-.03rem;color:#fff;white-space:nowrap}
-.a4{left:23.2rem;top:55.4rem;height:4.4rem;padding-top:0;font:800 1.7rem/4.4rem var(--head);font-stretch:106%;letter-spacing:-.03rem;color:#fff;white-space:nowrap}
-.b1{left:2rem;top:59.8rem;width:35rem;height:5.6rem;font-size:1.7rem}
-.a5{left:2rem;top:69.8rem;width:35rem;height:4.8rem;font:900 4.2rem/4.8rem var(--head);font-stretch:108%;letter-spacing:-.13rem;color:#53687F;white-space:nowrap}
-.a6{left:2rem;top:74.9rem;width:35rem;height:4.8rem;font:900 3.9rem/4.8rem var(--head);font-stretch:108%;letter-spacing:-.12rem;color:#53687F;white-space:nowrap}
-.a7{left:2rem;top:80rem;width:35rem;height:4.4rem;font:900 3.05rem/4.4rem var(--head);font-stretch:108%;letter-spacing:-.09rem;color:#53687F;white-space:nowrap}
+.h1{left:.5rem;top:3rem;width:38rem;font:900 3.4rem/1.05 var(--head);font-stretch:112%;letter-spacing:-.068rem;color:var(--ink)}
+.ls{left:0;top:0;width:100%;height:0}
+/* the five places */
+.it{--x:2rem;--fs:4.6rem;--h:5rem;--w:35rem}
+.it[data-slot='1']{--y:11.2rem}.it[data-slot='2']{--y:16.3rem;--fs:4.2rem;--h:4.8rem}
+.it[data-slot='3']{--y:69.8rem;--fs:4.2rem;--h:4.8rem}.it[data-slot='4']{--y:74.9rem;--fs:3.9rem;--h:4.8rem}.it[data-slot='5']{--y:80rem;--fs:3.05rem;--h:4.4rem}
+h3 button{position:absolute;z-index:3;left:var(--x);top:var(--y);height:var(--h);max-width:var(--w);font:900 var(--fs)/var(--h) var(--head);font-stretch:108%;letter-spacing:-.03em;color:#53687F;white-space:nowrap;text-align:left;transition:color .35s var(--ease)}
+.pl{display:inline-block;color:var(--btn);font-weight:700;white-space:pre;transition:transform .35s var(--ease)}
+h3 br,.open .pl{display:none}.open br{display:inline}
+.open h3 button{left:1.8rem;top:25.2rem;height:auto;max-width:none;font-size:7.1rem;line-height:.92;letter-spacing:-.039em;color:var(--ink);cursor:default}
+.it[data-home='5'].open h3 button{font-size:6.6rem}
+.band{position:absolute;z-index:1;left:calc(19.5rem - 50vw);top:23.6rem;width:100vw;height:43.6rem;overflow:hidden;clip-path:inset(0 100% 0 0);transition:clip-path 0s .8s}
+.open .band{z-index:2;clip-path:inset(0 0 0 0);transition:clip-path .8s var(--ease)}
+.ls:not(.warm) .it:not(.open) .band{display:none}
+.wood,.sf{position:absolute;inset:0}.sf{bottom:44%}.wood :global(img){object-position:50% 0}
+/* the treated half: a coat of blue with the roller's own rough edge */
+.roll{position:absolute;left:0;right:0;top:19.4rem;bottom:0}
+.bl{position:absolute;left:50%;top:50%;width:26rem;height:101vw;transform:translate(-50%,-50%) rotate(-90deg)}
+.ans{position:absolute;z-index:3;left:2rem;top:47.4rem;width:35rem;height:18.4rem;color:#fff;visibility:hidden}.open .ans{visibility:visible}
+.ans p{font:700 1.8rem/1.35 var(--head)}
+.lk a{position:absolute;top:8rem;font:800 1.7rem/4.4rem var(--head);font-stretch:106%;letter-spacing:-.03rem;white-space:nowrap}.lk a+a{left:21.2rem}
+[data-home='3'] .lk a+a{left:18.6rem}[data-home='5'] .lk a+a{left:16.8rem}
+.lk svg{display:inline-block;width:.84em;height:.84em;vertical-align:-.1em;margin-left:.18em;transition:transform .35s var(--ease)}
+.b1{position:absolute;left:0;top:12.4rem;width:35rem;height:5.6rem;font-size:1.7rem}
+:global(html.motion) .moved .open h3 button,:global(html.motion) .moved .open .ans{animation:come .6s .3s var(--ease) both}
+:global(html.motion) .moved .it.back h3 button{animation:fade .5s .25s var(--ease) both}
+@keyframes come{from{opacity:0;translate:-3rem 0}}@keyframes fade{from{opacity:0}}
+@media(hover:hover){.it:not(.open) button:hover{color:var(--ink)}.it:not(.open) button:hover .pl{transform:rotate(90deg)}.lk a:hover{text-decoration:underline;text-underline-offset:.2em}.lk a:hover svg{transform:translateX(.25em)}}
+@media(prefers-reduced-motion:reduce){.band,.open .band{transition:none}}
 @media(min-width:1000px){
 .s{height:111rem}
 .h1{left:8rem;top:5.6rem;width:128rem;font:900 5.2rem/1.1 var(--head);letter-spacing:-.1rem;font-stretch:112%}
-.a1{left:7.7rem;top:14.6rem;height:12rem;font:900 8.4rem/12rem var(--head);letter-spacing:-.21rem;width:auto;font-stretch:112%}
-.a2{left:70.2rem;top:14.6rem;height:12rem;font:900 8.4rem/12rem var(--head);letter-spacing:-.21rem;width:auto;font-stretch:112%}
-.p1{left:0;top:30.4rem;width:144rem;height:44rem}
-.t1{left:7.2rem;top:38.6rem;width:86rem;font:900 15.2rem/.92 var(--head);letter-spacing:-.45rem;font-stretch:112%}
-.t2{left:98.6rem;top:36rem;width:39rem;font:700 2.4rem/1.36 var(--head)}
-.a3{left:98.6rem;top:49rem;height:4.6rem;font:800 2.1rem/4.6rem var(--head);letter-spacing:-.04rem;padding-top:0;font-stretch:108%}
-.a4{left:98.6rem;top:54.4rem;height:4.6rem;font:800 2.1rem/4.6rem var(--head);letter-spacing:-.04rem;padding-top:0;font-stretch:108%}
-.b1{left:98.6rem;top:63rem;width:33rem;height:6rem;font-size:1.8rem}
-.a5{left:7.9rem;top:77.8rem;height:10.4rem;font:900 7.7rem/10.4rem var(--head);letter-spacing:-.19rem;width:auto;font-stretch:112%}
-.a6{left:69.9rem;top:77.8rem;height:10.4rem;font:900 7.7rem/10.4rem var(--head);letter-spacing:-.19rem;width:auto;font-stretch:112%}
-.a7{left:7.9rem;top:88rem;height:13.6rem;font:900 11.5rem/13.6rem var(--head);letter-spacing:-.29rem;width:auto;font-stretch:112%}
+.it[data-slot='1']{--x:7.7rem;--y:14.6rem;--fs:8.4rem;--h:12rem;--w:59rem}.it[data-slot='2']{--x:70.2rem;--y:14.6rem;--fs:8.4rem;--h:12rem;--w:66rem}
+.it[data-slot='3']{--x:7.9rem;--y:77.8rem;--fs:7.7rem;--h:10.4rem;--w:58.6rem}.it[data-slot='4']{--x:69.9rem;--y:77.8rem;--fs:7.7rem;--h:10.4rem;--w:66rem}
+.it[data-slot='5']{--x:7.9rem;--y:88rem;--fs:11.5rem;--h:13.6rem;--w:128rem}
+h3 button{font-stretch:112%;letter-spacing:-.025em}
+.open h3 button,.it[data-home='5'].open h3 button{left:7.2rem;top:38.6rem;font-size:15.2rem;letter-spacing:-.0296em}
+.it[data-home='5'].open h3 button{font-size:13.6rem;top:39.8rem}
+.band{left:0;top:30.4rem;width:144rem;height:44rem}
+.sf{right:44rem;bottom:0}
+.roll{left:69rem;top:0}.bl{inset:0;width:100%;height:100%;transform:scaleX(-1)}
+.ans{left:98.6rem;top:36rem;width:39rem;height:34rem}.ans p{font:700 2.4rem/1.36 var(--head)}
+.lk a,[data-home] .lk a+a{left:0;top:13rem;font:800 2.1rem/4.6rem var(--head);font-stretch:108%;letter-spacing:-.04rem}[data-home] .lk a+a{top:18.4rem}
+.b1{top:27rem;width:33rem;height:6rem;font-size:1.8rem}
 }
 </style>

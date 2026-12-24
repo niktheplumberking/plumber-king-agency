@@ -1,46 +1,54 @@
 ---
-// 01 Hero
+// 01 Hero: the rating painted on the wall of the shop. Below the number lies the wall's own rust and scratches (ov-*), so paint comes in under them.
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
-import Stars from '../kit/Stars.astro';
 import { SITE } from '../../data/site';
+const STAR = 'M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z';
 ---
 <section class="sec s">
   <div class="stage">
     <Pic d="in/recenzije-v-wall" m="in/recenzije-v-wallm" w={1440} mw={390} alt="" class="p1" now />
-    <Stars n={4.8} class="v1" />
-    <Stars n={4.8} class="v2" />
-    <h1 class="h1">Recenzije farbare <br class="bm" />Metal Kolor</h1>
-    <p class="t1"><span style="letter-spacing:-1.78rem">4,8</span> <span style="font-size:13.2rem;letter-spacing:-.4rem;margin-left:-4.4rem">od 5</span></p>
-    <Pic d="in/recenzije-ov-d1" m="in/recenzije-ov-m1" w={905} mw={353} alt="" class="p2" now />
-    <p class="t2">Ukupno 52 ocene na Google-u. <br class="bm" />Ovde je izbor, od reči do reči.</p>
-    <Btn href={SITE.tel} kind="w" class="b1">Pozovite 064 852 0101</Btn>
-    <Btn href={SITE.maps} kind="o" class="b2">Pogledajte na Google-u</Btn>
+    <h1 class="h1" data-enter="3" data-fx="lines">Recenzije farbare <br class="bm" />Metal Kolor</h1>
+    <!-- four stars and 0,8 of the fifth; the number says it in words -->
+    <svg class="v" viewBox="0 0 590 112" fill="none" aria-hidden="true">
+      <defs><linearGradient id="peta"><stop offset=".78" stop-color="#F2B233" /><stop offset=".78" stop-color="#F2B233" stop-opacity="0" /></linearGradient></defs>
+      {[0, 1, 2, 3, 4].map((i) => <g transform={`translate(${i * 118} 0) scale(5.6)`}><g data-star><path d={STAR} style={i === 4 ? 'fill:url(#peta);stroke:#F2B233;stroke-width:.55' : undefined} /></g></g>)}
+    </svg>
+    <p class="t1" data-num><span>4,8</span> <span class="od">od 5</span></p>
+    <Pic d="in/recenzije-ov-d1" m="in/recenzije-ov-m1" w={905} mw={353} alt="" class="p2" now data-scratch />
+    <p class="t2" data-enter="4">Ukupno 52 ocene na Google-u. <br class="bm" />Ovde je izbor, od reči do reči.</p>
+    <Btn href={SITE.tel} kind="w" class="b1" data-ev="call" data-enter="5">Pozovite 064 852 0101</Btn>
+    <Btn href={SITE.maps} kind="o" class="b2" target="_blank" rel="noopener" data-enter="5">Pogledajte na Google-u</Btn>
   </div>
 </section>
+<script>import '../../scripts/recenzije';</script>
 <style>
 .s{height:84rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:84rem}
-.v1{left:4.7rem;top:13.6rem;width:30.5rem;height:5.4rem}
-.v1 :global(path){fill:var(--yellow)}
-.v2{display:none}
-.v2 :global(path){fill:var(--yellow)}
 .h1{left:calc(19.5rem - 50vw);top:47.9rem;width:100vw;text-align:center;color:#fff;font:900 3.4rem/3.8rem var(--head);font-stretch:112%;white-space:nowrap;letter-spacing:-.07rem}
-.t1{left:calc(19.5rem - 50vw);top:20.4rem;width:100vw;text-align:center;color:#F4F6F8;font:900 23.6rem/18.9rem var(--head);font-stretch:112%;white-space:nowrap}
 .p2{left:2.3rem;top:13.5rem;width:35.3rem;height:31.9rem}
 .t2{left:2.4rem;top:56rem;width:34.2rem;font:600 1.7rem/1.45 var(--head);color:#fff;text-align:center}
 .b1{left:2.4rem;top:62.2rem;width:34.2rem;height:5.6rem;font-size:1.7rem}
 .b2{left:9.5rem;top:68.2rem;width:20rem;text-align:center;font-size:1.7rem;background:none;color:#fff;border-color:transparent}
+.v{left:4.7rem;top:13.6rem;width:30.5rem;height:5.4rem;overflow:visible}
+.v path{fill:var(--yellow)}
+.t1{left:calc(19.5rem - 50vw);top:20.4rem;width:100vw;text-align:center;color:#F4F6F8;font:900 23.6rem/18.9rem var(--head);font-stretch:112%;white-space:nowrap}
+.t1 span{display:block;letter-spacing:-1.06rem;height:18.9rem}
+.t1 .od{width:39rem;margin:0 auto;height:6.6rem;padding-left:22.8rem;text-align:left;font-size:6.6rem;line-height:6.6rem;letter-spacing:-.2rem}
+.b2 :global(span){text-decoration:underline;text-underline-offset:.4rem;text-decoration-thickness:.15rem}
+@media(max-width:999px){.p1 :global(img){object-fit:fill}}
 @media(min-width:1000px){
 .s{height:98rem}
 .p1{left:0;width:144rem;height:98rem}
-.v1{display:none}
-.v2{left:42.5rem;top:15.8rem;width:59rem;height:11.2rem;display:block}
 .h1{left:12rem;top:66.5rem;width:120rem;font:900 5rem/6rem var(--head);letter-spacing:-.1rem;font-stretch:112%}
-.t1{left:12rem;top:26.4rem;width:120rem;font:900 39.6rem/31.7rem var(--head);font-stretch:112%}
 .p2{left:27.1rem;top:15.8rem;width:90.5rem;height:48.6rem}
 .t2{left:32rem;top:74rem;width:80rem;font:600 2.1rem/1.45 var(--head)}
 .b1{left:42.4rem;top:79.2rem;width:28.6rem;height:6.2rem;font-size:1.9rem}
 .b2{left:73rem;top:79.2rem;width:28.6rem;height:6.2rem;font-size:1.9rem;background:rgba(10,50,100,.35);border-color:#fff}
+.v{left:42.5rem;top:15.8rem;width:59rem;height:11.2rem}
+.t1{left:12rem;top:26.4rem;width:120rem;font-size:39.6rem;line-height:31.7rem}
+.t1 span{display:inline;letter-spacing:-1.78rem}
+.t1 .od{padding:0;font-size:13.2rem;letter-spacing:-.4rem;margin-left:-4.4rem}
+.b2 :global(span){text-decoration:none}
 }
 </style>

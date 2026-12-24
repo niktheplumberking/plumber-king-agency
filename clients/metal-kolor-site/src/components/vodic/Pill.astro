@@ -1,0 +1,11 @@
+---
+// A number on a picture: white or blue pill. Place and size come from your class (use :global).
+interface Props { class?: string; t: string; blue?: boolean }
+const { class: c, t, blue } = Astro.props;
+---
+<span class:list={['pill', blue && 'blue', c]} data-reveal="2" data-fx="scale">{t}</span>
+<style>
+.pill{position:absolute;display:grid;place-items:center;border-radius:9rem;background:#fff;color:var(--ink);box-shadow:0 .4rem 1.2rem rgba(4,12,24,.3);font:900 max(12px,1.6rem)/1 var(--head);font-stretch:108%;white-space:nowrap}
+.blue{background:var(--btn);color:#fff}
+@media(min-width:1000px){.pill{font-size:1.9rem}}
+</style>

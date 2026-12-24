@@ -1,77 +1,39 @@
 ---
-// 02 Deo2
-
+// 02 Podaci: the facts of the firm, one row each. The rows are rolled on from the left while you scroll (scripts/firma.ts).
+import { SITE } from '../../data/site';
 ---
-<section class="sec s">
+<section class="sec s" id="podaci" aria-label="Podaci">
   <div class="stage">
-    <i class="x1"></i>
-    <p class="t1">Matični broj</p>
-    <p class="t2">64603060</p>
-    <p class="t3">PIB</p>
-    <p class="t4">110039273</p>
-    <i class="x2"></i>
-    <p class="t5">Osnovano</p>
-    <p class="t6">2017.</p>
-    <p class="t7">Adresa</p>
-    <p class="t8">Augusta Cesarca 50k, <br class="bm" />22400 Ruma</p>
-    <i class="x3"></i>
-    <p class="t9">Telefon</p>
-    <p class="t10">064 852 0101</p>
-    <p class="t11">E-pošta</p>
-    <p class="t12">office@metal-kolor.rs</p>
-    <i class="x4"></i>
-    <p class="t13">Radno vreme</p>
-    <p class="t14">Pon–pet 7–16, subota 7–13</p>
-    <i class="x5"></i>
-    <p class="t15">Pretežna delatnost</p>
-    <p class="t16">4752, trgovina na malo metalnom robom, bojama i staklom u specijalizovanim prodavnicama</p>
+    <dl class="rows" data-rows>
+      <div><dt>Matični broj</dt><dd>{SITE.mb}</dd></div>
+      <div><dt>PIB</dt><dd>{SITE.pib}</dd></div>
+      <div><dt>Osnovano</dt><dd>{SITE.founded}.</dd></div>
+      <div class="two"><dt>Adresa</dt><dd>{SITE.street}, <br class="bm" />{SITE.zip} {SITE.city}</dd></div>
+      <div><dt>Telefon</dt><dd><a href={SITE.tel} data-ev="call">{SITE.phone}</a></dd></div>
+      <div><dt>E-pošta</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+      <div><dt>Radno vreme</dt><dd>Pon–pet 7–16, subota 7–13</dd></div>
+      <div class="last"><dt>Pretežna delatnost</dt><dd>4752, trgovina na malo metalnom robom, bojama i staklom u specijalizovanim prodavnicama</dd></div>
+    </dl>
   </div>
 </section>
+<script>import '../../scripts/firma';</script>
 <style>
-.s{height:88.4rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.x1{left:1.6rem;top:3.6rem;width:35.8rem;height:9.2rem;background:#EDF5FD;border-radius:.6rem}
-.t1{left:2.8rem;top:5rem;width:33.4rem;font:600 1.7rem/1.45 var(--head);color:var(--text);text-align:left}
-.t2{left:2.8rem;top:7.6rem;width:33.4rem;font:850 2.4rem/1.25 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.04rem}
-.t3{left:2.8rem;top:14.2rem;width:33.4rem;font:600 1.7rem/1.45 var(--head);color:var(--text);text-align:left}
-.t4{left:2.8rem;top:16.8rem;width:33.4rem;font:850 2.4rem/1.25 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.04rem}
-.x2{left:1.6rem;top:22rem;width:35.8rem;height:9.2rem;background:#EDF5FD;border-radius:.6rem}
-.t5{left:2.8rem;top:23.4rem;width:33.4rem;font:600 1.7rem/1.45 var(--head);color:var(--text);text-align:left}
-.t6{left:2.8rem;top:26rem;width:33.4rem;font:850 2.4rem/1.25 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.04rem}
-.t7{left:2.8rem;top:32.6rem;width:33.4rem;font:600 1.7rem/1.45 var(--head);color:var(--text);text-align:left}
-.t8{left:2.8rem;top:35.2rem;width:33.4rem;font:850 2.4rem/1.25 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.04rem}
-.x3{left:1.6rem;top:43.6rem;width:35.8rem;height:9.2rem;background:#EDF5FD;border-radius:.6rem}
-.t9{left:2.8rem;top:45rem;width:33.4rem;font:600 1.7rem/1.45 var(--head);color:var(--text);text-align:left}
-.t10{left:2.8rem;top:47.6rem;width:33.4rem;font:850 2.4rem/1.25 var(--head);font-stretch:108%;color:var(--btn);text-align:left;letter-spacing:-.04rem}
-.t11{left:2.8rem;top:54.2rem;width:33.4rem;font:600 1.7rem/1.45 var(--head);color:var(--text);text-align:left}
-.t12{left:2.8rem;top:56.8rem;width:33.4rem;font:850 2.4rem/1.25 var(--head);font-stretch:108%;color:var(--btn);text-align:left;letter-spacing:-.04rem}
-.x4{left:1.6rem;top:62rem;width:35.8rem;height:9.2rem;background:#EDF5FD;border-radius:.6rem}
-.t13{left:2.8rem;top:63.4rem;width:33.4rem;font:600 1.7rem/1.45 var(--head);color:var(--text);text-align:left}
-.t14{left:2.8rem;top:66rem;width:33.4rem;font:850 2.4rem/1.25 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.04rem}
-.x5{display:none}
-.t15{left:2.8rem;top:72.6rem;width:33.4rem;font:600 1.7rem/1.45 var(--head);color:var(--text);text-align:left}
-.t16{left:2.8rem;top:75.2rem;width:33.4rem;font:850 1.9rem/1.35 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.04rem}
+.s{height:88.4rem;background:#fff}.stage{height:100%}
+.rows{position:absolute;left:1.6rem;top:3.6rem;width:35.8rem;margin:0}
+.rows>div{height:9.2rem;padding:1.4rem 1.2rem 0;border-radius:.6rem}
+.rows>div:nth-child(odd){background:#EDF5FD}.rows>.two{height:12.4rem}.rows>.last{height:14rem}
+dt{font:600 1.7rem/2.6rem var(--head);color:var(--text)}
+dd{margin:0;font:850 2.4rem/1.25 var(--head);font-stretch:108%;color:var(--ink);letter-spacing:-.04rem}
+.last dd{font:850 1.9rem/1.35 var(--head);font-stretch:108%}
+a{display:inline-block;color:var(--btn);padding:.8rem 0;margin:-.8rem 0;text-decoration:underline transparent .2rem;text-underline-offset:.5rem;transition:color .35s var(--ease),text-decoration-color .35s var(--ease)}
+@media(hover:hover){a:hover{color:var(--btn-d);text-decoration-color:currentColor}}
 @media(min-width:1000px){
 .s{height:85rem}
-.x1{left:8rem;top:7.2rem;width:128rem;height:8.4rem}
-.t1{left:11.2rem;top:7.2rem;width:32rem;font:600 2.2rem/8.4rem var(--head)}
-.t2{left:44.8rem;top:7.2rem;width:89rem;font:850 3.4rem/8.4rem var(--head);font-stretch:108%}
-.t3{left:11.2rem;top:15.6rem;width:32rem;font:600 2.2rem/8.4rem var(--head)}
-.t4{left:44.8rem;top:15.6rem;width:89rem;font:850 3.4rem/8.4rem var(--head);font-stretch:108%}
-.x2{left:8rem;top:24rem;width:128rem;height:8.4rem}
-.t5{left:11.2rem;top:24rem;width:32rem;font:600 2.2rem/8.4rem var(--head)}
-.t6{left:44.8rem;top:24rem;width:89rem;font:850 3.4rem/8.4rem var(--head);font-stretch:108%}
-.t7{left:11.2rem;top:32.4rem;width:32rem;font:600 2.2rem/8.4rem var(--head)}
-.t8{left:44.8rem;top:32.4rem;width:89rem;font:850 3.4rem/8.4rem var(--head);font-stretch:108%}
-.x3{left:8rem;top:40.8rem;width:128rem;height:8.4rem}
-.t9{left:11.2rem;top:40.8rem;width:32rem;font:600 2.2rem/8.4rem var(--head)}
-.t10{left:44.8rem;top:40.8rem;width:89rem;font:850 3.4rem/8.4rem var(--head);font-stretch:108%}
-.t11{left:11.2rem;top:49.2rem;width:32rem;font:600 2.2rem/8.4rem var(--head)}
-.t12{left:44.8rem;top:49.2rem;width:89rem;font:850 3.4rem/8.4rem var(--head);font-stretch:108%}
-.x4{left:8rem;top:57.6rem;width:128rem;height:8.4rem}
-.t13{left:11.2rem;top:57.6rem;width:32rem;font:600 2.2rem/8.4rem var(--head)}
-.t14{left:44.8rem;top:57.6rem;width:89rem;font:850 3.4rem/8.4rem var(--head);font-stretch:108%}
-.x5{left:8rem;top:66rem;width:128rem;height:11.2rem;background:#fff;display:block}
-.t15{left:11.2rem;top:66rem;width:32rem;font:600 2.2rem/8.4rem var(--head)}
-.t16{left:44.8rem;top:68rem;width:89rem;font:850 2.7rem/1.35 var(--head);font-stretch:108%}
+.rows{left:8rem;top:7.2rem;width:128rem}
+.rows>div,.rows>.two{display:grid;grid-template-columns:33.6rem 89rem;height:8.4rem;padding:0 0 0 3.2rem}.rows>.last{height:11.2rem}
+dt{font:600 2.2rem/8.4rem var(--head)}
+dd{font:850 3.4rem/8.4rem var(--head);font-stretch:108%}
+.last dd{font:850 2.7rem/1.35 var(--head);font-stretch:108%;padding-top:2rem}
+a{padding:0;margin:0;text-underline-offset:.8rem}
 }
 </style>

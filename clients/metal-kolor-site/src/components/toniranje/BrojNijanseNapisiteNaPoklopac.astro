@@ -1,24 +1,25 @@
 ---
-// 06 BrojNijanseNapisiteNaPoklopac
+// 06 The note on the lid writes itself on scroll (scripts/toniranje.ts).
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
 import { SITE } from '../../data/site';
 ---
 <section class="sec s" id="broj-nijanse-napisite-na-poklopac" aria-labelledby="broj-nijanse-napisite-na-poklopac-h">
   <div class="stage">
-    <Pic d="in/toniranje-bg-d6" m="in/toniranje-bg-m6" w={1440} mw={390} alt="" class="p1" />
-    <h2 class="h1" id="broj-nijanse-napisite-na-poklopac-h">Broj nijanse<br />napišite na<br />poklopac.</h2>
-    <p class="t1">Zapišite i koja je boja. Kad za godinu dana zatreba još jedna kanta, znaćete šta da tražite.</p>
-    <Btn href={SITE.tel} kind="p" class="b1">Pozovite: 064 852 0101</Btn>
+    <Pic d="in/toniranje-bg-d6" m="in/toniranje-bg-m6" w={1440} mw={390} alt="Poklopac kante sa rukom ispisanom nijansom" class="p1" />
+    <h2 class="h1" data-reveal="1" data-fx="lines" id="broj-nijanse-napisite-na-poklopac-h">Broj nijanse<br />napišite na<br />poklopac.</h2>
+    <p class="t1" data-reveal="2">Zapišite i koja je boja. Kad za godinu dana zatreba još jedna kanta, znaćete šta da tražite.</p>
+    <Btn href={SITE.tel} kind="p" class="b1" data-ev="call" data-reveal="3">Pozovite: 064 852 0101</Btn>
     <p class="t2">Broj na poklopcu je primer.</p>
-    <div class="g1">
-      <div class="t3">dnevna soba</div>
-      <div class="t4">1234</div>
-      <div class="t5">boja za zid, mat</div>
+    <div class="g1" data-lid>
+      <p class="t3">dnevna soba</p>
+      <p class="t4">1234</p>
+      <p class="t5">boja za zid, mat</p>
     </div>
   </div>
 </section>
 <style>
+.g1 p{position:absolute}
 .s{height:64.4rem;background:var(--pale)}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:64.4rem}
 .h1{left:2rem;top:4.4rem;width:35rem;font:900 4.4rem/.98 var(--head);font-stretch:112%;letter-spacing:-.088rem;color:var(--ink);text-align:left}
@@ -29,6 +30,7 @@ import { SITE } from '../../data/site';
 .t3{left:0;top:0;width:22rem;font:500 2.05rem/1.2 var(--hand);color:var(--ink);text-align:center}
 .t4{left:0;top:1.9rem;width:22rem;font:500 6rem/1.2 var(--hand);color:var(--ink);text-align:center}
 .t5{left:0;top:8.8rem;width:22rem;font:500 1.8rem/1.2 var(--hand);color:var(--ink);text-align:center}
+@media(min-width:640px) and (max-width:999px){.p1{left:0;width:39rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}} /* tablets: the lid stays round */
 @media(min-width:1000px){
 .s{height:62rem}
 .p1{left:0;width:144rem;height:62rem}

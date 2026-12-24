@@ -1,129 +1,107 @@
 ---
-// 03 SloziteRam
+// 03 Frame maker: width, height and number of frames; the wall, the arrows and the sum follow (scripts/lajsne.ts).
+// The wall is a picture, the frames are one square moulding stretched to size (border-image), so any size is a real mitred frame.
 import Btn from '../kit/Btn.astro';
-import Pic from '../kit/Pic.astro';
+import Shot from '../kulir/Shot.astro';
+import wallD from '../../assets/in/lajsne-wall-d.webp';
+import wallM from '../../assets/in/lajsne-wall-m.webp';
+import ramD from '../../assets/in/lajsne-ram-d.webp';
+import ramM from '../../assets/in/lajsne-ram-m.webp';
+const FIELDS = [
+  { k: 'w', label: 'Širina rama', v: 90, min: 20, max: 300, step: 5, unit: 'cm', less: 'Uži ram', more: 'Širi ram' },
+  { k: 'h', label: 'Visina rama', v: 180, min: 20, max: 300, step: 5, unit: 'cm', less: 'Niži ram', more: 'Viši ram' },
+  { k: 'n', label: 'Broj ramova', v: 4, min: 1, max: 12, step: 1, unit: '', less: 'Ram manje', more: 'Ram više' },
+];
 ---
-<section class="sec s on-dark" id="slozite-ram" aria-labelledby="slozite-ram-h">
+<section class="sec s on-dark" id="slozite-ram" aria-labelledby="slozite-ram-h" data-ram style={`--ram-d:url(${ramD.src});--ram-m:url(${ramM.src})`}>
   <div class="stage">
-    <Pic d="in/lajsne-bg-d3" m="in/lajsne-bg-m3" w={1440} mw={390} alt="" class="p1" />
-    <h2 class="h1" id="slozite-ram-h">Složite ram</h2>
-    <p class="t1">Mere su primer. Upišite svoje, ukupno metara računa se samo.</p>
-    <svg class="v1" viewBox="0 0 63 18" fill="none" aria-hidden="true"><path d="M3 9H60M3 9l9-6M3 9l9 6M60 9l-9-6M60 9l-9 6" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg>
-    <svg class="v2" viewBox="0 0 18 126" fill="none" aria-hidden="true"><path d="M9 3V123M9 3l-6 9M9 3l6 9M9 123l-6-9M9 123l6-9" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg>
-    <svg class="v3" viewBox="0 0 198 18" fill="none" aria-hidden="true"><path d="M3 9H195M3 9l9-6M3 9l9 6M195 9l-9-6M195 9l-9 6" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></svg>
-    <svg class="v4" viewBox="0 0 18 396" fill="none" aria-hidden="true"><path d="M9 3V393M9 3l-6 9M9 3l6 9M9 393l-6-9M9 393l6-9" fill="none" stroke="#8FD2F5" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></svg>
-    <p class="t2">180 <br class="bm" />cm</p>
-    <p class="t3">90 cm</p>
-    <p class="t4">Širina rama</p>
-    <i class="x1"></i>
-    <i class="x2"></i>
-    <svg class="v5" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14H23" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="4"/></svg>
-    <p class="t5">90<span style="font-size:2.2rem;font-weight:700;letter-spacing:0"> cm</span></p>
-    <i class="x3"></i>
-    <i class="x4"></i>
-    <svg class="v6" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14H23M14 5V23" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="4"/></svg>
-    <p class="t6">Visina rama</p>
-    <i class="x5"></i>
-    <i class="x6"></i>
-    <svg class="v7" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14H23" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="4"/></svg>
-    <p class="t7">180<span style="font-size:2.2rem;font-weight:700;letter-spacing:0"> cm</span></p>
-    <i class="x7"></i>
-    <i class="x8"></i>
-    <svg class="v8" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14H23M14 5V23" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="4"/></svg>
-    <p class="t8">Broj ramova</p>
-    <i class="x9"></i>
-    <i class="x10"></i>
-    <svg class="v9" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14H23" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="4"/></svg>
-    <p class="t9">4<span style="font-size:2.2rem;font-weight:700;letter-spacing:0"> </span></p>
-    <i class="x11"></i>
-    <i class="x12"></i>
-    <svg class="v10" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14H23M14 5V23" fill="none" stroke="#125FB4" stroke-linecap="round" stroke-width="4"/></svg>
-    <p class="t10">Ukupno <br class="bm" />lajsni</p>
-    <p class="t11">21,6 m</p>
-    <p class="t12">4 rama × 5,4 m = 21,6 m. Uzmite malo više, jer se uglovi seku pod 45&nbsp;stepeni.</p>
-    <p class="t13">2 × (90 + 180) = 540 cm, to je 5,4 m po ramu. 4 rama × 5,4 m = 21,6 m. <br />Uzmite malo više, jer se uglovi seku pod 45 stepeni.</p>
-    <Btn href="#upit" kind="w" class="b1">Pošaljite ove mere</Btn>
+    <Shot d={wallD} m={wallM} w={1440} mw={390} alt="" class="p1" />
+    <h2 class="h1" id="slozite-ram-h" data-reveal="1" data-fx="lines">Složite ram</h2>
+    <p class="t1" data-reveal="2" data-fx="fade">Mere su primer. Upišite svoje, ukupno metara računa se samo.</p>
+    <div class="g wall" data-wall aria-hidden="true">
+      {[0, 1, 2, 3].map((i) => <i class="fr" style={`--i:${i}`}><b class="whole"></b><b class="e e1"></b><b class="e e2"></b><b class="e e3"></b><b class="e e4"></b></i>)}
+      <span class="aw"><i></i></span><span class="ah"><i></i></span>
+      <span class="lw"><span data-ram-w>90</span> cm</span>
+      <span class="lh"><span data-ram-h>180</span> <br class="bm" />cm</span>
+    </div>
+    <div class="g">
+      {FIELDS.map((f, i) => (
+        <div class={`f f${i + 1}`} role="group" aria-label={f.label}>
+          <label for={`ram-${f.k}`}>{f.label}</label>
+          <button type="button" data-step={-f.step} data-for={f.k} aria-label={f.less}><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14H23" /></svg></button>
+          <span class="val"><input id={`ram-${f.k}`} name={`ram-${f.k}`} type="text" inputmode="numeric" autocomplete="off" maxlength="3" value={f.v} data-k={f.k} data-min={f.min} data-max={f.max} style={`--c:${String(f.v).length}`} />{f.unit && <span>{f.unit}</span>}</span>
+          <button type="button" data-step={f.step} data-for={f.k} aria-label={f.more}><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14H23M14 5V23" /></svg></button>
+        </div>
+      ))}
+    </div>
+    <div class="g" aria-live="polite">
+      <p class="t10">Ukupno <br class="bm" />lajsni</p>
+      <p class="t11" data-ram-sum>21,6 m</p>
+      <p class="t12"><span class="dt" data-ram-one>2 × (90 + 180) = 540 cm, to je 5,4 m po ramu. </span><span data-ram-all>4 rama × 5,4 m = 21,6 m.</span> <br class="bd" />Uzmite malo više, jer se uglovi seku pod 45&nbsp;stepeni.</p>
+    </div>
+    <Btn href="#upit" kind="w" class="b1" data-ram-send>Pošaljite ove mere</Btn>
   </div>
 </section>
+<script>import '../../scripts/lajsne';</script>
 <style>
-.s{height:82rem;background:#24382F}.stage{height:100%}.stage>*{position:absolute}
+.s{height:82rem;background:#24382F;overflow:clip}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:82rem}
 .h1{left:1.6rem;top:4.4rem;width:35.8rem;font:900 5rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.1rem;color:#fff;text-align:center}
 .t1{left:2.6rem;top:10.6rem;width:33.8rem;font:600 max(12px,1.6rem)/1.45 var(--head);color:#fff;text-align:center}
-.v1{left:3.3rem;top:17.3rem;width:6.3rem;height:1.8rem}
-.v2{left:1rem;top:19.6rem;width:1.8rem;height:12.6rem}
-.v3{display:none}
-.v4{display:none}
-.t2{left:4.4rem;top:24.4rem;width:4.4rem;font:800 max(12px,1.6rem)/1.2 var(--head);color:#fff;text-align:center}
-.t3{left:10.2rem;top:16.8rem;width:8rem;font:800 max(12px,1.6rem)/2.8rem var(--head);color:#fff;text-align:left}
-.t4{left:2rem;top:35rem;width:13rem;font:700 1.7rem/4.8rem var(--head);color:#fff;text-align:left}
-.x1{left:17.8rem;top:35rem;width:4.8rem;height:4.8rem;background:#fff;border-radius:.6rem}
-.x2{display:none}
-.v5{left:18.8rem;top:36rem;width:2.8rem;height:2.8rem}
-.t5{left:22.8rem;top:35rem;width:9.4rem;font:900 2.8rem/4.8rem var(--head);font-stretch:104%;color:#fff;text-align:center;white-space:nowrap;letter-spacing:-.06rem}
-.x3{left:32.2rem;top:35rem;width:4.8rem;height:4.8rem;background:#fff;border-radius:.6rem}
-.x4{display:none}
-.v6{left:33.2rem;top:36rem;width:2.8rem;height:2.8rem}
-.t6{left:2rem;top:40.6rem;width:13rem;font:700 1.7rem/4.8rem var(--head);color:#fff;text-align:left}
-.x5{left:17.8rem;top:40.6rem;width:4.8rem;height:4.8rem;background:#fff;border-radius:.6rem}
-.x6{display:none}
-.v7{left:18.8rem;top:41.6rem;width:2.8rem;height:2.8rem}
-.t7{left:22.8rem;top:40.6rem;width:9.4rem;font:900 2.8rem/4.8rem var(--head);font-stretch:104%;color:#fff;text-align:center;white-space:nowrap;letter-spacing:-.06rem}
-.x7{left:32.2rem;top:40.6rem;width:4.8rem;height:4.8rem;background:#fff;border-radius:.6rem}
-.x8{display:none}
-.v8{left:33.2rem;top:41.6rem;width:2.8rem;height:2.8rem}
-.t8{left:2rem;top:46.2rem;width:13rem;font:700 1.7rem/4.8rem var(--head);color:#fff;text-align:left}
-.x9{left:17.8rem;top:46.2rem;width:4.8rem;height:4.8rem;background:#fff;border-radius:.6rem}
-.x10{display:none}
-.v9{left:18.8rem;top:47.2rem;width:2.8rem;height:2.8rem}
-.t9{left:22.8rem;top:46.2rem;width:9.4rem;font:900 2.8rem/4.8rem var(--head);font-stretch:104%;color:#fff;text-align:center;white-space:nowrap;letter-spacing:-.06rem}
-.x11{left:32.2rem;top:46.2rem;width:4.8rem;height:4.8rem;background:#fff;border-radius:.6rem}
-.x12{display:none}
-.v10{left:33.2rem;top:47.2rem;width:2.8rem;height:2.8rem}
+/* the wall: x y = first frame, w h = its size, p = from frame to frame, f = how thick the moulding is (1 = as drawn). All in rem, set by the script. */
+.wall{--x:3.3;--y:19.6;--w:6.3;--h:12.6;--p:8.7;--f:1;--ms:114;--mw:3.8rem;--mo:1.6rem;--d:2.2rem;--img:var(--ram-m);--t:.55s var(--ease)}
+.wall *{pointer-events:none}
+.fr{left:calc((var(--x) + var(--i)*var(--p))*1rem);top:calc(var(--y)*1rem);width:calc(var(--w)*1rem);height:calc(var(--h)*1rem);transition:left var(--t),top var(--t),width var(--t),height var(--t),opacity .35s}
+.fr.off{opacity:0}
+.fr b{position:absolute;inset:0;border:1px solid transparent;border-image:var(--img) var(--ms) / calc(var(--mw)*var(--f)) / calc(var(--mo)*var(--f)) stretch}
+/* the four lengths of one frame, each cut at 45 degrees; only while they are being glued on */
+.e{visibility:hidden}.e1{clip-path:polygon(-5rem -5rem,calc(100% + 5rem) -5rem,calc(100% - var(--d)) var(--d),var(--d) var(--d))}.e2{clip-path:polygon(calc(100% + 5rem) -5rem,calc(100% + 5rem) calc(100% + 5rem),calc(100% - var(--d)) calc(100% - var(--d)),calc(100% - var(--d)) var(--d))}
+.e3{clip-path:polygon(calc(100% + 5rem) calc(100% + 5rem),-5rem calc(100% + 5rem),var(--d) calc(100% - var(--d)),calc(100% - var(--d)) calc(100% - var(--d)))}.e4{clip-path:polygon(-5rem calc(100% + 5rem),-5rem -5rem,var(--d) var(--d),var(--d) calc(100% - var(--d)))}
+/* arrows: a line with two drawn heads, so they stretch without getting thick */
+.aw,.ah{--a:.9rem;--b:.24rem;color:#8FD2F5;transition:left var(--t),top var(--t),width var(--t),height var(--t)}
+.aw{left:calc(var(--x)*1rem);top:calc((var(--y) - 2.3)*1rem);width:calc(var(--w)*1rem);height:1.8rem}.ah{left:calc((var(--x) - 2.3)*1rem);top:calc(var(--y)*1rem);width:1.8rem;height:calc(var(--h)*1rem)}
+.aw i,.ah i{position:absolute;inset:0}
+.aw i{background:linear-gradient(currentColor,currentColor) .4rem 50%/calc(100% - .8rem) var(--b) no-repeat}.ah i{background:linear-gradient(currentColor,currentColor) 50% .4rem/var(--b) calc(100% - .8rem) no-repeat}
+.aw i::before,.aw i::after,.ah i::before,.ah i::after{content:"";position:absolute;width:var(--a);height:var(--a);border:var(--b) solid currentColor;border-width:var(--b) 0 0 var(--b);border-radius:.12rem}
+.aw i::before{left:.36rem;top:calc(50% - var(--a)/2);transform:rotate(-45deg)}.aw i::after{right:.36rem;top:calc(50% - var(--a)/2);transform:rotate(135deg)}
+.ah i::before{top:.36rem;left:calc(50% - var(--a)/2);transform:rotate(45deg)}.ah i::after{bottom:.36rem;left:calc(50% - var(--a)/2);transform:rotate(225deg)}
+.lw,.lh{color:#fff;font:800 max(12px,1.6rem)/2.8rem var(--head);white-space:nowrap;transition:left var(--t),top var(--t)}
+.lw{left:calc((var(--x) + var(--w) + .6)*1rem);top:calc((var(--y) - 2.8)*1rem)}
+.lh{left:calc((var(--x) + var(--w)/2 - 3.4)*1rem);top:calc((var(--y) + var(--h)/2 - 1.5)*1rem);width:6.8rem;line-height:1.2;text-align:center}
+.wall.low .lh{left:calc(var(--x)*1rem);top:calc((var(--y) + var(--h) + .5)*1rem);text-align:left}.wall.low .lh br{display:none}
+.f{left:0;width:39rem;height:4.8rem}.f>*{position:absolute}.f1{top:35rem}.f2{top:40.6rem}.f3{top:46.2rem}
+.f label{left:2rem;top:0;width:13rem;font:700 1.7rem/4.8rem var(--head);color:#fff}
+.f button{left:17.8rem;top:0;width:4.8rem;height:4.8rem;background:#fff;border-radius:.6rem;display:grid;place-items:center;transition:background-color .25s,opacity .25s}.f button:last-child{left:32.2rem}
+.f button svg{width:2.8rem;height:2.8rem;stroke:var(--btn);stroke-linecap:round;stroke-width:4;transition:transform .25s var(--ease)}
+.f button:active svg{transform:scale(.8)}.f button[aria-disabled=true]{opacity:.55;cursor:default}
+@media(hover:hover){.f button:not([aria-disabled=true]):hover{background:#D3E9FC}}
+.val{left:22.8rem;top:0;width:9.2rem;height:4.8rem;display:flex;align-items:baseline;justify-content:center;gap:.5rem;font:900 2.8rem/4.8rem var(--head);font-stretch:104%;letter-spacing:-.06rem;color:#fff;border-radius:.6rem;transition:background-color .25s}
+.val input{width:calc(var(--c)*.68em);height:4.8rem;padding:0;border:0;background:none;color:inherit;font:inherit;font-stretch:inherit;letter-spacing:inherit;text-align:center;outline:0}
+@supports(field-sizing:content){.val input{field-sizing:content;width:auto;min-width:1ch}}
+.val span{font-size:max(12px,1.6rem);font-weight:700;letter-spacing:0}
+.val:focus-within{outline:.3rem solid var(--light);outline-offset:-.3rem}
+@media(hover:hover){.val:hover{background:rgba(255,255,255,.1)}}
 .t10{left:2rem;top:53.4rem;width:15rem;font:900 2.1rem/1.2 var(--head);font-stretch:106%;color:#fff;text-align:left}
-.t11{left:15rem;top:52.2rem;width:22rem;font:900 6.2rem/7.2rem var(--head);font-stretch:108%;color:#fff;text-align:right;white-space:nowrap;letter-spacing:-.2rem}
-.t12{left:2rem;top:60rem;width:35rem;font:600 max(12px,1.6rem)/1.45 var(--head);color:#fff;text-align:left}
-.t13{display:none}
+.t11{--fit:1;left:15rem;top:52.2rem;width:22rem;font:900 calc(6.2rem*var(--fit))/7.2rem var(--head);font-stretch:108%;color:#fff;text-align:right;white-space:nowrap;letter-spacing:-.2rem}
+.t12{left:2rem;top:60rem;width:35rem;font:600 max(12px,1.6rem)/1.45 var(--head);color:#fff;text-align:left}.dt{display:none}
 .b1{left:2rem;top:66.2rem;width:35rem;height:5.4rem;font-size:1.8rem}
+@media(max-width:999px){.p1 :global(img){object-fit:fill}}
 @media(min-width:1000px){
 .s{height:108rem}
 .p1{left:0;width:144rem;height:108rem}
 .h1{left:12rem;top:6.4rem;width:120rem;font:900 10rem/1.02 var(--head);letter-spacing:-.2rem;font-stretch:112%}
 .t1{left:27rem;top:17.6rem;width:90rem;font:600 2.3rem/1.45 var(--head)}
-.v1{display:none}
-.v2{display:none}
-.v3{left:22.5rem;top:25.3rem;width:19.8rem;height:1.8rem;display:block}
-.v4{left:18.7rem;top:28.6rem;width:1.8rem;height:39.6rem;display:block}
-.t2{left:6rem;top:46.6rem;width:11.8rem;font:800 2.4rem/3.6rem var(--head);text-align:right;white-space:nowrap}
-.t3{left:43.7rem;top:24.4rem;width:12rem;font:800 2.4rem/3.6rem var(--head);white-space:nowrap}
-.t4{left:12rem;top:72.4rem;width:23rem;font:700 2rem/2.8rem var(--head)}
-.x1{display:none}
-.x2{left:12rem;top:76.2rem;width:5.6rem;height:5.6rem;background:#fff;border-radius:.6rem;display:block}
-.v5{left:13.4rem;top:77.6rem}
-.t5{left:17.8rem;top:76.2rem;width:13.2rem;font:900 4.2rem/5.6rem var(--head);letter-spacing:-.1rem;font-stretch:106%}
-.x3{display:none}
-.x4{left:31.2rem;top:76.2rem;width:5.6rem;height:5.6rem;background:#fff;border-radius:.6rem;display:block}
-.v6{left:32.6rem;top:77.6rem}
-.t6{left:40.2rem;top:72.4rem;width:23rem;font:700 2rem/2.8rem var(--head)}
-.x5{display:none}
-.x6{left:40.2rem;top:76.2rem;width:5.6rem;height:5.6rem;background:#fff;border-radius:.6rem;display:block}
-.v7{left:41.6rem;top:77.6rem}
-.t7{left:46rem;top:76.2rem;width:13.2rem;font:900 4.2rem/5.6rem var(--head);letter-spacing:-.1rem;font-stretch:106%}
-.x7{display:none}
-.x8{left:59.4rem;top:76.2rem;width:5.6rem;height:5.6rem;background:#fff;border-radius:.6rem;display:block}
-.v8{left:60.8rem;top:77.6rem}
-.t8{left:68.4rem;top:72.4rem;width:23rem;font:700 2rem/2.8rem var(--head)}
-.x9{display:none}
-.x10{left:68.4rem;top:76.2rem;width:5.6rem;height:5.6rem;background:#fff;border-radius:.6rem;display:block}
-.v9{left:69.8rem;top:77.6rem}
-.t9{left:74.2rem;top:76.2rem;width:13.2rem;font:900 4.2rem/5.6rem var(--head);letter-spacing:-.1rem;font-stretch:106%}
-.x11{display:none}
-.x12{left:87.6rem;top:76.2rem;width:5.6rem;height:5.6rem;background:#fff;border-radius:.6rem;display:block}
-.v10{left:89rem;top:77.6rem}
+.wall{--x:22.5;--y:28.6;--w:19.8;--h:39.6;--p:26.4;--ms:150;--mw:7.5rem;--mo:3rem;--d:4.5rem;--img:var(--ram-d)}
+.aw,.ah{--a:1.1rem;--b:.3rem}.aw{top:calc((var(--y) - 3.3)*1rem)}.ah{left:calc((var(--x) - 3.8)*1rem)}
+.lw,.lh{font:800 2.4rem/3.6rem var(--head)}.lw{left:calc((var(--x) + var(--w) + 1.4)*1rem);top:calc((var(--y) - 4.2)*1rem)}
+.lh,.wall.low .lh{left:calc((var(--x) - 16.5)*1rem);top:calc((var(--y) + var(--h)/2 - 1.8)*1rem);width:11.8rem;text-align:right}
+.f{left:12rem;top:72.4rem;width:25rem;height:9.4rem}.f2{left:40.2rem}.f3{left:68.4rem}
+.f label{left:0;width:23rem;font:700 2rem/2.8rem var(--head)}
+.f button{top:3.8rem;width:5.6rem;height:5.6rem}.f button:first-of-type{left:0}.f button:last-child{left:19.2rem}
+.val{left:5.8rem;top:3.8rem;width:13.2rem;height:5.6rem;font:900 4.2rem/5.6rem var(--head);font-stretch:106%;letter-spacing:-.1rem;gap:.65rem}.val input{height:5.6rem}.val span{font-size:2.2rem}
 .t10{left:98rem;top:71.6rem;width:34rem;font:800 2.2rem/3rem var(--head);text-align:right;font-stretch:100%}
-.t11{left:94rem;top:73.8rem;width:38rem;font:900 10rem/11rem var(--head);letter-spacing:-.4rem;font-stretch:110%}
-.t12{display:none}
-.t13{left:12rem;top:84.8rem;width:72rem;font:600 1.8rem/1.55 var(--head);color:#fff;text-align:left;display:block}
+.t11{left:94rem;top:73.8rem;width:38rem;font:900 calc(10rem*var(--fit))/11rem var(--head);letter-spacing:-.4rem;font-stretch:110%}
+.t12{left:12rem;top:84.8rem;width:78rem;font:600 1.8rem/1.55 var(--head)}.dt{display:inline}
 .b1{left:98rem;top:85.8rem;width:34rem;height:6rem;font-size:1.9rem}
 }
 </style>

@@ -12,7 +12,7 @@ const ALL = require('./inner-sections.json'), OK = process.env.OK || '/home/user
   const c = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: live ? 'no-preference' : 'reduce', hasTouch: !d, deviceScaleFactor: d || opt.film ? 1 : 2 });
   const p = await c.newPage(); p.on('pageerror', (e) => console.log('PAGE ERROR', e.message)); p.on('console', (m) => m.type() === 'error' && console.log('CONSOLE', m.text().slice(0, 400)));
   await p.goto(`http://127.0.0.1:${PORT}${P.url}`, { waitUntil: 'load' }); await p.waitForTimeout(400);
-  const names = Object.keys(P.s), boxes = () => p.$$eval('main > section', (l) => l.map((e) => { const q = e.getBoundingClientRect(); return { y: q.top + scrollY, h: q.height, ask: e.id === 'upit' }; }));
+  const names = Object.keys(P.s), boxes = () => p.$$eval('main > section', (l) => l.map((e) => { const q = e.getBoundingClientRect(); return { y: q.top + scrollY, h: q.height, ask: e.matches('[data-ask]') && e.id === 'upit' && !!e.querySelector('.wall') }; }));
   if (opt.film) {
     const i = names.indexOf(opt.film), s = (await boxes())[i], f = [];
     for (let k = 0; k < 6; k++) { const y0 = Math.max(0, s.y - h * .85), y1 = s.y + s.h - h * .35; await p.evaluate((y) => scrollTo(0, y), y0 + (y1 - y0) * k / 5); await p.waitForTimeout(+(opt.wait || 350)); const q = `${out}/_f${process.pid}-${k}.png`; await p.screenshot({ path: q }); f.push(q); }

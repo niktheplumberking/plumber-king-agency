@@ -42,7 +42,7 @@ function form(sec: HTMLElement) {
     if (busy) return;
     say.textContent = '';
     const bad = [name, tel, msg].filter((el) => mark(el));
-    if (bad.length) { bad[0].focus(); return; }
+    if (bad.length) { bad.sort((x, y) => (x.compareDocumentPosition(y) & 4 ? -1 : 1))[0].focus(); return; }
     if (!f.dataset.to) { tell('Ovo je probna verzija sajta i upit još ne stiže u radnju. Pozovite 064 852 0101.'); return; }
     if ((f.elements.namedItem('website') as HTMLInputElement).value) { location.href = '/hvala/'; return; } // a robot filled the hidden field: nothing is sent
     work(true);
@@ -56,7 +56,7 @@ function form(sec: HTMLElement) {
 }
 
 function wall(sec: HTMLElement) {
-  if (!document.documentElement.classList.contains('motion')) return;
+  if (!document.documentElement.classList.contains('motion') || !sec.querySelector('[data-roller]')) return;
   if (sec.getBoundingClientRect().top + scrollY < innerHeight) return; // already in the first window: the wall is simply painted
   gsap.registerPlugin(ScrollTrigger);
   const $ = (s: string) => sec.querySelector<HTMLElement>(s)!;

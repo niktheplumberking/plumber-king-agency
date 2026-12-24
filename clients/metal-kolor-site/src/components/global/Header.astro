@@ -19,7 +19,7 @@ const PH: Record<string, string> = { '/dostava/': 'van', '/bager-usluge-ruma/': 
       <div class="bar"><div class="stage">
         <nav aria-label="Glavni meni" class="nav only-d"><ul>
           <li data-item="42,0" data-in class="kat"><button type="button" class="tab" aria-expanded="false" aria-controls="kat-menu" data-kat>Katalog<Icon n="down" class="chev" /></button></li>
-          {NAV.map((n, i) => <li data-item={`${49 + i * 6},0`} data-in><a href={n.h} aria-current={path === n.h ? 'page' : undefined}>{n.t}</a></li>)}
+          {NAV.map((n, i) => <li data-item={`${49 + i * 6},0`} data-in><a href={n.h} aria-current={path === n.h ? 'page' : n.h !== '/' && path.startsWith(n.h) ? 'true' : undefined}>{n.t}</a></li>)}
         </ul></nav>
         <p class="mini only-d" aria-hidden="true"><i class="dot" data-dot></i><b data-open-mini></b></p>
         <div class="wrap" data-item="82,70" data-in><a class="tel" href={SITE.tel} aria-label={`Pozovite ${SITE.phone}`}><Icon n="phone" /><span class="only-d">{SITE.phone}</span></a></div>

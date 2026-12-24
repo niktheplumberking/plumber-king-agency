@@ -1,0 +1,15 @@
+---
+// The approved transition between two sections: stands before the lower section and lies over both edges. Decoration only.
+//   <Join d="in/zidovi-join-..." dt={-60} dh={120} m="..." mt mh />   t = top from the edge, h = height, x / w = left and width, in design px
+import Pic from './Pic.astro';
+interface Props { d?: string; dt?: number; dh?: number; dx?: number; dw?: number; m?: string; mt?: number; mh?: number; mx?: number; mw?: number }
+const { d, dt = 0, dh = 0, dx = 0, dw = 1440, m, mt = 0, mh = 0, mx = 0, mw = 390 } = Astro.props;
+const r = (n: number) => `${+(n / 10).toFixed(3)}rem`, full = mx <= 0 && mx + mw >= 390;
+const css = `--dt:${r(dt)};--dh:${r(dh)};--dx:${r(dx)};--dw:${r(dw)};--mt:${r(mt)};--mh:${r(mh)};--mx:${full ? 0 : `calc(50% - 19.5rem + ${r(mx)})`};--mw:${full ? '100%' : r(mw)}`;
+---
+<div class="join" aria-hidden="true" style={css}><Pic d={d} m={m} w={dw} mw={mw} alt="" class="jp" /></div>
+<style>
+.join{position:relative;z-index:3;height:0;pointer-events:none}
+.jp{position:absolute;left:var(--mx);top:var(--mt);width:var(--mw);height:var(--mh)}.jp :global(img){object-fit:fill}
+@media(min-width:1000px){.jp{left:var(--dx);top:var(--dt);width:var(--dw);height:var(--dh)}}
+</style>

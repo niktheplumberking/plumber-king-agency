@@ -4,8 +4,8 @@ import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { store, abs } from '../lib';
 import Sprite from '../components/kit/Sprite.astro'; import Door from '../components/global/Door.astro'; import Header from '../components/global/Header.astro'; import Footer from '../components/global/Footer.astro'; import StickyBar from '../components/global/StickyBar.astro';
-interface Props { title: string; description: string; noindex?: boolean; jsonld?: object[]; home?: boolean }
-const { title, description, noindex, jsonld = [], home } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean; jsonld?: object[]; home?: boolean; crumb?: string }
+const { title, description, noindex, jsonld = [], home, crumb } = Astro.props;
 const site = Astro.site!;
 // Every build is noindex until launch: PUBLIC_NOINDEX=false only in the launch build.
 const off = noindex || String(import.meta.env.PUBLIC_NOINDEX ?? 'true') !== 'false';
@@ -13,18 +13,21 @@ const canonical = abs(Astro.url.pathname, site);
 const imgs = import.meta.glob<{ default: ImageMetadata }>('/src/assets/home/{hall,og}.jpg', { eager: true });
 const og = await getImage({ src: (imgs['/src/assets/home/og.jpg'] ?? imgs['/src/assets/home/hall.jpg']).default, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
 const ogUrl = abs(og.src, site);
+// Breadcrumbs only for Google, never as visible text (Nick). Guides sit under /saveti/.
+const path = Astro.url.pathname, trail = [['Početna', '/'], ...(/^\/saveti\/./.test(path) ? [['Saveti', '/saveti/']] : []), ...(crumb ? [[crumb, path]] : [])];
+const crumbs = crumb ? [{ '@type': 'BreadcrumbList', '@id': `${canonical}#put`, itemListElement: trail.map(([name, h], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(h, site) })) }] : [];
 const graph = { '@context': 'https://schema.org', '@graph': [store(site, ogUrl, abs('/logo.png', site)),
   { '@type': 'WebSite', '@id': abs('/#sajt', site), url: abs('/', site), name: 'Metal Kolor', inLanguage: 'sr-Latn-RS', publisher: { '@id': abs('/#farbara', site) } },
-  { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, description, inLanguage: 'sr-Latn-RS', isPartOf: { '@id': abs('/#sajt', site) }, about: { '@id': abs('/#farbara', site) } }, ...jsonld] };
+  { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, description, inLanguage: 'sr-Latn-RS', isPartOf: { '@id': abs('/#sajt', site) }, about: { '@id': abs('/#farbara', site) } }, ...crumbs, ...jsonld] };
 ---
 <!doctype html>
-<html lang="sr-Latn-RS">
+<html lang="sr-Latn-RS" data-home={home ? '' : undefined}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <script is:inline>
+  <script is:inline define:vars={{ home: !!home }}>
   (function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('entered');return}
-  d.classList.add('motion');var s=false;try{s=sessionStorage.getItem('loader-seen')==='1'}catch(e){}
+  d.classList.add('motion');if(!home)d.classList.add('entered');var s=!home;try{s=sessionStorage.getItem('loader-seen')==='1'}catch(e){}
   if(!s&&!location.hash&&!/[?&]bez-vrata/.test(location.search)&&document.visibilityState!=='prerender')d.classList.add('loading');
   setTimeout(function(){if(!window.__motionReady){d.classList.remove('motion','loading');d.classList.add('entered')}},4000)})();
   </script>

@@ -41,8 +41,20 @@ h1,h2,.h{font-weight:900;font-stretch:112%;letter-spacing:-.02em;line-height:1.0
 .bleed{position:absolute;left:50%;width:100vw;margin-left:-50vw}
 .only-m{display:block}.only-d{display:none!important}
 @media(min-width:1000px){.only-d{display:block!important}.only-m{display:none!important}}
+/* a line break only on the phone (bm) or only on the desktop (bd) */
+.bd{display:none}@media(min-width:1000px){.bd{display:inline}.bm{display:none}}
 .pic{display:block}.pic img{width:100%;height:100%;object-fit:cover}
 /* text in one line per <span class="ln"> with a mask, for the headline entrance */
 .lines{display:flex;flex-direction:column}
 .ln{display:block;overflow:clip;overflow-clip-margin:.02em;padding:.12em .1em .2em;margin:-.12em -.1em -.2em}
 .ln>span{display:block}
+/* from page to page: a short cross-fade, the header stays */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}}
+/* .g = a group: things of one card or one step that belong and move together (absolute, same place as before). Also for <ul class="g"><li class="g">. */
+.g{position:absolute;inset:0;pointer-events:none}.g>*{position:absolute}.g>:not(.g){pointer-events:auto}
+/* a section whose height follows its content (open answers, results) */
+.sec.flow{content-visibility:visible!important}
+/* questions: <ul data-acc> <li> <h3><button>..</button></h3> <div class="ans"><p>..</p></div>. Script: scripts/acc.ts. Without it every answer is open */
+.live>li>.ans{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .6s var(--ease),visibility 0s .6s}
+.live>li>.ans>*{min-height:0;overflow:hidden}
+.live>li.open>.ans{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .6s var(--ease)}

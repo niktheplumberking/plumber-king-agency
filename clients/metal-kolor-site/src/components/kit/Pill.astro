@@ -1,0 +1,16 @@
+---
+// The big round call button: white (or blue) disc with the phone, then the words.
+//   <Pill kind="p" class="c1">Pozovite 064 852 0101</Pill>     place, size and font-size come from your class
+import Icon from './Icon.astro'; import { SITE } from '../../data/site';
+interface Props { kind?: 'p' | 'w'; href?: string; class?: string; [k: string]: any }
+const { kind = 'p', href = SITE.tel, class: c, ...rest } = Astro.props;
+---
+<a href={href} class:list={['pill', `pill-${kind}`, c]} data-ev="call" {...rest}><i><Icon n="phone" /></i><span><slot /></span></a>
+<style is:global>
+.pill{display:flex;align-items:center;height:6.4rem;padding:.8rem;border-radius:9rem;font-weight:900;font-stretch:112%;letter-spacing:-.03rem;line-height:1.1;white-space:nowrap;transition:background-color .35s var(--ease),box-shadow .35s var(--ease)}
+.pill i{height:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none}.pill i svg{width:52%;height:52%}
+.pill span{flex:1;text-align:center;padding:0 1.2rem 0 .6rem}
+.pill-p{background:var(--btn);color:#fff}.pill-p i{background:#fff;color:var(--btn)}
+.pill-w{background:#fff;color:var(--ink)}.pill-w i{background:var(--btn);color:#fff}
+@media(hover:hover){.pill i svg{transition:transform .35s var(--ease)}.pill-p:hover{background:var(--btn-d);box-shadow:0 1rem 2.2rem rgba(18,95,180,.35)}.pill-w:hover{background:var(--pale);box-shadow:0 1rem 2.2rem rgba(4,24,47,.28)}.pill:hover i svg{transform:rotate(-12deg)}}
+</style>

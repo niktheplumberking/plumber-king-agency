@@ -84,12 +84,14 @@ function onLayout(tl: gsap.core.Timeline | undefined) {
   });
 }
 let marks: ScrollTrigger[] = [];
+const first = (el: Element): Element => { const c = [...el.children].filter((x) => x.getClientRects().length); const n = c.find((x) => !x.classList.contains('g')) ?? c[0]; return n ? (n.classList.contains('g') ? first(n) : n) : el; };
 
 /** Everything below: once, when well inside the window. clamp() so the last lines of a page also get their turn. */
 function reveals() {
   marks = gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-shown])').map((el) => {
     const delay = ((Number(el.dataset.reveal) || 1) - 1) * 0.15;
-    return ScrollTrigger.create({ trigger: el, start: 'clamp(top 88%)', once: true, onEnter: () => play(el, delay) });
+    const at = el.classList.contains('g') ? first(el) : el; // a group fills the whole section: its first thing tells where it is
+    return ScrollTrigger.create({ trigger: at, start: 'clamp(top 88%)', once: true, onEnter: () => play(el, delay) });
   });
 }
 

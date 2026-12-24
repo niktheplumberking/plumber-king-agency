@@ -12,3 +12,5 @@ export const store = (site: URL, img: string, logo: string) => ({
   areaServed: { '@type': 'City', name: 'Ruma' },
   sameAs: [SITE.instagram, SITE.facebook].filter(Boolean),
 });
+/** Questions for Google: exactly the words that stand on the page. In the page file: jsonld={[faqLd(FAQ, Astro.url.pathname, Astro.site!)]} */
+export const faqLd = (list: { q: string; a: string }[], path: string, site: URL) => ({ '@type': 'FAQPage', '@id': abs(`${path}#pitanja`, site), mainEntity: list.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });

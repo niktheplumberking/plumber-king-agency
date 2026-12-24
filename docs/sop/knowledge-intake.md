@@ -25,6 +25,8 @@ Phase numbers in rows before 19 Dec v2 use the old numbering (2 = design + build
 
 | Date | Input from Nick | Verdict | Folded into |
 |---|---|---|---|
+| 24 Dec 2026 | Pinterest, Dribbble, Land-book, Awwwards: "when planning and starting the project, we should always revisit these websites and extract as much data/design ideas as possible, and work from there" | Use. All four open in Nick's Chrome; from the cloud only Dribbble fully | `02b-design-rules.md` v1.5 "Reference round"; `05` DS-03; `00` phase 2; `tool-routing.md`; skill `pka-client-site` in repo `pk-brain` |
+| 24 Dec 2026 | MotionSites MCP: count it only if it fits our SOPs | Use as an extra reference shelf only. Its templates, videos, page plans and code don't fit | `tool-routing.md`; `02b` "Reference round" |
 | 24 Dec 2026 | Official GSAP and Lenis packages: "make sure they're fully installed as they should and that you always use them WHEN needed" | Use. GSAP 3.15.1 and Lenis 1.3.32 tested together on a real build | Skill `gsap-lenis` in repo `pk-brain` (kit, test, which plugin for which job); `tool-routing.md` |
 | 23 Dec 2026 | "Hybrid. That is what I like ... mix between those"; too much immersive, "since we've got lots of random content, it may trigger the user to think this is AI built"; later pages too simple, not at one level | Use | `02b-design-rules.md` v1.4, part "Balance" |
 | 24 Dec 2026 | Edward Sturm reel: Google hitting whole sites for bulk AI pages (checked against Google's spam policy, "scaled content abuse") | Use the warning, not the fear: AI writing is allowed, bulk pages without value are not | `04-seo-sop.md` rule 2, penalty safety |

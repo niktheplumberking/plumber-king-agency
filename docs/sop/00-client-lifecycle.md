@@ -52,7 +52,7 @@ private project memory and project files.
 1. **Keyword + page map first** (before design): main service x town keywords, the questions people ask
    (People Also Ask, `OpenSEO` keyword research, `/last30days` for real wording), one page per real service and
    real service area. No thin city pages without local proof (doorway risk).
-2. **Brand audit + direction** (`pka-site-craft` skill method): owned objects, one owned motif, 3 directions, pick one. Two early
+2. **Reference round, then brand audit + direction** (round: `02b` "Reference round"; then `pka-site-craft` skill method): owned objects, one owned motif, 3 directions, pick one. Two early
    stops (from `pka-client-site`): Nick sees the wireframe + component map, then picks the direction.
    Client's own brand, never ours.
 3. **Design in Figma, section by section**: 21st.dev references first for every section, Nick's design rules

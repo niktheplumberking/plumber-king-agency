@@ -24,9 +24,9 @@ async function make(n: string, widths: number[], sizes: string, format: 'avif' |
   return { set: r.srcSet.attribute || `${r.src} ${ws[0]}w`, src: r.src, w: src.width, h: src.height, sizes };
 }
 const ds = `${(w / 14.4).toFixed(1)}vw`, ms = `min(${(mw / 3.9).toFixed(1)}vw, ${Math.round(mw * 1.64)}px)`;
-const dw = [w * .75, w, w * 1.5, w * 2], pw = mw < 300 ? [mw * 1.5, mw * 2, mw * 3] : [mw, mw * 1.5, mw * 2, mw * 2.5];
-const D = d && await make(d, dw, ds, 'avif'), DW = d && await make(d, dw, ds, 'webp');
-const M = m && await make(m, pw, ms, 'avif'), MW = m && await make(m, pw, ms, 'webp');
+const dw = [w, w * 1.5, w * 2], pw = mw < 300 ? [mw * 1.5, mw * 3] : [mw * 1.5, mw * 2, mw * 2.5], two = (a: number[]) => [a[0], a[a.length - 1]]; // WebP is the fallback: two sizes are enough
+const D = d && await make(d, dw, ds, 'avif'), DW = d && await make(d, two(dw), ds, 'webp');
+const M = m && await make(m, pw, ms, 'avif'), MW = m && await make(m, two(pw), ms, 'webp');
 const fb = DW || MW!;
 ---
 <picture class:list={['pic', cls]} {...rest}>

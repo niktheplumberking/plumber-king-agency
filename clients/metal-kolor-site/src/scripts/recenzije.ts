@@ -1,10 +1,11 @@
 /* Recenzije.
  *  Hero   the number is painted on the wall, then the stars, one by one.
- *  Tins   52 ratings are put on the shelf one by one and counted. Follows the scroll.
+ *  Tins   52 ratings are put on the shelf one by one and counted. Once, on time.
  *  Names  rows pass by with the scroll; by hand (finger, mouse, keyboard) any time, also without motion.
- *  Topics the white bars are pushed out, the number counts. Follows the scroll.
+ *  Topics the white bars are pushed out, the number counts. Once, on time.
  *  Rate   the stars fill up to the one under the finger; the link opens Google. */
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ready } from './site';
 import { scrollMoment } from './motion';
 
@@ -14,7 +15,9 @@ const all = <T extends Element = HTMLElement>(s: string, r: ParentNode = documen
 
 function hero() {
   const num = document.querySelector<HTMLElement>('[data-num]'), stars = all('[data-star]');
-  if (!num || !on() || scrollY > 300) return;
+  if (!num) return;
+  const sec = num.closest<HTMLElement>('[data-painted]')!; sec.dataset.on = ''; // from here on GSAP holds the start states
+  if (!on() || scrollY > 300 || document.documentElement.classList.contains('late')) return; // slow line: it is read already, it stays
   // the scratches of the wall come with the paint, otherwise the number shows as a shadow before it is there
   const wall = document.querySelector('[data-scratch]'); if (wall) gsap.fromTo(wall, { opacity: 0 }, { opacity: 1, duration: 0.5, delay: 0.1, ease: 'sine.inOut', clearProps: 'opacity' });
   gsap.fromTo(num, { clipPath: 'inset(-5% 100% -25% 0%)' }, { clipPath: 'inset(-5% 0% -25% 0%)', duration: 1.1, ease: 'power2.inOut', clearProps: 'clipPath' });
@@ -43,15 +46,17 @@ export function stacked(k: number, g: (typeof SHELF)['desk']): string {
   return `polygon(${pts.map(([x, y]) => `${((x / g.W) * 100).toFixed(2)}% ${((y / g.H) * 100).toFixed(2)}%`).join(',')})`;
 }
 function tins(sec: HTMLElement) {
-  const pic = sec.querySelector<HTMLElement>('[data-shelf]')!, num = all('[data-n]', sec), g = wide.matches ? SHELF.desk : SHELF.phone, d = { k: 0 };
-  const GOT = [46, 4, 1, 0, 1]; let was = -1;
+  const pic = sec.querySelector<HTMLElement>('[data-shelf]')!, num = all('[data-n]', sec), d = { k: 0 };
+  const GOT = [46, 4, 1, 0, 1]; let was = -1, g = wide.matches ? SHELF.desk : SHELF.phone;
   const put = () => {
     const k = Math.round(d.k); if (k === was) return; was = k;
     pic.style.clipPath = stacked(k, g);
     let left = k;
     num.forEach((e, i) => { const have = Math.max(0, Math.min(GOT[i], left)); left -= GOT[i]; e.textContent = String(have); e.style.opacity = have || (i === 3 && k >= 51) ? '' : '0'; });
   };
-  scrollMoment(sec, (tl) => { tl.to(d, { k: 52, duration: 1, onUpdate: put }, 0); put(); }, wide.matches ? 'top 24%' : 'top 30%', wide.matches ? 'top -16%' : 'top -12%');
+  put();
+  // starts when most of the shelf stands in the window; a number is there only from its first tin on
+  ScrollTrigger.create({ trigger: sec, start: () => `clamp(${wide.matches ? 74 : 80}% bottom)`, once: true, onEnter: () => { g = wide.matches ? SHELF.desk : SHELF.phone; gsap.to(d, { k: 52, duration: 1, ease: 'sine.inOut', onUpdate: put, onComplete: () => { pic.style.clipPath = ''; } }); } });
 }
 
 function names(sec: HTMLElement) {
@@ -75,15 +80,17 @@ function topics() {
   all('[data-topic]').forEach((t) => {
     const fill = t.querySelector<HTMLElement>('[data-fill]')!, of = t.querySelector('[data-of]')!, num = t.querySelector<HTMLElement>('[data-count]')!, name = t.querySelector('h3')!;
     const n = Number(num.textContent), d = { v: 0 };
-    scrollMoment(fill, (tl) => {
-      num.textContent = '0';
+    const o = () => ((name.offsetLeft - fill.offsetLeft) / name.offsetWidth) * 100; // the name starts a little further in than the bar
+    // Until the bar comes in there is no number at all, so nobody reads a wrong one.
+    gsap.set(fill, { clipPath: 'inset(0% 100% 0% 0%)' }); gsap.set(name, { clipPath: 'inset(0% 110% 0% 0%)' }); gsap.set(of, { opacity: 0 });
+    ScrollTrigger.create({ trigger: fill, start: 'clamp(top 88%)', once: true, onEnter: () => {
       // the bar moves from the left edge; the name rides on it, the number walks in front of it
-      const o = ((name.offsetLeft - fill.offsetLeft) / name.offsetWidth) * 100; // the name starts a little further in
-      tl.fromTo(fill, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1 }, 0)
-        .fromTo(name, { clipPath: `inset(0% ${100 + o}% 0% 0%)` }, { clipPath: `inset(0% ${o}% 0% 0%)`, duration: 1 }, 0)
-        .fromTo(of, { x: () => -fill.offsetWidth }, { x: 0, duration: 1 }, 0)
-        .to(d, { v: n, duration: 1, onUpdate: () => { num.textContent = String(Math.round(d.v)); } }, 0);
-    }, 'top 92%', 'top 52%');
+      gsap.timeline({ defaults: { duration: 0.9, ease: 'sine.inOut' }, onComplete: () => { num.textContent = String(n); } })
+        .fromTo(fill, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', clearProps: 'clipPath' }, 0)
+        .fromTo(name, { clipPath: `inset(0% ${100 + o()}% 0% 0%)` }, { clipPath: `inset(0% ${o()}% 0% 0%)`, clearProps: 'clipPath' }, 0)
+        .fromTo(of, { x: -fill.offsetWidth }, { x: 0, clearProps: 'transform' }, 0).to(of, { opacity: 1, duration: 0.2, clearProps: 'opacity' }, 0)
+        .fromTo(d, { v: 0 }, { v: n, onUpdate: () => { num.textContent = String(Math.round(d.v)); } }, 0);
+    } });
   });
 }
 

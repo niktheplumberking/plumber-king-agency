@@ -11,8 +11,9 @@ const F = [{ k: 'h', t: 'Zid je visok', v: 6, u: 'm' }, { k: 'l', t: 'i dugačak
   <div class="stage">
     <h2 class="h1" id="kvadratura-u-spisak-h" data-reveal="1" data-fx="lines">Kvadratura <br class="bm" />u spisak</h2>
     <div class="say" data-reveal="2">
-      {F.map(({ k, t, v, u }) => <><label for={`kv-${k}`}>{t}</label><span class:list={['fw', k]}><span class="fld" data-box data-v={v}><input id={`kv-${k}`} data-in-kv={k} value={v} inputmode="decimal" autocomplete="off" maxlength="6" /><i>{u}</i></span>{k === 'l' && <b>,</b>}</span></>)}
+      {F.map(({ k, t, v, u }) => <><label for={`kv-${k}`}>{t}</label><span class:list={['fw', k]}><span class="fld" data-box data-v={v}><input id={`kv-${k}`} data-in-kv={k} value={v} inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="kv-e" /><i>{u}</i></span>{k === 'l' && <b>,</b>}</span></>)}
     </div>
+    <p class="err" id="kv-e" role="alert" data-err></p>
     <div class="big" data-kbig><span class="n" data-n>96</span><span class="u" data-u>&nbsp;m²</span></div>
     <p class="fo" data-fo>6 × 18 <br class="bm" />− 12</p>
     <p class="sr" aria-live="polite" data-kv-live></p>
@@ -36,6 +37,7 @@ const F = [{ k: 'h', t: 'Zid je visok', v: 6, u: 'm' }, { k: 'l', t: 'i dugačak
 .fld input{position:absolute;inset:0;width:100%;border:0;background:none;color:inherit;font:inherit;font-stretch:inherit;text-align:left;padding:0 0 0 var(--x,3.4rem);outline:0;border-radius:.4rem}
 .fld:focus-within{box-shadow:0 0 0 .3rem #fff,0 0 0 .6rem var(--btn)}
 .fld.no{border-color:#C62828;color:#C62828}
+.err{left:2rem;top:31rem;width:35rem;font:700 max(12px,1.5rem)/1.8rem var(--head);color:#B3261E}
 .big{left:1.3rem;top:29.96rem;color:var(--btn);font:900 19.6rem/1 var(--head);font-stretch:112%;letter-spacing:-.02em;white-space:nowrap;pointer-events:none}
 .n{display:inline-block;transform-origin:0 88.8%}
 .u{position:absolute;left:28.3rem;top:12.1rem;font-size:6rem;margin-left:-.27em}
@@ -57,6 +59,7 @@ const F = [{ k: 'h', t: 'Zid je visok', v: 6, u: 'm' }, { k: 'l', t: 'i dugačak
 .s{height:116.8rem}
 .h1{left:8rem;top:8.6rem;width:128rem;font-size:8.4rem;line-height:1.02}
 .say{left:8rem;top:19.6rem;width:128rem;display:flex;justify-content:space-between;align-items:center;font:800 3rem/6.2rem var(--head);font-stretch:104%;letter-spacing:-.04rem}
+.err{left:8rem;top:26.4rem;width:128rem;font-size:2rem;line-height:2.8rem}
 .fw.h{width:12.4rem}.fw.l{width:14.5rem}.fw.o{width:14.4rem}.fw.l .fld{width:13.6rem}
 .fw b{left:13.6rem;margin-left:.3rem;font:800 3rem/6.2rem var(--head)}
 .fld{height:6.2rem;font-size:3rem;line-height:5.6rem;letter-spacing:0}

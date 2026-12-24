@@ -11,25 +11,37 @@ if (inputs.length && out && side) {
   const limit = (i: HTMLInputElement, v: number) => Math.min(Number(i.dataset.max), Math.max(Number(i.dataset.min), Math.round(v)));
   const sum = () => `${val.w} × ${val.h} × ${val.d} cm`, door = () => `${document.querySelector<HTMLInputElement>('input[name=sarke]:checked')?.value ?? 'leva'} vrata`;
   const paint = () => { out.textContent = sum(); side.textContent = door(); out.parentElement!.classList.toggle('long', `${sum()}${door()}`.length > 26); };
+  // A number outside the limits is never swapped for another one: the last good measure stays, a line says what is possible.
+  // On the way to 999 there was a 99, so the measure goes back to what it was before the typing (kept).
+  const kept: Record<string, number> = {};
+  const err = document.querySelector<HTMLElement>('[data-mere-err]')!; let late = 0;
+  const good = (i: HTMLInputElement) => i.value !== '' && Number(i.value) === limit(i, Number(i.value));
+  const tell = () => {
+    clearTimeout(late); const bad = inputs.filter((i) => !good(i)); if (bad.length) { bad.forEach((i) => (val[i.dataset.mera!] = kept[i.dataset.mera!])); paint(); }
+    inputs.forEach((i) => (bad.includes(i) ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')));
+    const t = bad[0] ? `${bad[0].dataset.name}: od ${bad[0].dataset.min} do ${bad[0].dataset.max} cm` : ''; if (err.textContent !== t) err.textContent = t;
+    return bad[0];
+  };
+  const soon = () => { clearTimeout(late); if (inputs.every(good)) tell(); else late = window.setTimeout(tell, 700); };
   const wide = (i: HTMLInputElement) => i.style.setProperty('--c', String(Math.max(1, i.value.length)));
   const light = (k: string, on: boolean) => document.querySelectorAll(`[data-tape] .lb[data-on="${k}"]`).forEach((e) => e.classList.toggle('now', on));
   inputs.forEach((i) => {
     const k = i.dataset.mera!, show = () => { i.value = String(val[k]); wide(i); };
-    val[k] = limit(i, Number(i.value) || Number(i.defaultValue)); show();
+    val[k] = kept[k] = Number(good(i) ? i.value : i.defaultValue); wide(i);
     i.closest('[data-val]')!.addEventListener('pointerdown', (e) => { if (e.target !== i) { e.preventDefault(); i.focus(); } }); // the whole box is the field
     i.addEventListener('focus', () => { i.select(); light(k, true); });
     i.addEventListener('blur', () => light(k, false));
-    i.addEventListener('input', () => { i.value = i.value.replace(/\D/g, ''); wide(i); const v = Number(i.value); if (i.value && v === limit(i, v)) { val[k] = v; paint(); } });
-    i.addEventListener('change', () => { if (i.value) val[k] = limit(i, Number(i.value)); show(); paint(); });
+    i.addEventListener('input', () => { i.value = i.value.replace(/\D/g, ''); wide(i); if (good(i)) { val[k] = Number(i.value); paint(); } soon(); });
+    i.addEventListener('blur', () => { if (good(i)) { kept[k] = val[k]; show(); } tell(); });
     i.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') i.blur();
       const up = e.key === 'ArrowUp' ? 1 : e.key === 'ArrowDown' ? -1 : 0; if (!up) return;
-      e.preventDefault(); val[k] = limit(i, val[k] + up); show(); paint();
+      e.preventDefault(); val[k] = kept[k] = limit(i, val[k] + up); show(); paint(); tell();
     });
   });
   document.querySelectorAll<HTMLInputElement>('input[name=sarke]').forEach((r) => r.addEventListener('change', () => { r.closest('[role=radiogroup]')!.classList.add('picked'); paint(); }));
-  document.querySelector('[data-mere-send]')!.addEventListener('click', (e) => { e.preventDefault(); addToAsk('vrata', `Sobna vrata: ${sum()}, ${door()}`); goToAsk(); });
-  paint();
+  document.querySelector('[data-mere-send]')!.addEventListener('click', (e) => { e.preventDefault(); const bad = tell(); if (bad) { bad.focus(); return; } addToAsk('vrata', `Sobna vrata: ${sum()}, ${door()}`); goToAsk(); });
+  paint(); if (!inputs.every(good)) tell(); // the browser brought back what was typed before
 }
 
 /* the tape: down from the lintel to the floor, then across, then into the depth of the wall */

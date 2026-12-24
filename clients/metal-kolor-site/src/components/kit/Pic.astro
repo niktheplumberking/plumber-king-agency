@@ -3,11 +3,12 @@
 //   <Pic d="hall" m="hall-m" w={772} mw={326} alt="..." class="hall" />     size and place come from your CSS class
 //   d / m   file in src/assets/home without extension; "in/name" = src/assets/in (inner pages). Leave one out = nothing on that screen (0 bytes)
 //   w / mw  width in the design, in px (1440 / 390 frame)
+//   q / mq  picture quality, mq only for the phone (default 62)
 //   alt=""  for decoration. `now` only for the hero picture, now="low" for what stands around it.
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
-interface Props { d?: string; m?: string; w?: number; mw?: number; alt: string; class?: string; now?: boolean | 'low'; q?: number; [k: string]: any }
-const { d, m, w = 1440, mw = 390, alt, class: cls, now, q = 62, ...rest } = Astro.props;
+interface Props { d?: string; m?: string; w?: number; mw?: number; alt: string; class?: string; now?: boolean | 'low'; q?: number; mq?: number; [k: string]: any }
+const { d, m, w = 1440, mw = 390, alt, class: cls, now, q = 62, mq = q, ...rest } = Astro.props;
 const all = import.meta.glob<{ default: ImageMetadata }>('/src/assets/{home,in}/*.{jpg,webp}', { eager: true });
 const find = (n: string) => {
   const f = n.includes('/') ? `/src/assets/${n}` : `/src/assets/home/${n}`, k = all[`${f}.webp`] ?? all[`${f}.jpg`];
@@ -16,17 +17,17 @@ const find = (n: string) => {
 };
 const EMPTY = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 const uniq = (a: number[], max: number) => [...new Set(a.map((n) => Math.round(Math.min(n, max))))];
-async function make(n: string, widths: number[], sizes: string, format: 'avif' | 'webp') {
+async function make(n: string, widths: number[], sizes: string, format: 'avif' | 'webp', quality = q) {
   const src = find(n);
   if (import.meta.env.DEV) return { set: `${src.src} ${src.width}w`, src: src.src, w: src.width, h: src.height, sizes }; // dev server: originals, no waiting
   const ws = uniq(widths, src.width);
-  const r = await getImage({ src, widths: ws, width: ws[ws.length - 1], sizes, format, quality: q });
+  const r = await getImage({ src, widths: ws, width: ws[ws.length - 1], sizes, format, quality });
   return { set: r.srcSet.attribute || `${r.src} ${ws[0]}w`, src: r.src, w: src.width, h: src.height, sizes };
 }
 const ds = `${(w / 14.4).toFixed(1)}vw`, ms = `min(${(mw / 3.9).toFixed(1)}vw, ${Math.round(mw * 1.64)}px)`;
 const dw = [w, w * 1.5, w * 2], pw = mw < 300 ? [mw * 1.5, mw * 3] : [mw * 1.5, mw * 2, mw * 2.5], two = (a: number[]) => [a[0], a[a.length - 1]]; // WebP is the fallback: two sizes are enough
 const D = d && await make(d, dw, ds, 'avif'), DW = d && await make(d, two(dw), ds, 'webp');
-const M = m && await make(m, pw, ms, 'avif'), MW = m && await make(m, two(pw), ms, 'webp');
+const M = m && await make(m, pw, ms, 'avif', mq), MW = m && await make(m, two(pw), ms, 'webp', mq);
 const fb = DW || MW!;
 ---
 <picture class:list={['pic', cls]} {...rest}>

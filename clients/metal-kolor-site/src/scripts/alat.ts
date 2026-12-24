@@ -18,7 +18,7 @@ const shown = (e: Element) => e.getClientRects().length > 0;
     if (b.getAttribute('aria-pressed') === 'true') return;
     tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     [...tabs.filter((x) => x !== b).sort((p, q) => +p.dataset.slot! - +q.dataset.slot!), b].forEach((x, i) => (x.dataset.slot = String(i))); // phone: the picked one comes down to the board
-    const id = b.dataset.job!; board.dataset.board = id;
+    const id = b.dataset.job!; board.dataset.board = id; board.setAttribute('aria-label', b.querySelector('.n')!.textContent!);
     sets.forEach((s) => { s.hidden = s.dataset.set !== id; s.classList.toggle('picked', s.dataset.set === id); });
     ask.dataset.askLine = `alat|${b.dataset.line}`; if (sent) addToAsk('alat', b.dataset.line!);
     const top = board.getBoundingClientRect().top; // the tools hang below: bring them into view when they are mostly out of it

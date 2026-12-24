@@ -1,7 +1,7 @@
 /* Guide "Koliko boje treba za sobu?".
  *  calc()    the calculator: reads the fields, says the litres, draws the room to scale, hands the sum to the enquiry form.
  *  list()    the shopping list with tick boxes, also for the enquiry form.
- *  Motion:   the measures are drawn (hero, steps), the wall gets its two coats and the two bars grow with the scroll. */
+ *  Motion:   the measures are drawn (hero, steps), the wall gets its two coats  with the scroll, the two bars grow once. */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './acc';
@@ -39,7 +39,7 @@ function calc(sec: HTMLElement) {
 
   const parse = (s: string) => { const t = s.trim().replace(',', '.'); return /^\d+\.?\d*$|^\.\d+$/.test(t) ? Number(t) : NaN; };
   const name = (k: Key) => input[k].labels![0].querySelector<HTMLElement>(wide.matches ? '.bd' : '.bm')!.textContent!;
-  const wrong = (k: Key, v: number) => { const [a, b] = LIM[k]; return Number.isNaN(v) || (WHOLE.includes(k) && !Number.isInteger(v)) || v < a || v > b ? `${name(k)}: upišite broj od ${say(a)} do ${b}.` : ''; };
+  const wrong = (k: Key, v: number) => { const [a, b] = LIM[k]; return Number.isNaN(v) || (WHOLE.includes(k) && !Number.isInteger(v)) || v < a || v > b ? `${k === 'c' ? 'Izdašnost' : name(k)}: upišite broj od ${say(a)} do ${b}.` : ''; };
   const walls = (v: Vals) => 2 * (v.l + v.w) * v.h, holes = (v: Vals) => v.pw * v.ph * v.pn + v.vw * v.vh * v.vn;
   const need = (v: Vals) => ({ wall: up(((walls(v) - holes(v)) * v.n) / v.c), top: up((v.l * v.w * v.n) / v.c) });
   const line = () => { const r = need(val); return `Proračun: soba ${say(val.l, 2)} × ${say(val.w, 2)} m, visina ${say(val.h, 2)} m, prozori ${val.pn}${val.pn ? ` (${say(val.pw, 2)} × ${say(val.ph, 2)} m)` : ''}, vrata ${val.vn}${val.vn ? ` (${say(val.vw, 2)} × ${say(val.vh, 2)} m)` : ''}, slojeva ${val.n}, izdašnost ${say(val.c, 2)} m²/l. Zidovi ${say(r.wall)} ${litres(r.wall)}, plafon ${say(r.top)} ${litres(r.top)}.`; };
@@ -132,18 +132,20 @@ function wall(sec: HTMLElement) {
     p.style.clipPath = rolled(0);
   }, 'top 72%', wide.matches ? 'top 14%' : 'top 18%');
 }
+/** Two lengths that are compared: they grow once, on time, so they never stand at a wrong length. */
 function bars(sec: HTMLElement) {
-  const [a, b] = all('[data-bar]', sec);
-  scrollMoment(a, (tl) => {
-    // one speed for both: the floor is done after a third of the way
-    tl.fromTo(a, { clipPath: 'inset(0% 100% 0% 0% round 6px)' }, { clipPath: 'inset(0% 0% 0% 0% round 6px)', duration: 0.33 }, 0)
-      .fromTo(b, { clipPath: 'inset(0% 100% 0% 0% round 6px)' }, { clipPath: 'inset(0% 0% 0% 0% round 6px)', duration: 1 }, 0);
-  }, 'top 90%', 'top 48%');
+  const two = all('[data-bar]', sec), from = { clipPath: 'inset(0% 100% 0% 0% round 6px)' };
+  gsap.set(two, from);
+  ScrollTrigger.create({ trigger: two[0], start: 'clamp(top 86%)', once: true, onEnter: () => {
+    // about one speed for both: the short one is there first
+    two.forEach((e, i) => gsap.fromTo(e, from, { clipPath: 'inset(0% 0% 0% 0% round 6px)', duration: i ? 1 : 0.5, ease: 'sine.inOut', clearProps: 'clipPath' }));
+  } });
 }
 /** Measuring lines open from their middle, where the number stands. */
 function lines() {
+  const hero = all<SVGElement>('[data-wide],[data-high]'); hero.forEach((e) => (e.dataset.drawn = '')); // from here on GSAP holds the start state
   const draw = (e: Element, high: boolean, delay = 0) => gsap.fromTo(e, { clipPath: high ? 'inset(50% 0% 50% 0%)' : 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, delay, ease: 'power2.inOut', clearProps: 'clipPath,visibility' });
-  all<SVGElement>('[data-wide]').forEach((e) => draw(e, false, 0.5)); all<SVGElement>('[data-high]').forEach((e) => draw(e, true, 0.5));
+  if (!document.documentElement.classList.contains('late')) hero.forEach((e) => draw(e, 'high' in e.dataset, 0.5));
   all<SVGElement>('[data-mw],[data-mh]').filter((e) => e.getClientRects().length).forEach((e) => {
     const high = 'mh' in e.dataset; gsap.set(e, { clipPath: high ? 'inset(50% 0% 50% 0%)' : 'inset(0% 50% 0% 50%)' });
     ScrollTrigger.create({ trigger: e, start: 'top 45%', once: true, onEnter: () => draw(e, high) });

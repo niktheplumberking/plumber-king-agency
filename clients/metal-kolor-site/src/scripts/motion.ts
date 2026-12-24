@@ -31,7 +31,9 @@ const isOn = () => document.documentElement.classList.contains('motion');
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 function effect(name: string): Fx {
-  const side = matchMedia('(max-width: 999px)').matches ? 40 : 80;
+  const phone = matchMedia('(max-width: 999px)').matches, side = phone ? 40 : 80;
+  // Inner pages stand closer together: a line that rises from far below would cross the one under it.
+  const rise = document.documentElement.dataset.home !== undefined ? 60 : phone ? 22 : 32;
   const to = { x: 0, y: 0, scale: 1, opacity: 1, duration: 1, ease: 'power3.out' };
   switch (name) {
     case 'left': return { from: { x: -side, opacity: 0 }, to };
@@ -44,7 +46,7 @@ function effect(name: string): Fx {
       from: { clipPath: 'inset(0% 0% 100% 0%)', opacity: 1 },
       to: { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 1.2, ease: 'power3.inOut' },
     };
-    default: return { from: { y: 60, opacity: 0 }, to };
+    default: return { from: { y: rise, opacity: 0 }, to };
   }
 }
 
@@ -59,17 +61,21 @@ function play(el: HTMLElement, delay = 0) {
     const html = el.innerHTML;
     el.querySelectorAll('br').forEach((b) => { if (getComputedStyle(b).display === 'none') b.remove(); });
     const split = SplitText.create(el, { type: 'lines', mask: 'lines' });
-    gsap.fromTo(split.lines, { yPercent: 110 },
-      { yPercent: 0, duration: 0.9, delay, stagger: 0.1, ease: 'power3.out', immediateRender: true, onComplete: () => { split.revert(); el.innerHTML = html; } });
+    // The mask leaves room for the tails of g, j, p, for Š and Ž, and for a line wider than its box.
+    (split.masks as HTMLElement[]).forEach((m) => { m.style.overflow = 'visible'; m.style.clipPath = 'inset(-.16em -2em -.24em -2em)'; });
+    gsap.fromTo(split.lines, { yPercent: 135 },
+      { yPercent: 0, duration: 0.9, delay, stagger: 0.1, ease: 'power3.out', immediateRender: true, lazy: false, onComplete: () => { split.revert(); el.innerHTML = html; } });
     return;
   }
   const { from, to } = effect(name === 'lines' ? 'up' : name);
-  gsap.fromTo(el, from, { ...to, delay, immediateRender: true, clearProps: 'transform,opacity,clipPath' });
+  gsap.fromTo(el, from, { ...to, delay, immediateRender: true, lazy: false, clearProps: 'transform,opacity,clipPath' });
 }
 
 /** First screen, in order of data-enter. */
 function enter(step = 0.12) {
   const els = gsap.utils.toArray<HTMLElement>('[data-enter]');
+  // Slow line: the visitor is already reading the first screen. Then it simply stays (class from the head, Base.astro).
+  if (document.documentElement.classList.contains('late')) { els.forEach((el) => (el.dataset.shown = '')); return; }
   const ranks = [...new Set(els.map((el) => Number(el.dataset.enter)))].sort((a, b) => a - b);
   els.forEach((el) => play(el, ranks.indexOf(Number(el.dataset.enter)) * step));
 }
@@ -104,12 +110,13 @@ const onFocus = (e: FocusEvent) => {
 /** A moment the visitor drives by scrolling. Fill the timeline; it goes 0 to 100% with the scroll. Call after startMotion(). */
 export function scrollMoment(trigger: Element, build: (tl: gsap.core.Timeline) => void, start = 'top 75%', end = 'bottom 45%') {
   if (!isOn() || !ctx) return;
-  ctx.add(() => {
-    build(gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger, start: `clamp(${start})`, end: `clamp(${end})`, scrub: 0.8 },
-    }));
-  });
+  const make = () => build(gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger, start: `clamp(${start})`, end: `clamp(${end})`, scrub: 0.8 },
+  }));
+  // Called inside a gsap.matchMedia callback: that one owns the moment. ctx.add there would hand it the whole page, and turning
+  // a tablet would then end every other moment too.
+  if (gsap.core.context()) make(); else ctx.add(make);
 }
 
 /** First visit of a session: the door. The page is locked only until the door is up (label "open"), then it can be used. */

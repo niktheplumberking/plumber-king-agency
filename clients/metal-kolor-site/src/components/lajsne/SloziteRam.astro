@@ -29,11 +29,12 @@ const FIELDS = [
         <div class={`f f${i + 1}`} role="group" aria-label={f.label}>
           <label for={`ram-${f.k}`}>{f.label}</label>
           <button type="button" data-step={-f.step} data-for={f.k} aria-label={f.less}><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14H23" /></svg></button>
-          <span class="val"><input id={`ram-${f.k}`} name={`ram-${f.k}`} type="text" inputmode="numeric" autocomplete="off" maxlength="3" value={f.v} data-k={f.k} data-min={f.min} data-max={f.max} style={`--c:${String(f.v).length}`} />{f.unit && <span>{f.unit}</span>}</span>
+          <span class="val"><input id={`ram-${f.k}`} name={`ram-${f.k}`} type="text" inputmode="numeric" autocomplete="off" maxlength="3" value={f.v} data-k={f.k} data-min={f.min} data-max={f.max} data-name={f.label} data-unit={f.unit && ` ${f.unit}`} aria-describedby="ram-e" style={`--c:${String(f.v).length}`} />{f.unit && <span>{f.unit}</span>}</span>
           <button type="button" data-step={f.step} data-for={f.k} aria-label={f.more}><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14H23M14 5V23" /></svg></button>
         </div>
       ))}
     </div>
+    <p class="err" id="ram-e" role="alert" data-err></p>
     <div class="g" aria-live="polite">
       <p class="t10">Ukupno <br class="bm" />lajsni</p>
       <p class="t11" data-ram-sum>21,6 m</p>
@@ -81,6 +82,8 @@ const FIELDS = [
 .val span{font-size:max(12px,1.6rem);font-weight:700;letter-spacing:0}
 .val:focus-within{outline:.3rem solid var(--light);outline-offset:-.3rem}
 @media(hover:hover){.val:hover{background:rgba(255,255,255,.1)}}
+.val:has([aria-invalid]){box-shadow:inset 0 0 0 .2rem #FFC2BA}
+.err{left:2rem;top:51.2rem;width:35rem;font:700 max(12px,1.5rem)/1.8rem var(--head);color:#FFC2BA}
 .t10{left:2rem;top:53.4rem;width:15rem;font:900 2.1rem/1.2 var(--head);font-stretch:106%;color:#fff;text-align:left}
 .t11{--fit:1;left:15rem;top:52.2rem;width:22rem;font:900 calc(6.2rem*var(--fit))/7.2rem var(--head);font-stretch:108%;color:#fff;text-align:right;white-space:nowrap;letter-spacing:-.2rem}
 .t12{left:2rem;top:60rem;width:35rem;font:600 max(12px,1.6rem)/1.45 var(--head);color:#fff;text-align:left}.dt{display:none}
@@ -99,6 +102,7 @@ const FIELDS = [
 .f label{left:0;width:23rem;font:700 2rem/2.8rem var(--head)}
 .f button{top:3.8rem;width:5.6rem;height:5.6rem}.f button:first-of-type{left:0}.f button:last-child{left:19.2rem}
 .val{left:5.8rem;top:3.8rem;width:13.2rem;height:5.6rem;font:900 4.2rem/5.6rem var(--head);font-stretch:106%;letter-spacing:-.1rem;gap:.65rem}.val input{height:5.6rem}.val span{font-size:2.2rem}
+.err{left:12rem;top:82rem;width:78rem;font-size:1.7rem;line-height:2.4rem}
 .t10{left:98rem;top:71.6rem;width:34rem;font:800 2.2rem/3rem var(--head);text-align:right;font-stretch:100%}
 .t11{left:94rem;top:73.8rem;width:38rem;font:900 calc(10rem*var(--fit))/11rem var(--head);letter-spacing:-.4rem;font-stretch:110%}
 .t12{left:12rem;top:84.8rem;width:78rem;font:600 1.8rem/1.55 var(--head)}.dt{display:inline}

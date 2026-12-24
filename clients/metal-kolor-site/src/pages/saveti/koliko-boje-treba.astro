@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'; import Join from '../../components/kit/Join.astro'; import Ask from '../../components/home/Ask.astro';
+import { getImage } from 'astro:assets'; import hero from '../../assets/in/vodic-h-d.webp';
 import { faqLd, abs } from '../../lib'; import { FAQ } from '../../data/faq-vodic';
 import Hero from '../../components/vodic/Hero.astro';
 import IzracunajteZaSvojuSobu from '../../components/vodic/IzracunajteZaSvojuSobu.astro';
@@ -13,7 +14,8 @@ import StaVamTreba from '../../components/vodic/StaVamTreba.astro';
 import Recenzija from '../../components/vodic/Recenzija.astro';
 import KojaDebljinaStiroporaVamTreba from '../../components/vodic/KojaDebljinaStiroporaVamTreba.astro';
 const site = Astro.site!, url = abs(Astro.url.pathname, site), shop = { '@id': abs('/#farbara', site) };
-const jsonld = [faqLd(FAQ, Astro.url.pathname, site), { '@type': 'Article', '@id': `${url}#clanak`, headline: 'Koliko boje treba za sobu?', datePublished: '2026-12-23', inLanguage: 'sr-Latn-RS', author: shop, publisher: shop, mainEntityOfPage: url }];
+const pic = abs((await getImage({ src: hero, width: 1200, format: 'jpg', quality: 80 })).src, site);
+const jsonld = [faqLd(FAQ, Astro.url.pathname, site), { '@type': 'Article', '@id': `${url}#clanak`, headline: 'Koliko boje treba za sobu?', image: pic, datePublished: '2026-12-23', dateModified: '2026-12-23', inLanguage: 'sr-Latn-RS', author: shop, publisher: shop, mainEntityOfPage: url }];
 ---
 <Base title="Koliko boje treba: kalkulator | Metal Kolor Ruma" description="Izračunajte koliko boje treba za zidove i plafon: površina, slojevi i izdašnost sa kante. Proračun pošaljite u radnju." crumb="Koliko boje treba" jsonld={jsonld}>
   <Hero />

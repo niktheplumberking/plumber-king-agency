@@ -9,7 +9,8 @@ const price = document.querySelector<HTMLElement>('[data-price]');
 if (price) {
   const rows = [...price.querySelectorAll<HTMLElement>('[data-row]')], say = price.querySelector<HTMLElement>('[data-price-say]')!;
   const radio = (r: HTMLElement) => r.querySelector<HTMLInputElement>('input:checked')!;
-  const sentence = () => rows.map((r) => `${r.querySelector('legend')!.textContent} ${radio(r).value}${r.dataset.end}`).join(' ');
+  // "Zemlja je ne znam" is not a sentence: with an unknown in it the message becomes a short list.
+  const sentence = () => rows.some((r) => radio(r).value === 'ne znam') ? `${rows.map((r) => `${r.dataset.name}: ${radio(r).value}`).join(', ')}.` : rows.map((r) => `${r.querySelector('legend')!.textContent} ${radio(r).value}${r.dataset.end}`).join(' ');
   const line = () => `${sentence()} Koliko bi to koštalo?`;
   let added = false, run: gsap.core.Timeline | undefined;
   const was = new Map(rows.map((r) => [r, radio(r)]));

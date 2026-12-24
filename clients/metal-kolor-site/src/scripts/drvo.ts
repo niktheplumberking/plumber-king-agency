@@ -8,9 +8,18 @@ const form = document.querySelector<HTMLFormElement>('[data-four]')!;
 const words = form.querySelector<HTMLElement>('[data-w]')!, meters = form.querySelector<HTMLElement>('[data-m]')!;
 const sizes = [...form.querySelectorAll<HTMLInputElement>('[data-size]')];
 const val = (n: string) => form.querySelector<HTMLInputElement>(`[name=${n}]:checked`)!.value;
+/** Empty is fine (the size is not a must). A size that cannot be is left out of the sentence and a line says what is possible. */
+const good = (x: HTMLInputElement) => { const s = x.value.trim().replace(/[.,]$/, ''), n = Number(s.replace(',', '.')); return !s || (n >= 0.1 && n <= Number(x.dataset.max)); };
+const err = form.querySelector<HTMLElement>('[data-err]')!; let late = 0;
+function tell() {
+  clearTimeout(late); const bad = sizes.filter((x) => !good(x));
+  sizes.forEach((x) => (bad.includes(x) ? x.setAttribute('aria-invalid', 'true') : x.removeAttribute('aria-invalid')));
+  const t = bad[0] ? `${bad[0].dataset.name}: od 0,1 do ${bad[0].dataset.max} m` : ''; if (err.textContent !== t) err.textContent = t;
+  return bad[0];
+}
 function write() {
   const now = val('sada').toLowerCase();
-  const [d, v] = sizes.map((x) => x.value.trim().replace(/[.,]$/, ''));
+  const [d, v] = sizes.map((x) => (good(x) ? x.value : '').trim().replace(/[.,]$/, ''));
   words.textContent = `${val('sta')}, ${val('gde').toLowerCase()}, ${now === 'ništa' ? 'ništa na površini' : now}${d || v ? ',' : ''}`;
   words.parentElement!.classList.toggle('long', words.textContent.length > 27);
   meters.textContent = d && v ? `${d} × ${v} m` : d ? `dužina ${d} m` : v ? `visina ${v} m` : '';
@@ -20,12 +29,13 @@ sizes.forEach((x) => x.addEventListener('input', () => {
   // digits and one comma
   const c = x.value.replace(/\./g, ',').replace(/[^\d,]/g, '').replace(/,(?=.*,)/g, '');
   if (c !== x.value) x.value = c;
-  write();
+  write(); clearTimeout(late); if (sizes.every(good)) tell(); else late = window.setTimeout(tell, 700);
 }));
-const send = (e: Event) => { e.preventDefault(); write(); addToAsk('farbanje', `${words.textContent} ${meters.textContent}`.trim()); goToAsk(); };
+sizes.forEach((x) => x.addEventListener('blur', tell));
+const send = (e: Event) => { e.preventDefault(); write(); const bad = tell(); if (bad) { bad.focus(); return; } addToAsk('farbanje', `${words.textContent} ${meters.textContent}`.trim()); goToAsk(); };
 form.addEventListener('submit', send);
 form.querySelector('[data-send]')!.addEventListener('click', send);
-write(); // the browser may bring back earlier choices
+write(); tell(); // the browser may bring back earlier choices
 
 ready.then(() => {
   if (!document.documentElement.classList.contains('motion')) return;

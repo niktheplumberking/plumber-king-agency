@@ -29,8 +29,9 @@ const WHAT = [['ograda', 'Ograda', 184, 106], ['kapija', 'Kapija', 199, 115], ['
     </fieldset>
     <fieldset class="f4" data-reveal="3">
       <legend>Koliko je veliko?</legend>
-      {[['dužina', '1,2'], ['visina', '1,5']].map(([t, v]) => <label class="m"><span>{t}</span><input type="text" inputmode="decimal" name={t} value={v} maxlength="5" autocomplete="off" data-size /><b>m</b></label>)}
+      {[['dužina', '1,2', 200], ['visina', '1,5', 20]].map(([t, v, max]) => <label class="m"><span>{t}</span><input type="text" inputmode="decimal" name={t} value={v} maxlength="5" autocomplete="off" data-size data-max={max} data-name={t === 'visina' ? 'Visina' : 'Dužina'} aria-describedby="cetiri-e" /><b>m</b></label>)}
     </fieldset>
+    <p class="err" id="cetiri-e" role="alert" data-err></p>
     <div class="x6"></div>
     <p class="t21" id="cetiri-u">Vaš upit</p>
     <output class="t22" aria-live="polite" aria-labelledby="cetiri-u cetiri-r" id="cetiri-r" data-res><span data-w>Kapija, napolju, rđa,</span> <span data-m>1,2 × 1,5 m</span></output>
@@ -75,6 +76,8 @@ input:checked~.fr{opacity:1;transform:none}
 .m input{flex:1;width:0;min-width:0;height:100%;padding:0 .45rem 0 0;border:0;background:none;font:inherit;font-size:max(16px,1.7rem);color:var(--ink);text-align:right;outline:none}
 .m b{border:0;background:none;font:inherit;line-height:1}
 .m:focus-within{border-color:var(--btn);box-shadow:0 0 0 .2rem var(--btn)}
+.m:has([aria-invalid]){border-color:#C0392B}
+.err{left:2rem;top:94.3rem;width:35rem;font:700 max(12px,1.5rem)/2rem var(--head);color:#B3261E}
 .x6{left:calc(19.5rem - 50vw);top:97rem;width:100vw;height:21.2rem;background:var(--ink)}
 .t21{left:2rem;top:99.6rem;width:35rem;font:600 max(12px,1.6rem)/2.4rem var(--head);color:var(--mute);text-align:left}
 .t22{left:2rem;top:102.2rem;width:35.6rem;font:900 2.5rem/3.2rem var(--head);font-stretch:112%;color:#fff;text-align:left;letter-spacing:-.045rem}
@@ -105,6 +108,7 @@ label b{font-size:1.8rem;line-height:4.8rem}
 .f3{left:44rem;width:45rem;grid-template-columns:13.4rem 8.8rem 8.8rem 11rem;column-gap:1rem}
 .f4{left:96.4rem;width:39.6rem;gap:0 1.2rem}
 .m{height:5.2rem;padding:0 1.4rem;font-size:1.8rem}.m span{font-size:1.7rem}
+.err{left:96.4rem;top:88.8rem;width:39.6rem;font-size:1.6rem;line-height:2.4rem}
 .x6{left:8rem;top:93rem;width:128rem;height:12.4rem;border-radius:.8rem}
 .t21{left:12rem;top:95.2rem;width:70rem;font:600 1.7rem/2.6rem var(--head)}
 .t22{left:12rem;top:98.2rem;width:73.4rem;font:900 3.2rem/4.2rem var(--head);letter-spacing:-.058rem;font-stretch:112%}.t22.long{font-size:2.3rem;line-height:4.2rem}

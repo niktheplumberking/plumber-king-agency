@@ -29,6 +29,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [store(site, ogUrl, 
   (function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('entered');return}
   d.classList.add('motion');if(!home)d.classList.add('entered');var s=!home;try{s=sessionStorage.getItem('loader-seen')==='1'}catch(e){}
   if(!s&&!location.hash&&!/[?&]bez-vrata/.test(location.search)&&document.visibilityState!=='prerender')d.classList.add('loading');
+  if(!home)requestAnimationFrame(function(){setTimeout(function(){if(!window.__motionReady)d.classList.add('late')},450)});
   setTimeout(function(){if(!window.__motionReady){d.classList.remove('motion','loading');d.classList.add('entered')}},4000)})();
   </script>
   <title>{title}</title>

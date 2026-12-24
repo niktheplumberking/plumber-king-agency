@@ -16,9 +16,10 @@ const FIELDS = [
     <div class="g">
       {FIELDS.map((f, i) => (
         <div class={`f f${i + 1}`}><label for={`oluk-${f.k}`}>{f.label}</label>
-          <span class="val" data-val><input id={`oluk-${f.k}`} name={`oluk-${f.k}`} type="text" inputmode={f.dec ? 'decimal' : 'numeric'} autocomplete="off" maxlength={f.dec ? 5 : 2} value={f.v} data-m={f.k} data-min={f.min} data-max={f.max} data-step={f.step} data-dec={f.dec ? '' : undefined} style={`--c:${f.v.length}`} />{f.u && <span>{f.u}</span>}</span></div>
+          <span class="val" data-val><input id={`oluk-${f.k}`} name={`oluk-${f.k}`} type="text" inputmode={f.dec ? 'decimal' : 'numeric'} autocomplete="off" maxlength={f.dec ? 5 : 2} value={f.v} data-m={f.k} data-min={f.min} data-max={f.max} data-step={f.step} data-dec={f.dec ? '' : undefined} data-name={f.label} data-unit={f.u && ` ${f.u}`} aria-describedby="oluk-e" style={`--c:${f.v.length}`} />{f.u && <span>{f.u}</span>}</span></div>
       ))}
     </div>
+    <p class="err" id="oluk-e" role="alert" data-err></p>
     <Btn href="#upit" kind="p" class="b1" data-oluk-send>Pošaljite mere</Btn>
     <div class="g house" aria-hidden="true" data-house>
       <Pic d="in/oluci-house" m="in/oluci-house" w={1120} mw={374} alt="" class="p1" />
@@ -42,6 +43,8 @@ const FIELDS = [
 @supports(field-sizing:content){.val input{field-sizing:content;width:auto;min-width:1ch}}
 .val:focus-within{border-color:var(--btn);box-shadow:0 0 0 .2rem var(--btn)}
 @media(hover:hover){.val:hover{border-color:var(--btn)}}
+.val:has([aria-invalid]){border-color:#C0392B}
+.err{left:1.6rem;top:58.2rem;width:35.8rem;font:700 max(12px,1.5rem)/1.8rem var(--head);color:#B3261E}
 .b1{left:1.6rem;top:60.1rem;width:35.8rem;height:5.6rem;font-size:1.7rem}
 .p1{left:.8rem;top:21.2rem;width:37.4rem;height:15.5rem}
 .v1{left:0;top:0;width:39rem;height:36.7rem}.v2{display:none}
@@ -58,6 +61,7 @@ svg g{transition:filter .35s var(--ease)}svg .now{filter:drop-shadow(0 0 .3rem #
 .f{top:23rem;width:29.6rem;height:9.6rem}.f1{left:10.4rem}.f2{left:42rem}.f3{left:73.6rem}
 .f label{width:29rem;font:750 1.8rem/2.6rem var(--head)}
 .val{left:0;top:3.2rem;width:29.6rem;height:6.4rem;padding:0 1.6rem;gap:.6rem;font:750 2.4rem/6rem var(--head)}.val input{height:6rem}
+.err{left:10.4rem;top:32.7rem;width:90rem;font-size:1.6rem;line-height:2.2rem}
 .b1{left:105.2rem;top:26.2rem;width:28.4rem;height:6.4rem;font-size:2rem}
 .p1{left:16rem;top:40.4rem;width:112rem;height:46.4rem}
 .v1{display:none}.v2{left:0;top:0;width:144rem;height:86.8rem;display:block}

@@ -1,8 +1,10 @@
 /* Start states for motion.ts and entrance.ts. They only apply when the head guard added html.motion. */
 html.motion [data-reveal]:not([data-shown],[data-fx='settle']){opacity:0}
 html.motion:not(.entered) [data-in]{opacity:0}
+/* first screen of an inner page: waits for its entrance from the first paint. .late = the script is slow, so the text shows and stays */
+html.motion:not(.late) [data-enter]:not([data-shown],[data-fx='settle']){opacity:0}
 /* first in the page and the only thing drawn until it is up; the hall behind it shows from the moment it opens */
 html.loading{background:#14161B}
 [data-loader]{display:none}
 html.loading [data-loader]{display:block;position:fixed;inset:0;z-index:90;overflow:clip}
-@media print{html.motion [data-in],html.motion [data-reveal]{opacity:1!important}html.loading [data-loader]{display:none}}
+@media print{html.motion [data-in],html.motion [data-reveal],html.motion [data-enter]{opacity:1!important}html.loading [data-loader]{display:none}}

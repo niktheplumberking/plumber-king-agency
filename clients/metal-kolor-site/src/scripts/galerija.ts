@@ -13,11 +13,17 @@ if (row) {
   const io = new IntersectionObserver((l) => l.forEach((x) => x.target.classList.toggle('in', x.intersectionRatio > 0.6)), { root: row, threshold: [0, 0.6, 1] });
   items.forEach((i) => io.observe(i));
   const at = (i: number) => Math.min(items[i].offsetLeft - items[0].offsetLeft, row.scrollWidth - row.clientWidth);
+  // Quick taps count on from the stop the row is still on its way to; a hand on the row, or standing still, forgets it.
+  let goal: number | null = null, rest = 0; const forget = () => { goal = null; }, settle = () => { clearTimeout(rest); rest = window.setTimeout(forget, 200); };
+  row.addEventListener('scroll', settle, { passive: true }); // no scroll step for 0.2 s = it stands still (scrollend is missing in older Safari)
+  ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach((e) => row.addEventListener(e, forget, { passive: true })); addEventListener('resize', forget);
   document.querySelectorAll<HTMLElement>('[data-step]').forEach((b) => b.addEventListener('click', () => {
-    const end = row.scrollWidth - row.clientWidth, x = row.scrollLeft, next = Number(b.dataset.step) > 0;
+    const end = row.scrollWidth - row.clientWidth, x = goal ?? row.scrollLeft, next = Number(b.dataset.step) > 0;
     // The next stop in that direction; after the last one round to the other end.
     const stops = [...new Set(items.map((_, i) => Math.round(at(i))))];
+    if (goal !== null && Math.abs(goal - (next ? end : 0)) < 2) return; // already on its way to the end: the round to the other side needs a tap at rest
     const to = next ? stops.find((s) => s > x + 4) ?? 0 : [...stops].reverse().find((s) => s < x - 4) ?? end;
+    goal = Math.abs(to - row.scrollLeft) > 1 ? to : null; settle();
     row.scrollTo({ left: to, behavior: document.documentElement.classList.contains('motion') ? 'smooth' : 'instant' });
   }));
 }

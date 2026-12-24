@@ -1,5 +1,5 @@
 ---
-// 02 Podaci: the facts of the firm, one row each. The rows are rolled on from the left while you scroll (scripts/firma.ts).
+// 02 Podaci: the facts of the firm, one row each. The rows are rolled on from the left once, on time, when they come in (scripts/firma.ts).
 import { SITE } from '../../data/site';
 ---
 <section class="sec s" id="podaci" aria-label="Podaci">
@@ -21,6 +21,8 @@ import { SITE } from '../../data/site';
 .s{height:88.4rem;background:#fff}.stage{height:100%}
 .rows{position:absolute;left:1.6rem;top:3.6rem;width:35.8rem;margin:0}
 .rows>div{height:9.2rem;padding:1.4rem 1.2rem 0;border-radius:.6rem}
+/* empty from the first paint, until scripts/firma.ts takes over */
+:global(html.motion:not(.late)) .rows:not([data-on])>div{clip-path:inset(0% 100% 0% 0%)}
 .rows>div:nth-child(odd){background:#EDF5FD}.rows>.two{height:12.4rem}.rows>.last{height:14rem}
 dt{font:600 1.7rem/2.6rem var(--head);color:var(--text)}
 dd{margin:0;font:850 2.4rem/1.25 var(--head);font-stretch:108%;color:var(--ink);letter-spacing:-.04rem}

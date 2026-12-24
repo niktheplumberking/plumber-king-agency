@@ -92,11 +92,12 @@ function draw() {
 }
 function go(t: number, s = 0.8) { gsap.killTweensOf(now); if (motion()) gsap.to(now, { t, duration: s, ease: 'power2.inOut', onUpdate: draw, onComplete: draw }); else { now.t = t; draw(); } }
 const pick = () => radios.find((r) => r.checked)!;
-let asked = false;
+let asked = false, sent = false, chosen = Number(pick().value) !== 10; // chosen = the visitor moved the thickness, so it belongs to the enquiry
 const line = () => `Fasadni stiropor, ${pick().value} cm.`;
 radios.forEach((r) => r.addEventListener('change', () => {
+  chosen = true;
   sec.querySelector('[data-t]')!.textContent = r.value; sec.querySelector('[data-o]')!.textContent = r.dataset.left!;
-  go(Number(r.value)); if (asked) addToAsk('stiropor', line());
+  go(Number(r.value)); if (asked || sent) addToAsk('stiropor', line());
 }));
 sec.querySelector('[data-thick-ask]')!.addEventListener('click', () => { asked = true; addToAsk('stiropor', line()); goToAsk(); });
 const redraw = () => { if (Math.abs(now.t - 10) > 0.01) draw(); };
@@ -108,7 +109,6 @@ ready.then(() => { if (!motion() || pick().value !== '10') return; gsap.timeline
 
 /* ---------- 3 the list ---------- */
 const uz = document.querySelector<HTMLElement>('[data-uz]')!, box = [...uz.querySelectorAll<HTMLInputElement>('input')];
-let sent = false;
 const list = () => { const l = box.filter((b) => b.checked).map((b) => b.value); return l.length ? `Uz stiropor: ${l.join(', ')}.` : ''; };
 box.forEach((b) => b.addEventListener('change', () => { if (sent) addToAsk('uz-stiropor', list()); }));
-uz.querySelector('[data-uz-send]')!.addEventListener('click', () => { sent = true; addToAsk('uz-stiropor', list()); goToAsk(); });
+uz.querySelector('[data-uz-send]')!.addEventListener('click', () => { sent = true; if (chosen) addToAsk('stiropor', line()); addToAsk('uz-stiropor', list()); goToAsk(); });

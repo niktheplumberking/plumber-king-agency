@@ -36,3 +36,10 @@ export const CATALOG = [
   { img: 'goods-doorset', t: 'Sobna vrata', s: 'Krilo, štok i lajsne', h: '/sobna-vrata-ruma/' },
   { img: 'goods-tools', t: 'Alat', s: 'Za majstore i kućne radove', h: '/alat-i-pribor/' },
 ];
+/** The page list of the footer. llms.txt uses it too. */
+export const FOOT = [
+  { t: 'Boja i zid', c: 'g1', l: [['Ceo katalog', '/katalog/'], ['Boje za zidove', '/boje-za-zidove/'], ['Boje za fasadu', '/boje-za-fasadu/'], ['Kulir', '/kulir/'], ['Drvo, metal i beton', '/boje-za-drvo-metal-i-beton/'], ['Toniranje boja', '/toniranje-boja/'], ['Ton karta', '/ton-karta-maxima/']] },
+  { t: 'Gradnja', c: 'g2', l: [['Materijal za fasadu', '/materijal-za-fasadu/'], ['Fasadni stiropor', '/fasadni-stiropor/'], ['Gips i suva gradnja', '/gips-ploce-i-suva-gradnja/'], ['Lepak i glet', '/lepak-i-glet-masa/'], ...(SHOW.hidroizolacija ? [['Hidroizolacija', '/hidroizolacija/']] : []), ...(SHOW.vuna ? [['Kamena vuna', '/kamena-vuna-i-zvucna-izolacija/']] : [])] },
+  { t: 'Oluci, vrata, alat', c: 'g3', l: [['Oluci i limovi', '/oluci-i-limovi-ruma/'], ['Lajsne', '/zidne-lajsne/'], ['Sobna vrata', '/sobna-vrata-ruma/'], ['Alat', '/alat-i-pribor/'], ...(SHOW.keramika ? [['Keramika', '/keramika-i-sanitarije/']] : [])] },
+  { t: 'Radnja', c: 'g4', l: [['Dostava', '/dostava/'], ...(SHOW.bager ? [['Bager', '/bager-usluge-ruma/']] : []), ['Za majstore', '/za-majstore/'], ['Saveti', '/saveti/'], ['Recenzije', '/recenzije/'], ['Galerija', '/galerija/'], ['O nama', '/o-nama/']] },
+];

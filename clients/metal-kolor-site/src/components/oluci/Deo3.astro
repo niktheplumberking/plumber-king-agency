@@ -28,7 +28,7 @@ const box = (k: string, v?: V) => (v ? `--${k}x:${v.n[0]}em;--${k}y:${v.n[1]}em;
         <svg class={`v-${k}`} viewBox={k === 'm' ? '0 0 390 664' : '0 0 1440 1030'} fill="none" aria-hidden="true" data-run={k}>
           <g class="water" data-water>{RUN[k].map((d) => <><path class="w1" d={d} pathLength="1000" /><path class="w2" d={d} pathLength="1000" /></>)}</g>
           {PARTS.map((p) => p[k] && <g data-part={p.n} data-t={p[k]!.t}><path class="ld" d={p[k]!.l} pathLength="1000" /><circle cx={p[k]!.c[0]} cy={p[k]!.c[1]} r="7" fill="#fff" stroke="#125FB4" stroke-width="4" /></g>)}
-          <circle class="drop" r={k === 'm' ? 7 : 11} data-drop /><circle class="drop" r={k === 'm' ? 7 : 11} data-drop />
+          <circle class="drop" cx="0" cy="0" r={k === 'm' ? 7 : 11} data-drop /><circle class="drop" cx="0" cy="0" r={k === 'm' ? 7 : 11} data-drop />
         </svg>
       ))}
       <ul>{PARTS.map((p) => <li class:list={{ wide: !p.m }} style={box('m', p.m) + box('d', p.w)} data-name={p.n}>{p.n}</li>)}</ul>

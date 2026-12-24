@@ -2,8 +2,11 @@
 // 02 How many tiles: length x width + spare. The floor is a drawing to scale (scripts/keramika.ts). Without a script the example of the design stands here.
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
+import { getImage } from 'astro:assets';
+import top from '../../assets/in/keramika-f-top.webp';
+const tile = await getImage({ src: top, format: 'webp', quality: 60 }); // half the bytes of the original, looks the same
 ---
-<section class="sec s" id="koliko-plocica-treba" aria-labelledby="koliko-plocica-treba-h" data-tiles>
+<section class="sec s" id="koliko-plocica-treba" aria-labelledby="koliko-plocica-treba-h" data-tiles style={`--tile:url(${tile.src})`}>
   <div class="stage">
     <h2 class="h1" id="koliko-plocica-treba-h" data-reveal="1" data-fx="lines">Koliko pločica treba?</h2>
     <p class="t1" data-reveal="2">Izmerite pod i zidove, oduzmite prozor i vrata, pa dodajte rezervu za sečenje i lom. Uz pločice idu lepak, fug masa, krstići i silikon za uglove.</p>
@@ -30,7 +33,7 @@ import Pic from '../kit/Pic.astro';
 .t1{left:1.6rem;top:11.8rem;width:35.8rem;font:500 1.8rem/1.45 var(--head);color:var(--text)}
 .plan{left:8.2rem;top:30rem;width:26.5rem;height:21.2rem;--u:26.5rem;--g:2.4rem;--fs:2rem;display:grid;place-items:center}
 .floor{position:relative;width:calc(var(--u)*var(--x,1));height:calc(var(--u)*var(--y,.8));transition:width .6s var(--ease),height .6s var(--ease)}
-.tl{position:absolute;inset:0;background:url(../../assets/in/keramika-f-top.webp) 0 0/calc(var(--u)*var(--k,1)) auto;transition:background-size .6s var(--ease)}
+.tl{position:absolute;inset:0;background:var(--tile) 0 0/calc(var(--u)*var(--k,1)) auto;transition:background-size .6s var(--ease)}
 .bar{position:absolute;color:var(--ink)}
 .bx{left:0;right:0;top:calc(-1*var(--g) - .8rem);height:1.6rem;border:solid;border-width:0 .25rem;background:linear-gradient(currentColor,currentColor) 0 50%/100% .25rem no-repeat}
 .by{top:0;bottom:0;left:calc(-1*var(--g) - .8rem);width:1.6rem;border:solid;border-width:.25rem 0;background:linear-gradient(currentColor,currentColor) 50% 0/.25rem 100% no-repeat}

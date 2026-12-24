@@ -1,16 +1,17 @@
 ---
 // One question of the guide, for <ul data-acc>. Closed: one line with a plus. Open: the answer under it, the plus becomes a minus (scripts/acc.ts).
 //   <Row id="..." q="..." a="first paragraph\n\nsecond" open />     size of the closed row: --rh, padding left/right: --rp, on the <ul>
-interface Props { id: string; q: string; a?: string; open?: boolean }
-const { id, q, a, open } = Astro.props;
+//   h = heading level: h4 inside a step, h3 where the questions stand directly under the section headline
+interface Props { id: string; q: string; a?: string; open?: boolean; h?: 'h3' | 'h4' }
+const { id, q, a, open, h: H = 'h4' } = Astro.props;
 ---
 <li class:list={['row', open && 'open']}>
-  <h4><button type="button" aria-expanded={open ? 'true' : 'false'} aria-controls={id}><span>{q}</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8H15" /><path class="v" d="M8 1V15" /></svg></button></h4>
+  <H class="q"><button type="button" aria-expanded={open ? 'true' : 'false'} aria-controls={id}><span>{q}</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8H15" /><path class="v" d="M8 1V15" /></svg></button></H>
   <div class="ans" id={id}><div class="in">{a ? a.split('\n\n').map((t) => <p>{t}</p>) : <slot />}</div></div>
 </li>
 <style>
 .row{background:var(--rb,#EDF5FD);border-radius:.6rem;color:var(--ink)}
-h4{margin:0;font:inherit}
+.q{margin:0;font:inherit;letter-spacing:inherit;color:inherit}
 button{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;width:100%;min-height:var(--rh,4.8rem);padding:0 2rem;font:700 1.7rem/1.25 var(--head);text-align:left;border-radius:.6rem;transition:background-color .35s var(--ease)}
 svg{width:1.6rem;height:1.6rem;flex:none}
 svg path{stroke:var(--btn);stroke-width:2.8;stroke-linecap:round}.v{transform-origin:50% 50%;transition:transform .6s var(--ease)}

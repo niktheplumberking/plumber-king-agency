@@ -3,10 +3,10 @@
 // the others wait beside it. The button takes the whole sentence to the enquiry (scripts/bager.ts).
 import Btn from '../kit/Btn.astro';
 const ROWS = [
-  { k: 'zemlja', t: 'Zemlja je', o: ['tvrda', 'meka', 'ne znam'], on: 'tvrda', e: ',' },
-  { k: 'dubina', t: 'kopa se', o: ['do pola metra', 'oko 1 m', 'dublje', 'ne znam'], on: 'oko 1 m', e: ',' },
-  { k: 'prilaz', t: 'prilaz je', o: ['uzak', 'širok', 'ne znam'], on: 'uzak', e: ',' },
-  { k: 'kuda', t: 'a zemlja', o: ['ostaje na placu', 'odvozi se', 'ne znam'], on: 'ostaje na placu', e: '.' },
+  { k: 'zemlja', n: 'Zemlja', t: 'Zemlja je', o: ['tvrda', 'meka', 'ne znam'], on: 'tvrda', e: ',' },
+  { k: 'dubina', n: 'dubina', t: 'kopa se', o: ['do pola metra', 'oko 1 m', 'dublje', 'ne znam'], on: 'oko 1 m', e: ',' },
+  { k: 'prilaz', n: 'prilaz', t: 'prilaz je', o: ['uzak', 'širok', 'ne znam'], on: 'uzak', e: ',' },
+  { k: 'kuda', n: 'iskopana zemlja', t: 'a zemlja', o: ['ostaje na placu', 'odvozi se', 'ne znam'], on: 'ostaje na placu', e: '.' },
 ];
 const teeth = (n: number, step: number, x: number, top: number, bottom: number, h: number) => Array.from({ length: n }, (_, i) => { const a = x + i * step, c = (top - bottom) / 2; return `M${(a).toFixed(1)} 0h${top}l${-c} ${h}h${-bottom}Z`; }).join('');
 ---
@@ -18,7 +18,7 @@ const teeth = (n: number, step: number, x: number, top: number, bottom: number, 
     <p class="t1">Zavisi od zemlje, dubine, prilaza i toga gde zemlja ide. Dodirnite šta važi za vaš plac<span class="im">.</span><span class="id"> i poruka se piše sama.</span></p>
     <div class="rows">
       {ROWS.map((r) => (
-        <fieldset class={`row r-${r.k}`} data-row={r.k} data-end={r.e}><legend>{r.t}</legend><span class="w" aria-hidden="true">{r.t}</span>
+        <fieldset class={`row r-${r.k}`} data-row={r.k} data-name={r.n} data-end={r.e}><legend>{r.t}</legend><span class="w" aria-hidden="true">{r.t}</span>
           {r.o.map((o) => <label class="o" data-e={r.e}><input type="radio" name={r.k} value={o} checked={o === r.on} autocomplete="off" /><span>{o.replace('1 m', '1\u00a0m')}</span></label>)}
         </fieldset>
       ))}

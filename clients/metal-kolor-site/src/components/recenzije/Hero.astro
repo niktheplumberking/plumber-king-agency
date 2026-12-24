@@ -5,7 +5,7 @@ import Pic from '../kit/Pic.astro';
 import { SITE } from '../../data/site';
 const STAR = 'M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z';
 ---
-<section class="sec s">
+<section class="sec s" data-painted>
   <div class="stage">
     <Pic d="in/recenzije-v-wall" m="in/recenzije-v-wallm" w={1440} mw={390} alt="" class="p1" now />
     <h1 class="h1" data-enter="3" data-fx="lines">Recenzije farbare <br class="bm" />Metal Kolor</h1>
@@ -31,6 +31,8 @@ const STAR = 'M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6
 .b1{left:2.4rem;top:62.2rem;width:34.2rem;height:5.6rem;font-size:1.7rem}
 .b2{left:9.5rem;top:68.2rem;width:20rem;text-align:center;font-size:1.7rem;background:none;color:#fff;border-color:transparent}
 .v{left:4.7rem;top:13.6rem;width:30.5rem;height:5.4rem;overflow:visible}
+/* not there from the first paint on, until scripts/recenzije.ts paints them */
+:global(html.motion:not(.late)) .s:not([data-on]) :is(.v,.t1,.p2){opacity:0}
 .v path{fill:var(--yellow)}
 .t1{left:calc(19.5rem - 50vw);top:20.4rem;width:100vw;text-align:center;color:#F4F6F8;font:900 23.6rem/18.9rem var(--head);font-stretch:112%;white-space:nowrap}
 .t1 span{display:block;letter-spacing:-1.06rem;height:18.9rem}

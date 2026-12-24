@@ -45,8 +45,8 @@ const inp = { h: q<HTMLInputElement>('[data-in-kv=h]'), l: q<HTMLInputElement>('
 const KEYS: K[] = ['h', 'l', 'o'], LIM = { h: [1, 20], l: [1, 200], o: [0, 3999] } as Record<K, number[]>;
 const big = q('[data-kbig]'), nEl = q('[data-n]'), uEl = q('[data-u]'), fo = q('[data-fo]'), wide = matchMedia('(min-width:1000px)');
 let val: Record<K, number> = { h: 6, l: 18, o: 12 }, added = false;
-const r1 = (n: number) => Math.round((n + 1e-9) * 10) / 10, txt = (n: number) => String(r1(n)).replace('.', ',');
-const parse = (s: string) => { const t = s.trim().replace(/\s|m²?$/g, '').replace(',', '.'); return /^\d+\.?\d*$|^\.\d+$/.test(t) ? r1(Number(t)) : NaN; };
+const r1 = (n: number) => Math.round((n + 1e-9) * 10) / 10, r2 = (n: number) => Math.round((n + 1e-9) * 100) / 100, txt = (n: number) => String(r2(n)).replace('.', ','); // measures keep two decimals, only the result has one
+const parse = (s: string) => { const t = s.trim().replace(/\s|m²?$/g, '').replace(',', '.'); return /^\d+\.?\d*$|^\.\d+$/.test(t) ? r2(Number(t)) : NaN; };
 const area = (v = val) => r1(v.h * v.l - v.o);
 const cur = { a: 96 };
 
@@ -64,7 +64,7 @@ function fit() {
     fo.style.transform = `scale(${Math.min(1, (9.2 * R) / fo.offsetWidth)})`;
   }
 }
-function paint() { const t = Number.isInteger(area()) ? String(Math.round(cur.a)) : txt(cur.a); nEl.textContent = t; kv.querySelectorAll('[data-a]').forEach((a) => (a.textContent = t)); fit(); }
+function paint() { const t = Number.isInteger(area()) ? String(Math.round(cur.a)) : txt(r1(cur.a)); nEl.textContent = t; kv.querySelectorAll('[data-a]').forEach((a) => (a.textContent = t)); fit(); }
 const line = () => `Spisak za fasadu: zid ${txt(val.h)} × ${txt(val.l)} m, prozori i vrata ${txt(val.o)} m², ukupno ${txt(area())} m². ${[...kv.querySelectorAll('.list h3')].map((h) => h.textContent).join(', ')}.`;
 let say = 0;
 function set(v: typeof val) {
@@ -80,29 +80,33 @@ const lay = (k: K) => {
   const i = inp[k], b = i.parentElement!; b.dataset.v = i.value || ' ';
   const u = b.querySelector('i')!, cs = getComputedStyle(b, '::before').width; i.style.setProperty('--x', `${u.offsetLeft - parseFloat(cs) - 0.24 * parseFloat(getComputedStyle(b).fontSize)}px`);
 };
-const ok = (k: K, n: number, v: typeof val) => !Number.isNaN(n) && n >= LIM[k][0] && n <= LIM[k][1] && (k !== 'o' || n < v.h * v.l);
-/** While typing: a field that makes no sense yet turns red and the last good result stays. */
-function read() {
-  const v = { h: parse(inp.h.value), l: parse(inp.l.value), o: parse(inp.o.value) }; let good = true;
-  KEYS.forEach((k) => { const g = ok(k, v[k], { h: ok('h', v.h, val) ? v.h : val.h, l: ok('l', v.l, val) ? v.l : val.l, o: 0 }); good &&= g; inp[k].parentElement!.classList.toggle('no', !g); inp[k].toggleAttribute('aria-invalid', !g); if (!g) inp[k].setAttribute('aria-invalid', 'true'); lay(k); });
-  if (good) set(v); return good;
+const ok = (k: K, n: number, v: typeof val) => !Number.isNaN(n) && n >= LIM[k][0] && n <= LIM[k][1] && (k !== 'o' || r1(v.h * v.l - n) > 0);
+/** A number that cannot be is never swapped for another one: the last finished sum stays, the field turns red and a line says what is possible. While typing it waits a moment. */
+const err = q('[data-err]'); let late = 0, kept = val; // kept = the last finished sum: on the way to 25 there was a 2, that is not a result
+function read(now = true) {
+  clearTimeout(late);
+  const v = { h: parse(inp.h.value), l: parse(inp.l.value), o: parse(inp.o.value) }, wall = { h: ok('h', v.h, val) ? v.h : val.h, l: ok('l', v.l, val) ? v.l : val.l, o: 0 };
+  const bad = KEYS.filter((k) => !ok(k, v[k], wall)); KEYS.forEach(lay);
+  const tell = () => {
+    if (bad.length) set(kept);
+    KEYS.forEach((k) => { const b = bad.includes(k); inp[k].parentElement!.classList.toggle('no', b); if (b) inp[k].setAttribute('aria-invalid', 'true'); else inp[k].removeAttribute('aria-invalid'); });
+    const k = bad[0], t = !k ? '' : k === 'o' ? `Prozori i vrata: manje od ${txt(wall.h * wall.l)} m²` : `${k === 'h' ? 'Visina' : 'Dužina'} zida: od ${LIM[k][0]} do ${LIM[k][1]} m`; if (err.textContent !== t) err.textContent = t;
+  };
+  if (now || !bad.length) tell(); else late = window.setTimeout(tell, 700);
+  if (!bad.length) { set(v); if (now) kept = v; } return bad[0];
 }
-/** Leaving a field: the nearest number that is possible. */
-function tidy(k: K) {
-  const n = parse(inp[k].value), top = k === 'o' ? r1(val.h * val.l - 1) : LIM[k][1];
-  inp[k].value = txt(Number.isNaN(n) ? val[k] : Math.min(Math.max(n, LIM[k][0]), Math.max(0, top)));
-  if (k !== 'o') { const w = (parse(inp.h.value) || val.h) * (parse(inp.l.value) || val.l); if ((parse(inp.o.value) || 0) >= w) inp.o.value = '0'; }
-  read();
-}
+/** Leaving a field: the number in its tidy form. */
+const tidy = (k: K) => { const n = parse(inp[k].value); if (!Number.isNaN(n)) inp[k].value = txt(n); read(); };
 KEYS.forEach((k) => {
   const i = inp[k];
-  i.addEventListener('input', read); i.addEventListener('focus', () => i.select()); i.addEventListener('blur', () => tidy(k));
+  i.addEventListener('input', () => read(false)); i.addEventListener('focus', () => i.select()); i.addEventListener('blur', () => tidy(k));
   i.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') i.blur();
     if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
-    e.preventDefault(); i.value = txt((parse(i.value) || 0) + (e.key === 'ArrowUp' ? 1 : -1) * (k === 'h' ? 0.5 : 1)); tidy(k);
+    e.preventDefault(); const n = (parse(i.value) || 0) + (e.key === 'ArrowUp' ? 1 : -1) * (k === 'h' ? 0.5 : 1); i.value = txt(Math.min(LIM[k][1], Math.max(LIM[k][0], n))); tidy(k);
   });
 });
-q('[data-kv-send]').addEventListener('click', () => { KEYS.forEach(tidy); added = true; addToAsk('fasada', line()); goToAsk(); });
+q('[data-kv-send]').addEventListener('click', () => { KEYS.forEach(tidy); const bad = read(); if (bad) { inp[bad].focus(); return; } added = true; addToAsk('fasada', line()); goToAsk(); });
 const place = () => { KEYS.forEach(lay); fit(); };
+read(); // the browser may bring back what was typed before
 document.fonts.ready.then(place); wide.addEventListener('change', place); addEventListener('resize', place);

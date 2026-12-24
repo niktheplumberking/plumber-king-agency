@@ -11,27 +11,40 @@ if (box) {
   const corners = (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'ugao' : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 'ugla' : 'uglova'}`;
   const paint = (k: string) => { const o = box.querySelector(`[data-o="${k}"]`)!; o.textContent = k === 'ugl' ? corners(val[k]) : `${txt(val[k])} m`; o.classList.toggle('long', o.textContent.length > 4); };
   const light = (k: string, on: boolean) => box.querySelectorAll(`[data-l="${k}"],[data-n="${k}"]`).forEach((e) => e.classList.toggle('now', on));
-  box.querySelectorAll<HTMLInputElement>('input[data-m]').forEach((i) => {
+  // A number outside the limits is never swapped for another one: the last good measure stays on the house, a line says what is possible.
+  // On the way to 999 there was a 99, so the measure goes back to what it was before the typing (kept).
+  const kept: Record<string, number> = {}, fields = [...box.querySelectorAll<HTMLInputElement>('input[data-m]')], err = box.querySelector<HTMLElement>('[data-err]')!; let late = 0;
+  const good = (i: HTMLInputElement) => { const v = Number(i.value.replace(',', '.')); return /\d/.test(i.value) && v >= Number(i.dataset.min) && v <= Number(i.dataset.max); };
+  const tell = () => {
+    clearTimeout(late); const bad = fields.filter((i) => !good(i)); bad.forEach((i) => { const k = i.dataset.m!; val[k] = kept[k]; paint(k); });
+    fields.forEach((i) => (bad.includes(i) ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')));
+    const t = bad[0] ? `${bad[0].dataset.name}: od ${bad[0].dataset.min} do ${bad[0].dataset.max}${bad[0].dataset.unit}` : ''; if (err.textContent !== t) err.textContent = t;
+    return bad[0];
+  };
+  const soon = () => { clearTimeout(late); if (fields.every(good)) tell(); else late = window.setTimeout(tell, 700); };
+  fields.forEach((i) => {
     const k = i.dataset.m!, dec = i.dataset.dec !== undefined, min = Number(i.dataset.min), max = Number(i.dataset.max), step = Number(i.dataset.step);
     const read = () => Number(i.value.replace(',', '.')), limit = (v: number) => Math.min(max, Math.max(min, dec ? Math.round(v * 100) / 100 : Math.round(v)));
     const wide = () => i.style.setProperty('--c', String(Math.max(1, i.value.length))), show = () => { i.value = txt(val[k]); wide(); };
-    val[k] = i.value ? limit(read()) : limit(Number(i.defaultValue)); show(); paint(k);
+    if (good(i)) { val[k] = limit(read()); show(); } else { val[k] = Number(i.defaultValue); wide(); } kept[k] = val[k]; paint(k);
     i.closest('[data-val]')!.addEventListener('pointerdown', (e) => { if (e.target !== i) { e.preventDefault(); i.focus(); } }); // the whole box is the field
     i.addEventListener('focus', () => { i.select(); light(k, true); });
     i.addEventListener('blur', () => light(k, false));
     i.addEventListener('input', () => {
       i.value = dec ? i.value.replace(/\./g, ',').replace(/[^\d,]/g, '').replace(/(,.*),/g, '$1') : i.value.replace(/\D/g, '');
-      wide(); const v = read(); if (/\d/.test(i.value) && v === limit(v)) { val[k] = v; paint(k); }
+      wide(); if (good(i)) { val[k] = limit(read()); paint(k); } soon();
     });
-    i.addEventListener('change', () => { if (/\d/.test(i.value)) val[k] = limit(read()); show(); paint(k); });
+    i.addEventListener('blur', () => { if (good(i)) { kept[k] = val[k]; show(); } tell(); });
     i.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') i.blur();
       const up = e.key === 'ArrowUp' ? step : e.key === 'ArrowDown' ? -step : 0; if (!up) return;
-      e.preventDefault(); val[k] = limit(val[k] + up); show(); paint(k);
+      e.preventDefault(); val[k] = kept[k] = limit(val[k] + up); show(); paint(k); tell();
     });
   });
+  if (!fields.every(good)) tell(); // the browser brought back what was typed before
   box.querySelector('[data-oluk-send]')!.addEventListener('click', (e) => {
-    e.preventDefault(); addToAsk('oluci', `Oluci: dužina strehe ${txt(val.duz)} m, broj uglova ${val.ugl}, visina do tla ${txt(val.vis)} m`); goToAsk();
+    e.preventDefault(); const bad = tell(); if (bad) { bad.focus(); return; }
+    addToAsk('oluci', `Oluci: dužina strehe ${txt(val.duz)} m, broj uglova ${val.ugl}, visina do tla ${txt(val.vis)} m`); goToAsk();
   });
 }
 

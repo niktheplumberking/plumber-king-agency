@@ -18,11 +18,14 @@ ready.then(() => {
   const q = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!, all = (s: string) => [...document.querySelectorAll<HTMLElement>(s)];
   const once = (tl: gsap.core.Timeline, end?: () => void) => tl.eventCallback('onComplete', () => { tl.scrollTrigger?.kill(false, true); end?.(); }); // done stays done
 
+  const run: gsap.core.Timeline[] = [], finish = (tl?: gsap.core.Timeline) => { if (tl?.scrollTrigger) tl.progress(1); }; // the approved picture, at once
+  matchMedia('(min-width:1000px)').addEventListener('change', () => run.forEach(finish)); // a turned tablet has other parts: no half-painted wall
+
   // 1. The strip: written by hand, stamped, then a line from each part to its name.
   const pen = q('[data-pen]'), stamp = q('[data-stamp]'), parts = all('[data-part]');
   gsap.registerPlugin(DrawSVGPlugin);
   scrollMoment(q('[data-num]'), (tl) => {
-    once(tl, () => gsap.set([pen, ...parts], { clearProps: 'clipPath,opacity,transform' }));
+    run[0] = tl; once(tl, () => gsap.set([pen, ...parts], { clearProps: 'clipPath,opacity,transform' }));
     tl.fromTo(stamp, { scale: 1.5, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: -6, duration: 0.25, ease: 'power2.in' }, 0)
       .fromTo(pen, { clipPath: 'inset(-20% 100% -20% 0%)' }, { clipPath: 'inset(-20% 0% -20% 0%)', duration: 0.6 }, 0.2);
     if (wide) {
@@ -51,8 +54,9 @@ ready.then(() => {
   };
   edge();
   scrollMoment(bare, (tl) => {
-    once(tl, () => { four.classList.remove('live'); gsap.set(panels, { clearProps: 'opacity' }); });
+    run[1] = tl; once(tl, () => { bare.style.clipPath = ''; four.classList.remove('live'); gsap.set(panels, { clearProps: 'opacity' }); });
     tl.fromTo(s, { k: -4 }, { k: 104, duration: 1, onUpdate: edge }, 0);
     panels.forEach((p, i) => tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.14 }, (i + (wide ? 0.75 : 0.6)) / 4 - 0.02));
   }, wide ? 'top 45%' : 'top 70%', wide ? 'bottom 100%' : 'bottom 85%');
+  four.querySelector('ul')!.addEventListener('focusin', () => finish(run[1])); // keyboard: the links are there when the focus comes
 });

@@ -32,7 +32,7 @@ from its `SKILL.md` in `~/.claude/plugins/cache/`:
 | 1-2 Idea research, start of every project | Reference round (rule: `02b` "Reference round") | Tested 24 Dec 2026. Pinterest, Land-book, Awwwards, Dribbble: Claude in Chrome in Nick's browser (Pinterest is signed in there). Without his Chrome: Dribbble opens in the cloud browser, Pinterest shows a sign-in box over the results, Land-book has a robot check and Awwwards failed. Never click through a robot check. Close the tabs after |
 | 1-2 Idea research, start of every project | Extra shelf after the sites above | MotionSites MCP: `find_designs`, `search_prompts`, then `get_prompt` (20 opens a day). Good for footers, scroll-motion ideas, inner heroes with a centred person. Only ideas: no templates, videos, page plans or its code, and never its prompt text or code in a public repo (its terms) |
 | 2 Design | Styles, palettes, fonts | ui-ux-pro-max |
-| 2 Design | Figma frames | Figma MCP: `create_session` first, load the figma-use guidance, then `use_figma`; set the current page every call |
+| 2 Design | Figma frames, websites and apps | Figma MCP: `create_session` first, load Figma's own skills for the job (table "Figma's own skills" below), then `use_figma`; set the current page every call |
 | 2 Design | Copy a motion from a site or clip | `/reanimate` (needs Bun) |
 | 3 Development | Code + motion | Next.js/Astro static, GSAP + Lenis: always when a site needs motion, set up from the tested kit in skill `gsap-lenis` (repo `pk-brain`); `mcp__21st_dev__check` on the UI files afterwards |
 | 3 Development | Images/video | Higgsfield (ask before more than 30 credits; few AI photos, each approved) |
@@ -50,6 +50,23 @@ from its `SKILL.md` in `~/.claude/plugins/cache/`:
 | any | Save tokens | RTK, only in a session that has this repo alone (hooks do not run in sessions with several repos) |
 | any | Structure a folder, repo or knowledge base | skill `icm-architect` in repo `pk-brain` |
 | outreach | Cold email | Sellbird (own thread) |
+
+## Figma's own skills (Nick, 24 Dec 2026: every thread loads them for Figma work)
+They come with the Figma connection, nothing to install. Open one with `mcp__Figma__get_figma_skill`, uri
+`skill://figma/<name>/SKILL.md`; the full list is `skill://index.json`. Load only what the job needs.
+
+| Job | Load |
+|---|---|
+| Anything drawn or changed in a Figma file | `figma-use`, always first |
+| A page or app screen | + `figma-generate-design` |
+| Colours, text styles, buttons and other shared parts with all their states | + `figma-generate-library` |
+| Links between screens, a click-through demo for the client | + `figma-add-prototyping` |
+| Animation inside Figma | + `figma-use-motion` |
+| Depth, tilt, 3D / a moving or textured effect (only when the design asks for it) | + `figma-3d-transforms` / `figma-shaders` |
+| Turning the approved Figma into code | `figma-design-to-code`; animated parts + `figma-implement-motion` |
+
+They say how to build the file, not how it should look: `02b` and the client's brand win on every look question. Where they say to reuse
+a ready-made library, use the client's own parts, not a public kit. Their image and drawing tools can use Figma AI credits.
 
 ## Installed but off (heavy, about 6 KB of context each)
 gstack, mattpocock-skills. Turn on for code-heavy work: `claude plugin enable gstack@gstack --scope project`.

@@ -9,6 +9,7 @@ One job: a Figma design that is planned to rank and to get calls, and that looks
 - Reference (every run): `../../04-seo-sop.md` (4A.2 only, for the keyword and page map)
 
 Skills: `pka-client-site` and `pka-site-craft` (repo pk-brain). Tools: `../../tool-routing.md`, rows for phase 2.
+Before any Figma work: load Figma's own skills for the job (table in `../../tool-routing.md`).
 Fonts: the private register `/mnt/project-files/plumber-king-agency/sop/font-register.md` (DS-08).
 Do NOT load: the rest of the SEO SOP, other clients' designs (except the benchmark you compare with).
 

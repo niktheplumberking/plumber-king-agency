@@ -11,6 +11,7 @@ Do NOT load: the whole SOP set. Open only the file a lesson changes.
 
 ## Process
 Lines RF-01 to RF-04 after every stage; RF-05 at the end of the client.
+If the stage fell short on quality, search for a skill or tool that would have helped (`find-skills`, rule in `pk-brain` `_shared/rules.md`) and suggest it to Nick.
 
 ## Outputs
 - Filled reflection -> the client's private folder

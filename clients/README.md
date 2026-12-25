@@ -9,5 +9,5 @@ Each client is its own app in its own folder; the agency site at the repo root i
 | `metal-kolor-site/` | Metal Kolor (paint and building-materials shop, Ruma, Serbia), Astro, homepage in progress; rules: its `BUILDERS.md` | built here from the approved Figma | none yet |
 
 The rejected Paul v2 (`plumbing-by-paul-site/`) stays only on `claude/project-thread-onzaga`.
-The Vercel projects still deploy from those branches until someone repoints them.
+The Vercel previews are not connected to this repo (25 Dec 2026): a push uploads nothing. After a change, upload that one site by hand (pk-brain `tools/vercel-preview/`).
 New client: add `clients/<client-slug>/` here.

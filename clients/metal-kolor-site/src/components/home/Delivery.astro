@@ -1,6 +1,6 @@
 ---
-// 7 Delivery: the van drives up its road with the scroll. The approved photo is taken apart into road + van (with its own shadow)
-// + wheel hubs; at the end of the drive they add up to the approved photo again. No new picture.
+// 7 Delivery: the van drives up its road with the scroll. The approved photo is taken apart into the empty road (nothing of the van left in it),
+// the van with its shadow (pure shade, no ground in it, so it falls on whatever lies under it) and the wheel hubs. Phone: without the rating board.
 import Pic from '../kit/Pic.astro'; import Btn from '../kit/Btn.astro';
 import { SITE } from '../../data/site';
 const STARS = [[5, SITE.rating.five], [4, 4], [3, 1], [2, 0], [1, 1]];
@@ -15,21 +15,20 @@ const HUBS = [
   <div class="sky"></div>
   <div class="stage">
     <div class="photo" data-road>
-      <Pic d="delivery-road" m="delivery-road" w={1440} mw={862} alt="Kombi farbare Metal Kolor na putu pored žitnog polja" class="fill" />
+      <Pic d="delivery-road2" m="delivery-road2" w={1440} mw={862} alt="Kombi farbare Metal Kolor na putu pored žitnog polja" class="fill" />
       <div class="van" data-van>
-        <Pic d="delivery-van" m="delivery-van" w={1133} mw={678} q={72} alt="" class="body" />
+        <Pic d="delivery-van2" m="delivery-van2" w={1133} mw={678} q={72} alt="" class="body" />
         {HUBS.map(([n, x, y, a, b, d]) => <span class="hub" style={`left:${x}%;top:${y}%;transform:matrix(${a / 30},${b / 30},${b / 30},${d / 30},0,0)`}><i data-hub><Pic d={`delivery-wheel-${n}`} m={`delivery-wheel-${n}`} w={64} mw={42} alt="" class="fill" /></i></span>)}
       </div>
     </div>
     <i class="haze bleed"></i><i class="dusk bleed"></i>
     <Pic d="spill" m="spill-m" alt="" class="spill bleed" />
-    <Pic m="verge-m" alt="" class="verge bleed" />
 
     <h2 class="h" id="del-h" data-reveal="1" data-fx="lines">Vi radite. <br class="pm" />Mi dovozimo.</h2>
     <p class="lead" data-reveal="2">Recite šta vam treba i gde. <br class="pm" />Prevoz dogovaramo.</p>
     <div class="ask" data-reveal="3"><Btn href="#upit" class="b">Pitajte za dostavu</Btn></div>
 
-    <i class="foot only-d"></i><Pic d="post2" alt="" class="pole" />
+    <i class="foot only-d"></i><i class="foot f2 only-d"></i><Pic d="post2" alt="" class="pole" />
     <ol class="steps">{STEPS.map((t) => <li>
       <svg class="only-d" viewBox="0 0 248 72" fill="none" aria-hidden="true"><path fill="#fff" d="M0 0H216L248 36L216 72H0Z" /><path fill="#125FB4" d="M5 5H214L241 36L214 67H5Z" /><path class="dim" data-dim fill="#04182F" d="M0 0H216L248 36L216 72H0Z" /></svg>
       <svg class="only-m" viewBox="0 0 118 40" fill="none" aria-hidden="true"><path fill="#fff" d="M0 0H98L118 20L98 40H0Z" /><path fill="#125FB4" d="M4 4H96L112 20L96 36H4Z" /><path class="dim" data-dim fill="#04182F" d="M0 0H98L118 20L98 40H0Z" /></svg>
@@ -37,7 +36,7 @@ const HUBS = [
 
     <Pic d="delivery-sign-d" alt="" class="post" />
     <div class="board" data-board>
-      <Pic d="panel" m="sign-m" w={336} mw={350} alt="" class="fill" />
+      <Pic d="panel" w={336} alt="" class="fill" />
       <p class="big">{SITE.rating.five} od {SITE.rating.count}</p><p class="sub">ocene na Google-u su petice</p>
       <ul class="bars">{STARS.map(([s, n]) => <li><span>{s}<span class="sr"> od 5:</span></span><i class="bar">{n > 0 && <b data-bar style={`width:max(${(n / SITE.rating.count * 100).toFixed(1)}%,.9rem)`}></b>}</i><span class="n">{n}</span></li>)}</ul>
       <p class="date">stanje {SITE.rating.date}</p>
@@ -46,22 +45,22 @@ const HUBS = [
 </section>
 <script>import '../../scripts/delivery';</script>
 <style>
-.s{background:#1D2C42;height:99rem;height:round(up,99rem,1px)}
+.s{background:#1D2C42;height:68rem;height:round(up,68rem,1px)}
 .stage{height:100%}
 .sky{position:absolute;inset:0 0 auto;height:42rem;background:linear-gradient(#5F9BD6,#84B2E0 60%,#8DB8E3)}
 .photo{position:absolute;left:-22.4rem;top:19.1rem;width:86.2rem;height:48.7rem}
 .fill{position:absolute;inset:0;width:100%;height:100%}
 /* the van's own vanishing point: scaling around it is driving */
 .van{position:absolute;inset:0;transform-origin:-17.5% 45.574%}
-.body{position:absolute;left:0;top:38.525%;width:78.704%;height:59.016%;-webkit-mask:linear-gradient(90deg,transparent,#000 20%);mask:linear-gradient(90deg,transparent,#000 20%)} /* its shadow on the grass runs out softly */
+.body{position:absolute;left:0;top:38.525%;width:78.704%;height:59.016%}
 /* one photo px = --p */
 .photo{--p:calc(86.2rem / 2160)}
 .hub{position:absolute;width:calc(var(--p) * 60);height:calc(var(--p) * 60);margin:calc(var(--p) * -30) 0 0 calc(var(--p) * -30)}
 .hub i{position:absolute;inset:0}
 .haze{top:19.1rem;height:13rem;background:linear-gradient(#7DAEDE,rgba(125,174,222,0))}
 .dusk{top:51rem;height:19rem;background:linear-gradient(rgba(29,44,66,0),rgba(29,44,66,.06) 20%,rgba(29,44,66,.26) 40%,rgba(29,44,66,.58) 60%,rgba(29,44,66,.9) 80%,#1D2C42 87%)}
-.spill{top:0;height:6.4rem}.verge{top:80rem;height:19rem}
-.spill :global(img),.verge :global(img){object-fit:fill}
+.spill{top:0;height:6.4rem}
+.spill :global(img){object-fit:fill}
 .h{position:absolute;left:1rem;top:7.2rem;width:37rem;font-size:5rem}
 .lead{position:absolute;left:2rem;top:18.8rem;width:35rem;font-size:1.7rem;font-weight:650;line-height:1.35;text-align:center}
 .ask{position:absolute;left:2rem;top:24.8rem;width:35rem}
@@ -71,18 +70,7 @@ const HUBS = [
 .steps svg{position:absolute;inset:0;width:100%;height:100%}
 .steps span{position:absolute;left:1rem;top:0;width:9rem;text-align:center}
 .dim{opacity:0}
-.board{position:absolute;left:2rem;top:68.8rem;width:35rem;height:24.9rem;color:var(--ink)}
-.board>*{position:absolute}
-.board p,.bars{left:4.6rem;white-space:nowrap}
-.big{top:1.5rem;font:900 3.8rem/1.05 var(--head);font-stretch:112%;letter-spacing:-.1rem}
-.sub{top:5.4rem;font-weight:700;font-size:max(12px,1.6rem);line-height:1.3}
-.bars{top:7.8rem;width:25.6rem;font-weight:700;font-size:max(12px,1.4rem);line-height:1.4rem;color:var(--text)}
-.bars li{height:1.475rem;display:flex;align-items:flex-start}
-.bars li>span:first-child{width:1.8rem}
-.bar{position:relative;width:20.8rem;height:.9rem;margin-top:.25rem;border-radius:.5rem;background:#D5DBE4}
-.bar b{position:absolute;left:0;top:0;height:100%;border-radius:.5rem;background:var(--star)}
-.n{margin-left:auto}
-.date{top:15.2rem;font-size:max(12px,1.4rem);line-height:1.6rem;color:var(--text)}
+.board{display:none}
 @media(min-width:1000px){
 .s{height:94rem;height:round(up,94rem,1px)}
 /* --w: the road photo, always as wide as the window, and so wide that its place for the van (at 30 %) is right of the board. --t: its top, the horizon stays at 54.2rem.
@@ -92,7 +80,8 @@ const HUBS = [
 .photo{left:calc(-1*var(--e));top:var(--t);width:var(--w);height:calc(.56458*var(--w));--p:calc(144rem / 2160)}
 .van{inset:auto;left:calc(.3*var(--w) - 43.2rem);top:calc(.2573*var(--w) - 37.05rem);width:144rem;height:81.3rem}
 .s::after{content:'';position:absolute;left:0;right:0;top:0;height:2.2rem;background:linear-gradient(#2A2622,rgba(42,38,34,0));pointer-events:none}
-.haze{top:var(--t);height:15rem;background:linear-gradient(#84B2E0,rgba(132,178,224,0))}
+/* the paint above ends in this blue; it thins out over the photo's sky, so no edge shows where the paint stops */
+.haze{top:0;height:36rem;background:linear-gradient(#5F9AD4 11.4rem,rgba(95,154,212,.74) 16rem,rgba(95,154,212,.4) 22rem,rgba(95,154,212,.13) 29rem,rgba(95,154,212,0))}
 .dusk{top:77rem;height:17rem;background:linear-gradient(rgba(29,44,66,0),rgba(29,44,66,.06) 20%,rgba(29,44,66,.26) 40%,rgba(29,44,66,.58) 60%,rgba(29,44,66,.88) 80%,#1D2C42 95%)}
 .spill{height:13rem}
 .h{left:6rem;top:11.4rem;width:132rem;font-size:9.2rem}
@@ -100,18 +89,25 @@ const HUBS = [
 .ask{left:58rem;top:26.8rem;width:28rem}
 .b{height:6rem;font-size:1.8rem}
 .pole{position:absolute;left:122.3rem;top:38.2rem;width:1.8rem;height:38.8rem}
-.foot{position:absolute;left:118.6rem;top:76rem;width:10rem;height:1.6rem;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,.35) 60%,rgba(0,0,0,0))}
+/* the two posts: a dark spot where they enter the ground, and the low sun's long shadow to the left, as the van's */
+.foot{position:absolute;left:112.4rem;top:75.9rem;width:11.8rem;height:1.9rem;background:radial-gradient(1.5rem .6rem at 10.8rem 45%,rgba(20,22,30,.6),rgba(20,22,30,0)),linear-gradient(270deg,rgba(22,25,36,.42) 1rem,rgba(22,25,36,0));-webkit-mask:linear-gradient(transparent,#000 50%,transparent);mask:linear-gradient(transparent,#000 50%,transparent)}
+.foot.f2{left:calc(var(--q) - 29.2rem);top:74.6rem}
 .steps{left:111.2rem;top:39.8rem;flex-direction:column;gap:1.2rem}
 .steps li{width:24.8rem;height:7.2rem;font-size:2.8rem;line-height:7.2rem;font-stretch:112%}
 .steps span{left:2rem;width:19.6rem;text-align:left}
 .post{position:absolute;left:calc(var(--q) - 19.4rem);top:50.9rem;width:2rem;height:25rem}
-.board{left:calc(var(--q) - 35.2rem);top:35.8rem;width:33.6rem;height:21.1rem}
-.board p,.bars{left:2.6rem}
-.big{top:1.7rem;font-size:4.3rem}.sub{top:6.2rem;font-size:1.7rem}
-.bars{top:8.9rem;width:27.9rem;line-height:1.6rem}
-.bars li{height:1.65rem}.bars li>span:first-child{width:2rem}
-.bar{width:22.5rem;height:1rem;margin-top:.3rem}
-.date{top:17.2rem}
+.board{display:block;position:absolute;left:calc(var(--q) - 35.2rem);top:35.8rem;width:33.6rem;height:21.1rem;color:var(--ink)}
+.board>*{position:absolute}
+.board p,.bars{left:2.6rem;white-space:nowrap}
+.big{top:1.7rem;font:900 4.3rem/1.05 var(--head);font-stretch:112%;letter-spacing:-.1rem}
+.sub{top:6.2rem;font-weight:700;font-size:1.7rem;line-height:1.3}
+.bars{top:8.9rem;width:27.9rem;font-weight:700;font-size:max(12px,1.4rem);line-height:1.6rem;color:var(--text)}
+.bars li{height:1.65rem;display:flex;align-items:flex-start}
+.bars li>span:first-child{width:2rem}
+.bar{position:relative;width:22.5rem;height:1rem;margin-top:.3rem;border-radius:.5rem;background:#D5DBE4}
+.bar b{position:absolute;left:0;top:0;height:100%;border-radius:.5rem;background:var(--star)}
+.n{margin-left:auto}
+.date{top:17.2rem;font-size:max(12px,1.4rem);line-height:1.6rem;color:var(--text)}
 .pm{display:none}
 }
 </style>

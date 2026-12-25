@@ -6,19 +6,23 @@
 //   back     left side: after `ls` rem the photo runs back the other way instead of being pulled out
 //   tl / tr  the same as ls / rs for the phone picture on a tablet (its class: left:0;width:39rem)
 //   lb       left side: the lowest part of the photo, in % (floor with things on it), is pulled out from its own edge instead of mirrored
+//   sl / sr  desktop: name of a side strip (the photo's own ground going on, its inner side fades over the photo) instead of the mirrored side.
+//            [name, width in rem, rem that lie over the photo]. Made by hand for each photo, so grain, cracks, boards and shadows go on without a repeat.
 //   rt       the top of the photo, in %, is never pulled out
 // Place it with your class, in the photo's own proportion. In the same class: --fw = its width in rem, --x = how much is missing on a side (default --e).
 import Pic from '../kit/Pic.astro';
-interface Props { d?: string; m?: string; w?: number; mw?: number; alt: string; class?: string; now?: boolean; ls?: number; rs?: number; li?: number; ri?: number; tl?: number; tr?: number; rt?: number; lb?: number; back?: boolean; [k: string]: any }
-const { d, m, w = 1440, mw = 390, alt, class: cls, now, ls = 999, rs = 999, li = 0, ri = 0, tl = 999, tr = 999, rt, lb, back, ...rest } = Astro.props;
-const side = [[`l${back ? ' max' : ''}${lb ? ' up' : ''}`, ls, li, tl], ...(back ? [['l back', ls, li, 0]] : []), ['r', rs, ri, tr], ...(lb ? [['l floor', 1, 0, 0]] : []), ...(rt ? [['l top', 999, li, 0], ['r top', 999, ri, 0]] : [])].filter((x) => x[1]);
+interface Props { d?: string; m?: string; w?: number; mw?: number; alt: string; class?: string; now?: boolean; ls?: number; rs?: number; li?: number; ri?: number; tl?: number; tr?: number; rt?: number; lb?: number; back?: boolean; sl?: [string, number, number]; sr?: [string, number, number]; [k: string]: any }
+const { d, m, w = 1440, mw = 390, alt, class: cls, now, ls = 999, rs = 999, li = 0, ri = 0, tl = 999, tr = 999, rt, lb, back, sl, sr, ...rest } = Astro.props;
+const side = [[`l${back ? ' max' : ''}${lb ? ' up' : ''}`, ls, li, tl], ...(back ? [['l back', ls, li, 0]] : []), ['r', rs, ri, tr], ...(lb ? [['l floor', 1, 0, 0]] : []), ...(rt ? [['l top', 999, li, 0], ['r top', 999, ri, 0]] : [])].filter((x) => x[1]).map(([c, ...r]: any) => [((c[0] === 'l' && sl) || (c[0] === 'r' && sr)) ? `${c} mo` : c, ...r]);
 ---
 <div class:list={['wide', cls]} {...rest}>
   <Pic d={d} m={m} w={w} mw={mw} alt={alt} now={now} class="wc" />
   {side.map(([c, st, i, t]) => <span class={`sd ${c}`} style={`--st:${st};--i:${i};--t:${t || 999};--rt:${rt ?? 0}%;--lb:${100 - (lb ?? 0)}%`} aria-hidden="true"><Pic d={d} m={t ? m : undefined} w={w} mw={mw} alt="" now={now && 'low'} class="wp" /></span>)}
+  {[['l', sl], ['r', sr]].map(([c, x]: any) => x && <Pic d={x[0]} w={Math.round(x[1] * 10)} alt="" now={now && 'low'} class={`xt x${c}`} style={`--w:${x[1]}rem;--o:${x[2]}rem`} />)}
   <slot />
 </div>
 <style>
+.xt{display:none}
 .wc{width:100%;height:100%}.sd{display:none}
 @media(min-width:600px){
 .sd{--s:calc(50vw - 19.5rem + 1px);display:block;position:absolute;top:0;height:100%;width:var(--s);overflow:clip;pointer-events:none}.sd :global(img){object-fit:fill}
@@ -35,5 +39,7 @@ const side = [[`l${back ? ' max' : ''}${lb ? ' up' : ''}`, ls, li, tl], ...(back
 .up{-webkit-mask:linear-gradient(#000 var(--lb),transparent calc(var(--lb) + .4%));mask:linear-gradient(#000 var(--lb),transparent calc(var(--lb) + .4%))}
 .floor{-webkit-mask:linear-gradient(transparent calc(var(--lb) - .4%),#000 var(--lb));mask:linear-gradient(transparent calc(var(--lb) - .4%),#000 var(--lb))}
 .top{-webkit-mask:linear-gradient(#000 var(--rt),transparent calc(var(--rt) + 5%));mask:linear-gradient(#000 var(--rt),transparent calc(var(--rt) + 5%))}
+.mo{display:none}.xt{display:block;position:absolute;top:0;height:100%;width:max(var(--w),calc(var(--x,var(--e)) + var(--o) + 1px));pointer-events:none}.xt :global(img){object-fit:fill}
+.xl{right:calc(100% - var(--o))}.xr{left:calc(100% - var(--o))}
 }
 </style>

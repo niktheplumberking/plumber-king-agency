@@ -1,12 +1,13 @@
 ---
 // 04 Unloading: the van stands on the road, three questions to answer before the goods leave.
 import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro';
-import { SITE } from '../../data/site';
+import { SITE } from '../../data/site'; import tar from '../../assets/in/dostava-asphalt.webp';
 ---
 <section class="sec s on-dark" id="istovar-dogovaramo-unapred" aria-labelledby="istovar-dogovaramo-unapred-h">
   <div class="stage">
-    <Pic d="in/dostava-road7" m="in/dostava-road7-m" w={1440} mw={390} alt="" class="p1" />
-    <svg class="far only-d" viewBox="0 0 1440 1364" aria-hidden="true"><path fill="#4D5159" d="M1 505V760L-290 472Z" /><path fill="url(#dostava-road)" d="M1439 687L2700 846V1364H1439Z" /><path fill="#32373E" d="M665 1363H2700V1460H665Z" /><defs><linearGradient id="dostava-road" x1="0" y1="687" x2="0" y2="1364" gradientUnits="userSpaceOnUse"><stop stop-color="#484B53" /><stop offset=".4" stop-color="#3D4348" /><stop offset=".9" stop-color="#32373E" /></linearGradient></defs><path fill="#2FA3DC" d="M1 499V503L-290 470ZM1 770V779L-290 477ZM1439 635L2700 757V776L1439 649Z" /><path fill="#E4E9F0" d="M1 501V507L-290 471ZM1 756V772L-290 475ZM1439 649L2700 776V846L1439 687ZM1439 777L1448 776L1576 799L1548 824L1439 803Z" /></svg>
+    <div class="road" aria-hidden="true" style={`--tar:url(${tar.src})`}><Pic d="in/dostava-van-shade" m="in/dostava-van-shade" w={986} mw={534} alt="" class="p1" /></div>
+    <svg class="line only-d" viewBox="0 0 1440 1364" aria-hidden="true"><path fill="#2FA3DC" d="M-300.0 470.0L3000.0 783.2L3000.0 810.9ZM-300.0 470.0L782.2 1560.0L760.7 1560.0Z" /><path fill="#E4E9F0" d="M-300.0 470.0L3000.0 809.6L3000.0 881.8ZM-300.0 470.0L846.2 1560.0L779.0 1560.0ZM973.6 714.7L1014.4 704.1L1178.2 733.2L1132.4 745.2ZM1355.9 788.2L1409.0 774.3L1687.6 823.9L1626.0 840.1ZM2072.1 925.8L2148.1 905.9L2782.3 1018.9L2686.7 1043.9Z" /></svg>
+    <svg class="line only-m" viewBox="0 0 780 1924" aria-hidden="true"><path fill="#2FA3DC" d="M-360.0 787.0L1700.0 1072.3L1700.0 1092.1ZM-360.0 787.0L3.7 2100.0L-4.2 2100.0Z" /><path fill="#E4E9F0" d="M-360.0 787.0L1700.0 1090.8L1700.0 1135.1ZM-360.0 787.0L13.0 2100.0L2.7 2100.0ZM783.2 1127.0L826.8 1115.7L1138.2 1201.9L1083.1 1216.3Z" /></svg>
     <h2 id="istovar-dogovaramo-unapred-h" data-reveal="1" data-fx="left">Istovar <br class="bm" />dogovaramo <span>unapred.</span></h2>
     <Pic d="in/dostava-van7" m="in/dostava-van7" w={948} mw={452} alt="Kombi farbare Metal Kolor na putu" class="p2" />
     <p class="t1" data-reveal="2" data-fx="fade">Recite nam tri stvari<br /> pre nego što roba krene.</p>
@@ -20,7 +21,11 @@ import { SITE } from '../../data/site';
 </section>
 <style>
 .s{height:100.4rem;height:round(up,100.4rem,1px);background:var(--btn);color:#fff}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:96.2rem}.p1 :global(img){object-fit:fill}
+/* One road: one surface that repeats without a seam, cut along two rays from the point where the road disappears (= the box's top left corner);
+   the lines and dashes are drawn along rays from the same point, so all of it runs on to any window's edge. The van's shadow lies in the surface. */
+.road{left:-18rem;top:39.35rem;width:140rem;bottom:-1px;--u:.169;--d:3.57;clip-path:polygon(0 0,100% calc(140rem*var(--u)),100% 100%,calc(61.1rem/var(--d)) 100%);background:linear-gradient(rgba(150,164,190,.26),rgba(72,88,112,.2) 24rem,rgba(20,32,52,.3) 58rem),var(--tar) 0 0/30rem 30rem}
+.p1{position:absolute;left:12.26rem;top:.24rem;width:53.42rem;height:19.08rem}
+.line{left:0;top:0;width:39rem;height:96.2rem;overflow:visible}
 h2{left:2rem;top:4rem;width:35rem;font-size:5.2rem;line-height:1;text-align:left;white-space:nowrap}h2 span{display:block;text-align:right}
 .p2{left:-4.6rem;top:26.8rem;width:45.2rem;height:28rem}
 .t1{left:2rem;top:20.8rem;width:35rem;font:650 1.8rem/1.35 var(--head);text-align:right}
@@ -32,15 +37,17 @@ h3{left:1rem;width:36rem;font-weight:900;font-stretch:112%;line-height:1;letter-
 .b1{left:2rem;top:87.8rem;width:35rem;height:5.6rem;font-size:1.7rem}
 @media(min-width:1000px){
 .s{height:126rem;height:round(up,126rem,1px)}
-/* road, shadow and van are one scene (88 % of the design); .far carries the road on to the window's edges */
-.p1,.far{left:0;top:-1rem;width:126.72rem;height:120.03rem}.far{overflow:visible}
+/* road, shadow and van are one scene (88 % of the design) */
+.road{left:-26.4rem;top:40.36rem;width:300rem;--u:.1139;--d:.98;clip-path:polygon(0 0,100% calc(300rem*var(--u)),100% 100%,calc(85.7rem/var(--d)) 100%);background-size:auto,45rem 45rem}
+.p1{left:26.4rem;top:2.64rem;width:98.56rem;height:35.2rem}
+.line{top:-1rem;width:126.72rem;height:120.03rem}
 h2{left:7.4rem;top:4rem;width:128.6rem;font-size:11.2rem;line-height:11.4rem}
 .p2{left:2.1rem;top:19.4rem;width:83.4rem;height:51.7rem}
 .t1{left:96rem;top:30.6rem;width:40rem;font-size:2.6rem;line-height:1.4}
 h3{left:44rem;width:92rem}.q{left:56rem;width:80rem;line-height:1.3}
 .h2{top:72.8rem;font-size:5.6rem}.t2{top:79rem;font-size:2.1rem}
 .h3{top:83rem;font-size:8rem}.t3{top:91.8rem;font-size:2.3rem}
-.h4{top:96.2rem;font-size:11.2rem}.t4{top:108.4rem;font-size:2.6rem}
-.b1{left:96rem;top:113rem;width:40rem;height:6.8rem;font-size:2.3rem}
+.h4{top:96.2rem;font-size:11.2rem}.t4{top:107.7rem;font-size:2.6rem}
+.b1{left:96rem;top:111.9rem;width:40rem;height:6.8rem;font-size:2.3rem}
 }
 </style>

@@ -15,6 +15,6 @@ ready.then(() => {
   ScrollTrigger.create({ trigger: who, start: 'top 72%', once: true, onEnter: () => {
     gsap.timeline({ defaults: { ease: 'sine.inOut' }, onComplete: () => { gsap.set(who, { clearProps: 'transform' }); } })
       .fromTo(who, { yPercent: 10 }, { yPercent: 0, duration: 0.9, ease: 'power2.inOut' }, 0.15)
-      .fromTo(who, { rotation: 0 }, { rotation: -2.2, duration: 0.6 }, 0.85).to(who, { rotation: 0, duration: 0.8 }, 1.75);
+      .fromTo(who, { rotation: 0 }, { rotation: 2.2, duration: 0.6 }, 0.85).to(who, { rotation: 0, duration: 0.8 }, 1.75);
   } });
 });

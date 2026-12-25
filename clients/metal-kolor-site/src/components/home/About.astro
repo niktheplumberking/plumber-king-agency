@@ -1,8 +1,10 @@
 ---
 // 10 About: the shop's counter under the roof. Things lie on the wood; the ones you can use lift a little under the hand.
 import Pic from '../kit/Pic.astro'; import Art from '../kit/Art.astro'; import Btn from '../kit/Btn.astro'; import Logo from '../kit/Logo.astro'; import Stars from '../kit/Stars.astro';
-import { SITE } from '../../data/site';
+import { SITE } from '../../data/site'; import { BOOK } from '../../data/book';
+import pageL from '../../assets/home/book-page-l.webp'; import pageR from '../../assets/home/book-page-r.webp';
 const TINTS = ['#F4F1E8', '#E4CFA6', '#E9BE5F', '#C96F4C', '#A9BD9C', '#C9D2DA', '#8CC4E6', '#5A616C']; // phone shows four of them
+const size = (q?: string) => (!q ? 'z0' : q.length > 150 ? 'z4' : q.length > 60 ? 'z3' : q.length > 30 ? 'z2' : 'z1');
 ---
 <section class="sec s" id="o-nama" aria-labelledby="o-nama-h">
   <div class="view" data-view><div class="move"><Pic d="about-counter-d" m="counter-m" alt="Prodavac za pultom farbare Metal Kolor, iza njega police sa bojama i alatom" class="photo" /></div></div>
@@ -15,12 +17,22 @@ const TINTS = ['#F4F1E8', '#E4CFA6', '#E9BE5F', '#C96F4C', '#A9BD9C', '#C9D2DA',
     <div class="meet" data-reveal="2"><Btn href="/o-nama/">Upoznajte nas</Btn></div>
 
     <a class="thing bcard" href={SITE.tel} data-ev="call"><i class="sh"></i><span class="up"><Logo class="lg" /><b>{SITE.phone}</b><span class="ca">Pozovite nas<span class="only-m-i"> →</span></span></span></a>
-    <figure class="book">
+    <div class="book" data-book role="group" aria-label="Recenzije sa Google-a" style={`--pl:url(${pageL.src});--pr:url(${pageR.src})`}>
       <i class="bsh"></i><Pic d="book" m="book-m" w={680} mw={378} alt="" class="paper" /><Pic m="book" mw={694} alt="" class="paper full" />
-      <Stars n={5} class="st" />
-      <blockquote><span class="l">„Jedna od najbolje snabdevenih farbara u okolini, cene i usluge top!! 💪🏻</span>{' '}<span class="r">Vlasnik radnje kao i njegovi radnici su uvek na visini zadatka, zaista sve pohvale od ABL PARKETA! Svaka preporuka za ovo <span class="nw">mesto!! 👏🏻👏🏻🇷🇸“</span></span></blockquote>
-      <figcaption><span class="who"><b>Bojan Bojan</b><span class="only-m-i">, </span><time datetime="2025-01-06">6. 1. 2025.</time></span><span class="src">Google recenzija, <br class="only-d" />prebačeno u latinicu</span></figcaption>
-    </figure>
+      <ol class="pages" data-pages>
+        {BOOK.map((p, i) => <li class:list={['pg', size(p.q), { L: i === 0, R: i === 1 }]}><figure>
+          <Stars n={5} class="st" />
+          <blockquote>{p.q ? <Fragment>„{p.q}“</Fragment> : 'Pet zvezdica'}</blockquote>
+          <figcaption><b>{p.n}</b><span><time datetime={p.iso}>{p.d}</time> · Google{p.note && `, ${p.note}`}</span></figcaption>
+        </figure></li>)}
+      </ol>
+      <div class="ctl" data-ctl hidden>
+        <button type="button" data-turn="-1" aria-label="Prethodna strana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12L15 20" /></svg></button>
+        <button type="button" data-hold aria-pressed="false" aria-label="Zaustavite listanje"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M8.500 5V19M15.500 5V19" /><path class="pl" d="M8 5L18 12L8 19Z" /></svg></button>
+        <button type="button" data-turn="1" aria-label="Sledeća strana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L17 12L9 20" /></svg></button>
+      </div>
+      <div class="turner" data-turner aria-hidden="true"></div>
+    </div>
     <a class="thing tints" href="/ton-karta-maxima/"><i class="sh"></i><span class="up"><span class="sw" aria-hidden="true">{TINTS.map((c, i) => <i style={`background:${c}`} class:list={{ d: ![2, 3, 6, 7].includes(i) }}></i>)}</span><b>Ton karta →</b></span></a>
     <a class="thing pen" href="/o-nama/"><i class="sh"></i><span class="up">
       <svg class="only-d" viewBox="-22 0 426 48" aria-hidden="true"><path fill="#125FB4" d="M0 0H330V48H0z" /><path fill="#4C8FDB" d="M0 0H330V14H0z" /><path fill="#C3CAD6" d="M-22 0H0V48H-22z" /><path d="M330 0L404 24L330 48Z" fill="#F0D2A4" /><path d="M378 15.600L404 24L378 32.400Z" fill="#1E2128" /></svg>
@@ -28,7 +40,7 @@ const TINTS = ['#F4F1E8', '#E4CFA6', '#E9BE5F', '#C96F4C', '#A9BD9C', '#C9D2DA',
       <b><span class="only-d-i">Ko smo mi: </span>O nama →</b></span></a>
   </div>
 </section>
-<script>import '../../scripts/about';</script>
+<script>import '../../scripts/about'; import '../../scripts/book';</script>
 <style>
 .s{height:135rem;height:round(up,135rem,1px);background:#fff}
 .stage{height:100%}
@@ -67,12 +79,40 @@ const TINTS = ['#F4F1E8', '#E4CFA6', '#E9BE5F', '#C96F4C', '#A9BD9C', '#C9D2DA',
 .book>*{position:absolute}
 .bsh{left:-1.8rem;top:32.6rem;width:41.5rem;height:4rem;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.3) 60%,transparent)}
 .paper{inset:0}.full{display:none}
-.st{left:5.8rem;top:3rem;font-size:1.8rem}
-blockquote{left:5.8rem;top:5.8rem;width:27.4rem;font:400 1.85rem/1.33 var(--hand);color:#17396B}
-figcaption{left:5.8rem;top:27.2rem;width:27.4rem}
-.who{display:block;font:800 max(12px,1.6rem)/1.3 var(--head)}.who b{font-weight:800}
-.src{display:block;margin-top:.12rem;font:500 max(12px,1.4rem)/1.3 var(--head);color:var(--text);white-space:nowrap}
-@media(max-width:999px){.st{width:10.5rem}}
+/* The review book. --u = one pixel of the book's picture (1500 x 752). A page is 674 of them wide, from the spine out; .R / .L = the page that lies
+   open on the right / left. Phone: one page at a time, the right one. The turning leaf is built by scripts/book.ts from copies of two pages. */
+.book{--u:calc(37.8rem / 818);--s:calc(68 * var(--u))}
+.pages{inset:0}
+.pg,.book :global(.pg){position:absolute;top:0;left:var(--s);width:calc(674 * var(--u));height:calc(752 * var(--u));color:#17396B}
+.pg:not(.L,.R){display:none}
+.pg.L{display:none}
+.book :global(figure){position:absolute;inset:0;margin:0}
+.st{position:absolute;left:2.4rem;top:3.3rem;font-size:1.8rem;width:10.2rem}
+blockquote{position:absolute;left:2.4rem;top:7.4rem;width:26.2rem;font:400 2.15rem/1.38 var(--hand)}
+.z3 blockquote{font-size:2.35rem}.z4 blockquote{font-size:1.73rem;line-height:1.35}.z2 blockquote{font-size:2.7rem}.z1 blockquote{font-size:3.6rem;line-height:1.25}
+.z0 blockquote{top:13.2rem;font-size:3rem}.z0 .st{top:9.4rem;font-size:2.8rem;width:15.7rem}
+figcaption{position:absolute;left:2.4rem;bottom:4.2rem;width:26.2rem;color:var(--text)}
+figcaption b{display:block;font:900 1.8rem/1.3 var(--head);font-stretch:108%;color:var(--ink);white-space:nowrap}
+figcaption span{display:block;font:500 max(12px,1.3rem)/1.4 var(--head);white-space:nowrap}
+.ctl,.book :global(.ctl){position:absolute;left:calc(var(--s) + 15.6rem);top:1.9rem;display:flex;color:#17396B}
+.ctl[hidden]{display:none}
+.ctl button[hidden]{display:none!important}
+.ctl button{width:4.4rem;height:4.4rem;display:grid;place-items:center;border-radius:50%;transition:background-color .3s var(--ease)}
+.ctl svg{width:2.1rem;height:2.1rem;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ctl .pl{display:none;fill:currentColor}.ctl [aria-pressed=true] .pl{display:block}.ctl [aria-pressed=true] .ps{display:none}
+.turner{inset:0;pointer-events:none;perspective:150rem;perspective-origin:50% 42%}
+.turner :global(.leaf),.turner :global(.strip){position:absolute;top:0;height:calc(752 * var(--u));transform-style:preserve-3d;transform-origin:0 50%}
+.turner :global(.leaf){left:var(--s)}
+.turner :global(.face){position:absolute;inset:0 -2px 0 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.turner :global(.face.b){transform:rotateY(180deg)}
+.turner :global(.pg){display:block;background:var(--pr) 0 0/100% 100% no-repeat}
+.turner :global(.b .pg){background-image:var(--pl)}
+.turner :global(.dark){position:absolute;top:0;bottom:0;-webkit-mask:var(--pr) var(--x) 0/var(--w) 100%;mask:var(--pr) var(--x) 0/var(--w) 100%}
+.turner :global(.coat){position:absolute;inset:0;opacity:0;background:#2A2012}.turner :global(.ramp){background:linear-gradient(90deg,rgba(42,32,18,0),#2A2012)}
+.turner :global(.b .dark){-webkit-mask-image:var(--pl);mask-image:var(--pl)}
+/* what the leaf throws on the pages under it */
+.turner :global(.cast){position:absolute;top:0;left:var(--s);width:calc(674 * var(--u));height:calc(752 * var(--u));opacity:0;background:linear-gradient(90deg,rgba(42,32,18,.5),rgba(42,32,18,.16) 45%,rgba(42,32,18,0) 92%);-webkit-mask:var(--pr) 0 0/100% 100%;mask:var(--pr) 0 0/100% 100%}
+.turner :global(.cast.l){left:calc(var(--s) - 674 * var(--u));background:linear-gradient(270deg,rgba(42,32,18,.5),rgba(42,32,18,.16) 45%,rgba(42,32,18,0) 92%);-webkit-mask-image:var(--pl);mask-image:var(--pl)}
 @media(min-width:640px) and (max-width:999px){.paper{display:none}.full{display:block;left:auto;width:69.4rem}} /* tablet: the left page runs out of the window too */
 @media(min-width:1000px){
 .s{height:113rem;height:round(up,113rem,1px)}
@@ -97,14 +137,16 @@ figcaption{left:5.8rem;top:27.2rem;width:27.4rem}
 .pen svg{left:-2.2rem;width:42.6rem;height:4.8rem}.pen b{left:2.8rem;width:28rem;font-size:1.8rem;line-height:5.4rem;text-align:left}.pen::after{inset:0 -7.4rem 0 -2.2rem}
 .book{left:38.6rem;top:75.6rem;width:68rem;height:34.1rem;transform:rotate(-1.5deg)}
 .bsh{left:-3.4rem;top:29.3rem;width:74.8rem;height:7rem;transform:rotate(1.5deg);background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,.275) 60%,transparent)}
-.st{left:6.2rem;top:4.4rem;width:12.5rem;font-size:2.2rem}
-blockquote,figcaption{inset:0;width:auto}
-blockquote>span,.who,.src{position:absolute}
-.l{left:6.2rem;top:8.2rem;width:25.6rem;font-size:2.4rem;line-height:1.36}
-.r{left:36.6rem;top:3.8rem;width:26.2rem;font-size:1.95rem;line-height:1.36}
-.src{left:6.2rem;top:26.7rem;margin:0;font-weight:600;line-height:1.35}
-.who{left:36.6rem;top:26.7rem;font:500 max(12px,1.4rem)/1.3 var(--head);color:var(--text)}.who b{display:block;font:900 1.9rem/1.3 var(--head);font-stretch:108%;color:var(--ink)}
+.book{--u:calc(68rem / 1500);--s:calc(750 * var(--u))}
+.pg.L{display:block;left:calc(var(--s) - 674 * var(--u))}
+.L figure,.turner :global(.b figure){left:.6rem}
+.st{top:3.7rem;font-size:2rem;width:11.2rem}
+blockquote{top:7.6rem;width:25.4rem}.z4 blockquote{font-size:1.8rem;line-height:1.36}
+figcaption{bottom:4rem;width:25.4rem}figcaption span{font-size:max(12px,1.2rem)}
+.ctl,.book :global(.ctl){left:calc(var(--s) + 17.4rem);top:2.6rem}
+.ctl button{width:3.7rem;height:4rem}.ctl svg{width:2rem;height:2rem}
 }
+@media(hover:hover){.ctl button:hover{background:rgba(23,57,107,.1)}}
 .thing:focus-visible .up{transform:translateY(-.8rem)}.thing:focus-visible .sh{transform:translate(.3rem,.4rem);opacity:.2}
 .thing:focus-visible{outline-color:var(--ink);outline-offset:1.2rem}
 @media(hover:hover){.thing:hover .up{transform:translateY(-.8rem)}.thing:hover .sh{transform:translate(.3rem,.4rem);opacity:.2}}

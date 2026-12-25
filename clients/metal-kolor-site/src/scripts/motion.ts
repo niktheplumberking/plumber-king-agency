@@ -125,6 +125,7 @@ export function span(trigger: Element, start = 'top 75%', end = 'bottom 45%') {
   const range = () => {
     const vh = innerHeight, sec = trigger.closest('.sec') ?? trigger, s = sec.getBoundingClientRect(), t = trigger.getBoundingClientRect();
     const max = document.documentElement.scrollHeight - vh, top = s.top + scrollY, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    if (top < vh * 0.5) return [0, Math.min(0.6 * s.height, max)]; // the first section of a page is already in the window: it plays while it scrolls away
     // the way through the section: from its first line in the window to the moment it stands under the header, or, taller than the window, to its end
     const from = top - vh, to = Math.max(top - 6 * rem, top + s.height - vh);
     const own = t.top + scrollY + Math.min(t.height, vh) / 2 - vh * 0.42; // and never later than the thing itself in the middle of the window

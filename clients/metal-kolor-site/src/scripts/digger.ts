@@ -13,7 +13,7 @@ ready.then(() => {
   const desk = () => matchMedia('(min-width:1000px)').matches;
   ScrollTrigger.batch(lines, {
     once: true,
-    start: (self) => (desk() ? `top-=${(self.trigger as HTMLElement).offsetTop - lines[0].offsetTop} 64%` : 'top 85%'),
+    start: (self) => (desk() ? `top-=${(self.trigger as HTMLElement).offsetTop - lines[0].offsetTop} 78%` : 'top 85%'),
     onEnter: (els) => { gsap.fromTo(els.map((li) => li.firstElementChild), { yPercent: 130 }, { yPercent: 0, duration: 1.05, stagger: 0.14, ease: 'power3.out', clearProps: 'transform' }); },
   });
   const cam = root.querySelector('[data-cam]')!;

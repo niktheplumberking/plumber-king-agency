@@ -50,7 +50,7 @@ function versus(sec: HTMLElement) {
       tl.fromTo(p, { strokeDasharray: '24 24', strokeDashoffset: 25 }, { strokeDashoffset: 0, duration: 0.35 }, 0.15 + i * 0.6)
         .fromTo(roll[i + 1], { clipPath: from }, { clipPath: to, duration: 0.8, ease: 'sine.inOut' }, 0.35 + i * 0.6);
     });
-  }, phone ? 'top 70%' : 'top 65%', phone ? 'top 0%' : 'top 12%');
+  }, phone ? 'top 82%' : 'top 78%', phone ? 'top 24%' : 'top 28%');
 }
 
 const q = (s: string) => document.querySelector<HTMLElement>(s);

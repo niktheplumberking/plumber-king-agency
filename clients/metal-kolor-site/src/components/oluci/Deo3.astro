@@ -2,7 +2,6 @@
 // 03 The way of the rain: while you scroll, water runs along the gutter, down the pipe, and every part it passes gets its name (scripts/oluci.ts).
 // m / w = phone / desktop: line to the part, its dot, place of the name [left, top, width, align] in the units of the picture (390 / 1440 wide, x 0.1)
 import Pic from '../kit/Pic.astro';
-import Edge from '../bager/Edge.astro'; import ground from '../../assets/in/oluci-run4.webp';
 type V = { l: string; c: [number, number]; n: [number, number, number, string]; t: number };
 const PARTS: { n: string; m?: V; w: V }[] = [
   { n: 'Završni deo', w: { l: 'M46 270V358', c: [46, 358], n: [2.4, 23.6, 20, 'left'], t: .05 } },
@@ -23,8 +22,10 @@ const box = (k: string, v?: V) => (v ? `--${k}x:${v.n[0]}em;--${k}y:${v.n[1]}em;
 ---
 <section class="sec s" id="put-kise" aria-labelledby="put-kise-h">
   <div class="stage" data-rain>
-    <Edge src={ground} side="left" s={.013} n={70} b={.8} class="run1" /><Edge src={ground} side="left" s={.066} n={14} a={.765} class="run1" />
+    
     <Pic d="in/oluci-run4" m="in/oluci-run4-m" w={1440} mw={390} alt="Ugao kuće: oluk duž strehe i cev koja vodi vodu do zemlje" class="p1" />
+    <Pic d="in/oluci-run4-l" w={580} alt="" class="run1" />
+    <i class="haze" aria-hidden="true"></i>
     <div class="map">
       {(['m', 'w'] as const).map((k) => (
         <svg class={`v-${k}`} viewBox={k === 'm' ? '0 0 390 664' : '0 0 1440 1030'} fill="none" aria-hidden="true" data-run={k}>
@@ -44,7 +45,7 @@ const box = (k: string, v?: V) => (v ? `--${k}x:${v.n[0]}em;--${k}y:${v.n[1]}em;
 .s{height:66.4rem;height:round(up,66.4rem,1px);background:#fff}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:66.4rem}.p1 :global(img){object-position:top}
 .map{left:calc(19.5rem - 50vw);top:0;width:39em;height:66.4rem;font-size:calc(100vw/39);overflow:hidden}
-svg{position:absolute;left:0;top:0;width:39em;height:66.4em}.v-w{display:none}
+svg{position:absolute;left:0;top:0;width:39em;height:66.4em}.v-w,.run1,.haze{display:none}
 .ld{stroke:var(--ink);stroke-width:2;stroke-dasharray:1010 1010}
 .water,.drop{visibility:hidden}.w1,.w2{stroke-dasharray:1010 1010;stroke-linejoin:round}
 .w1{stroke:#3E9BE0;stroke-opacity:.62;stroke-width:9}.w2{stroke:#E6F6FF;stroke-opacity:.95;stroke-width:2.6}
@@ -59,9 +60,8 @@ li{left:calc(var(--mx)/1.8);top:calc(var(--my)/1.8);width:calc(var(--mw)/1.8)}
 /* the house stands at 93 % of the design at the window's right edge, names and water with it; on the left the sky runs on */
 .s{height:95.8rem;height:round(up,95.8rem,1px);background:#EDEDEB}
 .p1,.map{left:auto;right:calc(-1*var(--e));width:133.92rem;height:95.8rem}.map{font-size:1rem}
-.run1{--w:133.92rem;left:calc(10.13rem + var(--e));top:0;width:0;height:95.8rem}
-.run1:first-child{left:calc(14rem + var(--e));filter:blur(1.2rem);transform:scaleY(1.04);transform-origin:0 100%} /* the sky without a pattern; its soft edge lies under the picture */
-.map::before{content:'';position:absolute;inset:0 0 auto;height:7rem;background:linear-gradient(#E8F2F9,rgba(232,242,249,0))} /* the same sky as above the edge */
+.run1{display:block;right:calc(132.01rem - var(--e));top:0;width:max(58.03rem,calc(12.2rem + 2*var(--e)));height:95.8rem}.run1 :global(img){object-fit:fill} /* sky, paving and kerb go on to the left (own strip) */
+.haze{display:block;left:calc(-1*var(--e));top:0;width:calc(144rem + 2*var(--e));height:7rem;background:linear-gradient(#E8F2F9,rgba(232,242,249,0))} /* the same sky as above the edge */
 .v-m{display:none}.v-w{display:block;width:133.92rem;height:95.79rem}
 .w1{stroke-width:15}.w2{stroke-width:4}.drop{stroke-width:4}
 li,li.wide{display:block;left:calc(var(--dx)/2.4*.93);top:calc(var(--dy)/2.4*.93);width:calc(var(--dw)/2.4*.93);text-align:var(--da);font-size:2.4rem}

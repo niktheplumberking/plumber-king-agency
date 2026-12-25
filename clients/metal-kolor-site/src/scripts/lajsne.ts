@@ -98,5 +98,5 @@ if (box && wall) {
     });
     tl.fromTo('.aw i', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.6 }, 1.7).fromTo('.lw', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.1)
       .fromTo('.ah i', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.8 }, 2).fromTo('.lh', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.6);
-  }, wide.matches ? 'top 62%' : 'top 40%', wide.matches ? 'top 30%' : 'top 5%'));
+  }, wide.matches ? 'top 80%' : 'top 74%', wide.matches ? 'top 34%' : 'top 24%'));
 }

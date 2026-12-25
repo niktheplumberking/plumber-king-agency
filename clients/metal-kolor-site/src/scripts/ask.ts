@@ -5,7 +5,7 @@ import { getLenis } from './motion';
 const KEY = 'mk-upit';
 type Lines = Record<string, string>;
 let mem: Lines = {}; // for a browser that forbids storage: only this page
-const read = (): Lines => { try { return JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch { return { ...mem }; } };
+const read = (): Lines => { try { const d = JSON.parse(sessionStorage.getItem(KEY) || '{}'); return d && typeof d === 'object' && !Array.isArray(d) ? d : {}; } catch { return { ...mem }; } };
 const save = (d: Lines) => { mem = d; try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch { /* see mem */ } };
 const box = () => document.querySelector<HTMLTextAreaElement>('[data-ask-msg]');
 /** What stands in the message now, per key: `auto` = as stored, `text` = as it stands there, `orig` = as the page wrote it. */

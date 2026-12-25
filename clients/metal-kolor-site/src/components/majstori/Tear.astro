@@ -1,0 +1,18 @@
+---
+// The torn edge under the hero: the hero's own scene once more, cut to the edge's shape. The old edge picture lies below for its soft shadow.
+import Pic from '../kit/Pic.astro'; import Scene from './Scene.astro';
+import desk from '../../assets/in/majstori-tear-desk0.webp'; import mob from '../../assets/in/majstori-tear-mob0.webp';
+import { getImage } from 'astro:assets';
+const [D, M] = await Promise.all([desk, mob].map((src) => getImage({ src, format: 'webp', quality: 70 })));
+---
+<div class="tear" aria-hidden="true" style={`--d:url(${D.src});--m:url(${M.src})`}>
+  <Pic d="in/majstori-join-desk0" m="in/majstori-join-mob0-r1" w={1440} mw={390} alt="" class="sh" />
+  <div class="cut"><div class="stage"><Scene /></div></div>
+</div>
+<style>
+.tear{position:relative;z-index:3;height:0;pointer-events:none}
+.sh,.cut{position:absolute;left:0;top:0;width:100%;height:5.6rem}.sh :global(img){object-fit:fill}
+.cut{overflow:clip;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+.stage{top:-75rem;top:calc(-1*round(up,75rem,1px));height:0}
+@media(min-width:1000px){.sh,.cut{height:6.4rem}.cut{-webkit-mask-image:var(--d);mask-image:var(--d)}.stage{top:-92rem;top:calc(-1*round(up,92rem,1px))}}
+</style>

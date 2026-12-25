@@ -131,7 +131,7 @@ function wall(sec: HTMLElement) {
       .fromTo(sec.querySelector('[data-c1]'), { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.42)
       .fromTo(sec.querySelector('[data-c2]'), { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.82);
     p.style.clipPath = rolled(0);
-  }, 'top 72%', wide.matches ? 'top 14%' : 'top 18%');
+  }, 'top 84%', wide.matches ? 'top 28%' : 'top 34%');
 }
 /** Two lengths that are compared: they grow once, on time, so they never stand at a wrong length. */
 function bars(sec: HTMLElement) {
@@ -149,11 +149,11 @@ function lines() {
   if (!document.documentElement.classList.contains('late')) hero.forEach((e) => draw(e, 'high' in e.dataset, 0.5));
   all<SVGElement>('[data-mw],[data-mh]').filter((e) => e.getClientRects().length).forEach((e) => {
     const high = 'mh' in e.dataset; gsap.set(e, { clipPath: high ? 'inset(50% 0% 50% 0%)' : 'inset(0% 50% 0% 50%)' });
-    ScrollTrigger.create({ trigger: e, start: 'top 45%', once: true, onEnter: () => draw(e, high) });
+    ScrollTrigger.create({ trigger: e, start: 'clamp(top 70%)', once: true, onEnter: () => draw(e, high) });
   });
   const b = document.querySelector('[data-bucket]');
   if (b) all('[data-ptr]', b).filter((e) => e.getClientRects().length).forEach((g, i) => {
-    const [path, dot] = g.children; gsap.set(path, { strokeDasharray: '1 1', strokeDashoffset: 1, attr: { pathLength: 1 } }); gsap.set(dot, { opacity: 0 });
+    const [path, dot] = g.children; gsap.set(path, { strokeDasharray: '1000 1000', strokeDashoffset: 1000, attr: { pathLength: 1000 } }); gsap.set(dot, { opacity: 0 });
     ScrollTrigger.create({ trigger: g, start: 'top 80%', once: true, onEnter: () => { const at = i ? 0 : 0.35; gsap.to(dot, { opacity: 1, duration: 0.3, delay: at }); gsap.to(path, { strokeDashoffset: 0, duration: 0.7, delay: at, ease: 'power2.inOut', clearProps: 'strokeDasharray,strokeDashoffset' }); } });
   });
 }
@@ -161,7 +161,7 @@ function chain(sec: HTMLElement) {
   if (!wide.matches) return;
   const li = all('li', sec); gsap.set(li, { opacity: 0 });
   ScrollTrigger.create({ trigger: li[0].querySelector('b'), start: 'clamp(top 92%)', once: true, onEnter: () => {
-    li.forEach((l, i) => { gsap.to(l, { opacity: 1, duration: 0.5, delay: i * 0.22, ease: 'sine.inOut', clearProps: 'opacity' }); const a = l.querySelector('svg'); if (a) gsap.fromTo(a, { x: -14 }, { x: 0, duration: 0.6, delay: i * 0.22, ease: 'power2.out', clearProps: 'transform' }); });
+    li.forEach((l, i) => { gsap.to(l, { opacity: 1, duration: 0.5, delay: i * 0.13, ease: 'sine.inOut', clearProps: 'opacity' }); const a = l.querySelector('svg'); if (a) gsap.fromTo(a, { x: -14 }, { x: 0, duration: 0.6, delay: i * 0.13, ease: 'power2.out', clearProps: 'transform' }); });
   } });
 }
 

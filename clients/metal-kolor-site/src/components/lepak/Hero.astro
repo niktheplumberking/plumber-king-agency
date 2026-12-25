@@ -7,7 +7,7 @@ const M = [['Glet<br>masa', 4, 124, 778], ['Lepak', 133, 126, 786], ['Fug<br>mas
 ---
 <section class="sec s on-dark">
   <div class="stage">
-    {['wl', 'wr'].map((c) => <div class={`only-d side ${c}`}><Pic d="in/lepak-q-hero" w={1440} alt="" class="si" />{c === 'wr' && <div class="own"><Pic d="in/lepak-q-hero" w={1440} alt="" class="si" /></div>}</div>)}
+    <Pic d="in/lepak-q-hero-l1" w={534} alt="" class="side wl" /><Pic d="in/lepak-q-hero-r1" w={534} alt="" class="side wr" />
     <div class="ph">
       <Pic d="in/lepak-q-hero" m="in/lepak-q-hero-m" w={1440} mw={390} alt="Vreće sa natpisima za glet masu, lepak, masu za nivelaciju i fug masu" class="p1" now />
       {[['only-d', D], ['only-m', M]].map(([c, L]: any) => <div class={c} aria-hidden="true">{L.map((b: any) => <p style={`left:${b.l};top:${b.y};width:${b.w};font-size:${b.s}cqw`} set:html={b.t} />)}</div>)}
@@ -34,12 +34,8 @@ const M = [['Glet<br>masa', 4, 124, 778], ['Lepak', 133, 126, 786], ['Fug<br>mas
 .t1{left:32rem;top:27.4rem;width:80rem;font-size:2.7rem;line-height:1.36}
 .c1{left:39.4rem;top:36rem;width:33rem}
 .b1{left:74rem;top:36rem;width:30.6rem;height:6.4rem;font-size:2rem}
-/* the wall and the floor run on to the window's edges: the free strip beside the outer sacks, drawn wider */
-.side{top:0;width:calc(8.3rem + var(--e));height:99.92rem;overflow:hidden;--n:tan(atan2(calc(8.3rem + var(--e)),2.2rem))}.wl{left:calc(-1*var(--e))}.wr{right:calc(-1*var(--e))}
-.si{position:absolute;top:0;left:0;width:132rem;height:100%;transform-origin:0 0;transform:scaleX(var(--n))}.wr .si{left:100%;transform:scaleX(calc(-1*var(--n)))}
-/* on the right the wall is the photo's own right edge, on the floor the last sack's shadow runs out */
-.own{position:absolute;inset:0;overflow:hidden;-webkit-mask:var(--ow);mask:var(--ow);--ow:linear-gradient(#000 66.6rem,transparent 67.2rem),linear-gradient(90deg,#000 2rem,transparent 14rem)}.own .si.si{left:0;transform:scaleX(var(--n)) translateX(-129.8rem)}
-.side::after{content:'';position:absolute;inset:67.4rem 0 0;backdrop-filter:blur(.9rem)}
+/* the wall and the floor run on to the window's edges: strips made for each side, 2.75rem of them lie under the photo's soft edge */
+.side{top:0;width:max(53.35rem,calc(8.75rem + var(--e)));height:99.92rem}.side :global(img){object-fit:fill}.wl{right:calc(144rem - 8.75rem)}.wr{left:calc(144rem - 8.75rem)}
 .ph{mask-image:linear-gradient(90deg,transparent,#000 1.6%,#000 98.4%,transparent)}
 .stage::after{content:'';position:absolute;left:calc(-1*var(--e));right:calc(-1*var(--e));bottom:0;height:6rem;background:linear-gradient(rgba(255,255,255,0),#fff)}
 }

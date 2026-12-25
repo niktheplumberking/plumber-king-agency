@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro'; import Join from '../components/kit/Join.astro'; import Ask from '../components/home/Ask.astro';
+import Base from '../layouts/Base.astro'; import Pic from '../components/kit/Pic.astro'; import Join from '../components/kit/Join.astro'; import Ask from '../components/home/Ask.astro';
 import Hero from '../components/kulir/Hero.astro';
 import IzaberiteBojeZrna from '../components/kulir/IzaberiteBojeZrna.astro';
 import GdeIdeKulir from '../components/kulir/GdeIdeKulir.astro';
@@ -12,17 +12,28 @@ import { FAQ } from '../data/faq-kulir'; import { faqLd } from '../lib';
 ---
 <Base title="Kulir za fasadu i soklu: nijanse i podloga | Metal Kolor" description="Kulir za soklu i fasadu: kako se bira nijansa, koja podloga ide ispod i šta nam treba za ponudu. Metal Kolor, Ruma, 064 852 0101." crumb="Kulir" jsonld={[faqLd(FAQ, Astro.url.pathname, Astro.site!)]}>
   <Hero />
+  {/* the grains go on over the edge: the lower half is the next section's own picture, the upper half ends stone by stone */}
+  <div class="grains" aria-hidden="true"><Pic d="in/kulir-edge-d" m="in/kulir-edge-m" w={1440} mw={390} alt="" class="ge" /><Pic m="in/kulir-edge-d" mw={390} alt="" class="ge gt" /></div>
   <IzaberiteBojeZrna />
   <GdeIdeKulir />
   <KojaPodlogaIdeIspod />
-  <Join d="in/kulir-join-desk0" dt={-50} dh={50} m="in/kulir-join-mob0" mt={-50} mh={50} />
+  <Join d="in/kulir-join-desk0" dt={-50} dh={52} m="in/kulir-join-mob0" mt={-50} mh={52} />
   <Join d="in/kulir-join-desk1" dt={-174} dh={217} dx={1096} dw={253.5} m="in/kulir-join-mob1" mt={-74} mh={115} mx={272} mw={130} />
   <Recenzija />
-  <Join d="in/kulir-join-desk2" dt={0} dh={76} m="in/kulir-join-mob2" mt={0} mh={56} />
+  <Join d="in/kulir-join-desk2" dt={-2} dh={78} m="in/kulir-join-mob2" mt={-2} mh={58} />
   <KolikoKostaKulir />
   <Join d="in/kulir-join-desk3" dt={-68} dh={140} m="in/kulir-join-mob3" mt={-52} mh={100} />
   <PitanjaOKuliru />
-  <Join d="in/kulir-join-desk4" dt={0} dh={68} m="in/kulir-join-mob4" mt={0} mh={56} />
+  <Join d="in/kulir-join-desk4" dt={-2} dh={70} m="in/kulir-join-mob4" mt={-2} mh={58} />
   <StaIdeUzKulir />
   <Ask quote="„Dobro snabdevena radnja […]“" by="Nebojša Jović, 2025. · Google" topic="kulir" />
 </Base>
+<style>
+.grains{position:relative;z-index:3;height:0;pointer-events:none}
+/* as wide and as high as the grains under it (.p1 in IzaberiteBojeZrna) */
+.ge{position:absolute;left:0;top:-5rem;width:100%;height:10rem}.ge :global(img){object-fit:fill}
+.gt{display:none}
+/* a tablet has the wide picture, so the grains keep their shape */
+@media(min-width:600px) and (max-width:999.98px){.ge{display:none}.gt{display:block;top:-3.611vw;height:5.185vw}}
+@media(min-width:1000px){.ge{left:calc(50% - 72rem - var(--e));width:calc(144rem + 2*var(--e));top:calc(-5.2rem*var(--k));height:calc(7.4667rem*var(--k))}}
+</style>

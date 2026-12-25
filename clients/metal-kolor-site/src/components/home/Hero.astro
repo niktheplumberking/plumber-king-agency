@@ -11,8 +11,6 @@ import { SITE, SHOW } from '../../data/site';
         <linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0F5CA8" /><stop offset=".45" stop-color="#125FB4" /><stop offset="1" stop-color="#0C3E78" /></linearGradient>
         <radialGradient id="hg"><stop stop-color="#8FD2F5" stop-opacity=".5" /><stop offset=".5" stop-color="#2FA3DC" stop-opacity=".2" /><stop offset="1" stop-color="#2FA3DC" stop-opacity="0" /></radialGradient>
         <linearGradient id="hv" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#04182F" stop-opacity="0" /><stop offset="1" stop-color="#04182F" stop-opacity=".4" /></linearGradient>
-        <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6D7178" /><stop offset=".5" stop-color="#8D9197" /><stop offset="1" stop-color="#A9AEB4" /></linearGradient>
-        <linearGradient id="hc" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#04182F" stop-opacity="0" /><stop offset=".5" stop-color="#04182F" stop-opacity=".45" /><stop offset="1" stop-color="#04182F" stop-opacity="0" /></linearGradient>
         <pattern id="hr" x="-4" width="44" height="40" patternUnits="userSpaceOnUse"><rect width="9" height="40" fill="#000" opacity=".16" /><rect x="9" width="3" height="40" fill="#fff" opacity=".1" /></pattern>
         <clipPath id="hk"><path d="M720 168L2440 598V1010H-1000V598Z" /></clipPath>
       </defs>
@@ -21,21 +19,17 @@ import { SITE, SHOW } from '../../data/site';
       <path class="roof-sh" data-in d="M-1000 586L720 156L2440 586" stroke="#05070B" stroke-opacity=".3" stroke-width="64" transform="translate(0 26)" />
       <g class="roof" data-in><path d="M-1000 586L720 156L2440 586" stroke="#E4E9F0" stroke-width="30" /><path d="M-1000 612L720 182L2440 612" stroke="#2FA3DC" stroke-width="8" /></g>
       <path d="M112 334V438M240 302V438M1200 302V438M1328 334V438" stroke="#C3CAD6" stroke-width="2" />
-      <path fill="url(#hf)" d="M-1000 942H2440V1270H-1000z" /><path fill="url(#hc)" d="M-1000 930H2440V956H-1000z" />
     </svg>
     <svg class="wall only-m" viewBox="0 0 390 1200" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="mw" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0F5CA8" /><stop offset=".45" stop-color="#125FB4" /><stop offset="1" stop-color="#0C3E78" /></linearGradient>
         <radialGradient id="mg"><stop stop-color="#8FD2F5" stop-opacity=".5" /><stop offset="1" stop-color="#2FA3DC" stop-opacity="0" /></radialGradient>
-        <linearGradient id="mf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4A5563" /><stop offset=".12" stop-color="#2B3442" /><stop offset="1" stop-color="#14243A" /></linearGradient>
-        <radialGradient id="ms"><stop stop-color="#000" stop-opacity=".7" /><stop offset=".6" stop-color="#000" stop-opacity=".35" /><stop offset="1" stop-color="#000" stop-opacity="0" /></radialGradient>
         <pattern id="mr" x="4" width="28" height="40" patternUnits="userSpaceOnUse"><rect width="5" height="40" fill="#000" opacity=".15" /><rect x="5" width="2" height="40" fill="#fff" opacity=".09" /></pattern>
         <clipPath id="mk"><path d="M195 118L795 268V876H-405V268Z" /></clipPath>
       </defs>
       <g clip-path="url(#mk)"><path fill="url(#mw)" d="M-405 100H795V876H-405z" /><path fill="url(#mr)" d="M-405 118H795V876H-405z" /></g>
       <ellipse cx="195" cy="600" rx="260" ry="300" fill="url(#mg)" />
       <g class="roof" data-in><path d="M-405 266.700L195 116L795 266.700" stroke="#D9DEE6" stroke-width="14" /><path d="M-405 279.700L195 129L795 279.700" stroke="#2FA3DC" stroke-width="4" /></g>
-      <path fill="url(#mf)" d="M-405 846H795V1206H-405z" /><ellipse cx="80" cy="922" rx="110" ry="14" fill="url(#ms)" /><ellipse cx="312" cy="922" rx="110" ry="14" fill="url(#ms)" />
     </svg>
 
     <h1 id="h1" class="h1 lines"><span class="ln"><span data-in>Farbara u Rumi,</span></span>{' '}<span class="two b"><span class="ln"><span data-in>od {SHOW.bager || SHOW.hidroizolacija ? 'temelja' : 'fasade'}</span></span>{' '}<span class="ln"><span data-in>do nijanse.</span></span></span></h1>
@@ -44,14 +38,20 @@ import { SITE, SHOW } from '../../data/site';
     <a class="card rate" href="/recenzije/"><b>{SITE.rating.value}</b><Stars n={4.8} class="st" /><span class="g">na Google-u</span><span class="t"><strong>Pročitajte {SITE.rating.count} ocene →</strong><span><span class="only-m-i">Google, </span>stanje {SITE.rating.date}</span></span></a>
     <div class="card hrs only-d"><strong>Ruma i okolina</strong><p>Pon–pet 7–16<br />Subota 7–13</p></div>
 
+    {/* The hall, its door and the ground share one eye point (71.7 / 76.2 rem, phone 17.9 / 65.4): floor, thickness of the wall and slabs run to it.
+        The ground picture (hall floor going on, light from the door, foot of the wall, shadows of the pallets) is made for exactly these places. */}
+    <div class="door"><div class="view"><Pic d="hall" m="hall-m" w={615} mw={326} alt="Magacin sa otvorenim vratima: palete sa džakovima, kante boje i građevinski materijal" now class="hall" /></div>
+      {[['only-d', '0 0 643.2 346', [12.8, 27.2, 630.4, 346, 26.6, 33.4, 616.4, 337.9]], ['only-m', '0 0 342 402', [8, 18, 334, 402, 13.9, 25.5, 326.8, 394.1]]].map(([c, box, p]: any, i) => {
+        const [l, t, r, b, x, y, X, Y] = p, il = x + .8, it = y + .8, ir = X - .8, ib = Y; // a hair over the photo's edge, so nothing shines through
+        return <svg class={`rev ${c}`} viewBox={box} aria-hidden="true"><defs>
+          <linearGradient id={`rl${i}`}><stop stop-color="#A3ADB9" /><stop offset="1" stop-color="#6C7683" /></linearGradient><linearGradient id={`rr${i}`}><stop stop-color="#7C8693" /><stop offset="1" stop-color="#BAC3CE" /></linearGradient>
+          <linearGradient id={`rb${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset=".8" stop-opacity="0" /><stop offset="1" stop-opacity=".45" /></linearGradient></defs>
+          <path fill="#39414C" d={`M${l} ${t}H${r}L${ir} ${it}H${il}z`} />
+          {['l', 'r'].map((s) => { const d = s === 'l' ? `M${l} ${t}L${il} ${it}V${ib}L${l} ${b}z` : `M${r} ${t}L${ir} ${it}V${ib}L${r} ${b}z`; return <Fragment><path fill={`url(#r${s}${i})`} d={d} /><path fill={`url(#rb${i})`} d={d} /></Fragment>; })}
+        </svg>;
+      })}</div>
+    <Pic d="ground" m="ground-m" mw={960} alt="" class="ground" now="low" />{['l', 'r'].map((s) => <Pic d="ground" alt="" class={`ground only-d ${s}`} />)}
     <div class="scene">
-    <div class="door"><div class="view"><Pic d="hall" m="hall-m" w={772} mw={326} alt="Magacin sa otvorenim vratima: palete sa džakovima, kante boje i građevinski materijal" now class="hall" /></div><i class="jamb"></i></div>
-    <svg class="wall only-d" viewBox="0 0 1440 1270" fill="none" aria-hidden="true"><defs>
-      <linearGradient id="di" x1="0" y1="0" x2="0" y2="1"><stop stop-opacity=".5" /><stop offset="1" stop-opacity="0" /></linearGradient><linearGradient id="dl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7B7D7F" /><stop offset="1" stop-color="#8D9197" /></linearGradient><linearGradient id="dm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7B7D7F" stop-opacity="0" /><stop offset="1" stop-color="#7B7D7F" /></linearGradient>
-      <radialGradient id="ds"><stop stop-opacity=".7" /><stop offset=".6" stop-opacity=".35" /><stop offset="1" stop-opacity="0" /></radialGradient></defs>
-      <path fill="url(#di)" d="M334 682H1106V742H334z" /><path fill="url(#dm)" d="M334 1074H1106V1122H334z" /><path fill="url(#dl)" d="M334 1120H1106L1160 1148H280Z" /><ellipse cx="150" cy="1180" rx="300" ry="34" fill="url(#ds)" /><ellipse cx="1290" cy="1180" rx="300" ry="34" fill="url(#ds)" />
-    </svg>
-    <i class="fog only-m"></i>
     <Pic d="goods-buckets" m="goods-buckets" w={410} mw={186} alt="" class="pal l" now="low" />
     <Pic d="goods-boards" m="goods-boards" w={420} mw={186} alt="" class="pal r" now="low" />
     <div class="man" data-man><i class="msh"></i><Pic d="mwave" m="mwave" w={146} mw={96} alt="Maskota Metal Kolora maše sa praga magacina" class="mp" now="low" /></div>
@@ -66,7 +66,7 @@ import { SITE, SHOW } from '../../data/site';
 .wall{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;pointer-events:none}
 .two{display:flex;flex-direction:column}.h1{position:absolute;left:0;top:19.2rem;width:100%;font-size:4.3rem;line-height:1.03}
 .b{color:var(--light)}.only-d-i{display:none}
-.lead{position:absolute;left:2rem;top:94.4rem;width:35rem;font-size:1.7rem;text-align:center}
+.lead{position:absolute;left:2rem;top:94.4rem;z-index:1;width:35rem;font-size:1.7rem;text-align:center}
 .callw{position:absolute;left:1.6rem;top:34.6rem;width:35.8rem}
 .card{position:absolute;background:#fff;color:var(--ink);border-radius:.6rem;text-align:left}
 .rate{left:2rem;top:103.6rem;width:35rem;height:8.6rem}
@@ -75,18 +75,18 @@ import { SITE, SHOW } from '../../data/site';
 .rate .st{left:12.2rem;top:1.4rem;font-size:1.7rem}.rate .g{display:none}
 .rate .t{left:12.2rem;top:3.6rem;font:600 max(12px,1.4rem)/1.35 var(--head);color:var(--text);white-space:nowrap}.t>*{display:block}.t strong{color:var(--btn);font-weight:700}
 .door{position:absolute;left:2.4rem;top:45rem;width:34.2rem;height:40.2rem;background:#F7F9FC}
-.view{position:absolute;left:.8rem;top:1.8rem;width:32.6rem;height:38.4rem;overflow:hidden}
-.view::after{content:'';position:absolute;inset:0 0 auto;height:.6rem;background:rgba(0,0,0,.28)}
-.hall{width:100%;height:100%}.jamb{display:none}
-.fog{position:absolute;left:50%;top:77rem;width:100vw;margin-left:-50vw;height:11rem;background:linear-gradient(rgba(51,64,79,0),rgba(51,64,79,.35) 35%,#2B3442 75%,#2B3442 80%,rgba(43,52,66,0))}
+.view{position:absolute;left:1.39rem;top:2.55rem;width:31.29rem;height:36.86rem;overflow:hidden}
+.view::after{content:'';position:absolute;inset:0 0 auto;height:3rem;background:linear-gradient(rgba(6,10,16,.5),rgba(6,10,16,0))}
+.hall{position:absolute;left:-.59rem;top:-1.54rem;width:32.6rem;height:38.4rem;transform-origin:45% 51%}.rev{position:absolute;inset:0;width:100%;height:100%}
+.ground{position:absolute;left:-28.5rem;top:81.4rem;width:96rem;height:18.8rem}
 .pal{position:absolute}.pal.l{left:-4.6rem;top:78rem;width:18.6rem;height:14.3rem}.pal.r{left:27.6rem;top:79rem;width:18.6rem;height:13.9rem}
 .man{position:absolute;left:17.2rem;top:63.6rem;width:9.6rem;height:17.2rem}.mp{position:absolute;inset:0;transform-origin:50% 100%}
 .msh{position:absolute;left:-1rem;bottom:-1.6rem;width:11.4rem;height:3.6rem;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.3) 60%,transparent)}
 .steps{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .steps.l{left:-38.95rem}.steps.r{left:38.95rem} /* the row goes on to the window's edges */
 @media(min-width:1000px){
-.hero{background:#A9AEB4;height:110.8rem;height:round(up,110.8rem,1px)}.sky{height:calc(40rem + .26*var(--e))}
-/* door, goods and helper are one picture: one size smaller, the floor under them stays one line */
+.hero{background:#8A8E95;height:110.8rem;height:round(up,110.8rem,1px)}.sky{height:calc(40rem + .26*var(--e))}
+/* goods and helper: one size smaller */
 .scene{position:absolute;inset:0;scale:.8;transform-origin:50% 38.8rem}
 .two{flex-direction:row;justify-content:center;gap:.19em}.h1{left:12rem;top:23.2rem;width:120rem;font-size:7.5rem;line-height:1.02}.only-d-i{display:inline}.only-m-i{display:none}
 .lead{left:37rem;top:39.8rem;width:70rem;font-size:2rem}
@@ -95,9 +95,9 @@ import { SITE, SHOW } from '../../data/site';
 .rate{left:8rem}.rate b{top:.8rem;font-size:4.6rem;line-height:1.1}.rate .st{left:10.6rem;top:2.2rem;font-size:max(12px,1.5rem)}.rate .g{display:block;left:10.6rem;top:4rem;font:600 max(12px,1.4rem)/1.45 var(--head)}
 .rate .t{left:1.8rem;top:6.2rem;font-weight:500;line-height:1.45}
 .hrs{left:114.4rem;padding:1.2rem 2rem}.hrs strong{font:800 1.7rem/1.45 var(--head);display:block}.hrs p{font-size:max(12px,1.5rem);color:var(--text);margin-top:.5rem}
-.door{left:31.8rem;top:64.8rem;width:80.4rem;height:47.4rem;box-shadow:0 0 9rem rgba(143,210,245,.5)}
-.view{left:1.6rem;top:3.4rem;width:77.2rem;height:43.8rem}.view::after{display:none}
-.jamb{display:block;position:absolute;right:0;top:3.4rem;width:1.6rem;bottom:0;background:#D5DBE4}
+.door{left:39.84rem;top:59.6rem;width:64.32rem;height:34.6rem;box-shadow:0 0 7rem rgba(143,210,245,.5)}
+.view{left:2.66rem;top:3.34rem;width:58.98rem;height:30.45rem}.hall{left:-1.31rem;top:-4.42rem;width:61.45rem;height:34.87rem;transform-origin:50% 51%}
+.ground{left:-28rem;top:90.4rem;width:200rem;height:20.6rem}.ground.l{left:-227.9rem;transform:scaleX(-1)}.ground.r{left:171.9rem;transform:scaleX(-1)} /* very wide windows: the yard goes on */
 .pal.l{left:-6.4rem;top:88rem;width:41rem;height:31.6rem}.pal.r{left:108.6rem;top:88.2rem;width:42rem;height:31.4rem}
 .man{left:80rem;top:86.6rem;width:14.6rem;height:26.2rem}.msh{left:-1.5rem;width:17.5rem}
 .steps{top:auto;bottom:0;height:127rem}.steps.l{left:-143.95rem}.steps.r{left:143.95rem}

@@ -15,8 +15,8 @@ ready.then(() => {
   scrollMoment(fire, (t) => { t.fromTo(fire, { '--p': '0%' }, { '--p': '136%', duration: 1 }, 0).fromTo(cold, { opacity: 1 }, { opacity: 0, duration: 0.25 }, 0.6); }, from, to);
   // the sound has no box of its own: the first path is its trigger
   scrollMoment(a, (t) => {
-    t.fromTo(a, { strokeDashoffset: 1.002 }, { strokeDashoffset: 0, duration: 1 }, 0).fromTo(a, { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0)
-      .fromTo(b, { strokeDashoffset: 1.002 }, { strokeDashoffset: 0, duration: 0.3 }, 1.15).fromTo(b, { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.15);
+    t.fromTo(a, { strokeDashoffset: 1002 }, { strokeDashoffset: 0, duration: 1 }, 0).fromTo(a, { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0)
+      .fromTo(b, { strokeDashoffset: 1002 }, { strokeDashoffset: 0, duration: 0.3 }, 1.15).fromTo(b, { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.15);
   }, wide ? 'top 84%' : 'top 80%', wide ? 'bottom 58%' : 'bottom 50%');
   scrollMoment(inn, (t) => { t.fromTo(inn, { '--p': '0%' }, { '--p': '136%', duration: 1 }, 0).fromTo(out, { '--p': '0%' }, { '--p': '136%', duration: 0.8 }, 0.95); }, from, wide ? 'bottom 82%' : 'bottom 62%');
 });

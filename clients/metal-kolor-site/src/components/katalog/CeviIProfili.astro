@@ -3,20 +3,19 @@
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
 const T = [['t3', 'Kvadratne', 't4', ['stranica']], ['t5', 'Pravougaone', 't6', ['širina × visina']], ['t7', 'Okrugle', 't8', ['prečnik']]] as const;
-const SIDE = ['sl', 'sr2']; // wide windows: the same tubes go on, mirrored, to the window's edges
 ---
 <section class="sec s on-dark" id="cevi-i-profili" aria-labelledby="cevi-i-profili-h" data-tubes>
   <div class="stage">
     <Pic m="in/katalog-ktall7" mw={318} alt="" class="p1" />
     <Pic d="in/katalog-ktub" m="in/katalog-ktubrow3-m" w={1440} mw={390} alt="" class="p2" />
-    {SIDE.map((s) => <Pic d="in/katalog-ktub" m="in/katalog-ktubrow3-m" w={1440} mw={390} alt="" class={`p2 ${s}`} />)}
+    {/* wide windows: more tubes to the window's edges, each one whole; the panel covers the cut tubes at the photo's edge */}
+    <Pic d="in/katalog-ktub-l1" w={533} alt="" class="tl" /><Pic d="in/katalog-ktub-r1" w={567} alt="" class="tr" />
     <i class="dk"></i>
-    <Pic d="in/katalog-ktubrow" w={1440} alt="" class="p3" />
-    {SIDE.map((s) => <Pic d="in/katalog-ktubrow" w={1440} alt="" class={`p3 ${s}`} />)}
+    {['', 'sl', 'sr2'].map((s) => <Pic d="in/katalog-ktubrow-r1" m="in/katalog-ktubrow-r1" w={1338} mw={870} alt="" class={`p3 ${s}`} />)}
     <h2 class="h1" id="cevi-i-profili-h" data-reveal="1" data-fx="fade">Cevi i profili</h2>
     <p class="t1" data-reveal="2"><span class="only-d-i">Kvadratne, pravougaone i okrugle. </span>Pošaljite dimenziju, debljinu<br class="bm" /> zida i&nbsp;dužinu.</p>
-    <svg class="v2" data-measure viewBox="0 0 390 940" fill="none" aria-hidden="true"><path d="M116.0 396.1L274.0 396.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M116.0 387.1L116.0 405.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M274.0 387.1L274.0 405.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M111.0 570.4L279.0 570.4" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M111.0 561.4L111.0 579.4" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M279.0 561.4L279.0 579.4" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M114.0 747.1L276.0 747.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M114.0 738.1L114.0 756.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M276.0 738.1L276.0 756.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/></svg>
-    <svg class="v3" data-measure viewBox="0 0 1440 872" fill="none" aria-hidden="true"><path d="M98.0 606.0L412.0 606.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M98.0 597.0L98.0 615.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M412.0 597.0L412.0 615.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M500.0 606.0L948.0 606.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M500.0 597.0L500.0 615.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M948.0 597.0L948.0 615.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M536.0 384.0L536.0 560.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M527.0 384.0L545.0 384.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M527.0 560.0L545.0 560.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M1058.0 483.0L1318.0 483.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M1058.0 474.0L1058.0 492.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M1318.0 474.0L1318.0 492.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/></svg>
+    <svg class="v2" data-measure viewBox="0 0 390 940" fill="none" aria-hidden="true"><path d="M116.0 396.1L274.0 396.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M116.0 387.1L116.0 405.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M274.0 387.1L274.0 405.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M111.0 570.4L279.0 570.4" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M111.0 561.4L111.0 579.4" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M279.0 561.4L279.0 579.4" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M114.0 747.1L276.0 747.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M114.0 738.1L114.0 756.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M276.0 738.1L276.0 756.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/></svg>
+    <svg class="v3" data-measure viewBox="0 0 1440 872" fill="none" aria-hidden="true"><path d="M98.0 606.0L412.0 606.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M98.0 597.0L98.0 615.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M412.0 597.0L412.0 615.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M500.0 606.0L948.0 606.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M500.0 597.0L500.0 615.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M948.0 597.0L948.0 615.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M536.0 384.0L536.0 560.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M527.0 384.0L545.0 384.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M527.0 560.0L545.0 560.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M1058.0 483.0L1318.0 483.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M1058.0 474.0L1058.0 492.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/><path d="M1318.0 474.0L1318.0 492.0" stroke="#8FD2F5" stroke-width="2.5" pathLength="1000"/></svg>
     <ul class="g">
       {T.map(([a, t, b, m]) => <li class="g"><h3 class={a}>{t}</h3><p class={b}>{m}<br />debljina zida<br />dužina</p></li>)}
     </ul>
@@ -28,7 +27,7 @@ const SIDE = ['sl', 'sr2']; // wide windows: the same tubes go on, mirrored, to 
 .only-d-i{display:none}
 .dk{display:none}
 .p1{left:3.6rem;top:17.6rem;width:31.8rem;height:70.2rem}
-.p2{left:calc(19.5rem - 50vw);top:0;width:100vw;height:4.8rem}
+.p2{left:calc(19.5rem - 50vw);top:-1px;width:100vw;height:4.8rem}
 .p2 :global(img){object-fit:fill}
 .p3{display:none}
 .h1{left:1rem;top:7.4rem;width:37rem;font:900 4.6rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.092rem;color:#fff;text-align:center}
@@ -42,17 +41,18 @@ const SIDE = ['sl', 'sr2']; // wide windows: the same tubes go on, mirrored, to 
 .t7{left:4.5rem;top:70.708rem;width:30rem;font:900 2.5rem/1.15 var(--head);font-stretch:110%;color:#fff;text-align:center;letter-spacing:-.06rem}
 .t8{left:4.5rem;top:75.908rem;width:30rem;font:600 max(12px,1.6rem)/1.4 var(--head);color:#fff;text-align:center}
 .b1{left:2rem;top:86.4rem;width:35rem;height:5.6rem;font-size:1.7rem}
-.sl,.sr2{display:none}
-/* tablets: the row of tubes keeps its shape and goes on, mirrored */
-@media(min-width:600px) and (max-width:999.98px){.p2{left:0;width:39rem}.p2:is(.sl,.sr2){display:block;transform:scaleX(-1)}.p2.sl{left:-38.95rem}.p2.sr2{left:38.95rem}}
+.tl,.tr{display:none}
+/* tablets: a longer row of whole tubes, in its own proportion; it repeats at a gap between two tubes */
+@media(min-width:600px) and (max-width:999.98px){.p2{display:none}.p3{display:block;top:0;left:-23.7rem;width:86.4rem;height:4.8rem}.p3.sl{left:-110.05rem}.p3.sr2{left:62.65rem}}
 @media(min-width:1000px){
 .s{height:87.2rem;height:round(up,87.2rem,1px)}
 .only-d-i{display:inline}
-.dk{display:block;left:calc(-1*var(--e));top:0;width:calc(144rem + 2*var(--e));height:36rem;background:linear-gradient(#14161B 20%,rgba(20,22,27,.88) 42%,rgba(20,22,27,.88) 64%,rgba(20,22,27,.35) 82%,rgba(20,22,27,0))}
+.dk{display:block;left:calc(-1*var(--e));top:-.1rem;width:calc(144rem + 2*var(--e));height:36rem;background:linear-gradient(#14161B 20%,rgba(20,22,27,.88) 42%,rgba(20,22,27,.88) 64%,rgba(20,22,27,.35) 82%,rgba(20,22,27,0))}
 .p1{display:none}
-.p2{left:0;width:144rem;height:97.2rem}
+.p2{left:0;top:-.1rem;width:144rem;height:97.2rem}
 .p2 :global(img){object-fit:cover}
-.p3{left:0;top:0;width:144rem;height:7.4rem;display:block}
+.p3{left:5.4rem;top:-.1rem;width:133.2rem;height:7.4rem;display:block}.p3.sl{left:-127.75rem}.p3.sr2{left:138.55rem}
+.tl,.tr{display:block;top:-.1rem;height:97.2rem}.tl{left:-46.667rem;width:53.333rem}.tr{left:134rem;width:56.667rem}
 .h1{left:11rem;top:10.2rem;width:122rem;font:900 10.4rem/1.02 var(--head);letter-spacing:-.208rem;font-stretch:112%}
 .t1{left:24rem;top:21.8rem;width:96rem;font:500 2rem/1.45 var(--head)}
 .v2{display:none}
@@ -64,6 +64,5 @@ const SIDE = ['sl', 'sr2']; // wide windows: the same tubes go on, mirrored, to 
 .t7{left:100.8rem;top:39.2rem;width:36rem;font:900 4rem/1.1 var(--head);letter-spacing:-.08rem;font-stretch:112%}
 .t8{left:100.8rem;top:50.6rem;width:36rem;font:600 1.9rem/1.5 var(--head)}
 .b1{left:57.5rem;top:74rem;width:29rem;height:6.4rem;font-size:1.9rem}
-.p2:is(.sl,.sr2),.p3:is(.sl,.sr2){display:block;transform:scaleX(-1)}.p2.sl,.p3.sl{left:-143.9rem}.p2.sr2,.p3.sr2{left:143.9rem}
 }
 </style>

@@ -1,6 +1,7 @@
 /* /dostava/: the drive behind the windscreen, the load of the van, the straps that are pulled into the buckle. */
+import gsap from 'gsap';
 import { ready } from './site';
-import { scrollMoment } from './motion';
+import { SCRUB, scrollMoment } from './motion';
 import { addToAsk, goToAsk } from './ask';
 
 /* ---------- the load ---------- */
@@ -20,14 +21,15 @@ document.querySelector('[data-ask-place]')?.addEventListener('click', (e) => { e
 /* ---------- scroll moments ---------- */
 ready.then(() => {
   const glass = document.querySelector('[data-glass]'), view = document.querySelector('[data-view]');
-  if (glass && view) scrollMoment(glass.closest('section')!, (tl) => { tl.fromTo(view, { scale: 1 }, { scale: 1.2 }); }, 'top top', 'bottom 25%');
-  const wide = document.querySelector<HTMLElement>('[data-bare].only-d'), slim = document.querySelector<HTMLElement>('[data-bare].only-m');
-  if (!wide || !slim) return;
-  // Both are built: only the one of this screen is drawn.
-  scrollMoment(wide.parentElement!, (tl) => { tl.fromTo(wide, { '--x': '-18%' }, { '--x': '50%', ease: 'sine.inOut' }); }, 'top 70%', 'top 2%');
-  scrollMoment(slim.parentElement!, (tl) => {
-    tl.fromTo(slim, { '--a': '0%' }, { '--a': '100%', ease: 'sine.inOut', duration: 1 }, 0)
-      .fromTo(slim, { '--b': '0%' }, { '--b': '100%', ease: 'sine.inOut', duration: 1 }, 0.8)
-      .fromTo(slim, { '--c': '0%' }, { '--c': '50%', ease: 'sine.inOut', duration: 1 }, 1.8);
-  }, 'top 70%', 'top -30%');
+  // The first section starts under the header, so there is no way INTO it: span() (motion.ts) would leave this moment 1 px of scroll and the
+  // view would jump. It gets the way OUT instead: steady, about the end of the road, done when 70% of the section is scrolled.
+  if (glass && view && document.documentElement.classList.contains('motion')) {
+    const sec = glass.closest<HTMLElement>('section')!;
+    gsap.fromTo(view, { scale: 1 }, { scale: 1.16, ease: 'none', scrollTrigger: { trigger: sec, start: 0, end: () => sec.offsetHeight * 0.7, scrub: SCRUB } });
+  }
+  // The webbing slides along its strap into the buckle; the strap itself never moves and always covers where the colours meet.
+  const web = document.querySelectorAll<HTMLElement>('[data-web]');
+  if (web.length) scrollMoment(web[0].closest('section')!, (tl) => {
+    tl.fromTo(web, { xPercent: (_i: number, el: HTMLElement) => -11 * Number(el.dataset.web) }, { xPercent: 0, ease: 'sine.out' });
+  }, 'top 85%', 'top -10%');
 });

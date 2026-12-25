@@ -3,7 +3,8 @@
 // The Google map stays exactly as Google draws it: nothing over it, no crop, no tint.
 import Pic from '../kit/Pic.astro'; import Btn from '../kit/Btn.astro'; import Art from '../kit/Art.astro';
 import { SITE } from '../../data/site';
-const zig = (x0: number, w: number, n: number, y: number, b: number, d: number) => Array.from({ length: n }, (_, i) => { const x = x0 + i * w, up = i % 2; return { f: up ? '#fff' : '#E9EDF2', d: `M${x} ${y + (up ? d : 0)}L${x + w + .6} ${y + (up ? 0 : d)}V${b + (up ? 0 : d)}L${x} ${b + (up ? d : 0)}Z` }; });
+// the last sheet falls to the right, so the worker's arm lies over the low side of the edge
+const zig = (x0: number, w: number, n: number, y: number, b: number, d: number) => Array.from({ length: n }, (_, i) => { const x = x0 + i * w, up = (i + 1) % 2; return { f: up ? '#fff' : '#E9EDF2', d: `M${x} ${y + (up ? d : 0)}L${x + w + .6} ${y + (up ? 0 : d)}V${b + (up ? 0 : d)}L${x} ${b + (up ? d : 0)}Z` }; });
 const paper = [{ c: 'only-d', vb: '0 640 1440 660', p: zig(76, 161, 8, 684, 1238, 16) }, { c: 'only-m', vb: '0 600 390 450', p: zig(10, 61.667, 6, 642, 1004, 8) }];
 const edge = (p: { d: string }[]) => p.map((q) => q.d).join('');
 // awning flaps; on tablets the row runs on to both edges
@@ -30,10 +31,10 @@ const aw = [{ c: 'only-d', w: 120, h: 72, r: 34, a: -9, b: 21, vb: '0 0 1440 122
     <Btn href={SITE.tel} kind="k" class="b2" data-ev="call">Pozovite</Btn>
     <a class="gm" href={SITE.maps} target="_blank" rel="noopener"><span>Otvorite na Google mapama</span> →</a>
 
-    <div class="who" data-who><Pic d="mpoint" m="mpoint" w={142} mw={105} alt="" class="fill" /></div>
+    <div class="who" data-who><Pic d="mpoint-l" m="mpoint-l" w={142} mw={105} alt="" class="fill" /></div>
     {paper.map((k) => <svg class={`paper ${k.c}`} viewBox={k.vb} aria-hidden="true"><path fill="#4A3716" opacity=".22" transform="translate(6 16)" d={edge(k.p)} />{k.p.map((q) => <path fill={q.f} d={q.d} />)}</svg>)}
     <a class="map" href={SITE.maps} target="_blank" rel="noopener"><Pic d="map3" m="map3-m" w={1220} mw={346} q={78} alt="Google mapa: Farbara Metal Kolor, Augusta Cesarca 50k, Ruma" class="fill" /></a>
-    <Pic d="mhand2" m="mhand-m" w={142} mw={105} alt="" class="hands" />
+    <Pic d="mhand-l" m="mhand-l-m" w={142} mw={105} alt="" class="hands" />
   </div>
 </section>
 <style>
@@ -60,7 +61,7 @@ h2{left:1rem;top:24.8rem;width:37rem;font-size:4rem}
 .lead{left:2rem;top:34rem;width:35rem;font-size:1.7rem;color:var(--text);text-align:center}
 .b1,.b2{left:2rem;width:35rem;height:5.6rem;font-size:1.7rem}.b1{top:40.6rem}.b2{top:47.6rem}
 .gm{left:2rem;top:53.6rem;font:700 max(12px,1.6rem)/4.4rem var(--head);color:var(--btn);white-space:nowrap}
-.who,.hands{left:26.2rem;width:10.5rem}.who{top:54.1rem;height:13rem}.hands{top:63.9rem;height:3.2rem;pointer-events:none}
+.who,.hands{left:26.8rem;width:10.5rem}.who{top:54.1rem;height:13rem}.hands{top:63.9rem;height:3.2rem;pointer-events:none}
 .paper{left:0;top:60rem;width:39rem;height:45rem;overflow:visible;pointer-events:none}
 .map{left:2.2rem;top:68.2rem;width:34.6rem;height:29.3rem}
 @media(min-width:1000px){
@@ -81,7 +82,7 @@ h2{left:10rem;top:28.8rem;width:124rem;font-size:6.8rem}
 .b1,.b2{top:41.2rem;width:22.4rem;height:6rem;font-size:1.8rem}.b1{left:32.6rem}.b2{left:56.4rem}
 .gm{left:80.8rem;top:41.2rem;font-size:1.7rem;line-height:6rem}
 /* sheet, map and worker are one picture, at .74 of its size: every place is measured from the sheet's own middle (72rem) and top (66.2rem) */
-.who,.hands{left:107rem;width:10.5rem}.who{top:39.7rem;height:13.02rem}.hands{top:49.5rem;height:3.26rem}
+.who,.hands{left:109rem;width:10.5rem}.who{top:39.7rem;height:13.02rem}.hands{top:49.5rem;height:3.26rem}
 .paper{left:18.7rem;top:46.2rem;width:106.6rem;height:48.84rem}
 .map{left:26.9rem;top:52.9rem;width:90.3rem;height:35.08rem}
 }

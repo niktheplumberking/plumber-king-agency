@@ -1,0 +1,24 @@
+---
+// The loaded van. Stands twice, on the same spot: in the hero and, cut to the torn edge, in Tear.astro, so the asphalt runs on without a line.
+import Pic from '../kit/Pic.astro';
+interface Props { alt?: string }
+const { alt = '' } = Astro.props;
+---
+<div class="scene" data-enter="1" data-fx="settle">
+  <Pic d="in/majstori-bg-c-r1" m="in/majstori-bg-m-r1" w={1440} mw={390} alt={alt} class="p1" now />
+  <Pic d="in/majstori-bg-l-r1" w={914} alt="" class="run1" now="low" /><Pic d="in/majstori-bg-r-r1" w={914} alt="" class="run2" now="low" />
+  <Pic m="in/majstori-bg-c-r1" mw={940} alt="" class="tb" />
+</div>
+<style>
+.scene{position:absolute;left:calc(19.5rem - 50vw);top:-6rem;width:100vw;height:84.8rem;transform-origin:50% 100%}.p1{position:absolute;left:0;top:0;width:100%;height:85.8rem}
+.tb,.run1,.run2{display:none}
+/* tablets: the wide picture, so that the whole van stands under the text */
+@media(min-width:600px) and (max-width:999.98px){.p1{display:none}.scene{background:#15233F}.tb{display:block;position:absolute;left:0;top:11.2rem;width:100%;height:76.8rem;-webkit-mask:linear-gradient(transparent,#000 10rem);mask:linear-gradient(transparent,#000 10rem)}}
+@media(min-width:1000px){
+/* the scene stands at 85 % of the design; its own asphalt, field and sky run on to both sides (the pictures overlap by 9.6rem) */
+.scene{left:0;top:0;width:144rem;height:92rem}.p1,.run1,.run2{position:absolute;top:-.6rem;height:99.733rem}.p1{left:10.8rem;width:122.4rem}
+.run1,.run2{display:block;width:77.633rem}.run1{left:-57.2rem}.run2{left:123.567rem}
+/* the shadow under the van goes on into the torn edge below */
+.scene::after{content:'';position:absolute;left:41rem;top:82rem;width:62rem;height:20rem;background:radial-gradient(closest-side,rgba(13,15,19,.9) 40%,transparent)}
+}
+</style>

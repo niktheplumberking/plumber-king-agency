@@ -17,16 +17,25 @@ import { FAQ } from '../data/faq-vrata'; import { faqLd } from '../lib';
   <FarbaniMedijapanMagnetnaBrava />
   <Join d="in/vrata-join-desk0" dt={0} dh={58} m="in/vrata-join-mob0" mt={0} mh={47} />
   <Recenzija />
+  <div class="no-t">
   <Join d="in/vrata-join-desk1" dt={-2} dh={64} m="in/vrata-join-mob1" mt={0} mh={46} />
   <Join d="in/vrata-join-desk2" dx={1} dw={1438} dt={-60} dh={125} m="in/vrata-join-mob2" mt={-64} mh={100} />
+  </div>
+  {/* tablets: the wide strips, uncut in height, so the tape and the foam gun keep their shape */}
+  <div class="only-t"><Join m="in/vrata-join-desk1" mx={1} mw={1438} mt={-2} mh={64} /><Join m="in/vrata-join-desk2" mx={1} mw={1438} mt={-60} mh={125} /></div>
   <TriMere />
   <Join d="in/vrata-join-desk3" dt={-60} dh={130} m="in/vrata-join-mob3" mt={-40} mh={84} />
   <GdeSuSarke />
   <VrataIduPoslednja />
   {/* the foam strip goes on to the left edge: the same strip, mirrored */}
   <div class="only-d" style="position:relative;z-index:3;transform:scaleX(-1)"><Join d="in/vrata-join-desk4" dx={1439} dw={1438} dt={-50} dh={330} /></div>
-  <Join d="in/vrata-join-desk4" dx={1} dw={1438} dt={-50} dh={330} m="in/vrata-join-mob4" mt={-40} mh={190} />
+  <div class="no-t"><Join d="in/vrata-join-desk4" dx={1} dw={1438} dt={-50} dh={330} m="in/vrata-join-mob4" mt={-40} mh={190} /></div>
+  <div class="only-t end"><Join m="in/vrata-join-desk4" mx={1} mw={935} mt={-32} mh={215} /></div>
   <PitanjaOVratima />
   <IdeUzVrata />
   <Ask quote="„Ozbiljna farbara […]“" by="Lazar Tadic, 2023. · Google" topic="sobna vrata" />
 </Base>
+<style>
+.only-t{display:none}
+@media(min-width:600px) and (max-width:999px){.no-t{display:none}.only-t{display:block;position:relative;z-index:3;overflow-x:clip}.only-t :global(.join){--mx:0px!important}.only-t.end :global(.join){--mx:calc(100% - 93.5rem)!important}}
+</style>

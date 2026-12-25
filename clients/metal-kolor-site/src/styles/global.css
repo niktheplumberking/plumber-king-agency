@@ -39,6 +39,8 @@ h1,h2,.h{font-weight:900;font-stretch:112%;letter-spacing:-.02em;line-height:1.0
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* One section = .sec (full width, clips) > .stage (the design frame, everything inside is placed in rem). */
 .sec{position:relative;overflow:clip}
+/* Safety: each section lies one pixel over the one before, so on screens with an uneven scale (125 %, 150 %, many Android phones) no edge can let the white page through as a thin line. */
+main .sec ~ .sec,main ~ footer{margin-top:-1px}
 /* sections far away are not drawn. Needs a fixed height, so not for the questions */
 .sec:not(#top,#pitanja){content-visibility:auto}
 .stage{position:relative;width:39rem;margin-inline:auto}

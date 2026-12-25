@@ -1,24 +1,26 @@
 ---
-// 06 Before the machine starts: four things to do. The string is pulled from stake to stake with the scroll (scripts/bager.ts).
+// 06 Before the machine starts: four things to do. The string is tied to the first stake and pulled from stake to stake with the scroll;
+// where it arrives it is wound round the stake (scripts/bager.ts).
 import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro';
 import { SITE } from '../../data/site';
 const S = [
-  { c: 'only-d', id: 'kanap-d', vb: '0 0 1440 984', d: 'M-590 123L1352 314L84 448L1352 582L470 748', w: 4, off: [5, 8], hi: 1.2 },
-  { c: 'only-m', id: 'kanap-m', vb: '0 0 390 640', d: 'M700 118L34 180L48 278L34 388L48 476L60 557', w: 3, off: [5, 8], hi: .9 },
+  { c: 'only-d', id: 'kanap-d', vb: '0 0 1440 984', d: 'M88 214L1352 314L88 448L1352 582L470 748', w: 4, off: [5, 8], hi: 1.2 },
+  { c: 'only-m', id: 'kanap-m', vb: '0 0 390 640', d: 'M34 180L48 278L34 388L48 476L60 557', w: 3, off: [5, 8], hi: .9 },
 ];
+// post, place, only on the desktop / phone
+const P = [{ n: 1, c: 'p0 only-d', m: false }, { n: 0, c: 'p1', m: true }, { n: 1, c: 'p2', m: true }, { n: 0, c: 'p3', m: true }, { n: 1, c: 'p4 only-m', d: false, m: true }] as { n: number; c: string; d?: boolean; m: boolean }[];
 ---
 <section class="sec s on-dark" id="pre-nego-sto-masina-krene" aria-labelledby="pre-nego-sto-masina-krene-h" data-string>
   <div class="stage">
     {S.map((s) => (
       <svg class:list={['line', s.c]} viewBox={s.vb} fill="none" aria-hidden="true">
-        <mask id={s.id} maskUnits="userSpaceOnUse" x="-600" y="0" width="2080" height="984"><path d={s.d} pathLength="1" stroke="#fff" stroke-width="34" data-pull={s.c} /></mask>
+        <mask id={s.id} maskUnits="userSpaceOnUse" x="-600" y="0" width="2080" height="984"><path d={s.d} pathLength="1000" stroke="#fff" stroke-width="34" data-pull={s.c} /></mask>
         <g mask={`url(#${s.id})`}><path d={s.d} transform={`translate(${s.off})`} stroke="#0B3F7C" stroke-opacity=".55" stroke-width={s.w} /><path d={s.d} stroke="#FF6A2B" stroke-linejoin="round" stroke-width={s.w} /><path d={s.d} stroke="#FFC09E" stroke-dasharray="5 6" stroke-width={s.hi} /></g>
       </svg>
     ))}
-    <Pic d="in/bager-n-stake0" m="in/bager-n-stake0" w={60} mw={36} alt="" class="p1" />
-    <Pic d="in/bager-n-stake1" m="in/bager-n-stake1" w={60} mw={36} alt="" class="p2" />
-    <Pic d="in/bager-n-stake0" m="in/bager-n-stake0" w={60} mw={36} alt="" class="p3" />
-    <Pic m="in/bager-n-stake1" mw={36} alt="" class="p4" />
+    {P.map((p) => { const im = (n: string) => ({ d: p.d === false ? undefined : n, m: p.m ? n : undefined, w: 60, mw: 36, alt: '' }); return (
+      <i class={p.c} aria-hidden="true"><Pic {...im(`in/bager-n-post${p.n}-r1`)} class="post" /><Pic {...im('in/bager-n-wrap-r1')} class="post" data-wrap /></i>
+    ); })}
     <h2 id="pre-nego-sto-masina-krene-h" data-reveal="1" data-fx="lines">Pre nego što <br class="bm" />mašina krene</h2>
     <ol class="g">
       <li class="k1" data-step><h3>Obeležite <br class="bd" />gde se kopa.</h3><p>Kočići i kanap su dovoljni.</p></li>
@@ -33,7 +35,7 @@ const S = [
 .s{height:65rem;height:round(up,65rem,1px);background:var(--btn);color:#fff}.stage{height:100%}.stage>*{position:absolute}
 .line{left:0;top:0;width:39rem;height:64rem;overflow:visible}
 h2{left:2rem;top:4.8rem;width:36rem;font-size:4.4rem;text-align:left}
-.p1,.p2,.p3,.p4{width:3.6rem;height:10.5rem}
+.p1,.p2,.p3,.p4{width:3.6rem;height:10.5rem}.post{position:absolute;inset:0}
 .p1{left:1.84rem;top:15.24rem}.p2{left:3.24rem;top:25.04rem}.p3{left:1.84rem;top:36.04rem}.p4{left:3.24rem;top:44.84rem}
 h3{font-size:2.4rem;font-weight:900;font-stretch:112%;line-height:1.12;letter-spacing:-.06rem}
 li{left:8.4rem;width:29.6rem}li p{margin-top:.4rem;font-size:max(12px,1.6rem);line-height:1.4}
@@ -42,7 +44,7 @@ li{left:8.4rem;width:29.6rem}li p{margin-top:.4rem;font-size:max(12px,1.6rem);li
 @media(min-width:1000px){
 .s{height:90rem;height:round(up,90rem,1px)}.line{width:144rem;height:98.4rem}
 h2{left:8rem;top:6.8rem;width:128rem;font-size:8.4rem;white-space:nowrap}
-.p1,.p2,.p3{width:6rem;height:17.5rem}.p1{left:132.6rem;top:26.8rem}.p2{left:5.8rem;top:40.2rem}.p3{left:132.6rem;top:53.6rem}.p4{display:none}
+.p0,.p1,.p2,.p3{width:6rem;height:17.5rem}.p0{left:5.8rem;top:16.8rem}.p1{left:132.6rem;top:26.8rem}.p2{left:5.8rem;top:40.2rem}.p3{left:132.6rem;top:53.6rem}.p4{display:none}
 h3{font-size:5.4rem;line-height:1.04;letter-spacing:-.02em}li p{margin-top:.2rem;font-size:2.2rem;line-height:1.4}
 .k1,.k3{left:15rem;width:62rem}.k2,.k4{left:69rem;width:64rem;text-align:right}
 .k1{top:26rem}.k2{top:39.4rem}.k3{top:53rem}.k4{top:66.2rem}

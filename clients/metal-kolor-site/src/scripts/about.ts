@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CustomEase } from 'gsap/CustomEase';
 import { ready } from './site';
+import { SCRUB } from './motion';
 
 const sec = document.querySelector<HTMLElement>('#o-nama')!;
 ready.then(() => {
@@ -13,9 +14,10 @@ ready.then(() => {
   // Rebuilt when the window crosses 1000 px. Once started, a rebuild shows the finished roof.
   gsap.matchMedia().add({ wide: '(min-width:1000px)', phone: '(max-width:999.98px)' }, (c) => {
     const wide = c.conditions!.wide;
+    // A slow drift for as long as the picture is in the window, not a moment with an end: that is why it does not use span().
     // The room left above and below the picture is small on purpose: nothing but wood and white may show at its edges.
     gsap.fromTo(sec.querySelector('.move'), { y: () => (wide ? -3.6 : -1.3) * rem() }, {
-      y: () => (wide ? 3 : 0.6) * rem(), ease: 'none', scrollTrigger: { trigger: view, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
+      y: () => (wide ? 3 : 0.6) * rem(), ease: 'none', scrollTrigger: { trigger: view, start: 'top bottom', end: 'bottom top', scrub: SCRUB, invalidateOnRefresh: true },
     });
     if (started) return;
     const roof = [...sec.querySelectorAll<SVGPathElement>('[data-roof]')].filter((p) => p.closest('svg')!.getClientRects().length);

@@ -9,7 +9,7 @@ const seen = (e: Element) => e.getClientRects().length > 0, motion = () => docum
 /* ---------- 1 tags ---------- */
 const tag = (tl: gsap.core.Timeline, g: Element, at: number) => {
   tl.fromTo(g.querySelector('circle'), { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.35, ease: 'power2.out' }, at)
-    .fromTo(g.querySelector('path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut' }, at + 0.15)
+    .fromTo(g.querySelector('path'), { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut' }, at + 0.15)
     .fromTo(g.querySelector('.tg'), { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'sine.out' }, at + 0.45);
 };
 ready.then(() => {
@@ -29,7 +29,7 @@ ready.then(() => {
   scrollMoment(f, (tl) => {
     svg.querySelectorAll<SVGPathElement>('[data-dr]').forEach((p) => {
       const n = Number(p.dataset.dr), at = n < 2 ? n * 0.6 : n < 9 ? 1.4 + (n - 2) * 0.35 : n === 9 ? 4.2 : 4.9;
-      tl.fromTo(p, { strokeDashoffset: 1.001 }, { strokeDashoffset: 0, duration: n < 2 ? 1 : 0.9, ease: 'power1.inOut' }, at).fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.01 }, at);
+      tl.fromTo(p, { strokeDashoffset: 1001 }, { strokeDashoffset: 0, duration: n < 2 ? 1 : 0.9, ease: 'power1.inOut' }, at).fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.01 }, at);
     });
     tl.fromTo(m3, { opacity: 0 }, { opacity: 1, duration: 0.5 }, 4.6).fromTo([m1, m2], { opacity: 0 }, { opacity: 1, duration: 0.5 }, 5.4);
   }, 'top 82%', matchMedia('(min-width:1000px)').matches ? 'bottom 88%' : 'bottom 62%');

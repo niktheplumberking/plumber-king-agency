@@ -1,18 +1,23 @@
 ---
-// 06 Questions, all answers open. With the scroll the straps are pulled from both sides into the buckle (scripts/dostava.ts):
-// .bare is the ground without straps, it lies over the picture and is wiped away. Without motion it is not there.
+// 06 Questions, all answers open. The load is held by whole straps: each runs from beyond one edge of the window to beyond the other and
+// goes through the buckle, which is the button. The colours meet under the straps. With the scroll the webbing is pulled into the buckle
+// (scripts/dostava.ts); a strap has no end that could be seen, at any moment.
 import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro';
-import { SITE } from '../../data/site'; import { FAQ } from '../../data/faq-dostava';
+import { SITE } from '../../data/site'; import { FAQ } from '../../data/faq-dostava'; import web from '../../assets/in/dostava-strap.webp';
 /** line breaks of the design: cut the text after these words, a class says on which screen */
 const br = (t: string, ...cuts: [string, string?][]) => cuts.reduce((s, [w, c]) => s.replace(`${w} `, `${w} <br${c ? ` class="${c}"` : ''}>`), t);
 const [where, who, self, cost] = FAQ;
 ---
 <section class="sec s" id="pitanja" aria-labelledby="pitanja-h" data-belts>
   <div class="stage">
-    <Pic d="in/dostava-board7" m="in/dostava-board7-m" w={1440} mw={390} alt="" class="p1" />
-    <div class="side l only-d" aria-hidden="true"><i class="u"></i><i class="o"></i></div><div class="side ri only-d" aria-hidden="true"><i class="u"></i><i class="o"></i></div>
-    <div class="bare only-d" aria-hidden="true" data-bare><svg viewBox="0 0 1000 700" preserveAspectRatio="none"><defs><clipPath id="buckle-d"><path clip-rule="evenodd" d="M-1000 -400H2000V1400H-1000ZM352 376Q342 376 342 388V474H658V388Q658 376 648 376Z" /></clipPath></defs><g clip-path="url(#buckle-d)"><path fill="#A9DCF9" d="M-1000 -400H2000V-224L500 418L-1000 -224Z" /><path fill="#125FB4" d="M-1000 -224L500 418L-1000 1060Z" /><path fill="#1E2128" d="M2000 -224L500 418L2000 1060Z" /><path fill="#E8E8E3" d="M-1000 1060L500 418L2000 1060V1400H-1000Z" /></g></svg></div>
-    <svg class="bare only-m" viewBox="0 0 542 1000" preserveAspectRatio="none" aria-hidden="true" data-bare><defs><clipPath id="buckle-m"><path clip-rule="evenodd" d="M0 0H542V1000H0ZM48 794Q33 794 33 810V950H509V810Q509 794 494 794Z" /></clipPath></defs><g clip-path="url(#buckle-m)"><path fill="#A9DCF9" d="M0 0H542V259L0 328Z" /><path fill="#125FB4" d="M0 328L542 259V589L0 517Z" /><path fill="#1E2128" d="M0 517L542 589V818L0 888Z" /><path fill="#E8E8E3" d="M0 888L542 818V1000H0Z" /></g></svg>
+    <svg class="col only-d" viewBox="0 0 144 96" aria-hidden="true"><path fill="#A9DCF9" d="M-58.0 -1.0L202.0 -1.0L202.0 3.1L72.0 45.2L-58.0 3.1Z" /><path fill="#125FB4" d="M-58.0 3.1L72.0 45.2L-58.0 87.4Z" /><path fill="#1E2128" d="M202.0 87.4L72.0 45.2L202.0 3.1Z" /></svg>
+    <svg class="col only-m" viewBox="0 0 39 96" aria-hidden="true"><path fill="#A9DCF9" d="M-70.0 -1.0L110.0 -1.0L110.0 9.5L-70.0 32.6Z" /><path fill="#125FB4" d="M-70.0 32.6L110.0 9.5L110.0 51.8L-70.0 28.0Z" /><path fill="#1E2128" d="M-70.0 28.0L110.0 51.8L110.0 49.3L-70.0 73.3Z" /></svg>
+    <div class="belts" aria-hidden="true" style={`--web:url(${web.src})`}>
+      <div class="belt only-m m1"><i><b data-web="1"></b></i></div><div class="belt only-m m2"><i><b data-web="-1"></b></i></div>
+      <div class="belt only-d d1"><i><b data-web="1"></b></i><i><b data-web="-1"></b></i></div>
+      <div class="belt z"><i><b data-web="1"></b></i><i><b data-web="-1"></b></i></div>
+      <div class="buckle"></div>
+    </div>
     <h2 id="pitanja-h">Pitanja o prevozu</h2>
     <ul class="g">
       <li class="g"><h3 class="h2">{where.q}</h3><p class="q t1" set:html={br(where.a, ['mesto,'])} /></li>
@@ -26,9 +31,16 @@ const [where, who, self, cost] = FAQ;
 </section>
 <style>
 .s{height:117rem;height:round(up,117rem,1px);background:#E8E8E3}.stage{height:100%}.stage>*{position:absolute}
-.p1,.bare{left:calc(19.5rem - 50vw);top:0;width:100vw;height:72rem}.p1 :global(img){object-fit:fill}
-:global(html:not(.motion)) .bare{display:none!important}
-.bare{--a:0%;--b:0%;--c:0%;clip-path:polygon(var(--a) 0,100% 0,100% 43%,calc(100% - var(--b)) 43%,calc(100% - var(--b)) 70%,calc(100% - var(--c)) 70%,calc(100% - var(--c)) 100%,var(--c) 100%,var(--c) 70%,0 70%,0 43%,var(--a) 43%)}
+.col{left:0;top:0;width:39rem;height:96rem;overflow:visible}
+.belts{inset:0}.belts>*{position:absolute}
+/* --x --y a point on the strap's middle line, --a its slope, --h its width. The shadow falls on what lies under the strap */
+.belt{left:calc(var(--x) - 150rem);top:calc(var(--y) - var(--h) / 2);width:300rem;height:var(--h);transform:rotate(var(--a));--h:3.72rem}
+.belt::before{content:"";position:absolute;left:0;right:0;top:55%;height:calc(45% + 1.5rem);background:linear-gradient(rgba(6,12,24,.5) 50%,rgba(6,12,24,.2) 74%,transparent)}
+.belt i{position:absolute;inset:0;overflow:hidden}.belt i:nth-child(2){left:50%}.belt i:first-child:not(:last-child){right:calc(50% - 1px)}
+.belt b{position:absolute;inset:0 -24rem;background:var(--web) 0 0/auto 100%}
+.m1{--x:19.5rem;--y:21.1rem;--a:-7.31deg}.m2{--x:19.5rem;--y:39.82rem;--a:7.52deg}.z{--x:19.5rem;--y:61.4rem;--a:-7.6deg}
+.buckle{left:5.3rem;top:57.2rem;width:28.4rem;height:8.4rem;border-radius:1.3rem;background:linear-gradient(#F7F8FB,#DDE0E6 12%,#C6C9D0 45%,#A9ACB3 78%,#85888F);box-shadow:0 .2rem .3rem rgba(6,12,24,.45),0 1rem 1.6rem rgba(6,12,24,.45),inset 0 .1rem 0 #fff,inset 0 -.15rem .2rem rgba(30,33,40,.35)}
+.buckle::before{content:"";position:absolute;inset:1rem 1.1rem;border-radius:.8rem;background:linear-gradient(#3C4046,#8D929B);box-shadow:0 .1rem 0 rgba(255,255,255,.7),0 -.1rem .1rem rgba(30,33,40,.35)}
 h2{left:calc(19.5rem - 50vw);top:3.4rem;width:100vw;font-size:3.9rem;line-height:1;white-space:nowrap}
 h3{font-weight:900;font-stretch:112%;line-height:1;letter-spacing:-.02em;white-space:nowrap}
 .q{font:600 1.7rem/1.4 var(--head)}
@@ -37,19 +49,14 @@ h3{font-weight:900;font-stretch:112%;line-height:1;letter-spacing:-.02em;white-s
 .h3{left:2rem;top:26.2rem;width:35rem;font-size:4.6rem;text-align:right}.t2{left:11rem;top:31.6rem;width:26rem;text-align:right}
 .h4{left:2rem;top:43.6rem;font-size:2.4rem;line-height:1.05}.t3{left:2rem;top:49.4rem;width:33rem;font-size:max(12px,1.6rem)}
 .h5{left:1.7rem;top:71.2rem;width:37.2rem;font-size:9rem;line-height:.96;letter-spacing:-.32rem}.t4{left:2rem;top:99rem;width:35rem;font-size:2rem}
-/* sits in the buckle of the picture, which is wider on tablets */
-.b1{left:calc(19.5rem - 40.77vw);top:58.6rem;width:81.54vw;height:5.6rem;font-size:1.7rem}
-.p2{left:calc(19.5rem - 50vw);top:107.4rem;width:100vw;height:9.6rem}.p2 :global(img){object-fit:fill}
+.b1{left:6.7rem;top:58.5rem;width:25.6rem;height:5.8rem;font-size:1.7rem}
+.p2{left:calc(19.5rem - 50vw);top:107.4rem;width:100vw;height:calc(9.6rem + 1px)}.p2 :global(img){object-fit:fill}
 @media(min-width:1000px){
 .s{height:96rem;height:round(up,96rem,1px)}
-.p1{left:0;width:144rem;height:76rem}
-/* beside the frame the straps run on in one line (tan 17.97deg = their slope in the picture), in the colours of its edge */
-.side{top:0;width:calc(var(--e) + .1rem);height:100%;overflow:hidden;background:var(--in)}
-.l{left:calc(-1*var(--e));--in:#125FB4;--a:17.97deg;--o:100%}.ri{right:calc(-1*var(--e));--in:#1D2129;--a:-17.97deg;--o:0%}
-.side i{position:absolute;left:0;top:0;width:100%;height:120rem;transform-origin:var(--o) 0;transform:skewY(var(--a));background:linear-gradient(#A9DCF9 18.81rem,#C9A64A 18.886rem,#EBAE30 19.076rem,#ECAE2E 19.912rem,#272C35 20.14rem 20.672rem,#FBC039 20.824rem,#F4B735 22.572rem,#EBB031 23.18rem,#2A2C30 23.332rem 23.94rem,#D2992D 24.092rem,#C08F29 25.004rem,rgba(0,0,0,.55) 25.156rem,rgba(0,0,0,0) 26.752rem)}
-.side .o{transform:skewY(calc(-1*var(--a)));background:linear-gradient(transparent 65.398rem,#C99A30 65.474rem,#F4B632 66.5rem,#2A2C2C 66.652rem 67.26rem,#F7BD39 67.412rem,#F3B333 69.008rem,#E8AE36 69.844rem,#2B2B30 69.996rem 70.528rem,#D29B2C 70.68rem,#A07A2A 71.63rem,#75786F 71.82rem,#9A9E98 72.352rem,#D3D4CE 72.96rem,#E8E8E3 73.568rem)}
-.bare{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:100%}.bare svg{position:absolute;left:var(--e);top:0;width:144rem;height:76rem;overflow:visible}
-.bare{--x:0%;--t:min(calc(var(--x) + 18%),50%);--u:min(calc(var(--x) + 12%),50%);clip-path:polygon(var(--t) 0,calc(100% - var(--t)) 0,calc(100% - var(--x)) 48.3%,calc(100% - var(--u)) 100%,var(--u) 100%,var(--x) 48.3%)}
+.col{width:144rem}
+.d1,.z{--x:72rem;--y:45.25rem;--h:5.9rem;--a:17.97deg}.z{--a:-17.97deg}
+.belt::before{height:calc(45% + 2.2rem)}
+.buckle{left:49.4rem;top:40.8rem;width:45.2rem;height:9rem;border-radius:1.5rem}.buckle::before{inset:1rem 1.2rem;border-radius:1rem}
 h2{left:0;top:2.6rem;width:144rem;font-size:13.2rem;letter-spacing:-.44rem}
 .h2{left:32rem;top:18rem;width:80rem;font-size:6.2rem;text-align:center}.t1{left:42rem;top:25.4rem;width:60rem;font-size:2.4rem;line-height:1.35;text-align:center}
 .h3{left:7.9rem;top:40.2rem;width:40rem;font-size:4.6rem;text-align:left}.t2{left:8rem;top:46.2rem;width:35rem;font-size:2rem;line-height:1.35;text-align:left}
@@ -59,6 +66,6 @@ h2{left:0;top:2.6rem;width:144rem;font-size:13.2rem;letter-spacing:-.44rem}
 .h5{left:0;top:52.4rem;width:144rem;font-size:13.4rem;line-height:12rem;letter-spacing:-.53rem;text-align:center}
 .h5::first-line{font-size:10.8rem;line-height:14rem;letter-spacing:-.35rem}
 .t4{left:22rem;top:82rem;width:100rem;font-size:2.8rem;font-weight:650;line-height:1.35;text-align:center}
-.g,h2{z-index:1}.p2{left:calc(-1*var(--e));top:79rem;width:calc(144rem + 2*var(--e));height:17rem}
+.g,h2{z-index:1}.p2{left:calc(-1*var(--e));top:79rem;width:calc(144rem + 2*var(--e));height:calc(17rem + 1px)}
 }
 </style>

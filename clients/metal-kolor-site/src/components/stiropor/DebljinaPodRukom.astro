@@ -13,11 +13,13 @@ const L = [[824, 523, 718], [1015, 838, 818], [699, 924, 918]];
 <section class="sec s" id="debljina-pod-rukom" aria-labelledby="debljina-pod-rukom-h" data-thick>
   <div class="stage">
     <div class="pc">
-      <Pic d="in/stiropor-bg-d4" w={1440} alt="" class="mir" />
+      <Pic d="in/stiropor-bg-d4-l1" w={1440} alt="" class="mir" />
       <Pic d="in/stiropor-bg-d4" m="in/stiropor-bg-m4" w={1440} mw={390} alt="Presek zida sa stiroporom, solbankom, strehom i olukom" class="p1" />
       <canvas aria-hidden="true"></canvas>
       <span class="dot da only-m" aria-hidden="true">A</span><span class="dot db only-m" aria-hidden="true" data-mv>B</span><span class="dot dc only-m" aria-hidden="true" data-mv>C</span>
     </div>
+    {/* the next section's wall, turned over the edge: the two dark walls meet on the same pixels */}
+    <Pic d="in/stiropor-bg-d5" w={1440} alt="" class="nx" />
     <h2 class="h1" id="debljina-pod-rukom-h" data-reveal="1" data-fx="up">Debljina <br />pod rukom</h2>
     <p class="t1" id="deb-t" data-reveal="2" data-fx="fade">Izaberite debljinu i gledajte šta se još pomera na kući.</p>
     <div class="opts" role="radiogroup" aria-labelledby="deb-t">
@@ -40,6 +42,7 @@ const L = [[824, 523, 718], [1015, 838, 818], [699, 924, 918]];
 /* on a tablet the picture grows round the middle of the wall, with its letters */
 .pc{left:calc(19.5rem - 50vw);top:calc(52rem - 133.333vw);width:100vw;aspect-ratio:390/1080}
 .p1,canvas{position:absolute;inset:0;width:100%;height:100%}canvas{pointer-events:none;visibility:hidden}
+.nx{display:none}
 .dot{width:3rem;height:3rem;border-radius:50%;background:var(--btn);border:.3rem solid #fff;font:800 max(12px,1.4rem)/2.4rem var(--head);color:#fff;text-align:center}
 .pc .dot{position:absolute;margin:-1.5rem 0 0 -1.5rem}.da{left:44.1%;top:42.6%}.db{left:63.1%;top:55.2%}.dc{left:32.6%;top:55.8%}
 /* tablet: this dark ground and the next one end in one colour, so no line shows between them */
@@ -59,9 +62,10 @@ dt{font:900 2.1rem/3.2rem var(--head);font-stretch:108%}dt .dot{position:absolut
 @media(min-width:1000px){
 /* --c = how much of the stage a narrow desktop window cuts off on each side */
 .s{height:111.4rem;height:round(up,111.4rem,1px);--c:max(0rem,72rem - 50vw);--l:max(4.8rem - var(--c)*.34,var(--e) - 28rem)}
-/* the scene keeps its size and stands at the window's right edge, its names with it. What is left on the left side is the same roof, mirrored: a gable */
+/* the scene keeps its size and stands at the window's right edge, its names with it. What is left on the left side is the same roof the other way round: a gable, with its own torn mesh */
 .pc{left:var(--e);top:-3.6rem;width:144rem;aspect-ratio:auto;height:115rem}
-.mir{position:absolute;right:calc(100% - .1rem);top:0;width:144rem;height:115rem;transform:scaleX(-1)}
+.mir{position:absolute;right:calc(100% - .1rem);top:0;width:144rem;height:115rem}
+.nx{display:block;left:calc(-1*var(--e));bottom:-.1rem;width:calc(144rem + 2*var(--e));height:60rem;transform:scaleY(-1);-webkit-mask:linear-gradient(#000 1rem,transparent 10rem);mask:linear-gradient(#000 1rem,transparent 10rem)}
 .h1{left:calc(76rem + var(--e));top:3.6rem;width:60rem;font-size:8.6rem;line-height:1;text-align:right}
 .t1{left:calc(var(--l) + var(--c)/2);top:41.6rem;width:29rem;font-size:2.1rem;line-height:1.45;text-align:left}
 .opts{left:calc(var(--l) + var(--c)/2);top:52.6rem;flex-direction:column;gap:1.2rem}

@@ -10,13 +10,14 @@ const L = [['kat', 'Birate robu iz kataloga', '/katalog/'], ['nij', 'Birate nija
     <h2 id="po-sta-se-dolazi-kod-nas-h" data-reveal="1" data-fx="lines">Po šta <br class="bd" />se dolazi <br />kod nas</h2>
     <p class="lead only-d" data-reveal="2">Izaberite šta vam treba.</p>
     <ul data-rows style="--i:2">
-      <li class="mark" aria-hidden="true" role="presentation"></li>
-      {L.map(([k, t, h], i) => (
+            {L.map(([k, t, h], i) => (
         <li class:list={['one', i === 2 && 'on']}><a href={h}>
           <Pic d={`in/onama-l-${k}`} m={`in/onama-l-${k}`} w={230} mw={112} alt="" class="ph" /><span>{t}</span>
           <svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M2.4 15H26.4M16.8 5.4L26.4 15L16.8 24.6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" /></svg>
         </a></li>
       ))}
+      {/* the bar carries the same words in white and shows them only where it stands, so no row is ever unreadable on the way */}
+      <li class="mark" aria-hidden="true" role="presentation"><div class="in">{L.map(([, t]) => <div class="cp"><b data-t={t}></b><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M2.4 15H26.4M16.8 5.4L26.4 15L16.8 24.6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" /></svg></div>)}</div></li>
     </ul>
     <Btn href="#upit" kind="p" class="send" data-to-form>Pošaljite upit</Btn>
   </div>
@@ -25,26 +26,27 @@ const L = [['kat', 'Birate robu iz kataloga', '/katalog/'], ['nij', 'Birate nija
 .s{--n:4;--r:9.2rem;height:calc(27rem + var(--n)*var(--r));height:round(up,calc(27rem + var(--n)*var(--r)),1px);background:var(--pale)}.three{--n:3}.stage{height:100%}.stage>*{position:absolute}
 h2{left:2rem;top:4.6rem;font-size:3.8rem;line-height:1.08;text-align:left}
 ul{left:calc(19.5rem - 50vw);top:15.4rem;width:100vw;background:#fff;--g:calc(50vw - 19.5rem)}
-.mark{position:absolute;left:0;top:0;width:100%;height:var(--r);background:var(--btn);transform:translateY(calc(var(--i)*100%));transition:transform .5s var(--ease)}
+.mark{position:absolute;z-index:1;left:calc(var(--g) + 11.2rem);right:0;top:0;height:var(--r);background:var(--btn);overflow:hidden;pointer-events:none;transform:translateY(calc(var(--i)*var(--r)));transition:transform .5s var(--ease)}
+.in{transform:translateY(calc(var(--i)*-1*var(--r)));transition:transform .5s var(--ease)}.cp{display:flex;align-items:center;height:var(--r);color:#fff}.cp b::before{content:attr(data-t)}
 .one{position:relative;height:var(--r)}
 .one:not(:last-child)::after{content:'';position:absolute;left:calc(var(--g) + 11.2rem);right:0;bottom:0;height:.1rem;background:#C9D6E6;transition:opacity .3s}.on::after,.one:has(+.on)::after{opacity:0}
-a{display:flex;align-items:center;height:100%;transition:color .35s var(--ease)}.on a{color:#fff}
+a{display:flex;align-items:center;height:100%}
 .ph{width:calc(var(--g) + 11.2rem);height:100%;flex:none;overflow:hidden}.ph :global(img){width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 @media(hover:hover){a:hover .ph :global(img){transform:scale(1.05)}}
-a:not(.send):focus-visible{outline-offset:-.6rem}.on a:focus-visible{outline-color:#fff}
-a>span{margin-left:1.4rem;font:800 1.9rem/1 var(--head);font-stretch:104%;letter-spacing:-.04rem;white-space:nowrap}
-a svg{margin-left:auto;margin-right:calc(var(--g) + 1.8rem);width:2.2rem;height:2.2rem;color:var(--btn);transition:color .35s var(--ease),transform .35s var(--ease)}.on svg{color:#fff}
-@media(hover:hover){a:hover svg{transform:translateX(.6rem)}}
+a:not(.send):focus-visible{outline-offset:-.6rem}ul:has(a:focus-visible) .mark{outline:.3rem solid #fff;outline-offset:-.6rem}
+a>span,.cp b{margin-left:1.4rem;font:800 1.9rem/1 var(--head);font-stretch:104%;letter-spacing:-.04rem;white-space:nowrap}
+a svg,.cp svg{margin-left:auto;margin-right:calc(var(--g) + 1.8rem);width:2.2rem;height:2.2rem;color:var(--btn);transition:transform .35s var(--ease)}.cp svg{color:#fff}
+@media(hover:hover){a:hover svg,ul:has(a:hover) .cp svg{transform:translateX(.6rem)}}
 .send{left:2rem;top:calc(17.8rem + var(--n)*var(--r));width:35rem;height:5.6rem}
 @media(max-width:999px){.ph :global(img){object-position:50% 50%}}
 @media(min-width:1000px){
 .s{--r:15rem;height:60rem;height:round(up,60rem,1px)}.three{--r:20rem}
 h2{left:8rem;top:7.6rem;font-size:6.8rem;line-height:1.06}
 .lead{left:8.3rem;top:31.8rem;font-size:2rem;line-height:1.5;color:var(--text)}
-ul{left:56rem;top:0;width:calc(88rem + var(--e));--g:0rem}.mark{left:23rem;width:calc(65rem + var(--e))}
+ul{left:56rem;top:0;width:calc(88rem + var(--e));--g:0rem}.mark{left:23rem}
 .one:not(:last-child)::after{left:23rem}
-.ph{width:23rem}a>span{margin-left:4.2rem;font-size:3.8rem;font-stretch:108%;letter-spacing:-.06rem}
-a svg{margin-right:calc(8rem + var(--e));width:3rem;height:3rem}
+.ph{width:23rem}a>span,.cp b{margin-left:4.2rem;font-size:3.8rem;font-stretch:108%;letter-spacing:-.06rem}
+a svg,.cp svg{margin-right:calc(8rem + var(--e));width:3rem;height:3rem}
 .send{left:8rem;top:41rem;width:30rem;height:6.2rem;font-size:1.9rem}
 }
 </style>

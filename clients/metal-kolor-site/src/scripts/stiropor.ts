@@ -105,7 +105,13 @@ addEventListener('resize', redraw); img.addEventListener('load', redraw);
 cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); gl = null; src = ''; cv.style.visibility = ''; });
 if (Number(pick().value) !== 10) { const r = pick(); sec.querySelector('[data-t]')!.textContent = r.value; sec.querySelector('[data-o]')!.textContent = r.dataset.left!; now.t = Number(r.value); draw(); } // the browser kept the choice (back button)
 // First look: the board grows to its ten centimetres, so that the eye sees what moves.
-ready.then(() => { if (!motion() || pick().value !== '10') return; gsap.timeline({ scrollTrigger: { trigger: sec.querySelector('.opts')!, start: wide.matches ? 'top 80%' : 'top 40%', once: true } }).call(() => { if (pick().value !== '10' || !setup()) return; gsap.fromTo(now, { t: 5 }, { t: 10, duration: 1.6, ease: 'power2.inOut', onUpdate: draw, onComplete: draw }); }); });
+// It is set to five while it is still far below the window, so nothing jumps back in front of the visitor.
+ready.then(() => {
+  if (!motion() || pick().value !== '10') return;
+  let armed = false; const arm = () => { if (armed || pick().value !== '10' || !setup()) return; armed = true; now.t = 5; draw(); };
+  new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; if (e[0].boundingClientRect.top > innerHeight) { arm(); if (!armed) img.addEventListener('load', () => { if (sec.getBoundingClientRect().top > innerHeight) arm(); }, { once: true }); } o.disconnect(); }, { rootMargin: '0px 0px 120% 0px' }).observe(sec);
+  gsap.timeline({ scrollTrigger: { trigger: sec.querySelector('.opts')!, start: wide.matches ? 'top 85%' : 'top 55%', once: true } }).call(() => { if (armed && pick().value === '10') go(10, 1.4); });
+});
 
 /* ---------- 3 the list ---------- */
 const uz = document.querySelector<HTMLElement>('[data-uz]')!, box = [...uz.querySelectorAll<HTMLInputElement>('input')];

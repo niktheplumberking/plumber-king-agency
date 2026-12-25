@@ -1,9 +1,12 @@
 ---
 // 03 Pictures from the field. The arm of the big machine reaches out of its photo, between the two words.
-import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro';
+import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro'; import Ground from './Ground.astro';
+import { getImage } from 'astro:assets'; import edge from '../../assets/in/bager-edge-mask.webp';
+const M = await getImage({ src: edge, format: 'webp', quality: 70 });
 ---
 <section class="sec s" id="sa-terena" aria-labelledby="sa-terena-h">
-  <Pic d="in/bager-c-adea49b6" m="in/bager-n-edge-m" w={1440} mw={390} alt="" class="edge" />
+  <Pic m="in/bager-n-edge-m" mw={390} alt="" class="edge" />
+  <div class="edge cut only-d" aria-hidden="true" style={`--m:url(${M.src})`}><div class="stage"><Ground /></div></div>
   <div class="stage">
     <h2 id="sa-terena-h" data-reveal="1" data-fx="clip"><span class="w1">Sa</span> <span class="w2">terena</span></h2>
     <ul class="g">
@@ -32,8 +35,8 @@ figure[data-reveal]{height:calc(100% + 3.2rem)}figure[data-reveal] .im{bottom:3.
 @media(min-width:1000px){
 .s{height:92rem;height:round(up,92rem,1px)}
 .edge{height:12rem}
-/* the earth comes out of the dark of the section above */
-.edge::after{content:'';position:absolute;left:0;top:0;width:100%;height:5rem;background:linear-gradient(rgba(23,18,14,.62),transparent)}
+/* the ground of the section above runs on, cut to the torn edge */
+.cut{overflow:clip;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}.cut .stage{top:-96rem;top:calc(-1*round(up,96rem,1px));height:0}
 h2{left:7rem;top:7.8rem;width:137rem;height:24.7rem;font-size:24.7rem;text-align:left}
 .w1,.w2{position:absolute;top:0}.w1{left:.5rem}.w2{left:44.3rem}
 figcaption{top:calc(100% + 1rem);font-size:1.7rem;line-height:2.8rem}

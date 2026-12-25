@@ -10,8 +10,8 @@ const ROWS = [
   { k: 'oluci', n: 'Oluci', h: '/oluci-i-limovi-ruma/', t: 'Kiša ide u oluk, a ne niz novu fasadu.', p: [1168, 662], m: [357, 405], at: [1204, 632, 170], l: 'M1196 662H1168' },
   { k: 'fasada', n: 'Fasada', h: '/materijal-za-fasadu/', t: 'Lepak, mrežica, podloga, završni sloj. Tim&nbsp;redom.', p: [610, 896], m: [155, 489], at: [80, 882, 210], l: 'M290 896H610' },
   { k: 'stiropor', n: 'Stiropor', h: '/fasadni-stiropor/', t: 'Kuća dobija kaput.', p: [516, 716], m: [121, 424], at: [80, 702, 200], l: 'M226 716H516' },
-  { k: 'hidro', n: 'Hidroizolacija', h: '/hidroizolacija/', t: 'Voda ne sme do zida. Zaštita ide pre nego što se rupa zatrpa.', p: [1140, 1221], m: [347, 607], at: [1040, 1336, 320], l: 'M1140 1326V1246', bare: true, on: SHOW.hidroizolacija },
-  { k: 'iskop', n: 'Iskop', h: '/bager-usluge-ruma/', t: 'Prvo se kopa. Temelji, kanali, <br>ravnanje terena.', p: [236, 1186], m: [22, 594], at: [80, 1336, 300], l: 'M236 1326V1196', bare: true, on: SHOW.bager },
+  { k: 'hidro', n: 'Hidroizolacija', h: '/hidroizolacija/', t: 'Voda ne sme do zida. Zaštita ide pre nego što se rupa zatrpa.', p: [1140, 1221], m: [347, 607], at: [1040, 1322, 320], l: 'M1140 1312V1246', bare: true, on: SHOW.hidroizolacija },
+  { k: 'iskop', n: 'Iskop', h: '/bager-usluge-ruma/', t: 'Prvo se kopa. Temelji, kanali, <br>ravnanje terena.', p: [236, 1186], m: [22, 594], at: [80, 1322, 300], l: 'M236 1312V1196', bare: true, on: SHOW.bager },
 ].filter((r) => r.on !== false);
 const OPEN = 'fasada', r = (n: number) => `${+(n / 10).toFixed(2)}rem`;
 const brick = (x: number, y: number, w: number, b: number, q: number) => `M${x} ${b}V${y + q}Q${x} ${y} ${x + q} ${y}H${x + w - q}Q${x + w} ${y} ${x + w} ${y + q}V${b}Z`;
@@ -20,13 +20,13 @@ const M = [[0, 1258, 46], [46, 1250, 58], [104, 1255, 58], [162, 1254, 34], [196
 ---
 <section class="sec house" id="kuca" aria-labelledby="kuca-h">
   <div class="stage" data-house>
-    <h2 class="t" id="kuca-h" data-reveal="1" data-fx="lines">Jedna kuća.<br />Jedna adresa <br class="only-m" />za materijal.</h2>
-    <p class="lead" data-reveal="2" data-fx="fade">Krenite od zemlje i idite naviše. Kod svake faze piše šta kod nas možete da nađete.</p>
+    <div class="say" data-reveal="1"><h2 class="t" id="kuca-h">Jedna kuća.<br />Jedna adresa <br class="only-m" />za materijal.</h2>
+    <p class="lead">Krenite od zemlje i idite naviše. Kod svake faze piše šta kod nas možete da nađete.</p></div>
     <div class="track"><div class="stick"><div class="frame" data-frame>
     <Pic d="a_cut" m="a_cut" mw={520} alt={`Presek kuće: ${SHOW.bager ? 'iskop i temelji, ' : ''}${SHOW.hidroizolacija ? 'hidroizolacija, ' : ''}stiropor i fasada, suva gradnja, sobna vrata, okrečen zid, krov i oluci`} class="photo" data-photo />
     <i class="top"></i><i class="side only-d"></i>
     <svg class="lines only-d" viewBox="0 0 1440 1560" fill="none" aria-hidden="true">
-      {ROWS.map((o) => <g data-line={o.k}>{!o.bare && <path pathLength="1" d={o.l} stroke="#fff" stroke-width="6" stroke-opacity=".8" />}<path class="ink" pathLength="1" d={o.l} stroke="#1E2128" stroke-width="2.5" /></g>)}
+      {ROWS.map((o) => <g data-line={o.k}>{!o.bare && <path pathLength="1000" d={o.l} stroke="#fff" stroke-width="6" stroke-opacity=".8" />}<path class="ink" pathLength="1000" d={o.l} stroke="#1E2128" stroke-width="2.5" /></g>)}
     </svg>
     <ul class="list" data-list>
       {ROWS.map((o) => (
@@ -39,10 +39,10 @@ const M = [[0, 1258, 46], [46, 1250, 58], [104, 1255, 58], [162, 1254, 34], [196
       ))}
     </ul>
     {ROWS.map((o) => <button type="button" tabindex="-1" aria-hidden="true" data-pt={o.k} class:list={['pt', { on: o.k === OPEN }]} style={`--x:${r(o.p[0])};--y:${r(o.p[1])};--mx:${r(o.m[0])};--my:${r(o.m[1])}`}><i></i></button>)}
-    </div></div></div>
-    <svg class="ground only-d" viewBox="0 0 1440 1560" aria-hidden="true"><path id="kuca-d" d={D} /><use href="#kuca-d" x="-1498" /><use href="#kuca-d" x="1498" /></svg>
-    <svg class="ground only-m" viewBox="0 0 390 1286" aria-hidden="true"><path id="kuca-c" d={M} /><use href="#kuca-c" x="-392" /><use href="#kuca-c" x="392" /></svg>
     <Btn href="/katalog/" class="cat">Ceo katalog</Btn>
+    </div></div></div>
+    <svg class="ground only-d" viewBox="0 0 1440 1560" aria-hidden="true"><path id="kuca-d" d={D} /><use href="#kuca-d" x="-1497" /><use href="#kuca-d" x="1497" /></svg>
+    <svg class="ground only-m" viewBox="0 0 390 1286" aria-hidden="true"><path id="kuca-c" d={M} /><use href="#kuca-c" x="-391.5" /><use href="#kuca-c" x="391.5" /></svg>
   </div>
 </section>
 <script>
@@ -50,23 +50,26 @@ const M = [[0, 1258, 46], [46, 1250, 58], [104, 1255, 58], [162, 1254, 34], [196
   house();
 </script>
 <style>
+/* -1px: at uneven screen scales (Android 2.625, Windows 150%) the edge falls inside a screen pixel; without the overlap the white page showed as a thin line */
 .house{background:var(--sky);height:128.6rem;height:round(up,128.6rem,1px)}
 .stage{height:100%;-webkit-tap-highlight-color:transparent}
-.t,.lead{z-index:1}
-.t{position:absolute;left:1rem;top:5.6rem;width:37rem;font-size:4.4rem}
-.lead{position:absolute;left:2rem;top:20.6rem;width:35rem;font-size:1.7rem;color:var(--text);text-align:center}
+/* headline and lead come together, the moment the section shows its first lines */
+.say{position:absolute;inset:-4rem 0 auto;height:32rem;z-index:1}
+.t{position:absolute;left:1rem;top:9.6rem;width:37rem;font-size:4.4rem}
+.lead{position:absolute;left:2rem;top:24.6rem;width:35rem;font-size:1.7rem;color:var(--text);text-align:center}
 .photo{position:absolute;left:-6.5rem;top:28rem;width:52rem;height:39rem}
 .top{position:absolute;left:50%;top:28rem;width:100vw;margin-left:-50vw;height:4rem;background:linear-gradient(var(--sky),rgba(232,242,251,0))}
 .ground{fill:#BFE0F5;transition:fill 1.1s var(--ease)}
 /* evening in the next section: these bricks are the top of its sky, so they take the same light (x .75 .71 .87) at the same pace */
 :global(#kuca:has(~ #boje.eve) .ground){fill:#8F9FD5}
 .lines,.ground{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;pointer-events:none}
-/* Frame = section coordinates down to just under the soil. While the house grows the frame sticks to the bottom edge of the free
-   window (plain CSS, so it cannot shake); house.ts only sets how high the bricks are and, on desktop, --s, the size that fits. */
+/* Frame = the house with its labels and its button. It comes in with the page, ground floor already standing under the lead. When its
+   foot reaches the bottom edge of the free window it stays there (plain CSS, so it cannot shake) and the house grows up to its roof at
+   the pace of the page: the gap to the lead never changes. house.ts only sets how high the bricks are. */
 .track{display:flex;align-items:flex-end;position:absolute;left:0;top:27.4rem;width:100%;height:36.8rem;pointer-events:none}
-.stick{position:relative;width:100%;height:9.2rem}.grow .stick{position:sticky;bottom:calc(7.2rem + env(safe-area-inset-bottom))}
+.stick{position:relative;width:100%;height:17.8rem}.grow .stick{position:sticky;bottom:calc(7.2rem + env(safe-area-inset-bottom))}
 .frame{position:absolute;left:0;bottom:0;width:100%;height:64.2rem}
-.pt,.row{pointer-events:auto}
+.pt,.row,.cat{pointer-events:auto}
 @media(max-height:500px){.grow .stick{bottom:0}}
 /* phone: the list opens in place */
 .list{position:absolute;left:1.2rem;top:66.2rem;width:36.6rem;background:#fff;border-radius:.8rem;overflow:hidden}
@@ -91,19 +94,21 @@ const M = [[0, 1258, 46], [46, 1250, 58], [104, 1255, 58], [162, 1254, 34], [196
 .pt i{position:absolute;left:50%;top:50%;width:2.6rem;height:2.6rem;margin:-1.3rem;border-radius:50%;background:var(--btn);border:.3rem solid #fff;transform:scale(.692);transition:transform .45s var(--out)}
 .pt.on i{transform:none}
 .cat{position:absolute;left:2rem;top:116.2rem;width:35rem;height:5.6rem;font-size:1.7rem}
-/* tablet: the photo is narrower than the window, its sides melt into the sky */
-@media(min-width:520px) and (max-width:999px){.photo :global(img){-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 91%,transparent)}}
+/* the photo's own background is a shade off the flat sky colour: its edges run out softly at every size */
+.photo :global(img){-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(0deg,transparent,#000 6%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(0deg,transparent,#000 6%);mask-composite:intersect}
 @media(min-width:1000px){
-.house{height:145.2rem;height:round(up,145.2rem,1px)}
-.track{top:25.5rem;height:98.6rem}.stick{height:10rem}.grow .stick{bottom:0}
-.frame{height:131.6rem;transform-origin:50% 100%;transform:scale(var(--s,1))}
-.side{position:absolute;right:0;top:100rem;width:16rem;height:39.7rem;background:linear-gradient(90deg,rgba(232,242,251,0),var(--sky));opacity:max(var(--sd,0),min(1,(var(--k) - 1)*20))} /* --sd: house.ts. Wide window: always, the photo ends before the window does */
-.t{left:8rem;top:7rem;width:128rem;font-size:8rem}
-.lead{left:27rem;top:25rem;width:90rem;font-size:2rem}
-.ground{top:-10.8rem}
+.house{--hold:0rem;height:calc(123rem + var(--hold));height:round(up,calc(123rem + var(--hold)),1px)}
+:global(html.motion) .house{--hold:10rem} /* the finished house stays in the window for this long */
+.track{top:65.4rem;height:calc(47.7rem + var(--hold))}.stick{height:10rem}.grow .stick{bottom:0}
+/* the whole house with every label fits in the window under the header. --s: its size (house.ts makes it smaller in low windows), --c: labels keep their size */
+.frame{--s:.8;--c:1.25;height:144rem;transform-origin:50% 100%;transform:scale(var(--s))}
+.side{position:absolute;right:0;top:100rem;width:16rem;height:39.7rem;background:linear-gradient(90deg,rgba(232,242,251,0),var(--sky));} /* the photo ends before the window does */
+.t{left:8rem;top:11rem;width:128rem;font-size:8rem}
+.lead{left:27rem;top:29rem;width:90rem;font-size:2rem}
+.ground{top:auto;bottom:0;height:156rem}
 .photo{left:0;top:31.6rem;width:144rem;height:108rem}.top{top:31.6rem;height:9rem}
 .list{position:static;background:none;overflow:visible}
-.row,.row.open{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:auto;overflow:visible;transform:scale(var(--c,1));transform-origin:var(--o)}
+.row,.row.open{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:auto;overflow:visible;transform:scale(var(--c));transform-origin:var(--o)}
 .bg,.tg,.js .tg{display:none}
 .nm,.open .nm{position:relative;display:block;left:0;top:0;right:auto;font-size:2.6rem;line-height:1.1;letter-spacing:-.05rem;color:var(--ink);white-space:nowrap}
 .nm::before{content:none}.nm::after,.open .nm::after{inset:-.8rem 0 -5.4rem;z-index:1}
@@ -112,12 +117,12 @@ const M = [[0, 1258, 46], [46, 1250, 58], [104, 1255, 58], [162, 1254, 34], [196
 .row p{position:static;width:auto;margin-top:.54rem;color:var(--text);opacity:1;visibility:visible}
 .row :global(br){display:inline}
 .pt{left:var(--x);top:var(--y)}
-.pt i{width:2.15rem;height:2.15rem;margin:-1.075rem;border-width:.35rem;transform:none;scale:var(--c,1)}
+.pt i{width:2.15rem;height:2.15rem;margin:-1.075rem;border-width:.35rem;transform:none;scale:var(--c)}
 .pt i::after{content:'';position:absolute;inset:-.35rem;border-radius:50%;box-shadow:0 0 0 .8rem rgba(18,95,180,.28);opacity:0;transition:opacity .35s var(--ease)}
 .pt.hot i{transform:scale(1.35)}.pt.hot i::after{opacity:1}
-.lines path{stroke-width:calc(6px*var(--c,1))}.lines .ink{stroke-width:calc(2.5px*var(--c,1))}
+.lines path{stroke-width:calc(6px*var(--c))}.lines .ink{stroke-width:calc(2.5px*var(--c))}
 .ink{transition:stroke .35s var(--ease)}.hot .ink{stroke:var(--btn)}
 .row .nm{transition:color .35s var(--ease)}.row.hot .nm{color:var(--btn)}.row.hot .ar{transform:translateX(.5rem)}
-.cat{left:60rem;top:127.1rem;width:24rem;height:6rem;font-size:1.8rem}
+.cat{left:60rem;top:133rem;width:24rem;height:6rem;font-size:1.8rem;scale:var(--c);transform-origin:50% 0}
 }
 </style>

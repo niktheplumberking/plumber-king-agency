@@ -5,8 +5,8 @@ import Pic from '../kit/Pic.astro'; import Pill from '../kit/Pill.astro';
 <section class="sec s on-dark">
   <div class="stage">
     <i class="x1"></i>
-    <Pic d="in/dostava-cab" m="in/dostava-cab-m" w={1440} mw={486} alt="Pogled iz kabine kombija na ulicu sa kućama i gradilištem" class="cab" now mq={55} />
-    <div class="cab glass" data-glass aria-hidden="true"><Pic d="in/dostava-cab" m="in/dostava-cab-m" w={1440} mw={486} alt="" class="view" mq={55} data-view /></div>
+    <Pic d="in/dostava-cab" m="in/dostava-cab-mid-m" w={1440} mw={486} alt="Pogled iz kabine kombija na ulicu sa kućama i gradilištem" class="cab" now mq={55} />
+    <div class="cab glass" data-glass aria-hidden="true"><Pic d="in/dostava-cab" m="in/dostava-cab-mid-m" w={1440} mw={486} alt="" class="view" mq={55} data-view /></div>
     <div class="beam only-d" aria-hidden="true"><Pic d="in/dostava-cab" w={1440} alt="" class="bp" now="low" /></div>
     <h1><span class="a" data-enter="1" data-fx="lines">Dostava</span> <span class="b" data-enter="2" data-fx="lines">građevinskog <br class="bm" />materijala</span></h1>
     <p class="t1" data-enter="3">Recite šta vam treba i gde. <br class="bm" />Prevoz dogovaramo.</p>
@@ -18,11 +18,12 @@ import Pic from '../kit/Pic.astro'; import Pill from '../kit/Pill.astro';
 <style>
 .s{height:93.7rem;height:round(up,93.7rem,1px);background:#04060F;color:#fff}.stage{height:100%}.stage>*{position:absolute}
 .x1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:13rem;background:#1B1613}
-/* the picture keeps its shape on tablets, so the glass and the picture always fit */
-.cab{--W:max(48.6rem,100vw);left:calc(19.5rem - var(--W) / 2);top:calc(59.15rem - var(--W) * 1.0813);width:var(--W);height:calc(var(--W) * 2.1626)}
-.glass{display:none;overflow:hidden;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 667 1442' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-20%25' width='140%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M-60 140H727V1084L430 1086L180 1074L-60 1100Z'/%3E%3C/svg%3E");-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+/* what ends on the section's edge reaches 2 px over it: the section is a whole number of pixels high, its parts are not */
+/* the end of the road and the steering wheel stand in the middle of the picture and of the window; the picture keeps its shape on tablets */
+.cab{--W:max(48.6rem,100vw);left:calc(19.5rem - var(--W) / 2);top:calc(58.5rem - var(--W) * 1.0675);width:var(--W);height:calc(var(--W) * 1.8951)}
+.glass{display:none;overflow:hidden;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 934 1770' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-20%25' width='140%25'%3E%3CfeGaussianBlur stdDeviation='8'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M-90 190H1024V1262L934 1266L690 1274L540 1250L300 1246L150 1262L0 1300L-90 1310Z'/%3E%3C/svg%3E");-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
 :global(html.motion) .glass{display:block}
-.view{width:100%;height:100%;transform-origin:39.6% 61.7%}
+.view{width:100%;height:100%;transform-origin:50% 56.33%}
 h1{left:calc(19.5rem - 50vw);top:16.6rem;width:100vw;font-size:8rem;line-height:1;letter-spacing:-.16rem}
 h1 span{display:block}
 .b{font-size:4.2rem;line-height:4.4rem;letter-spacing:-.1rem;color:var(--light)}
@@ -30,7 +31,7 @@ h1 span{display:block}
 .go{left:2rem;top:41.8rem;width:35rem;height:8rem}
 .c1{width:100%;height:100%;padding:1.2rem;font-size:2.5rem;font-stretch:108%;letter-spacing:-.06rem;box-shadow:0 1.8rem 4.4rem rgba(3,16,36,.5)}
 .c1 :global(span){padding:0 1.2rem 0 0}.c1 :global(i svg){width:56%;height:56%}
-.low{left:calc(19.5rem - 50vw);top:76.7rem;width:100vw;height:17rem;background:linear-gradient(rgba(4,6,15,0),rgba(4,6,15,.75) 70%,#04060F)}
+.low{left:calc(19.5rem - 50vw);top:80.7rem;width:100vw;height:calc(13rem + 2px);background:linear-gradient(rgba(4,6,15,0),rgba(4,6,15,.5) 60%,#04060F)}
 @media(min-width:1000px){
 .s{height:96rem;height:round(up,96rem,1px)}
 .x1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:20rem}
@@ -43,6 +44,6 @@ h1{left:12rem;top:15.6rem;width:120rem;font-size:16.4rem;letter-spacing:-.33rem}
 .b{font-size:7rem;line-height:7.4rem;letter-spacing:-.18rem;white-space:nowrap}
 .t1{left:32rem;top:41rem;width:80rem;font-size:2.4rem;line-height:1.45}
 .go{left:46rem;top:46rem;width:52rem;height:9.2rem}.c1{font-size:3.4rem}
-.low{left:calc(-1*var(--e));top:84rem;width:calc(144rem + 2*var(--e));height:12rem;background:linear-gradient(rgba(4,6,15,0),rgba(4,6,15,.3) 55%,rgba(4,6,15,.92) 90%,#04060F)}
+.low{left:calc(-1*var(--e));top:84rem;width:calc(144rem + 2*var(--e));height:calc(12rem + 2px);background:linear-gradient(rgba(4,6,15,0),rgba(4,6,15,.3) 55%,rgba(4,6,15,.92) 90%,#04060F)}
 }
 </style>

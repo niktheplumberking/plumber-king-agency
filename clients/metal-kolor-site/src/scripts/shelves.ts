@@ -20,6 +20,6 @@ ready.then(() => {
     eye.unobserve(target);
     const now = gsap.ticker.time, at = Math.max(now, next); next = at + 0.2;
     gsap.fromTo(target, { opacity: 1 }, { opacity: 0, duration: 0.9, delay: at - now, ease: 'sine.inOut' });
-  }), { rootMargin: '0px 0px -22% 0px' });
+  }), { rootMargin: '0px 0px -10% 0px' });
   sec.querySelectorAll('.lamp').forEach((l) => eye.observe(l));
 });

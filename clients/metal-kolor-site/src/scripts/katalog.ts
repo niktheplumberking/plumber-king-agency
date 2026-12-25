@@ -152,6 +152,6 @@ ready.then(() => {
   ScrollTrigger.create({ trigger: '[data-strips]', start: 'top 70%', once: true, onEnter: () => { gsap.fromTo(strips, { clipPath: 'inset(0% -10% 100% 0%)' }, { clipPath: 'inset(0% -10% -10% 0%)', duration: 1.3, ease: 'io', stagger: 0.16, clearProps: 'clipPath' }); } });
   // 7. the measure lines draw themselves, once
   const lines = [...document.querySelectorAll<SVGPathElement>('[data-measure] path')].filter(shown);
-  gsap.set(lines, { strokeDasharray: '1 1', strokeDashoffset: 1 });
+  gsap.set(lines, { strokeDasharray: '1000 1010', strokeDashoffset: 1000 });
   ScrollTrigger.batch(lines, { start: 'top 78%', once: true, onEnter: (l) => { gsap.to(l, { strokeDashoffset: 0, duration: 0.9, ease: 'io', stagger: 0.08, clearProps: 'strokeDasharray,strokeDashoffset' }); } });
 });

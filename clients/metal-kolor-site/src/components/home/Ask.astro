@@ -56,7 +56,7 @@ const tape = [
     </figure>
     {!full && <Pic m="ask-roller-m" mw={430} alt="" class="rm only-m" data-roller-m aria-hidden="true" />}
   </div>
-  <svg class="roof only-d" viewBox="0 0 1440 1040" fill="none" aria-hidden="true"><path d="M0 1000L720 880L1440 1000V1040H0Z" fill="#14161B" /><path d="M-60 1010L720 880L1500 1010" stroke="#D9DEE6" stroke-width="26" /><path d="M-60 1033L720 903L1500 1033" stroke="#2FA3DC" stroke-width="7" /></svg>
+  <svg class="roof only-d" preserveAspectRatio="none" viewBox="0 0 1440 1040" fill="none" aria-hidden="true"><path d="M0 1000L720 880L1440 1000V1040H0Z" fill="#14161B" /><path d="M-60 1010L720 880L1500 1010" stroke="#D9DEE6" stroke-width="26" /><path d="M-60 1033L720 903L1500 1033" stroke="#2FA3DC" stroke-width="7" /></svg>
   <svg class="roof only-m" viewBox="0 0 390 980" fill="none" aria-hidden="true"><path d="M-405 1063.800L195 910L795 1063.800V1100H-405Z" fill="#14161B" /><path d="M-405 1059.700L195 909L795 1059.700" stroke="#D9DEE6" stroke-width="14" /><path d="M-405 1072.700L195 922L795 1072.700" stroke="#2FA3DC" stroke-width="4" /></svg>
 </section>
 <style>
@@ -94,28 +94,29 @@ figcaption .st{position:absolute;left:0;top:.6rem;width:8rem;height:1.3rem}figca
 /* phone roller: only while it works */
 .rm{position:absolute;left:50%;top:0;width:max(44.8rem,114vw);margin-left:calc(max(44.8rem,114vw) * -.485);aspect-ratio:804/919;visibility:hidden;pointer-events:none}
 @media(min-width:1000px){
-.s{height:104rem}.wall{left:calc(50% - 72rem);height:101rem;width:144rem}
+.s{height:90rem}.wall{left:calc(50% - 72rem);height:87rem;width:144rem;scale:var(--k);transform-origin:50% 0} /* wider window: the whole wall grows, so the roller stays on its paint */
+.s:not(.k) .wall>.fill,.s:not(.k) .work{inset:-12rem 0 auto;height:101rem}
 .only-m-i{display:none}.only-d-i{display:inline}
-.work{position:absolute;inset:0}.work>*{position:absolute}
+.work{position:absolute}.work>*{position:absolute}
 .p{left:94.08rem;top:24.63rem;width:33.61rem;height:46.92rem}.p :global(img){object-fit:fill}
 .rd{left:87.43rem;top:58.24rem;width:44.09rem;height:40.77rem}
-h2{left:13rem;top:13.4rem;width:90rem;font-size:6.8rem}
-.lead{left:13rem;top:22.2rem;width:90rem;font-size:2.1rem}
-.f1,.f2{top:26.8rem}.f1{left:23rem}.f2{left:58.8rem}.f3{left:23rem;top:37rem;width:70rem}
-input{height:5.8rem}textarea{height:11.2rem}
+h2{left:13rem;top:9rem;width:90rem;font-size:6.8rem}
+.lead{left:13rem;top:17rem;width:90rem;font-size:2.1rem}
+.f1,.f2{top:21.2rem}.f1{left:23rem}.f2{left:58.8rem}.f3{left:23rem;top:30.8rem;width:70rem}
+input{height:5.8rem}textarea{height:9.6rem}
 .err{font-size:max(12px,1.5rem)}
-.go{left:23rem;top:53.2rem;width:70rem;height:6.2rem;font-size:2rem}
-.note{left:23rem;top:60.4rem;width:70rem;line-height:1.45}.note a{display:inline-block;padding:.4rem 0;margin:-.4rem 0;width:auto;font-weight:500;line-height:inherit}
-.say{scroll-margin:9rem 0;left:23rem;top:60.4rem;width:70rem;min-height:4.4rem;font-size:max(12px,1.5rem)}
-.num{left:26rem;top:64.6rem;width:64rem;font-size:9.2rem;line-height:1.1;font-stretch:112%;letter-spacing:-.3rem}
-.two{left:34.5rem;top:76.2rem;width:47rem;gap:1.4rem}.two>:global(*){font-size:1.8rem}
+.go{left:23rem;top:44.6rem;width:70rem;height:6.2rem;font-size:2rem}
+.note{left:23rem;top:51.8rem;width:70rem;line-height:1.45}.note a{display:inline-block;padding:.4rem 0;margin:-.4rem 0;width:auto;font-weight:500;line-height:inherit}
+.say{scroll-margin:9rem 0;left:23rem;top:51.8rem;width:70rem;min-height:4.4rem;font-size:max(12px,1.5rem)}
+.num{left:26rem;top:55.2rem;width:64rem;font-size:9.2rem;line-height:1.1;font-stretch:112%;letter-spacing:-.3rem}
+.two{left:34.5rem;top:65.8rem;width:47rem;gap:1.4rem}.two>:global(*){font-size:1.8rem}
 .tape{left:0;top:0;width:0;height:0;transform:none}
 .tape svg.t1{left:106rem;top:6rem;width:30rem;transform:rotate(-3deg);transform-origin:15rem 3.5rem}.tape svg.t2{left:104.6rem;top:13.8rem;width:31.2rem;transform:rotate(1.5deg);transform-origin:15.6rem 2.2rem}
 blockquote{left:106rem;top:6rem;width:30rem;height:7rem;font-size:var(--qd);line-height:7.4rem;transform:rotate(-3deg)}
 figcaption{left:104.6rem;top:13.8rem;width:31.2rem;height:4.4rem;line-height:4.4rem;padding-left:10.4rem;transform:rotate(1.5deg)}figcaption .st{left:1.6rem;top:1.5rem}
 figcaption.tight{letter-spacing:-.045em;padding-left:9.6rem}figcaption.tight .st{left:1rem}
 @media(max-width:1349px){figcaption{letter-spacing:-.03em;padding-left:9.8rem}figcaption .st{left:1rem}}
-.roof{left:calc(50% - 72rem);width:144rem;height:104rem}
+.roof{left:calc(50% - 72rem - var(--e));top:-14rem;width:calc(144rem + 2*var(--e));height:104rem}
 }
 @media(hover:hover){.num{transition:color .3s var(--ease)}.num:hover{color:var(--pale)}.note a:hover{color:var(--light)}}
 /* the taller form of the contact page */

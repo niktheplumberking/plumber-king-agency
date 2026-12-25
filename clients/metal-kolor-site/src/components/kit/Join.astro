@@ -4,8 +4,8 @@
 import Pic from './Pic.astro';
 interface Props { d?: string; dt?: number; dh?: number; dx?: number; dw?: number; m?: string; mt?: number; mh?: number; mx?: number; mw?: number }
 const { d, dt = 0, dh = 0, dx = 0, dw = 1440, m, mt = 0, mh = 0, mx = 0, mw = 390 } = Astro.props;
-const r = (n: number) => `${+(n / 10).toFixed(3)}rem`, full = mx <= 0 && mx + mw >= 390;
-const css = `--dt:${r(dt)};--dh:${r(dh)};--dx:${r(dx)};--dw:${r(dw)};--mt:${r(mt)};--mh:${r(mh)};--mx:${full ? 0 : `calc(50% - 19.5rem + ${r(mx)})`};--mw:${full ? '100%' : r(mw)}`;
+const r = (n: number) => `${+(n / 10).toFixed(3)}rem`, full = mx <= 0 && mx + mw >= 390, L = dx <= 0, R = dx + dw >= 1440; // L, R: touches the frame's edge, so it runs on to the window's edge
+const css = `--dt:${r(dt)};--dh:${r(dh)};--dx:${L ? `calc(${r(dx)} - var(--e))` : r(dx)};--dw:${L || R ? `calc(${r(dw)} + ${+L + +R} * var(--e))` : r(dw)};--mt:${r(mt)};--mh:${r(mh)};--mx:${full ? 0 : `calc(50% - 19.5rem + ${r(mx)})`};--mw:${full ? '100%' : r(mw)}`;
 ---
 <div class="join" aria-hidden="true" style={css}><Pic d={d} m={m} w={dw} mw={mw} alt="" class="jp" /></div>
 <style>

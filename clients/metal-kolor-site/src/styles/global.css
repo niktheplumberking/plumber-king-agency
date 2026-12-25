@@ -1,4 +1,6 @@
-/* 1rem = 10 px of the approved design. Desktop: the 1440 frame scales with the window. Phone and tablet: the 390 frame, capped. */
+/* 1rem = 10 px of the approved design. Desktop: the 1440 frame scales with the window, by width AND height, so that a section up to
+   96rem fits in one screen (Nick, 25 Dec 2026). Phone: the 390 frame by width. Tablet: the 390 frame, also by height.
+   --e = what is left on each side of the desktop frame. Pictures and grounds that touch the edge must cover it (BUILDERS.md). */
 @font-face{font-family:'Mona Sans';src:url(/fonts/mona-ext.woff2) format('woff2');font-weight:500 900;font-stretch:100% 112%;font-display:swap;unicode-range:U+0100-017F}
 @font-face{font-family:'Mona Sans';src:url(/fonts/mona.woff2) format('woff2');font-weight:500 900;font-stretch:100% 112%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
 @font-face{font-family:'Mona Sans';src:url(/fonts/mona-arrow.woff2) format('woff2');font-weight:500 900;font-stretch:100% 112%;font-display:swap;unicode-range:U+2192}
@@ -10,12 +12,14 @@
   --ink:#1E2128;--deep:#14161B;--btn:#125FB4;--btn-d:#0E4F98;--blue:#2FA3DC;--light:#8FD2F5;--pale:#E7F3FF;--sky:#E8F2FB;
   --text:#3B4250;--mute:#C3CAD6;--trim:#E4E9F0;--metal:#D9DEE6;--yellow:#F2B233;--star:#FBBC04;--green:#4CC26A;
   --ease:cubic-bezier(.65,0,.35,1);--out:cubic-bezier(.22,1,.36,1);
+  --e:max(0px,calc(50vw - 72rem));--k:max(1,tan(atan2(50vw,72rem)));
   --head:'Mona Sans','Mona Fallback',Arial,sans-serif;--hand:cursive;
 }
 /* the handwriting is used far down the page: its font loads after the entrance */
 html:not(.motion),html.entered{--hand:'Sriracha',cursive}
 html{font-size:min(calc(100vw / 39),16.4px);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding:9rem 0 calc(9rem + env(safe-area-inset-bottom));background:#fff}
-@media(min-width:1000px){html{font-size:max(calc(100vw / 144),min(9.375px,calc(100vw / 135)));scroll-padding-bottom:0}}
+@media(min-width:600px) and (max-width:999.98px){html{font-size:min(calc(100vw / 39),16.4px,max(11px,calc(100svh / 84)))}}
+@media(min-width:1000px){html{font-size:max(min(calc(100vw / 144),calc(100vh / 96)),min(8.4px,calc(100vw / 135)));font-size:max(min(calc(100vw / 144),calc(100svh / 96)),min(8.4px,calc(100vw / 135)));scroll-padding-bottom:0}}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;font:500 1.8rem/1.45 var(--head);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0}

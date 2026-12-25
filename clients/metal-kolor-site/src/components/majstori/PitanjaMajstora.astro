@@ -5,8 +5,9 @@ import Edge from '../bager/Edge.astro'; import paint from '../../assets/in/majst
 import { FAQ } from '../../data/faq-majstori';
 ---
 <section class="sec s flow" id="pitanja" aria-labelledby="pitanja-h">
-  <Edge src={paint} side="left" s={.075} n={12} class="run1" /><Edge src={paint} side="right" s={.3} n={3} class="run2" />
+  <Edge src={paint} side="left" s={.075} n={12} class="run1" /><Edge src={paint} side="right" s={.0936} n={9} class="run2" />
   <Pic d="in/majstori-blue-up" m="in/majstori-blue-up-m" w={1440} mw={390} alt="" class="p1" />
+  <i class="up2"><Pic d="in/majstori-mj-wall" w={1797} alt="" class="wl" /></i>
   <div class="stage">
     <h2 class="h1" id="pitanja-h" data-reveal="1">Pitanja <br class="bm" />majstora</h2>
     <ul class="list" data-acc data-reveal="2">
@@ -24,6 +25,7 @@ import { FAQ } from '../../data/faq-majstori';
 .stage{padding:4.4rem 1.6rem 10.8rem}
 .p1{position:absolute;left:0;bottom:0;width:100%;height:9.6rem}.p1 :global(img){object-fit:fill}
 .h1{height:11.8rem;font:900 4.6rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.092rem;color:var(--ink);text-align:left}
+.up2{display:none}
 .list{display:grid;gap:.8rem}
 .list li{background:#EEF6FD;border-radius:.6rem;color:var(--ink);transition:background-color .6s var(--ease),color .6s var(--ease)}.list li.open{background:var(--btn);color:#fff}
 button{position:relative;display:flex;align-items:center;width:100%;height:6.8rem;padding:0 5.8rem 0 1.6rem;text-align:left;font:800 1.75rem/1.3 var(--head);color:inherit;transition:height .6s var(--ease),padding .6s var(--ease)}.open button{padding-top:.4rem}
@@ -36,6 +38,9 @@ button svg{position:absolute;right:1.6rem;top:50%;width:2rem;height:2rem;margin-
 .stage{padding:6.4rem 16rem 18rem}
 /* the paint meets the wall of the next section, which keeps its size: it runs on beside the frame instead of being stretched */
 .p1,.run1,.run2{bottom:0;height:17rem}.p1{left:var(--e);width:144rem}.run1,.run2{--w:144rem;width:0}.run1{left:calc(var(--e) + .05rem)}.run2{left:calc(var(--e) + 143.95rem)}
+/* left of the frame: the wall of the next section, turned over at the joint, so that no line is seen */
+.up2{display:block;position:absolute;right:calc(50% + 70rem);bottom:0;width:37.7rem;height:12rem;overflow:clip;--f:linear-gradient(transparent,#000);--g:linear-gradient(270deg,transparent,#000 5rem);-webkit-mask:var(--f),var(--g);mask:var(--f),var(--g);-webkit-mask-composite:source-in;mask-composite:intersect}
+.wl{position:absolute;left:0;bottom:0;width:179.7rem;height:81rem;transform:scaleY(-1)}
 .h1{font-size:7.6rem;letter-spacing:-.152rem}
 .list{gap:1.2rem}
 button{height:8.2rem;padding:0 9rem 0 3.6rem;font-size:2.5rem;font-stretch:104%}.open button{height:7.4rem;padding-top:1.2rem}

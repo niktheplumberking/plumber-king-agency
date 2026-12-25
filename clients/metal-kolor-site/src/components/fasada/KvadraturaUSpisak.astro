@@ -1,7 +1,7 @@
 ---
 // 4 Area to list: three blanks in one spoken sentence give the square metres; the same number goes down the list of layers.
 // m² = height x length - windows and doors, shown on the page. The button puts the list into the enquiry. Works without JavaScript as the example 6 x 18 - 12.
-import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro';
+import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro'; import Edge from '../bager/Edge.astro'; import core from '../../assets/in/fasada-s-core.webp';
 const ROWS = [
   { n: 'Lepak za stiropor', p: 'ide ispod ploče' }, { n: 'Fasadni stiropor', p: 'ploče preko celog zida' }, { n: 'Tiplovi', p: 'kroz stiropor, u zid', x: 1 },
   { n: 'Drugi sloj lepka i\u00a0mrežica', p: 'mrežica ide sa preklopom' }, { n: 'Podloga', p: 'kad se lepak osuši' }, { n: 'Završni malter', p: 'poslednji sloj' }];
@@ -18,7 +18,7 @@ const F = [{ k: 'h', t: 'Zid je visok', v: 6, u: 'm' }, { k: 'l', t: 'i dugačak
     <p class="fo" data-fo>6 × 18 <br class="bm" />− 12</p>
     <p class="sr" aria-live="polite" data-kv-live></p>
     <div class="list">
-      <Pic d="in/fasada-s-core" m="in/fasada-s-corem" w={56} mw={16} alt="" class="core" data-reveal="1" data-fx="clip" />
+      <div class="core" data-reveal="1" data-fx="clip"><Edge src={core} side="left" s={1} n={14} class="crun" /><Pic d="in/fasada-s-core" m="in/fasada-s-corem" w={56} mw={16} alt="" class="cp" /></div>
       <ul>{ROWS.map((r) => <li><h3>{r.n}</h3><p class="p">{r.p}</p>{r.x ? <p class="a zv">broj zavisi <br class="bm" />od zida</p> : <p class="a"><span data-a>96</span> m²</p>}</li>)}</ul>
     </div>
     <Btn kind="p" class="b1" data-kv-send>Pošaljite spisak kao upit</Btn>
@@ -43,7 +43,7 @@ const F = [{ k: 'h', t: 'Zid je visok', v: 6, u: 'm' }, { k: 'l', t: 'i dugačak
 .u{position:absolute;left:28.3rem;top:12.1rem;font-size:6rem;margin-left:-.27em}
 .fo{left:29rem;top:35rem;font:800 2rem/1.2 var(--head);font-stretch:106%;white-space:nowrap;transform-origin:0 100%}
 .list{left:calc(19.5rem - 50vw);top:47.4rem;width:100vw;height:35.2rem;background:#fff}
-.core{position:absolute;left:0;top:0;width:1.6rem;height:100%}.core :global(img){object-fit:fill}
+.core{position:absolute;left:0;top:0;width:1.6rem;height:100%;overflow:hidden}.cp{position:absolute;right:0;top:0;width:100%;height:100%}.cp :global(img){object-fit:fill}
 .list ul{position:absolute;inset:0 0 0 1.6rem}
 .list li{position:relative;height:5.4rem;padding:.6rem calc(50vw - 17.5rem) 0 calc(50vw - 18.3rem);transition:box-shadow .35s var(--ease)}
 .list li:nth-child(2n){background:#D3E8FC}
@@ -66,10 +66,11 @@ const F = [{ k: 'h', t: 'Zid je visok', v: 6, u: 'm' }, { k: 'l', t: 'i dugačak
 .big{left:6.5rem;top:20.94rem;font-size:37rem;transform-origin:0 88.8%}
 .u{position:static;font-size:inherit;margin:0}
 .fo{left:64.9rem;top:26.4rem;font:800 4rem/6rem var(--head);font-stretch:108%}
-.list{left:calc(72rem - 50vw);top:53.8rem;height:31.4rem}.core{width:5.6rem}.list ul{left:5.6rem}
+.list{left:calc(72rem - 50vw);top:53.8rem;height:31.4rem}/* the layers come in from the window's edge, up to the names */
+.core{width:calc(5.6rem + var(--e))}.cp{width:5.6rem}.crun{--w:5.6rem;right:5.6rem;top:0;width:0;height:100%}.list ul{left:calc(5.6rem + var(--e))}
 .list li,.list li:nth-child(n){height:4.77rem;padding:0;display:flex;align-items:center}.list li:nth-child(2){height:8.05rem}.list li:nth-child(5){height:4.27rem}
-.list h3{position:absolute;left:calc(2.4rem + var(--e));width:auto;font:900 2.8rem/1 var(--head);font-stretch:110%;letter-spacing:-.04rem}
-.p{position:absolute;left:calc(58.4rem + var(--e));font-size:2rem;white-space:nowrap}
+.list h3{position:absolute;left:2.4rem;width:auto;font:900 2.8rem/1 var(--head);font-stretch:110%;letter-spacing:-.04rem}
+.p{position:absolute;left:58.4rem;font-size:2rem;white-space:nowrap}
 .a{right:calc(8rem + var(--e));font-size:2.8rem;font-stretch:110%}.zv{top:auto;height:auto;font:700 2rem/1 var(--head)}
 .b1{left:8rem;top:87.4rem;width:34rem;height:6rem;font-size:1.8rem}
 .t31{left:45.2rem;top:87.4rem;width:90.8rem;font:500 1.8rem/3rem var(--head)}

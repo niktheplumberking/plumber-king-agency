@@ -26,7 +26,7 @@ import Pic from '../kit/Pic.astro';
 .x2,.x3,.x4,.x5,.pin{display:none}
 .pt{display:none}
 /* tablets: the wide picture, so the whole porch and its base are seen */
-@media(min-width:600px) and (max-width:999.98px){.p1{display:none}.pt{display:block;left:calc(19.5rem - 50vw);top:0;width:100vw;height:64rem;-webkit-mask:linear-gradient(#000 56rem,#0000);mask:linear-gradient(#000 56rem,#0000)}.pt :global(img){object-fit:cover;object-position:78% 100%;height:72rem;margin-top:-8rem}.s{background:linear-gradient(#fff 40rem,#b5a18a 56rem)}}
+@media(min-width:600px) and (max-width:999.98px){.p1{display:none}.pt{display:block;left:calc(19.5rem - 50vw);top:0;width:100vw;height:64rem;-webkit-mask:linear-gradient(#0000,#000 12rem,#000 56rem,#0000);mask:linear-gradient(#0000,#000 12rem,#000 56rem,#0000)}.pt :global(img){object-fit:cover;object-position:78% 100%;height:72rem;margin-top:-8rem}.s{background:linear-gradient(#fff 40rem,#b5a18a 56rem)}}
 .pin path{stroke:#fff;stroke-width:3}.pin circle{fill:var(--btn);stroke:#fff;stroke-width:3}
 .t2{left:2.4rem;top:58.8rem;width:18rem;font:900 1.9rem/2.4rem var(--head);font-stretch:110%;color:var(--ink);text-align:left;letter-spacing:-.03rem}
 .t3{left:2.4rem;top:61.1rem;width:18.4rem;font:600 max(12px,1.5rem)/2.1rem var(--head);color:var(--ink);text-align:left;white-space:nowrap}
@@ -39,6 +39,8 @@ import Pic from '../kit/Pic.astro';
 @media(min-width:1000px){
 .s{height:calc(var(--c) + 11.6rem);--c:calc(20.5rem + 58.5rem*var(--k))}
 .p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:calc(38.4rem + 58.5rem*var(--k) - 26.3rem + 35.1rem*var(--k));top:calc(20.5rem - 35.1rem*var(--k))}
+/* the sky comes out of the white above it */
+.s::before{content:'';position:absolute;z-index:1;inset:0 0 auto;height:14rem;background:linear-gradient(#fff,rgba(255,255,255,.6) 45%,rgba(255,255,255,0));pointer-events:none}.h1,.t1{z-index:2}
 .h1{left:12rem;top:5.4rem;width:120rem;font:900 8.6rem/1.02 var(--head);letter-spacing:-.184rem;font-stretch:112%}
 .t1{left:20rem;top:15rem;width:104rem;font:600 2.3rem/1.45 var(--head)}
 .x1{display:none}
@@ -59,5 +61,5 @@ li{translate:calc((var(--x) - 72rem)*(var(--k) - 1))}li:nth-child(1){--x:42rem}l
 .t9{left:5.7rem;top:calc(var(--c) + 5.2rem);width:25rem;font:600 1.8rem/1.4 var(--head);white-space:normal}
 .p1 :global(img){object-position:50% 0}
 }
-@media(min-width:1000px) and (max-width:1359px){.t8{left:6.7rem}.t9{left:6.8rem}}
+@media(min-width:1000px) and (max-width:1359px){.s{--in:max(0rem,72rem - 50vw - 2rem)}.x5{left:calc(3.6rem + var(--in))}.t8{left:calc(5.6rem + var(--in))}.t9{left:calc(5.7rem + var(--in))}}
 </style>

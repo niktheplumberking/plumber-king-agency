@@ -89,8 +89,8 @@ function wall(sec: HTMLElement) {
       const u = parseFloat(getComputedStyle(document.documentElement).fontSize), half = r.offsetWidth * 0.133;
       low = Math.max(low, 5 * u + d.p * Math.max(0, innerHeight - sec.getBoundingClientRect().top + half - 5 * u)); // the way ends under the window, wherever the page is now
       r.style.visibility = 'visible'; r.style.transform = `translate3d(0,${low - half}px,0)`;
-      blue.style.clipPath = `inset(0 0 ${Math.max(0, 96 * u - low)}px 0)`;
-      on.style.clipPath = `inset(-2rem -50vw ${Math.max(0, 98 * u - low)}px -50vw)`;
+      blue.style.clipPath = `inset(0 0 ${Math.max(0, blue.offsetHeight - low)}px 0)`;
+      on.style.clipPath = `inset(-2rem -50vw ${Math.max(0, on.offsetHeight - low)}px -50vw)`;
     };
     const finish = () => { if (painted) return; painted = true; run?.kill(); st?.kill(); free(); };
     const top = () => sec.getBoundingClientRect().top / innerHeight;

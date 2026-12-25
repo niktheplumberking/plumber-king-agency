@@ -12,10 +12,10 @@ const urls = `--white:url(${white.src});--dusk:url(${dusk.src});--lit:url(${lit.
 <section class="sec colours" id="boje" aria-labelledby="boje-h" data-colours data-white={white.src} data-masks={masks.src} data-pre={[dusk, lit, sleeve, handle].map((f) => f.src).join(' ')} style={urls}>
   <i class="sky"></i>
   <div class="stage">
-    <div class="box" data-box><Pic d="a_fac" m="a_fac" mw={720} alt="Ulična kuća sa crvenim crepom: fasada, sokla i stolarija u izabranim nijansama" class="fac" />{['l', 'r'].map((s) => <Pic d="a_fac" alt="" class={`fac side ${s} only-d`} aria-hidden="true" />)}<canvas data-paint width="1080" height="828" aria-hidden="true"></canvas></div>
+    <div class="box" data-box><Pic d="a_fac" m="a_fac" mw={720} alt="Ulična kuća sa crvenim crepom: fasada, sokla i stolarija u izabranim nijansama" class="fac" />{['l', 'r'].map((s) => <Pic d="a_fac" m="a_fac" mw={720} alt="" class={`fac side ${s} wide`} aria-hidden="true" />)}<canvas data-paint width="1080" height="828" aria-hidden="true"></canvas></div>
     <i class="ft"></i><i class="fb"></i><i class="floor"></i>
-    <div class="dusk" aria-hidden="true"><i class="dsky"></i><i class="dbox"></i><i class="dbox side l only-d"></i><i class="dbox side r only-d"></i></div>
-    <div class="box lit" aria-hidden="true"><i></i><i class="side l only-d"></i><i class="side r only-d"></i></div>
+    <div class="dusk" aria-hidden="true"><i class="dsky"></i><i class="dbox"></i><i class="dbox side l wide"></i><i class="dbox side r wide"></i></div>
+    <div class="box lit" aria-hidden="true"><i></i><i class="side l wide"></i><i class="side r wide"></i></div>
 
     <h2 class="t" id="boje-h" data-reveal="1">Kako bi vaša kuća <br class="only-m" />izgledala?</h2>
     <p class="lead" data-reveal="2">Izaberite boju za fasadu, soklu i stolariju. Pogledajte je po danu i predveče.</p>
@@ -99,12 +99,16 @@ canvas{position:absolute;left:25%;top:21.4815%;width:50%;height:68.1481%}
 .note{position:absolute;left:2rem;top:93.8rem;width:35rem;font-size:max(12px,1.4rem);color:var(--mute);text-align:center}
 .take,.how{position:absolute;left:2rem;width:35rem;height:5.6rem;padding:0;font-size:1.7rem}.take{top:101.4rem}.how{top:107.8rem}
 @media(hover:hover){.strip:not([aria-checked=true]):hover{transform:translateY(-1rem)}.part{transition:box-shadow .35s var(--ease)}.part:hover{box-shadow:0 .8rem 1.8rem rgba(4,24,47,.28)}}
+/* the street runs on to the window's edges: the same photo, mirrored, left and right */
+.wide{display:none}
+@media(min-width:760px){
+.wide{display:block}
+.side{transform:scaleX(-1)}.box>.side{inset:0 auto 0 auto;width:100%}.box>.l{left:calc(-100% + 1px)}.box>.r{left:calc(100% - 1px)}.lit>.side{top:29.6296%;height:56.7901%}.dbox.l{left:-88.35rem}.dbox.r{left:55.55rem}
+}
 @media(min-width:1000px){
 .colours{height:125rem}.low{margin-left:-72rem}
-.sky{height:52rem;background:linear-gradient(#BFE0F5,#DDEAF5 42%,#E2E9F3)}
+.sky{height:52rem;background:linear-gradient(#BFE0F5,#DDEAF5 14.8rem,#E2E9F3)}
 .box,.dbox{left:7.2rem;top:15rem;width:129.6rem;height:72.9rem}
-/* the street runs on to the window's edges: the same photo, mirrored, left and right */
-.side{transform:scaleX(-1)}.box>.side{inset:0 auto 0 auto;width:100%}.lit>.side{top:29.6296%;height:56.7901%}.box>.l{left:calc(-100% + 1px)}.box>.r{left:calc(100% - 1px)}
 .near .fac.side::after{content:'';position:absolute;left:25%;top:21.4815%;width:50%;height:68.1481%;background:var(--white) 0 0/100% 100%} /* the houses further down the street keep their white walls */
 .dbox.l{left:-122.35rem}.dbox.r{left:136.75rem}
 .ft{top:15rem;height:11.7rem}.fb{top:78.4rem;height:9.6rem;background:linear-gradient(rgba(30,33,40,0),rgba(30,33,40,.8) 70%,var(--ink))}.floor{top:87.6rem;height:40rem}

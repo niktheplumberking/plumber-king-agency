@@ -26,7 +26,7 @@ export function entrance(cover: HTMLElement | null): gsap.core.Timeline {
     const vh = innerHeight, dur = desk ? 1.05 : 1, travel = vh + (desk ? 3 : 1.6) * rem;
     // The small roof sits on the name; its way to the hall's roof depends on the window height.
     const scale = desk ? 0.368 : 0.66;
-    const nameTop = vh / 2 - (desk ? 9.5 : 6.4) * rem;
+    const nameTop = desk ? vh / 2 - 9.5 * rem : Math.min(vh / 2 - 6.4 * rem, 36 * rem); // tablets: above the hall's door, as on a phone
     const y0 = desk ? 13.1 * rem + (nameTop - 35.5 * rem) : 22.2 * rem + (nameTop - 35.8 * rem);
     const h = (desk ? 23.2 : 8.4) * rem, roofTop = (desk ? 14 : 10.4) * rem + y0 + (h * (1 - scale)) / 2;
     // The moment the door's lower edge is a few pixels above the roof.

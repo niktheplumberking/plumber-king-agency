@@ -5,7 +5,7 @@ import Btn from '../kit/Btn.astro'; import Wide from '../vrata/Wide.astro'; impo
 <section class="sec s on-dark">
   <div class="stage">
     <div class="ph">
-      <Wide d="in/gips-h-d" m="in/gips-h-m" w={1440} mw={390} alt="Lampa osvetljava zid, a u svetlu se vide profili, vijci i vuna iza gips ploče" class="p1" ls={50} back rs={40} now />
+      <Wide d="in/gips-h-d" m="in/gips-h-m" w={1440} mw={390} alt="Lampa osvetljava zid, a u svetlu se vide profili, vijci i vuna iza gips ploče" class="p1" ls={50} back rs={0} now />
       <Labs class="only-d" w={1440} h={784} s={17} th={34} l={[['CW profil', 1100, 60, 1019.1, 137.9], ['vijci', 1096, 354, 1022.8, 302], ['vuna', 764, 240, 934, 288], ['UW profil', 1290, 636, 1249.4, 720.2]]} />
       <Labs class="only-m nt" w={390} h={520} s={16} th={32} l={[['CW profil', 130, 130, 274.5, 251], ['vuna', 52, 240, 207, 359], ['vijci', 302, 262, 276.6, 323], ['UW profil', 262, 404, 333, 485]]} />
       <Labs class="tl" w={390} h={520} s={11} th={22} l={[['CW profil', 304, 262, 274.5, 285], ['vuna', 92, 296, 207, 359], ['vijci', 318, 308, 276.6, 323], ['UW profil', 296, 432, 333, 485]]} />
@@ -26,14 +26,15 @@ import Btn from '../kit/Btn.astro'; import Wide from '../vrata/Wide.astro'; impo
 .c1{left:2rem;top:38.4rem;width:35rem;--h:6.4rem;font-size:2.3rem}
 .stage :global(.tl){display:none}
 /* tablet: the photo grows with the window, the tags do not */
-@media(min-width:600px) and (max-width:999.98px){.stage :global(.nt){display:none}.stage :global(.tl){display:block}}
+@media(min-width:600px) and (max-width:999.98px){.stage :global(.nt){display:none}.stage :global(.tl){display:block}.t1 .bd{display:inline}}
 /* a phone on its side: the words move left, off the lit wool */
 @media(min-width:600px) and (max-width:999.98px) and (min-aspect-ratio:3/2){.h1,.t1,.c1{translate:calc(-1*min(14rem,50vw - 21.5rem))}}
 /* on a tablet the photo itself is as wide as the window */
 @media(max-width:999.98px){.p1 :global(.sd){display:none}}
 @media(min-width:1000px){
-.s{height:88rem}.p1{--fw:144}
-.ph{left:0;top:9.6rem;width:144rem;height:78.4rem;aspect-ratio:auto}
+/* the photo stands at the right edge of the window, only the dark wall goes on to the left */
+.s{height:88rem}.p1{--fw:144;--x:calc(2*var(--e))}
+.ph{left:var(--e);top:9.6rem;width:144rem;height:78.4rem;aspect-ratio:auto}
 .h1{left:8rem;top:15.4rem;width:64rem;font-size:9.6rem}
 .t1{left:8.4rem;top:45.6rem;width:56rem;font-size:2.2rem}
 .c1{left:8.4rem;top:57.8rem;width:40rem;--h:6.6rem;font-size:2.5rem}

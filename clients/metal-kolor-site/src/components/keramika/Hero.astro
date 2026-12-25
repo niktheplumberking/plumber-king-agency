@@ -1,13 +1,16 @@
 ---
 // 01 Hero: the bathroom, half its floor laid
 import Btn from '../kit/Btn.astro';
+import Pic from '../kit/Pic.astro';
 import Wide from '../vrata/Wide.astro';
 import Tel from './Tel.astro';
 ---
 <section class="sec s on-dark" aria-labelledby="hero-h">
   <i class="x1"></i>
   <div class="stage">
-    <Wide li={23.9} ls={57.8} back rs={0} d="in/keramika-h-d" m="in/keramika-h-m" w={1440} mw={390} alt="Kupatilo u izradi: umivaonik i pod do pola složen pločicama sa šarom" class="p1" now data-enter="1" data-fx="settle" />
+    <Wide li={23.9} ls={57.8} back rs={0} d="in/keramika-h-d" m="in/keramika-h-m" w={1440} mw={390} alt="Kupatilo u izradi: umivaonik i pod do pola složen pločicama sa šarom" class="p1" now data-enter="1" data-fx="settle">
+      {['f8', 'f4', 'f0'].map((c) => <Pic d="in/keramika-h-d" w={1440} alt="" now="low" class={`fl ${c}`} />)}
+    </Wide>
     <h1 class="h1" id="hero-h" data-enter="1" data-fx="lines">Keramika <br />i sanitarije</h1>
     <p class="t1" data-enter="2">Izmerite, izaberite slog i pitajte šta trenutno imamo.</p>
     <Btn href="#upit" kind="p" class="b1" data-enter="3">Pitajte za cenu i stanje</Btn>
@@ -18,14 +21,20 @@ import Tel from './Tel.astro';
 .s{height:97.6rem;background:#fff;color:#fff}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:0;top:8.8rem;width:39rem;height:88.8rem;transform-origin:50% 100%}
 @media(min-width:600px) and (max-width:999.98px){.p1{left:calc(19.5rem - 50vw);width:100vw}.p1 :global(.sd){display:none}}
+.fl{display:none}
 .x1{position:absolute;left:0;top:0;width:100%;height:9rem;background:#0D1724}
 .h1{left:1.6rem;top:13.2rem;width:36.6rem;font:900 5.6rem/1 var(--head);font-stretch:112%;letter-spacing:-.112rem;text-align:left;white-space:nowrap}
 .t1{left:1.6rem;top:25.4rem;width:35.8rem;font:600 1.9rem/1.4 var(--head)}
 .b1,.b2{left:1.6rem;top:32.2rem;width:35.8rem;height:5.6rem;font-size:1.8rem}.b2{top:38.8rem}
 @media(min-width:1000px){
-.s{height:88rem}
+.s{height:91rem}
 /* the photo stands at the window's right edge, its tiled wall goes on to the left */
-.p1{--fw:129.6;--x:calc(14.4rem + 2*var(--e));left:calc(14.4rem + var(--e));top:4.3rem;width:129.6rem;height:83.7rem}.x1{height:11.2rem}
+.p1{--fw:129.6;--x:calc(14.4rem + 2*var(--e));left:calc(14.4rem + var(--e));top:7.3rem;width:129.6rem;height:83.7rem}.x1{height:11.2rem}
+/* the floor goes on to the left as a floor: the same photo moved 4 and 8 tiles aside (a skew around the horizon, at 17.1% of its height), cut along a joint */
+.fl{display:block;position:absolute;inset:0;transform-origin:0 17.1%;clip-path:polygon(0 63.1%,47.85% 63.1%,49.95% 92.9%,65% 92.9%,65% 100%,0 100%)}
+.f8{transform:skewX(-62.72deg)}.f4{transform:skewX(-44.12deg);clip-path:polygon(18.9% 63.1%,47.85% 63.1%,49.95% 92.9%,65% 92.9%,65% 100%,0 100%,0 97%)}.f0{clip-path:polygon(18.9% 63.1%,20% 63.1%,20% 100%,0 100%,0 97%)}
+/* in front of the tiles the plaster runs over softly */
+.f4,.f0{--m:linear-gradient(#000 92.9%,transparent 94%),linear-gradient(90deg,transparent,#000 13%);-webkit-mask:var(--m);mask:var(--m)}
 .h1{left:8rem;top:16.4rem;width:76rem;font-size:10.4rem;letter-spacing:-.208rem}
 .t1{left:8.4rem;top:38.8rem;width:64rem;font-size:2.5rem}
 .b1,.b2{left:8rem;top:45rem;width:31rem;height:6.4rem;font-size:2rem}.b2{left:40.6rem}

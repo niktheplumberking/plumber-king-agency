@@ -50,6 +50,7 @@ if (mix) {
     }
     m.ctx.putImageData(img, 0, 0);
     if (m.ctx.canvas === mix!.querySelectorAll('canvas')[0]) (mix!.querySelectorAll('canvas')[2] as HTMLCanvasElement).getContext('2d')!.putImageData(img, 0, 0); // the same grains again, on to the window's edge
+    if (m.ctx.canvas === mix!.querySelectorAll('canvas')[1]) mix!.querySelectorAll<HTMLCanvasElement>('.tl,.tr').forEach((c) => { if (c.offsetParent) c.getContext('2d')!.putImageData(img, 0, 0); }); // tablet: the copies at its sides
   }
   async function next() {
     if (busy || !want) return;

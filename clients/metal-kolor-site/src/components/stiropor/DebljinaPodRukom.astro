@@ -42,6 +42,8 @@ const L = [[824, 523, 718], [1015, 838, 818], [699, 924, 918]];
 .p1,canvas{position:absolute;inset:0;width:100%;height:100%}canvas{pointer-events:none;visibility:hidden}
 .dot{width:3rem;height:3rem;border-radius:50%;background:var(--btn);border:.3rem solid #fff;font:800 max(12px,1.4rem)/2.4rem var(--head);color:#fff;text-align:center}
 .pc .dot{position:absolute;margin:-1.5rem 0 0 -1.5rem}.da{left:44.1%;top:42.6%}.db{left:63.1%;top:55.2%}.dc{left:32.6%;top:55.8%}
+/* tablet: this dark ground and the next one end in one colour, so no line shows between them */
+@media(min-width:600px) and (max-width:999.98px){.s::after{content:'';position:absolute;inset:auto 0 0;height:14rem;background:linear-gradient(rgba(59,58,53,0),#3b3a35);pointer-events:none}.nm{z-index:1}}
 .h1{left:1rem;top:3.8rem;width:37rem;font-size:5rem;line-height:1.02;text-align:center}
 .t1{left:2.4rem;top:14.6rem;width:34.2rem;font:600 1.7rem/1.42 var(--head);color:var(--ink);text-align:center}
 .opts{left:1.6rem;top:20.6rem;display:flex;gap:.8rem}
@@ -56,7 +58,7 @@ dt{font:900 2.1rem/3.2rem var(--head);font-stretch:108%}dt .dot{position:absolut
 @media(hover:hover){label:not(:has(:checked)):hover{background:var(--pale);box-shadow:0 .8rem 2rem rgba(4,24,47,.18)}}
 @media(min-width:1000px){
 /* --c = how much of the stage a narrow desktop window cuts off on each side */
-.s{height:111.4rem;--c:max(0rem,72rem - 50vw);--l:max(4.8rem,var(--e) - 28rem)}
+.s{height:111.4rem;--c:max(0rem,72rem - 50vw);--l:max(4.8rem - var(--c)*.34,var(--e) - 28rem)}
 /* the scene keeps its size and stands at the window's right edge, its names with it. What is left on the left side is the same roof, mirrored: a gable */
 .pc{left:var(--e);top:-3.6rem;width:144rem;aspect-ratio:auto;height:115rem}
 .mir{position:absolute;right:calc(100% - .1rem);top:0;width:144rem;height:115rem;transform:scaleX(-1)}

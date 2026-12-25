@@ -26,7 +26,8 @@ const ON = ['bela', 'plava', 'siva', 'crna'];
   <div class="stage">
     <Pic d="in/kulir-bg-k2" m="in/kulir-bgm-k2" w={1440} mw={390} alt="Primer mešavine kamenih zrna na zidu" class="p1" />
     {['smp', 'smp fl'].map((c) => <Pic d="in/kulir-bg-k2" w={1440} alt="" class={`only-d ${c}`} />)}
-    <canvas class="cv cd" width="1080" height="654" aria-hidden="true"></canvas><canvas class="cv cm" width="780" height="380" aria-hidden="true"></canvas><canvas class="cv cd cf only-d" width="1080" height="654" aria-hidden="true"></canvas>
+    <div class="tm" aria-hidden="true">{[0, 1, 2].map(() => <Pic m="in/kulir-bgm-k2" mw={390} alt="" />)}</div>
+    <canvas class="cv cd" width="1080" height="654" aria-hidden="true"></canvas><canvas class="cv cm" width="780" height="380" aria-hidden="true"></canvas><canvas class="cv cd cf only-d" width="1080" height="654" aria-hidden="true"></canvas>{['tl', 'tr'].map((c) => <canvas class={`cv ${c}`} width="780" height="380" aria-hidden="true"></canvas>)}
     <h2 class="h1" id="izaberite-boje-zrna-h" data-reveal="1" data-fx="lines">Izaberite boje zrna</h2>
     <p class="t1" id="kulir-do5" data-reveal="2" data-fx="fade">Označite do pet boja, pa pitajte koje mešavine možemo da nabavimo.</p>
     <ul class="sws" role="group" aria-labelledby="izaberite-boje-zrna-h" aria-describedby="kulir-do5">
@@ -64,6 +65,11 @@ input:focus-visible~.dot{outline:.3rem solid var(--btn);outline-offset:1.1rem;bo
 .b1{left:2rem;top:81.6rem;width:35rem;height:5.6rem;font-size:1.7rem}
 .t16{left:2.4rem;top:88.4rem;width:34.2rem;font:500 max(12px,1.5rem)/1.45 var(--head);color:var(--text);text-align:center}
 @media(max-width:999px){.p1 :global(img){object-fit:fill}}
+.tm,.tl,.tr{display:none}
+/* tablet: the sample keeps its size and goes on, by soft-edged copies of itself, to both edges of the window */
+@media(min-width:600px) and (max-width:999.98px){.p1{clip-path:inset(0 0 74rem 0)}
+.tm{display:block;left:0;top:0;width:39rem;height:97rem;clip-path:inset(22rem -40rem 50rem)}.tm :global(.pic){position:absolute;left:0;top:0;width:39rem;height:97rem}.tm :global(.pic:nth-child(2)){left:-36rem;mask-image:var(--ml)}.tm :global(.pic:nth-child(3)){left:36rem;mask-image:var(--mr)}
+.s{--ml:linear-gradient(90deg,#000 36rem,#0000);--mr:linear-gradient(90deg,#0000,#000 3rem)}.cm,.tl,.tr{display:block;left:0;top:24rem;width:39rem;height:19rem}.tl{left:-36rem;mask-image:var(--ml)}.tr{left:36rem;mask-image:var(--mr)}}
 @media(min-width:1000px){
 .s{height:87rem}
 .p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:calc(87rem*var(--k));clip-path:inset(0 0 72% 0)}

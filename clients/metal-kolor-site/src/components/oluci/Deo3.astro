@@ -23,7 +23,7 @@ const box = (k: string, v?: V) => (v ? `--${k}x:${v.n[0]}em;--${k}y:${v.n[1]}em;
 ---
 <section class="sec s" id="put-kise" aria-labelledby="put-kise-h">
   <div class="stage" data-rain>
-    <Edge src={ground} side="left" s={.013} n={70} b={.81} class="run1" /><Edge src={ground} side="left" s={.066} n={14} a={.81} class="run1" />
+    <Edge src={ground} side="left" s={.013} n={70} b={.8} class="run1" /><Edge src={ground} side="left" s={.066} n={14} a={.765} class="run1" />
     <Pic d="in/oluci-run4" m="in/oluci-run4-m" w={1440} mw={390} alt="Ugao kuće: oluk duž strehe i cev koja vodi vodu do zemlje" class="p1" />
     <div class="map">
       {(['m', 'w'] as const).map((k) => (
@@ -60,6 +60,8 @@ li{left:calc(var(--mx)/1.8);top:calc(var(--my)/1.8);width:calc(var(--mw)/1.8)}
 .s{height:95.8rem;background:#EDEDEB}
 .p1,.map{left:auto;right:calc(-1*var(--e));width:133.92rem;height:95.8rem}.map{font-size:1rem}
 .run1{--w:133.92rem;left:calc(10.13rem + var(--e));top:0;width:0;height:95.8rem}
+.run1:first-child{left:calc(14rem + var(--e));filter:blur(1.2rem);transform:scaleY(1.04);transform-origin:0 100%} /* the sky without a pattern; its soft edge lies under the picture */
+.map::before{content:'';position:absolute;inset:0 0 auto;height:7rem;background:linear-gradient(#E8F2F9,rgba(232,242,249,0))} /* the same sky as above the edge */
 .v-m{display:none}.v-w{display:block;width:133.92rem;height:95.79rem}
 .w1{stroke-width:15}.w2{stroke-width:4}.drop{stroke-width:4}
 li,li.wide{display:block;left:calc(var(--dx)/2.4*.93);top:calc(var(--dy)/2.4*.93);width:calc(var(--dw)/2.4*.93);text-align:var(--da);font-size:2.4rem}

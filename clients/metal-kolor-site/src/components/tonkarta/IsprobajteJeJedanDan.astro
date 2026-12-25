@@ -2,11 +2,13 @@
 // 06 The same paint on cardboard: morning, noon, lamp light.
 import Btn from '../kit/Btn.astro';
 import Wide from '../toniranje/Wide.astro';
+import Pic from '../kit/Pic.astro';
 import { SITE } from '../../data/site';
 ---
 <section class="sec s on-dark" id="isprobajte-je-jedan-dan" aria-labelledby="isprobajte-je-jedan-dan-h">
   <div class="stage">
     <Wide l={15} r={8} d="in/tonkarta-room-d" m="in/tonkarta-room-m" w={1440} mw={390} alt="Tri obojena kartona uz crveni zid: na jutarnjem svetlu, u podne i pored upaljene lampe" class="p1" />
+    {['l', 'r'].map((x) => <i class={`sd ${x}`} aria-hidden="true"><Pic d="in/tonkarta-room-d" m="in/tonkarta-room-m" w={1440} mw={390} alt="" class="sdp" /></i>)}
     <h2 class="h1" data-reveal="1" data-fx="lines" id="isprobajte-je-jedan-dan-h">Isprobajte je <br class="bm" />jedan dan.</h2>
     <p class="t1" data-reveal="2">Obojite parče kartona i prislonite <br class="bm" />ga uz zid. <br class="bd" /> Pogledajte ujutru, <br class="bm" />u podne i pod lampom.</p>
     <Btn href={SITE.tel} kind="w" class="b1" data-ev="call" data-reveal="3">Pozovite pre dolaska<span class="only-d">: 064 852 0101</span></Btn>
@@ -21,6 +23,9 @@ import { SITE } from '../../data/site';
 @media(min-width:1000px){span.only-d{display:inline!important}}
 .s{height:72rem;background:var(--ink)}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:72rem}
+.sd{display:none}
+/* tablets: the boards stay under their words, only wall and floor run on */
+@media(min-width:600px) and (max-width:999.98px){.p1{left:0;width:39rem}.sd{--s:calc(50vw - 19.5rem + 1px);display:block;top:0;height:72rem;width:var(--s);overflow:hidden}.sd.l{right:calc(100% - 1px)}.sd.r{left:calc(100% - 1px)}.sdp{position:absolute;top:0;height:100%;width:calc(var(--s)*39/1.7);transform:scaleX(-1)}.sdp :global(img){object-fit:fill}.l .sdp{right:0}.r .sdp{left:0}}
 .h1{left:1rem;top:5.6rem;width:37rem;font:900 4.8rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.096rem;color:#fff;text-align:center}
 .t1{left:3rem;top:16.8rem;width:33rem;font:600 1.7rem/1.45 var(--head);color:#fff;text-align:center}
 .b1{left:2.4rem;top:26.4rem;width:34.2rem;height:5.6rem;font-size:1.7rem;display:inline-flex}

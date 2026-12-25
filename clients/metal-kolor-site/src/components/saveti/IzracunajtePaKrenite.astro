@@ -2,13 +2,12 @@
 // 05 Four sums and where each one is done. One link per item: a line of text on the phone, a button on the desktop.
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
-import Wide from '../toniranje/Wide.astro';
 ---
 <section class="sec s on-dark" id="izracunajte-pa-krenite" aria-labelledby="izracunajte-pa-krenite-h">
   <div class="stage">
     <h2 class="h1" id="izracunajte-pa-krenite-h" data-reveal="1" data-fx="lines">Izračunajte <br class="bm" />pa krenite</h2>
     <p class="t1" data-reveal="2" data-fx="fade">Spisak možete odmah da pošaljete. Normu prepišite sa pakovanja ili pitajte nas.</p>
-    <Wide l={7} r={13} d="in/saveti-s-four2x" alt="" class="p2" />
+    {[8, 40.6, 73.2, 105.8].map((x) => <Pic d="in/saveti-s-four2x" w={1240} alt="" class="p2 only-d" style={`--x:${x}`} />)}
     <ul class="g">
       <li class="g" data-reveal="1">
         <Pic m="in/saveti-s-c1" mw={120} alt="" class="p1" />
@@ -71,7 +70,8 @@ import Wide from '../toniranje/Wide.astro';
 .h1{left:8rem;top:8.5rem;width:100rem;font:900 7.6rem/1.05 var(--head);letter-spacing:-.152rem;white-space:nowrap;font-stretch:112%}
 .t1{left:8.2rem;top:17.4rem;width:100rem;font:500 2rem/1.45 var(--head)}
 .p1{display:none}
-.p2{--e:calc(50vw/.86 - 72rem);left:0;top:18.8rem;width:144rem;height:53rem;scale:.86;transform-origin:50% 0;display:block}
+/* one picture of four things: each copy shows one of them, so that it stands right over its own text */
+.p2{--m:linear-gradient(90deg,#0000 calc((var(--x) - 5.5)/1.44*1%),#000 calc((var(--x) - 2)/1.44*1%),#000 calc((var(--x) + 26)/1.44*1%),#0000 calc((var(--x) + 29)/1.44*1%));left:calc(var(--x)*.14rem);top:18.8rem;width:123.84rem;height:45.58rem;-webkit-mask:var(--m);mask:var(--m);pointer-events:none}
 .h2{left:8rem;top:60.4rem;width:30rem;font:900 4.6rem/1.1 var(--head);letter-spacing:-.092rem;font-stretch:112%}
 .t2{left:8rem;top:65.8rem;width:27.6rem;font:500 1.8rem/2.7rem var(--head);font-stretch:100%}
 .t3{left:8rem;top:72rem;width:28rem;font:800 1.9rem/2.8rem var(--head);font-stretch:100%}

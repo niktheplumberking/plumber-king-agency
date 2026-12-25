@@ -5,16 +5,18 @@
 //   li / ri  the seam stands this many rem inside the photo (its own edge is dark)
 //   back     left side: after `ls` rem the photo runs back the other way instead of being pulled out
 //   tl / tr  the same as ls / rs for the phone picture on a tablet (its class: left:0;width:39rem)
+//   lb       left side: the lowest part of the photo, in % (floor with things on it), is pulled out from its own edge instead of mirrored
 //   rt       the top of the photo, in %, is never pulled out
 // Place it with your class, in the photo's own proportion. In the same class: --fw = its width in rem, --x = how much is missing on a side (default --e).
 import Pic from '../kit/Pic.astro';
-interface Props { d?: string; m?: string; w?: number; mw?: number; alt: string; class?: string; now?: boolean; ls?: number; rs?: number; li?: number; ri?: number; tl?: number; tr?: number; rt?: number; back?: boolean; [k: string]: any }
-const { d, m, w = 1440, mw = 390, alt, class: cls, now, ls = 999, rs = 999, li = 0, ri = 0, tl = 999, tr = 999, rt, back, ...rest } = Astro.props;
-const side = [[back ? 'l max' : 'l', ls, li, tl], ...(back ? [['l back', ls, li, 0]] : []), ['r', rs, ri, tr], ...(rt ? [['l top', 999, li, 0], ['r top', 999, ri, 0]] : [])].filter((x) => x[1]);
+interface Props { d?: string; m?: string; w?: number; mw?: number; alt: string; class?: string; now?: boolean; ls?: number; rs?: number; li?: number; ri?: number; tl?: number; tr?: number; rt?: number; lb?: number; back?: boolean; [k: string]: any }
+const { d, m, w = 1440, mw = 390, alt, class: cls, now, ls = 999, rs = 999, li = 0, ri = 0, tl = 999, tr = 999, rt, lb, back, ...rest } = Astro.props;
+const side = [[`l${back ? ' max' : ''}${lb ? ' up' : ''}`, ls, li, tl], ...(back ? [['l back', ls, li, 0]] : []), ['r', rs, ri, tr], ...(lb ? [['l floor', 1, 0, 0]] : []), ...(rt ? [['l top', 999, li, 0], ['r top', 999, ri, 0]] : [])].filter((x) => x[1]);
 ---
 <div class:list={['wide', cls]} {...rest}>
   <Pic d={d} m={m} w={w} mw={mw} alt={alt} now={now} class="wc" />
-  {side.map(([c, st, i, t]) => <span class={`sd ${c}`} style={`--st:${st};--i:${i};--t:${t || 999};--rt:${rt ?? 0}%`} aria-hidden="true"><Pic d={d} m={t ? m : undefined} w={w} mw={mw} alt="" now={now && 'low'} class="wp" /></span>)}
+  {side.map(([c, st, i, t]) => <span class={`sd ${c}`} style={`--st:${st};--i:${i};--t:${t || 999};--rt:${rt ?? 0}%;--lb:${100 - (lb ?? 0)}%`} aria-hidden="true"><Pic d={d} m={t ? m : undefined} w={w} mw={mw} alt="" now={now && 'low'} class="wp" /></span>)}
+  <slot />
 </div>
 <style>
 .wc{width:100%;height:100%}.sd{display:none}
@@ -30,6 +32,8 @@ const side = [[back ? 'l max' : 'l', ls, li, tl], ...(back ? [['l back', ls, li,
 .l .wp{transform:translateX(calc(var(--i)/var(--fw)*100%)) scaleX(-1)}.r .wp{transform:translateX(calc(var(--i)/var(--fw)*-100%)) scaleX(-1)}
 .max{width:min(var(--s),calc(var(--st)*1rem))}.max .wp{width:calc(var(--fw)*1rem)}
 .back{right:calc(100% + (var(--st) - var(--i))*1rem - 2px);width:max(0px,calc(var(--s) - var(--st)*1rem + 1px))}.l.back .wp{width:max(calc(var(--fw)*1rem),calc(var(--fw)/var(--st)*(var(--s) - var(--st)*1rem + 1px)));transform:translateX(calc((var(--fw) - var(--i) - var(--st))/var(--fw)*100%))}
+.up{-webkit-mask:linear-gradient(#000 var(--lb),transparent calc(var(--lb) + .4%));mask:linear-gradient(#000 var(--lb),transparent calc(var(--lb) + .4%))}
+.floor{-webkit-mask:linear-gradient(transparent calc(var(--lb) - .4%),#000 var(--lb));mask:linear-gradient(transparent calc(var(--lb) - .4%),#000 var(--lb))}
 .top{-webkit-mask:linear-gradient(#000 var(--rt),transparent calc(var(--rt) + 5%));mask:linear-gradient(#000 var(--rt),transparent calc(var(--rt) + 5%))}
 }
 </style>

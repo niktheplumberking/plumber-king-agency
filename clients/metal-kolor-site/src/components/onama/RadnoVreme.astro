@@ -31,7 +31,7 @@ const h = (a: readonly number[]) => `${a.join('–')} h`;
 </section>
 <style>
 /* --k = how much taller the picture is than on the phone (tablets); the words move down with it */
-.s{--k:calc(54.1*100vw/39 - 54.1rem);height:calc(92.6rem + var(--k));background:var(--deep);color:#fff}.stage{height:100%}.stage>*{position:absolute}
+.s{--k:calc(54.1*100vw/39 - 54.1rem);height:calc(91.2rem + var(--k));background:var(--deep);color:#fff}.stage{height:100%}.stage>*{position:absolute}
 .view{left:calc(19.5rem - 50vw);top:0;width:100vw;height:calc(55.1rem + var(--k))}.view>*{position:absolute;left:0}
 .photo{top:1rem;width:100%;bottom:0}.photo :global(img){width:100%;height:100%;object-fit:cover}
 .sl,.sr2{display:none}
@@ -48,8 +48,10 @@ dd{margin:-.2rem 0 0;font:900 4.7rem/5.8rem var(--head);font-stretch:104%;letter
 .find{left:2.1rem;top:76.4rem;width:35rem;font-size:1.7rem;line-height:1.42}
 .go,.call{top:83.6rem;height:5.8rem;font-size:1.7rem;padding:0 1rem}.go{left:2rem;width:20.6rem}.call{left:23.6rem;width:13.4rem}
 .call :global(>span){display:flex;align-items:center;gap:1rem}.call :global(.ic){color:var(--btn);font-size:2.2rem}.call b{font-weight:inherit}
-/* tablet: the shop grows to 1.4 at most, the wall goes on at the sides, mirrored */
-@media(min-width:600px) and (max-width:999.98px){.s{--u:min(calc(100vw / 39),1.4rem);--k:calc(54.1*var(--u) - 54.1rem)}.view{left:calc(19.5rem - 19.5*var(--u));width:calc(39*var(--u))}.roof{overflow:visible}
+/* the shop is shown at 0.7 on a phone and at most 1.4 on a tablet, the wall goes on at the sides, mirrored */
+@media(max-width:999.98px){.s{--u:.7rem;--k:calc(54.1*var(--u) - 54.1rem)}}
+@media(min-width:600px) and (max-width:999.98px){.s{--u:min(calc(100vw / 39),1.4rem)}}
+@media(max-width:999.98px){.view{left:calc(19.5rem - 19.5*var(--u));width:calc(39*var(--u))}.roof{overflow:visible}
 .view>.sl,.view>.sr2{display:block;transform:scaleX(-1)}.view>.sl{left:calc(.1rem - 100%)}.view>.sr2{left:calc(100% - .1rem)}}
 @media(min-width:1000px){
 .s{--k:0rem;height:90rem;background:var(--ink)}

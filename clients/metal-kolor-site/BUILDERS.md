@@ -35,3 +35,8 @@ Text colours and fonts: CSS variables in `styles/global.css`. Handwriting font (
 ## Check your section
 Dev server: http://127.0.0.1:4400 . One section alone: `/dev/<Name>/?bez-vrata`.
 `node scripts/shot.cjs <Name> desk|phone <outdir>` = approved picture left, yours right. `--film=6` = strip while scrolling. `--y=0.5` = window in the middle. `--w=768` = tablet. `--reduced=1`.
+
+## Section edges (no thin lines)
+- Section height = `round(down, X, 1px)`, never up: what is inside must reach past the edge (`.sec` clips it). Pictures reach 1 to 2 px over the edge.
+- No `content-visibility` on joined sections. SVG strokes that draw: `pathLength="1000"`, dash 1000. Icon size only through `kit/Icon.astro`.
+- Test at 2560×1318 and at real screen scale 1.25, 1.5, 1.75 (`--force-device-scale-factor`), not only with an emulated one.

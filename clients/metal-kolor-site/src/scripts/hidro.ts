@@ -4,14 +4,14 @@ import gsap from 'gsap';
 import { ready } from './site';
 import { scrollMoment } from './motion';
 
-const Q = { d: '(min-width:1000px)', m: '(max-width:999.98px)' };
+const Q = { d: '(min-width:1000px)', m: '(max-width:999.98px)', w: '(min-width:600px)' }; // w: from here on the wide house with its arrows
 
 ready.then(() => {
   const s = document.querySelector<HTMLElement>('[data-water]'); if (!s) return;
   gsap.matchMedia().add(Q, (c) => {
-    const d = c.conditions!.d;
-    scrollMoment(d ? s : s.querySelector('.p1')!, (tl) => {
-      s.querySelectorAll(`[data-arrows="${d ? 'd' : 'm'}"] [data-place]`).forEach((p, i) => {
+    const { d, w } = c.conditions!, art = w ? 'd' : 'm';
+    scrollMoment(d ? s : s.querySelector(`[data-arrows=${art}]`)!, (tl) => {
+      s.querySelectorAll(`[data-arrows="${art}"] [data-place]`).forEach((p, i) => {
         p.querySelectorAll('[data-arrow]').forEach((a, k) => {
           const t = i + k * (i === 3 ? 0.12 : 0.18);
           tl.fromTo(a, { visibility: 'hidden' }, { visibility: 'visible', duration: 0.01 }, t)
@@ -20,7 +20,7 @@ ready.then(() => {
         });
         if (d) tl.fromTo(s.querySelector(`[data-from="${i}"]`), { opacity: i ? 0.2 : 1 }, { opacity: 1, duration: 0.5 }, i);
       });
-    }, d ? 'top 45%' : 'top 45%', d ? 'bottom 105%' : 'bottom 78%');
+    }, d ? 'top 60%' : 'top 45%', d ? 'bottom 102%' : 'bottom 78%');
   });
 });
 

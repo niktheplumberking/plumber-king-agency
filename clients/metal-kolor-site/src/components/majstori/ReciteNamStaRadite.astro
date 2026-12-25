@@ -3,6 +3,7 @@
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
 import Stars from '../kit/Stars.astro';
+import Edge from '../bager/Edge.astro'; import wall from '../../assets/in/majstori-mj-wall.webp';
 import { SITE, SHOW } from '../../data/site';
 const tape = [
   { c: 'only-d tp1', vb: '0 0 300 78', d: 'M1.7 0.0L3.8 7.8L2.6 15.6L4.2 23.3L4.4 31.1L0.5 38.9L0.1 46.7L5.9 54.4L1.8 62.2L1.6 70.0L293.0 70.0L296.7 62.2L294.1 54.4L296.7 46.7L295.5 38.9L298.9 31.1L295.6 23.3L293.9 15.6L296.3 7.8L294.8 0.0Z' },
@@ -14,8 +15,9 @@ const tape = [
   <Pic m="in/majstori-mj-wall-m" mw={390} alt="" class="wm" />
   <svg class="roof only-m" viewBox="0 0 390 650" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 630L195 580L390 630V650H0Z" fill="#14161B"/><path d="M-20 633L195 579L410 633" stroke="#D9DEE6" stroke-width="14"/><path d="M-20 646L195 592L410 646" stroke="#2FA3DC" stroke-width="4"/></svg>
   <div class="stage">
+    <Edge src={wall} side="left" s={.25} n={3} class="run1" /><Edge src={wall} side="right" s={.075} n={8} class="run2" />
     <Pic d="in/majstori-mj-wall" w={1797} alt="" class="wd" />
-    <svg class="roof only-d" viewBox="0 0 1440 840" fill="none" aria-hidden="true"><path d="M0 800L720 680L1440 800V840H0Z" fill="#14161B"/><path d="M-60 810L720 680L1500 810" stroke="#D9DEE6" stroke-width="26"/><path d="M-60 833L720 703L1500 833" stroke="#2FA3DC" stroke-width="7"/></svg>
+    <svg class="roof only-d" viewBox="0 0 1440 840" fill="none" aria-hidden="true"><path d="M-960 960L720 680L2400 960V1000H-960Z" fill="#14161B"/><path d="M-960 960L720 680L2400 960" stroke="#D9DEE6" stroke-width="26"/><path d="M-960 983L720 703L2400 983" stroke="#2FA3DC" stroke-width="7"/></svg>
     <h2 class="h1" id="recite-nam-sta-radite-h" data-reveal="1" data-fx="lines">Recite nam <br class="bm" />šta radite.</h2>
     <p class="t1" data-reveal="2" data-fx="fade">Pozovite ili pišite. <br class="bm" />Javljamo se u radno vreme.</p>
     <a class="t2" href={SITE.tel} data-ev="call" data-reveal="2" data-fx="fade">{SITE.phone}</a>
@@ -46,7 +48,8 @@ figcaption{position:absolute;left:2.4rem;top:4.3rem;padding-left:8.8rem;font:700
 @media(min-width:1000px){
 .s{height:84rem}.wm{display:none}
 .wd{display:block;left:-35.7rem;top:0;width:179.7rem;height:81rem}
-.roof{width:144rem;height:84rem}
+.run1,.run2{--w:179.7rem;top:0;width:0;height:81rem}.run1{left:-35.65rem}.run2{left:143.95rem}
+.roof{width:144rem;height:84rem;overflow:visible}
 .h1{left:13rem;top:14rem;width:90rem;font-size:6.8rem;letter-spacing:-.136rem}
 .t1{left:13rem;top:22.6rem;width:90rem;font-size:2.2rem}
 .t2{left:16rem;top:28rem;width:84rem;font-size:12rem;line-height:1.1;letter-spacing:-.4rem;font-stretch:112%}

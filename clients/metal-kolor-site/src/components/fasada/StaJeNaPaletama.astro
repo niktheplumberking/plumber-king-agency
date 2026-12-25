@@ -21,6 +21,7 @@ import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro'; import A
 .s{height:102.4rem;background:var(--btn);color:#fff}.stage{height:100%}.stage>*{position:absolute}
 .p1,.p2{left:calc(19.5rem - 50vw);top:17.2rem;width:100vw;height:37rem}.p2{top:54.2rem;height:33rem}
 .post{display:none}
+@media(min-width:600px) and (max-width:999.98px){.p2::after{content:'';position:absolute;inset:auto 0 0;height:12rem;background:linear-gradient(rgba(30,33,40,0),var(--ink) 80%)}}
 .h1{left:2rem;top:4rem;width:36rem;font-size:6.2rem;line-height:.98;text-align:left;z-index:1}
 .pin{width:.2rem;background:#fff;transform-origin:50% 0}
 .pin::after{content:'';position:absolute;left:50%;top:100%;width:1.9rem;height:1.9rem;margin:-.95rem;border-radius:50%;background:var(--btn);border:.3rem solid #fff}
@@ -35,16 +36,20 @@ import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro'; import A
 .t5{left:2rem;top:86rem;width:35rem;font:600 1.7rem/1.45 var(--head)}
 .b1{left:2rem;top:92.6rem;width:35rem}.b1 :global(.btn){width:100%;height:5.6rem;font-size:1.7rem}
 @media(min-width:1000px){
-.s{height:103.6rem}
-.p1{left:calc(-1*var(--e));top:23.6rem;width:calc(144rem + 2*var(--e));height:80rem}.p2{display:none}
-.post{display:block;left:89.3rem;top:23.6rem;width:1.4rem;height:80rem;background:var(--btn)}
-.h1{left:0;top:6.4rem;width:144rem;font-size:13.1rem;line-height:1.1;text-align:center;white-space:nowrap}
-.a{left:49.7rem;top:41.2rem;height:38.8rem}.b{left:98.9rem;top:39.8rem;height:28.4rem}.pin::after{width:2.1rem;height:2.1rem;margin:-1.05rem}
+/* the photo's own shade is cut off when it grows: this one takes over behind the names and the text */
+.p1::before{content:'';position:absolute;inset:0;opacity:calc(.35 + (var(--k) - 1)*3);background:linear-gradient(rgba(20,30,46,.8),rgba(20,30,46,.62) 24%,rgba(20,30,46,0) 42%,rgba(20,22,27,0) 68%,rgba(20,22,27,.78) 86%)}
+/* the names stay in the frame, their pins end on the photo: Y = a spot on the 80rem high photo, shown 66rem high and k times as big */
+.s{height:87rem;--p0:calc(20.6rem + 41.4rem - 49.84rem*var(--k))}
+.p1{left:calc(-1*var(--e));top:20.6rem;width:calc(144rem + 2*var(--e));height:66.4rem}.p1 :global(img){object-position:50% 62.3%}
+.p1::after{content:'';position:absolute;inset:0 0 auto;height:9rem;background:linear-gradient(var(--btn),rgba(18,95,180,0))}.p2{display:none}
+.post{display:block;left:calc(72rem + 17.3rem*var(--k));top:20.6rem;width:calc(1.4rem*var(--k));height:66.4rem;background:var(--btn)}
+.h1{left:0;top:4.6rem;width:144rem;font-size:12.6rem;line-height:1.1;text-align:center;white-space:nowrap}
+.a{left:calc(72rem - 22.3rem*var(--k));top:35.6rem;height:calc(var(--p0) + 56.4rem*var(--k) - 35.6rem)}.b{left:calc(72rem + 26.9rem*var(--k));top:34.8rem;height:calc(var(--p0) + 44.6rem*var(--k) - 34.8rem)}.pin::after{width:2.1rem;height:2.1rem;margin:-1.05rem}
 .t1,.t3{font-size:4.4rem;line-height:4.6rem;letter-spacing:-.1rem;font-stretch:110%}
-.t1{left:48rem;top:31.8rem}.t2{left:48rem;top:36.8rem}.t2,.kan p{font:600 2.1rem/1.4 var(--head)}.kan p{margin-top:.4rem}
-.kan{left:97.2rem;top:30.4rem}.t3{gap:1.45rem}.t3 :global(.ar){width:3.4rem;height:3.4rem}
-.kan::after{left:-6.5rem;top:-6.8rem;width:53.3rem;height:67rem}
-.t5{left:8rem;top:91.8rem;width:78rem;font:700 2.4rem/1.4 var(--head)}
-.b1{left:106rem;top:92.4rem;width:30rem}.b1 :global(.btn){height:6rem;font-size:1.8rem}
+.t1{left:calc(70.3rem - 22.3rem*var(--k));top:26.4rem}.t2{left:calc(70.3rem - 22.3rem*var(--k));top:31.4rem}.t2,.kan p{font:600 2.1rem/1.4 var(--head)}.kan p{margin-top:.4rem}
+.kan{left:calc(70.3rem + 26.9rem*var(--k));top:25.6rem}.t3{gap:1.45rem}.t3 :global(.ar){width:3.4rem;height:3.4rem}
+.kan::after{left:calc(1.7rem - 8.2rem*var(--k));top:-5rem;width:calc(53.3rem*var(--k));height:54rem}
+.t5{left:8rem;top:75.6rem;width:78rem;font:700 2.4rem/1.4 var(--head)}
+.b1{left:106rem;top:76.2rem;width:30rem}.b1 :global(.btn){height:6rem;font-size:1.8rem}
 }
 </style>

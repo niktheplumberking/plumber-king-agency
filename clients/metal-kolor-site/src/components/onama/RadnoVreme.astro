@@ -10,9 +10,10 @@ const h = (a: readonly number[]) => `${a.join('–')} h`;
   <div class="stage">
     <div class="view" data-lights>
       <Pic d="in/onama-bg-d6" m="in/onama-bg-m6" w={1440} mw={390} alt="Ulaz u farbaru Metal Kolor uveče: osvetljen znak iznad vrata" class="photo" />
+      {['sl', 'sr2'].map((s) => <Pic d="in/onama-bg-d6" m="in/onama-bg-m6" w={1440} mw={390} alt="" class={`photo ${s}`} />)}
       <i class="off window"></i><i class="off entry"></i><i class="off sign"></i>
-      <svg class="roof only-m" viewBox="0 0 390 72" fill="none" aria-hidden="true"><path d="M0 0H390V46L210 1L0 53.5Z" fill="#125FB4"/><path d="M0 52.5L210 0L390 45V59L210 14L0 66.5Z" fill="#D9DEE6"/><path d="M0 66.5L210 14L390 59V64L210 19L0 71.5Z" fill="#2FA3DC"/></svg>
-      <svg class="roof only-d" viewBox="0 0 1440 257" fill="none" aria-hidden="true"><path d="M0 0H1440V141L880 1L0 221Z" fill="#125FB4"/><path d="M0 220L880 0L1440 140V168L880 28L0 248Z" fill="#D9DEE6"/><path d="M0 248L880 28L1440 168V177L880 37L0 257Z" fill="#2FA3DC"/></svg>
+      <svg class="roof only-m" viewBox="0 0 390 72" fill="none" aria-hidden="true"><path d="M-190 0H610V101L210 1L-190 101Z" fill="#125FB4"/><path d="M-190 100L210 0L610 100V114L210 14L-190 114Z" fill="#D9DEE6"/><path d="M-190 114L210 14L610 114V119L210 19L-190 119Z" fill="#2FA3DC"/></svg>
+      <svg class="roof only-d" viewBox="0 0 1440 257" fill="none" aria-hidden="true"><path d="M-1200 0H2240V341L880 1L-1200 521Z" fill="#125FB4"/><path d="M-1200 520L880 0L2240 340V368L880 28L-1200 548Z" fill="#D9DEE6"/><path d="M-1200 548L880 28L2240 368V377L880 37L-1200 557Z" fill="#2FA3DC"/></svg>
     </div>
     <div class="info">
       <h2 id="radno-vreme-h" data-reveal="1" data-fx="lines">Radno vreme</h2>
@@ -33,6 +34,7 @@ const h = (a: readonly number[]) => `${a.join('–')} h`;
 .s{--k:calc(54.1*100vw/39 - 54.1rem);height:calc(92.6rem + var(--k));background:var(--deep);color:#fff}.stage{height:100%}.stage>*{position:absolute}
 .view{left:calc(19.5rem - 50vw);top:0;width:100vw;height:calc(55.1rem + var(--k))}.view>*{position:absolute;left:0}
 .photo{top:1rem;width:100%;bottom:0}.photo :global(img){width:100%;height:100%;object-fit:cover}
+.sl,.sr2{display:none}
 .roof{top:0;width:100%;height:auto}
 .off{opacity:0;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(20,18,24,.96) 55%,rgba(20,18,24,0))}
 .view .sign{left:48%;top:16%;width:62%;height:28%}.view .entry{left:47%;top:56%;width:58%;height:88%}.view .window{left:92%;top:44%;width:44%;height:50%}
@@ -46,18 +48,23 @@ dd{margin:-.2rem 0 0;font:900 4.7rem/5.8rem var(--head);font-stretch:104%;letter
 .find{left:2.1rem;top:76.4rem;width:35rem;font-size:1.7rem;line-height:1.42}
 .go,.call{top:83.6rem;height:5.8rem;font-size:1.7rem;padding:0 1rem}.go{left:2rem;width:20.6rem}.call{left:23.6rem;width:13.4rem}
 .call :global(>span){display:flex;align-items:center;gap:1rem}.call :global(.ic){color:var(--btn);font-size:2.2rem}.call b{font-weight:inherit}
+/* tablet: the shop grows to 1.4 at most, the wall goes on at the sides, mirrored */
+@media(min-width:600px) and (max-width:999.98px){.s{--u:min(calc(100vw / 39),1.4rem);--k:calc(54.1*var(--u) - 54.1rem)}.view{left:calc(19.5rem - 19.5*var(--u));width:calc(39*var(--u))}.roof{overflow:visible}
+.view>.sl,.view>.sr2{display:block;transform:scaleX(-1)}.view>.sl{left:calc(.1rem - 100%)}.view>.sr2{left:calc(100% - .1rem)}}
 @media(min-width:1000px){
-.s{--k:0rem;height:97.4rem;background:var(--ink)}
-.view{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:97.4rem}.photo{top:1.4rem}
+.s{--k:0rem;height:90rem;background:var(--ink)}
+.view{left:calc(5rem + min(var(--e) + 5rem,22rem));width:134rem;height:90.6rem}.photo{top:1.4rem}.roof{overflow:visible}
+/* the shop stands to the right, the wall goes on to the left, mirrored; on very wide windows also to the right, dark before the sign would show again */
+.view>.sl,.view>.sr2{display:block;transform:scaleX(-1)}.view>.sl{left:-133.9rem}.view>.sr2{left:133.9rem;-webkit-mask:linear-gradient(270deg,#000 12rem,transparent 34rem);mask:linear-gradient(270deg,#000 12rem,transparent 34rem)}
 .view .sign{left:61%;top:16%;width:27%;height:27%}.view .entry{left:60%;top:55%;width:25%;height:86%}.view .window{left:81.5%;top:45%;width:20%;height:54%}
-.info{width:144rem;height:97.4rem}
-h2{left:8rem;top:27.6rem;font-size:7.2rem}
-dl{left:8rem;top:37.8rem}.d2{left:34.4rem!important}
+.info{width:144rem;height:90rem}
+h2{left:8rem;top:30.4rem;font-size:7.2rem}
+dl{left:8rem;top:40rem}.d2{left:34.4rem!important}
 dt,.sun{font-size:2.2rem;line-height:3rem}dt{margin-left:.3rem}.bm{display:none}.bd{display:inline}
 dd{margin-top:-.4rem;font-size:8.4rem;line-height:10rem;font-stretch:108%;letter-spacing:-.3rem}
-.sun{left:8.3rem;top:51.2rem}
-.adr{left:8rem;top:59.4rem;font-size:4.2rem;line-height:5.2rem;font-stretch:108%;letter-spacing:-.08rem}
-.find{left:8.2rem;top:65.2rem;width:62rem;font-size:2rem;line-height:3rem}
-.go,.call{top:80.6rem;height:6.2rem}.go{left:8rem;width:30rem;font-size:1.9rem}.call{left:39.6rem;width:26rem;font-size:2rem}
+.sun{left:8.3rem;top:53.4rem}
+.adr{left:8rem;top:60rem;font-size:4.2rem;line-height:5.2rem;font-stretch:108%;letter-spacing:-.08rem}
+.find{left:8.2rem;top:65.8rem;width:62rem;font-size:2rem;line-height:3rem}
+.go,.call{top:74.6rem;height:6.2rem}.go{left:8rem;width:30rem;font-size:1.9rem}.call{left:39.6rem;width:26rem;font-size:2rem}
 }
 </style>

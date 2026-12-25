@@ -37,7 +37,7 @@ ready.then(() => {
     scrollMoment(roller, (tl) => {
       stay(tl); tl.fromTo(roller, { x: -d }, { x: 0, duration: 1, ease: 'power1.inOut' }, 0);
       tl.fromTo(paint, { clipPath: `inset(-5% ${d}px -5% -100vw)` }, { clipPath: 'inset(-5% 0px -5% -100vw)', duration: 1, ease: 'power1.inOut' }, 0);
-    }, 'top 98%', 'top 48%');
+    }, 'top 98%', 'top 56%');
   });
   // 7. the tape is pulled off its roll, once
   const tapes = [...document.querySelectorAll<HTMLElement>('[data-tape]')].filter(shown);

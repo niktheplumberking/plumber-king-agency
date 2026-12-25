@@ -1,7 +1,7 @@
 ---
 // 07 The fan lies on the table, three strips are pulled out: the questions. The open one reaches furthest (scripts/acc.ts, data/faq-tonkarta.ts).
 import Btn from '../kit/Btn.astro';
-import Pic from '../kit/Pic.astro';
+import Wide from '../toniranje/Wide.astro';
 import { SITE } from '../../data/site';
 import { FAQ } from '../../data/faq-tonkarta';
 import dark from '../../assets/in/tonkarta-dark.webp';
@@ -16,13 +16,13 @@ const INKS = ['--a:#F0BE9C;--b:#EB9A66;--c:#E46A1A', '--a:#D5A4BF;--b:#BD6896;--
     <ul data-acc data-reveal="1" data-fx="left">
       {FAQ.map((f, i) => (
         <li class:list={{ open: i === 1 }} style={INKS[i]}>
-          <Pic d={`in/tonkarta-deck${i + 1}-d`} m={`in/tonkarta-deck${i + 1}-m`} w={1440} mw={390} alt="" class="pile" />
+          <Wide l={15} r={4} d={`in/tonkarta-deck${i + 1}-d`} m={`in/tonkarta-deck${i + 1}-m`} w={1440} mw={390} alt="" class="pile" />
           <i class="strip"><i></i><i></i><i></i></i>
           <h3><button type="button" aria-expanded={i === 1 ? 'true' : 'false'} aria-controls={`o${i}`}><span>{f.q}</span><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M3.6 15H26.4" /><path class="up" d="M15 3.6V26.4" /></svg></button></h3>
           <div class="ans" id={`o${i}`}><div><p>{f.a}</p></div></div>
         </li>))}
     </ul>
-    <Pic d="in/tonkarta-deck4-d" m="in/tonkarta-deck4-m" w={1440} mw={390} alt="" class="pile last" />
+    <Wide l={15} r={4} d="in/tonkarta-deck4-d" m="in/tonkarta-deck4-m" w={1440} mw={390} alt="" class="pile last" />
   </div>
 </section>
 <script>import '../../scripts/acc';</script>
@@ -54,20 +54,20 @@ button svg{position:absolute;left:25.4rem;top:3.5rem;width:2.2rem;height:2.2rem;
 li:nth-child(3).open button span{width:25rem;font-size:2.15rem;line-height:1.2}
 @media(hover:hover){li:not(.open):hover .strip{transform:translateX(-.9rem)}}
 @media(min-width:1000px){
-.s{min-height:100.2rem}
-.top{height:22.4rem;padding:6.4rem 8rem 0;display:flex;justify-content:space-between}
-.h1{font-size:10rem;line-height:1.02;letter-spacing:-.2rem;white-space:nowrap}
-.b1{display:inline-flex;margin-top:2rem;width:32rem;height:6.4rem;font-size:1.8rem}
-.pile{margin:0;width:144rem;height:9.6rem}li:first-child .pile,.last{height:7.2rem}
-.strip{left:0;top:9.6rem;width:137.6rem;border-radius:0 1.4rem 1.4rem 0;transform:translateX(-7.5rem)}li:first-child .strip{top:7.2rem}
+.s{min-height:87rem}
+.top{height:17.4rem;padding:4.6rem 8rem 0;display:flex;justify-content:space-between}
+.h1{font-size:9rem;line-height:1.02;letter-spacing:-.18rem;white-space:nowrap}
+.b1{display:inline-flex;margin-top:1.6rem;width:32rem;height:6.4rem;font-size:1.8rem}
+.pile{margin:0;width:144rem;height:8.4rem}li:first-child .pile,.last{height:6.4rem}
+.strip{left:calc(-1*var(--e));top:8.4rem;width:calc(137.6rem + var(--e));border-radius:0 1.4rem 1.4rem 0;transform:translateX(-7.5rem)}li:first-child .strip{top:6.4rem}
 .strip i:nth-child(1){right:3rem;width:13.2rem;background-size:1.5rem 1.3rem}
 .strip i:nth-child(2){right:16.6rem;width:10.4rem;background-size:1.5rem 1.3rem;background-position:0 100%}
 .strip i:nth-child(3){display:block;right:27.4rem;width:8.4rem;background:var(--a)}
-button{height:11.2rem;padding-left:8rem}
+button{height:10rem;padding-left:8rem}
 button span,.open button span{width:auto;white-space:nowrap}
 button span{font-size:3.4rem;font-stretch:112%;letter-spacing:-.068rem}
 .open button{padding-top:1.2rem}.open button span{font-size:4.8rem;letter-spacing:-.096rem}
-button svg{left:87.1rem;top:4.1rem;width:3rem;height:3rem}
+button svg{left:87.1rem;top:3.5rem;width:3rem;height:3rem}
 .open button svg{transform:translate(7.5rem,.6rem)}
 li:nth-child(3).open button span{width:auto;font-size:4rem;letter-spacing:-.08rem}
 .ans p{width:90rem;margin-top:-.4rem;padding:.1rem 0 4.6rem 8rem;font-size:2.1rem;line-height:1.5}

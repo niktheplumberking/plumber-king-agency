@@ -18,7 +18,7 @@ const TOP = [16.8, 40.2, 63.6, 82.6, 101.6, 120.6]; // phone, in rem
     <p class="t1" data-reveal="2" data-fx="fade">Šta majstori obično uzimaju<br />i gde to da nađete.</p>
     <ul>
       {TRADES.map((t, i) => (
-        <li style={`--m:${TOP[i]}rem;--x:${(i % 3) * 48}rem;--y:${i < 3 ? 18.8 : 69}rem;--p:${i % 3 ? 4 : 8}rem`}>
+        <li style={`--m:${TOP[i]}rem;--x:${(i % 3) * 48}rem;--y:${i < 3 ? 16.2 : 57.8}rem;--l:${i % 3 === 0 ? 1 : 0};--r:${i % 3 === 2 ? 1 : 0};--p:${i % 3 ? 4 : 8}rem`}>
           <h3>{t.n}</h3>
           <Pic d={`in/majstori-c-${t.d}`} m={`in/majstori-ts-${i + 1}`} w={480} mw={104} alt={t.alt} class="pc" data-reveal={(i % 3) + 1} data-fx="clip" />
           <p class="tx">{t.t}</p>
@@ -44,15 +44,16 @@ a:not(.btn){font:800 1.7rem/4.4rem var(--head);white-space:nowrap}u{text-decorat
 .b1{left:1.6rem;top:152rem;width:35.8rem;height:5.6rem;font-size:1.8rem}
 @media(hover:hover){a:not(.btn){transition:color .35s var(--ease)}a:not(.btn):hover{color:var(--light)}a:hover .ar{transform:translateX(.4rem)}.pc :global(img){transition:transform .7s var(--ease)}li:hover .pc :global(img){transform:scale(1.03)}}
 @media(min-width:1000px){
-.s{height:133.4rem}
-.h1{left:8rem;top:5.8rem;width:80rem;font-size:9.2rem;letter-spacing:-.184rem}
-.t1{left:86rem;top:7.2rem;width:50rem;font-size:2.1rem;line-height:1.42;text-align:right}
-li{left:var(--x);top:var(--y);width:48rem;height:48rem}
-.pc{left:0;width:48rem;height:27rem}
-h3{left:var(--p);top:29.2rem;width:40rem;font-size:3.8rem;line-height:1.1;letter-spacing:-.076rem}
-.tx{left:var(--p);top:34rem;width:37.6rem;font-size:1.8rem;line-height:2.6rem}li:nth-child(3n+2) .tx{width:40rem}li:nth-child(3n) .tx{width:37rem}
-.ln{left:var(--p);top:39.6rem;width:39.2rem;column-gap:1.8rem}li:nth-child(3n+2) .ln{width:43rem}li:nth-child(3n) .ln{width:41rem}
-.t8{left:8rem;top:120.2rem;width:86rem;font-size:2.8rem;line-height:6rem;letter-spacing:-.05rem}
-.b1{left:108rem;top:120.2rem;width:28rem;height:6rem;font-size:1.9rem}
+.s{height:120rem}
+.h1{left:8rem;top:5rem;width:80rem;font-size:9.2rem;letter-spacing:-.184rem}
+.t1{left:86rem;top:6.6rem;width:50rem;font-size:2.1rem;line-height:1.42;text-align:right}
+li{left:var(--x);top:var(--y);width:48rem;height:41rem}
+/* the outer pictures run on to the window's edge */
+.pc{left:calc(-1*var(--l)*var(--e));width:calc(48rem + (var(--l) + var(--r))*var(--e));height:20.6rem}
+h3{left:var(--p);top:22.2rem;width:40rem;font-size:3.8rem;line-height:1.1;letter-spacing:-.076rem}
+.tx{left:var(--p);top:26.8rem;width:37.6rem;font-size:1.8rem;line-height:2.6rem}li:nth-child(3n+2) .tx{width:40rem}li:nth-child(3n) .tx{width:37rem}
+.ln{left:var(--p);top:32.2rem;width:39.2rem;column-gap:1.8rem}li:nth-child(3n+2) .ln{width:43rem}li:nth-child(3n) .ln{width:41rem}
+.t8{left:8rem;top:101rem;width:86rem;font-size:2.8rem;line-height:6rem;letter-spacing:-.05rem}
+.b1{left:108rem;top:101rem;width:28rem;height:6rem;font-size:1.9rem}
 }
 </style>

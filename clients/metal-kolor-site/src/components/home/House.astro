@@ -40,7 +40,7 @@ const M = [[0, 1258, 46], [46, 1250, 58], [104, 1255, 58], [162, 1254, 34], [196
     </ul>
     {ROWS.map((o) => <button type="button" tabindex="-1" aria-hidden="true" data-pt={o.k} class:list={['pt', { on: o.k === OPEN }]} style={`--x:${r(o.p[0])};--y:${r(o.p[1])};--mx:${r(o.m[0])};--my:${r(o.m[1])}`}><i></i></button>)}
     </div></div></div>
-    <svg class="ground only-d" viewBox="0 0 1440 1560" aria-hidden="true"><path d={D} /></svg>
+    <svg class="ground only-d" viewBox="0 0 1440 1560" aria-hidden="true"><path id="kuca-d" d={D} /><use href="#kuca-d" x="-1498" /><use href="#kuca-d" x="1498" /></svg>
     <svg class="ground only-m" viewBox="0 0 390 1286" aria-hidden="true"><path id="kuca-c" d={M} /><use href="#kuca-c" x="-392" /><use href="#kuca-c" x="392" /></svg>
     <Btn href="/katalog/" class="cat">Ceo katalog</Btn>
   </div>
@@ -94,13 +94,14 @@ const M = [[0, 1258, 46], [46, 1250, 58], [104, 1255, 58], [162, 1254, 34], [196
 /* tablet: the photo is narrower than the window, its sides melt into the sky */
 @media(min-width:520px) and (max-width:999px){.photo :global(img){-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 91%,transparent)}}
 @media(min-width:1000px){
-.house{height:156rem}
-.track{top:33rem;height:98.6rem}.stick{height:10rem}.grow .stick{bottom:0}
+.house{height:145.2rem}
+.track{top:25.5rem;height:98.6rem}.stick{height:10rem}.grow .stick{bottom:0}
 .frame{height:131.6rem;transform-origin:50% 100%;transform:scale(var(--s,1))}
-.side{position:absolute;right:0;top:100rem;width:16rem;height:39.7rem;background:linear-gradient(90deg,rgba(232,242,251,0),var(--sky));opacity:var(--e,0)}
-.t{left:8rem;top:9.6rem;width:128rem;font-size:8.8rem}
-.lead{left:27rem;top:29.2rem;width:90rem;font-size:2rem}
-.photo{left:calc(-1*var(--e));top:31.6rem;width:calc(144rem + 2*var(--e));height:108rem}.top{top:31.6rem;height:9rem}
+.side{position:absolute;right:0;top:100rem;width:16rem;height:39.7rem;background:linear-gradient(90deg,rgba(232,242,251,0),var(--sky));opacity:max(var(--sd,0),min(1,(var(--k) - 1)*20))} /* --sd: house.ts. Wide window: always, the photo ends before the window does */
+.t{left:8rem;top:7rem;width:128rem;font-size:8rem}
+.lead{left:27rem;top:25rem;width:90rem;font-size:2rem}
+.ground{top:-10.8rem}
+.photo{left:0;top:31.6rem;width:144rem;height:108rem}.top{top:31.6rem;height:9rem}
 .list{position:static;background:none;overflow:visible}
 .row,.row.open{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:auto;overflow:visible;transform:scale(var(--c,1));transform-origin:var(--o)}
 .bg,.tg,.js .tg{display:none}
@@ -117,6 +118,6 @@ const M = [[0, 1258, 46], [46, 1250, 58], [104, 1255, 58], [162, 1254, 34], [196
 .lines path{stroke-width:calc(6px*var(--c,1))}.lines .ink{stroke-width:calc(2.5px*var(--c,1))}
 .ink{transition:stroke .35s var(--ease)}.hot .ink{stroke:var(--btn)}
 .row .nm{transition:color .35s var(--ease)}.row.hot .nm{color:var(--btn)}.row.hot .ar{transform:translateX(.5rem)}
-.cat{left:60rem;top:134.6rem;width:24rem;height:6rem;font-size:1.8rem}
+.cat{left:60rem;top:127.1rem;width:24rem;height:6rem;font-size:1.8rem}
 }
 </style>

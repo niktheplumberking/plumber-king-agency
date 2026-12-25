@@ -26,7 +26,8 @@ const css = (g: any) => {
 };
 ---
 <section class="sec sh on-dark" id="police" aria-labelledby="sh-h">
-  <Pic d="rackwall" alt="" class="wall only-d" />
+  {['', 'l', 'r'].map((s) => <Pic d="rackwall" alt="" class={`wall only-d ${s}`} />)}
+  {['l', 'r'].map((s) => <Pic d="a_rack" alt="" class={`rack only-d ${s}`} />)}
   <Pic d="a_rack" m="rack-m" alt="Metalni regal sa drvenim policama" class="rack" />
   <div class="stage">
     <svg class="frame only-m" viewBox="0 0 390 1500" fill="none" aria-hidden="true">
@@ -42,6 +43,7 @@ const css = (g: any) => {
   </div>
   <i class="dark"></i><i class="ground only-m"></i>
   <Pic d="tin-top" m="tin-top-m" alt="" class="floor" />
+  {['l', 'r'].map((s) => <div class={`fside only-d ${s}`}><Pic d="tin-paint" alt="" class="fp" /></div>)}
   <div class="stage top">
     <h2 id="sh-h" class="h" data-reveal="1" data-fx="lines">Sve na jednom mestu, sve što majstoru treba.</h2>
     <p class="sub" data-reveal="2" data-fx="fade">Ako nešto ne vidite, pitajte, <br class="m" />možda je u magacinu.</p>
@@ -99,24 +101,31 @@ blockquote{position:absolute;left:6.2rem;top:6.4rem;width:24.7rem;font:800 max(1
 figcaption{position:absolute;left:6.2rem;top:12.2rem;font-size:max(12px,1.4rem);line-height:1.4;color:var(--text);white-space:nowrap}cite{font-style:normal}
 .cat{position:absolute;left:2rem;top:186.2rem;width:35rem}.cb{width:100%;height:5.6rem;font-size:1.7rem}
 @media(min-width:1000px){
-.sh{height:128rem;background:#56564F}
+/* the rack and its goods are one picture at --z of its size, from --y0. Left and right the same rack goes on, mirrored */
+.sh{height:94rem;background:#56564F;--z:.71;--y0:-2rem}
 .stage{left:calc(50% - 72rem);margin-left:0}
 br.m{display:none}
-.wall{position:absolute;left:0;top:0;width:100%;height:33.4rem}.wall :global(img){object-fit:fill}
-.rack{top:33rem;height:81rem}
-.dark{height:66rem;background:linear-gradient(#121419,rgba(18,20,25,.86) 10%,rgba(20,22,27,.62) 24%,rgba(20,22,27,.62) 40%,rgba(20,22,27,.42) 55%,rgba(20,22,27,.14) 75%,rgba(20,22,27,0))}
-.floor{height:25rem;aspect-ratio:auto}
-.h{left:31rem;top:8.4rem;width:82rem;font-size:6.8rem}
-.sub{left:27rem;top:23.6rem;width:90rem;font-size:2rem;line-height:1.45}
-.g{left:var(--x);top:var(--y);width:35.2rem;height:var(--h)}
-.it{left:var(--px);top:0;width:var(--pw);height:var(--ph)}
-.shade{left:calc(var(--sx) - var(--sr));top:calc(var(--sy) - 1.4rem);width:calc(var(--sr)*2);height:2.8rem}
-.a{top:33rem;height:26rem}.b{top:53rem;height:32rem}.c{top:79rem;height:33rem}
-.box{left:10rem;top:111.4rem;width:35.6rem;height:15.7rem}
+.wall,.rack{left:calc(50% - 72rem*var(--z));width:calc(144rem*var(--z))}.wall.l,.rack.l,.wall.r,.rack.r{transform:scaleX(-1)}.wall.l,.rack.l{margin-left:calc(-144rem*var(--z) + 1px)}.wall.r,.rack.r{margin-left:calc(144rem*var(--z) - 1px)}
+.wall{position:absolute;top:var(--y0);height:calc(33.4rem*var(--z))}.wall :global(img){object-fit:fill}
+.rack{top:calc(var(--y0) + 33rem*var(--z));height:calc(81rem*var(--z))}
+.dark{height:47rem;background:linear-gradient(#121419,rgba(18,20,25,.86) 10%,rgba(20,22,27,.62) 24%,rgba(20,22,27,.62) 40%,rgba(20,22,27,.42) 55%,rgba(20,22,27,.14) 75%,rgba(20,22,27,0))}
+.floor{left:calc(50% - 54rem);width:108rem;height:18.75rem;aspect-ratio:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 7rem,#000 101rem,transparent);mask:linear-gradient(90deg,transparent,#000 7rem,#000 101rem,transparent)}
+.rack{-webkit-mask:linear-gradient(#000 calc(100% - 5rem),transparent);mask:linear-gradient(#000 calc(100% - 5rem),transparent)}
+/* the floor beside it: the plain corner of the tin's photo, larger. The next section goes on with the same picture, so they meet */
+.fside{position:absolute;bottom:0;height:18.75rem;width:calc(50% - 45rem);overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 5rem);mask:linear-gradient(transparent,#000 5rem)}.fside.l{left:0}.fside.r{right:0}
+.fp{position:absolute;top:0;width:max(290rem,(var(--e) + 27rem)/.145);aspect-ratio:6/5}.l>.fp{right:0;transform:scaleX(-1)}.r>.fp{left:0}
+.fside.r::after{content:'';position:absolute;inset:0;background:#B5B6AB;mix-blend-mode:multiply} /* the light on the floor falls off to the right, as in the photo */
+.h{left:31rem;top:4.8rem;width:82rem;font-size:6.2rem}
+.sub{left:27rem;top:18.4rem;width:90rem;font-size:2rem;line-height:1.45}
+.g{left:calc(57.7rem + (var(--x) - 54.4rem)*var(--z));top:calc(var(--y0) + var(--y)*var(--z));width:28.6rem;height:calc((var(--h) - 5.2rem)*var(--z) + 5.2rem)}
+.it{left:calc(14.3rem + (var(--px) - 17.6rem)*var(--z));top:0;width:calc(var(--pw)*var(--z));height:calc(var(--ph)*var(--z))}
+.shade{left:calc(14.3rem + (var(--sx) - var(--sr) - 17.6rem)*var(--z));top:calc((var(--sy) - 1.4rem)*var(--z));width:calc(var(--sr)*2*var(--z));height:calc(2.8rem*var(--z))}
+.a{top:21rem;height:20rem}.b{top:35.6rem;height:23rem}.c{top:54rem;height:25rem}
+.box{left:18.6rem;top:77.5rem;width:35.6rem;height:15.7rem}
 .boxsh{left:-2.2rem;top:14.2rem;width:39.8rem}
 .st{left:6rem;top:4.27rem}.go{right:5.7rem;top:3.9rem}
 blockquote{left:6rem;top:6.3rem;width:23.7rem;line-height:1.22}figcaption{left:6rem;top:11.6rem}
-.cat{left:57rem;top:114.6rem;width:30rem}.cb{height:6rem;font-size:1.8rem}
+.cat{left:57rem;top:80.9rem;width:30rem}.cb{height:6rem;font-size:1.8rem}
 }
 :global(html.motion) .lamp{opacity:1}
 /* hover and focus: the thing comes to the edge of the shelf, its shadow comes with it */

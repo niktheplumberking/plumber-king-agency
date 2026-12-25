@@ -12,10 +12,10 @@ if (box && wall) {
   const rams = (n: number) => `${n} ${n === 1 ? 'ram' : n < 5 ? 'rama' : 'ramova'}`;
   const small = wall.querySelectorAll('.fr').length;
 
-  /** Fits n frames of w x h cm on the wall. As big as drawn (22 px per 10 cm on a computer), smaller only when they need more room. */
+  /** Fits n frames of w x h cm on the wall. As big as drawn (18 px per 10 cm on a computer), smaller only when they need more room. */
   function hang() {
     const { w, h, n } = val, d = wide.matches;
-    const [room, tall, y, max, gapCm, label, mould, lap] = d ? [111, 39.6, 28.6, 0.22, 30, 11, 9, 0] : [32.4, 12.6, 19.6, 0.07, 34.3, 6.6, 4.4, 4.6];
+    const [room, tall, y, max, gapCm, label, mould, lap] = d ? [111, 33, 25.6, 0.18333, 30, 11, 7.5, 0] : [32.4, 12.6, 19.6, 0.07, 34.3, 6.6, 4.4, 4.6];
     const s = Math.min(max, room / (n * w + (n - 1) * gapCm), tall / h, (room - label) / w), W = w * s, H = h * s, p = W + gapCm * s, all = n * W + (n - 1) * gapCm * s;
     const set = { x: (d ? 72 : 19.5) - all / 2, y: y + (tall - H) / 2, w: W, h: H, p, f: Math.min(1, s / max, W / mould, H / mould) };
     // Room left of the first frame for the arrow (and on a computer the height in words).
@@ -98,5 +98,5 @@ if (box && wall) {
     });
     tl.fromTo('.aw i', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.6 }, 1.7).fromTo('.lw', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.1)
       .fromTo('.ah i', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.8 }, 2).fromTo('.lh', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.6);
-  }, wide.matches ? 'top 45%' : 'top 40%', wide.matches ? 'top 2%' : 'top 5%'));
+  }, wide.matches ? 'top 62%' : 'top 40%', wide.matches ? 'top 30%' : 'top 5%'));
 }

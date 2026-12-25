@@ -41,7 +41,7 @@ ready.then(() => {
   const labs = [...box.querySelectorAll('[data-labs]')].find(seen)!, g = [...labs.querySelectorAll('[data-lab]')], masa = g[2];
   if (!motion()) return;
   const imgs = [plate, knife].map((p) => p.querySelector('img')!); imgs.forEach((i) => (i.loading = 'eager'));
-  const far = () => box.offsetWidth * (wide ? 0.3014 : 0.7045); // from the end of the compound to where the knife rests
+  const far = () => plate.parentElement!.offsetWidth * (wide ? 0.3014 : 0.7045); // from the end of the compound to where the knife rests
   Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(() => {
     if (imgs.some((i) => !i.naturalWidth)) return;
     scrollMoment(box, (tl) => {

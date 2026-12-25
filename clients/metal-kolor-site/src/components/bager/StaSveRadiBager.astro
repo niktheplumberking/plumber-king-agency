@@ -1,9 +1,11 @@
 ---
 // 02 What the digger does: a cut through the ground, each job stands where it happens. The laser line is drawn with the scroll (scripts/bager.ts).
 import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro';
+import Edge from './Edge.astro'; import ground from '../../assets/in/bager-b-depth.webp';
 ---
 <section class="sec s on-dark" id="sta-sve-radi-bager" aria-labelledby="sta-sve-radi-bager-h" data-depth>
   <div class="stage">
+    <Edge src={ground} side="left" s={.028} n={7} class="run1" /><Edge src={ground} side="left" s={.1} n={2} a={.62} class="run1" /><Edge src={ground} side="right" s={.009} n={22} b={.36} class="run2" /><Edge src={ground} side="right" s={.07} n={3} a={.36} class="run2" />
     <Pic d="in/bager-b-depth" m="in/bager-b-dep-m1" w={1440} mw={390} alt="Presek zemlje: panj sa korenom, rov sa cevi, temelj sa armaturom i iskop za bazen, na travi laser i vibro-ploča" class="p1" />
     <Pic m="in/bager-b-dep-m2" mw={390} alt="" class="p2" />
     <svg class="beam only-d" viewBox="0 0 445 12" preserveAspectRatio="none" aria-hidden="true" data-beam><path d="M0 6H445" stroke="#FF5A3C" stroke-opacity=".2" stroke-width="11" /><path d="M0 6H445" stroke="#FF5A3C" stroke-width="3" /></svg>
@@ -37,17 +39,20 @@ li p{margin-top:.6rem;font-size:max(12px,1.6rem);line-height:1.35;color:#E9D9C4}
 .t14{left:2rem;top:139.2rem;width:35rem;font-size:1.7rem;font-weight:600;text-align:center}
 .b1{left:2rem;top:142.2rem;width:35rem;height:5.6rem;font-size:1.7rem}
 @media(min-width:1000px){
-.s{height:119.6rem}
-.p1{top:0;width:144rem;height:127rem}
-.beam{left:50rem;top:22.5rem;width:44.5rem;height:1.2rem}
-h2{left:12rem;width:120rem;font-size:9.2rem}
-.t1{left:12rem;top:12.6rem;width:120rem;font-size:2.2rem}
-h3{font-size:3rem;letter-spacing:-.05rem;font-stretch:112%}li p{margin-top:.8rem;font-size:1.7rem;line-height:1.4}
-.k1{left:57rem;top:25.6rem;width:34rem}.k1 h3{font-size:2.8rem}
-.k2{left:8rem;top:79rem;width:30rem}.k3{left:44.6rem;top:77.6rem;width:27rem}
-.k4{left:123.6rem;top:16.6rem;width:19rem}.k4 h3{font-size:2.2rem}
-.k5{left:72.8rem;top:88.4rem;width:28rem}.k6{left:103.6rem;top:93.4rem;width:32rem}
-.t14{left:12rem;top:107.2rem;width:120rem;font-size:2rem}
-.b1{left:57rem;top:111.2rem;width:30rem;height:6rem;font-size:1.8rem}
+.s{height:96rem}
+/* the cut stands at 90 % of the design; on both sides the ground runs on and ends in the dark */
+.p1,.run1,.run2{top:-2.4rem;height:114.3rem}.p1{left:7.2rem;width:129.6rem}
+.run1,.run2{--w:129.6rem;width:24rem;--f:linear-gradient(var(--d),transparent,#000);-webkit-mask-image:var(--f);mask-image:var(--f)}
+.run1{--d:90deg;left:-16.75rem}.run2{--d:270deg;left:136.75rem}
+.beam{left:52.2rem;top:17.85rem;width:40.05rem;height:1.08rem}
+h2{left:12rem;top:1.6rem;width:120rem;font-size:8.6rem}
+.t1{left:12rem;top:11.4rem;width:120rem;font-size:2.2rem}
+h3{font-size:3rem;letter-spacing:-.05rem;font-stretch:112%}li p{margin-top:.6rem;font-size:1.7rem;line-height:1.4}
+.k1{left:58.5rem;top:20.6rem;width:32rem}.k1 h3{font-size:2.7rem}
+.k2{left:14.4rem;top:68.4rem;width:30rem}.k3{left:47.4rem;top:67.2rem;width:25rem}
+.k4{left:118.4rem;top:12.6rem;width:19rem}.k4 h3{font-size:2.2rem}
+.k5{left:72.7rem;top:76.8rem;width:28rem}.k6{left:100.4rem;top:81rem;width:32rem}
+.t14{left:12rem;top:84.4rem;width:120rem;font-size:2rem}
+.b1{left:57rem;top:88.6rem;width:30rem;height:6rem;font-size:1.8rem}
 }
 </style>

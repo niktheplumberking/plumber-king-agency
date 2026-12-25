@@ -13,22 +13,23 @@ const letters = L.parts.filter((p) => !roofs.includes(p));
     </g>
     <path data-ground fill="#D9DEE6" d={`M0 500.700H${L.w}V536H0z`} />
   </svg>
-  <svg class="rf only-d" data-roof viewBox="-40 140 1520 232" fill="none"><path d="M-40 346L720 156L1480 346" stroke="#E4E9F0" stroke-width="30" /><path d="M-40 372L720 182L1480 372" stroke="#2FA3DC" stroke-width="8" /></svg>
-  <svg class="rf only-m" data-roof viewBox="-20 104 430 84" fill="none"><path d="M-20 170L195 116L410 170" stroke="#D9DEE6" stroke-width="14" /><path d="M-20 183L195 129L410 183" stroke="#2FA3DC" stroke-width="4" /></svg>
+  <svg class="rf only-d" data-roof viewBox="-1000 140 3440 500" fill="none"><path d="M-1000 586L720 156L2440 586" stroke="#E4E9F0" stroke-width="30" /><path d="M-1000 612L720 182L2440 612" stroke="#2FA3DC" stroke-width="8" /></svg>
+  <svg class="rf only-m" data-roof viewBox="-405 104 1200 190" fill="none"><path d="M-405 266.700L195 116L795 266.700" stroke="#D9DEE6" stroke-width="14" /><path d="M-405 279.700L195 129L795 279.700" stroke="#2FA3DC" stroke-width="4" /></svg>
 </div>
 <style>
 [data-loader]{cursor:pointer}
 .shutter{position:absolute;inset:0;background:repeating-linear-gradient(#23262D,#191C23 0.81rem,#23262D 1.79rem,#25252D 2.20rem,#1B1C21 2.76rem,#13161D 3.17rem,#13161D 3.90rem);will-change:transform}
 .shutter::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1.4rem;background:linear-gradient(#D9DEE6 1rem,#2FA3DC 1rem)}
 .name{position:absolute;left:50%;top:calc(50% - 6.4rem);width:28rem;margin-left:-14rem;overflow:visible}
-.rf{position:absolute;left:50%;top:10.4rem;width:43rem;height:8.4rem;margin-left:-21.5rem;overflow:visible;will-change:transform}
+.rf{position:absolute;left:50%;top:10.4rem;width:120rem;height:19rem;margin-left:-60rem;will-change:transform}
 /* before the script takes over: only the closed door */
 .rf,.name{opacity:0}
-.rf{--r:100;--m:linear-gradient(90deg,#000 calc(var(--r)*.5%),transparent calc(var(--r)*.5%),transparent calc(100% - var(--r)*.5%),#000 calc(100% - var(--r)*.5%));-webkit-mask:var(--m);mask:var(--m)}
+/* --r: drawn from both ends (--half = half of the small roof). --x: the rest of the slope, out to the window's edges (--ext = how much is drawn) */
+.rf{--r:100;--x:0;--half:21.5rem;--ext:38.5rem;--a:calc(var(--ext) - var(--x)*min(var(--ext),max(0px,50vw - var(--half) + 3rem)));--b:calc(var(--ext) + var(--r)*var(--half)/100);--m:linear-gradient(90deg,transparent var(--a),#000 var(--a),#000 var(--b),transparent var(--b),transparent calc(100% - var(--b)),#000 calc(100% - var(--b)),#000 calc(100% - var(--a)),transparent calc(100% - var(--a)));-webkit-mask:var(--m);mask:var(--m)}
 @media(min-width:1000px){
 .shutter{background-image:repeating-linear-gradient(#23262D,#191C23 1.00rem,#23262D 2.20rem,#25252D 2.70rem,#1B1C21 3.40rem,#13161D 3.90rem,#13161D 4.80rem)}
 .shutter::after{height:2.4rem;background:linear-gradient(#D9DEE6 1.6rem,#2FA3DC 1.6rem)}
 .name{top:calc(50% - 9.5rem);width:56rem;margin-left:-28rem}
-.rf{top:14rem;width:152rem;height:23.2rem;margin-left:-76rem}
+.rf{top:14rem;width:344rem;height:50rem;margin-left:-172rem;--half:76rem;--ext:96rem}
 }
 </style>

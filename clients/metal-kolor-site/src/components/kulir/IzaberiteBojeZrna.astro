@@ -25,7 +25,8 @@ const ON = ['bela', 'plava', 'siva', 'crna'];
 <section class="sec s" id="izaberite-boje-zrna" aria-labelledby="izaberite-boje-zrna-h" data-mix data-shade={`${sd.src} ${sm.src}`} data-grain={`${gd.src} ${gm.src}`}>
   <div class="stage">
     <Pic d="in/kulir-bg-k2" m="in/kulir-bgm-k2" w={1440} mw={390} alt="Primer mešavine kamenih zrna na zidu" class="p1" />
-    <canvas class="cv cd" width="1080" height="654" aria-hidden="true"></canvas><canvas class="cv cm" width="780" height="380" aria-hidden="true"></canvas>
+    {['smp', 'smp fl'].map((c) => <Pic d="in/kulir-bg-k2" w={1440} alt="" class={`only-d ${c}`} />)}
+    <canvas class="cv cd" width="1080" height="654" aria-hidden="true"></canvas><canvas class="cv cm" width="780" height="380" aria-hidden="true"></canvas><canvas class="cv cd cf only-d" width="1080" height="654" aria-hidden="true"></canvas>
     <h2 class="h1" id="izaberite-boje-zrna-h" data-reveal="1" data-fx="lines">Izaberite boje zrna</h2>
     <p class="t1" id="kulir-do5" data-reveal="2" data-fx="fade">Označite do pet boja, pa pitajte koje mešavine možemo da nabavimo.</p>
     <ul class="sws" role="group" aria-labelledby="izaberite-boje-zrna-h" aria-describedby="kulir-do5">
@@ -65,7 +66,7 @@ input:focus-visible~.dot{outline:.3rem solid var(--btn);outline-offset:1.1rem;bo
 @media(max-width:999px){.p1 :global(img){object-fit:fill}}
 @media(min-width:1000px){
 .s{height:87rem}
-.p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:87rem}
+.p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:calc(87rem*var(--k));clip-path:inset(0 0 72% 0)}
 .cm{display:none}.cd{display:block;left:0;top:30rem;width:72rem;height:43.6rem}
 .h1{left:12rem;top:13.6rem;width:120rem;font:900 7.6rem/1.02 var(--head);letter-spacing:-.152rem;font-stretch:112%}
 .t1{left:12rem;top:22.6rem;width:120rem;font:600 2.2rem/1.45 var(--head)}
@@ -76,5 +77,8 @@ input:focus-visible~.dot{outline:.3rem solid var(--btn);outline-offset:1.1rem;bo
 .t15 br{display:inline}.t15 span{position:static;width:auto;height:auto;clip-path:none;white-space:normal}
 .b1{left:78.4rem;top:72.4rem;width:30rem;height:6rem;font-size:1.8rem}
 .t16{left:78.4rem;top:79.8rem;width:54rem;font:500 max(12px,1.6rem)/1.5 var(--head);text-align:left}
+/* the strip of grains on top is as wide as the window; the sample keeps its size and goes on to the window's edge with another part of itself */
+.smp{left:0;top:0;width:144rem;height:87rem;clip-path:inset(27rem 68rem 9rem 0)}.fl,.cf{left:-66rem}
+.fl{mask-image:linear-gradient(90deg,#000 66rem,transparent 69rem)}.cf{mask-image:linear-gradient(90deg,#000 66rem,transparent 69rem)}
 }
 </style>

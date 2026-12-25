@@ -11,7 +11,7 @@ import Tel from './Tel.astro';
     <Btn href="#upit" kind="p" class="b1" data-reveal="3" data-fx="fade">Pošaljite mere</Btn>
     <Tel kind="w" class="b2" data-reveal="3" data-fx="fade">Pozovite 064 852 0101</Tel>
     <figure class="ph" data-damp><Pic d="in/hidro-h4-damp-s" m="in/hidro-h4-damp-m" w={560} mw={390} alt="Vlažan ugao podruma, fleka na zidu ide uz pod" class="p1" />
-      <svg class="v1" viewBox="0 0 390 292" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-width="3" aria-hidden="true"><path data-m="w" stroke="#fff" d="M14 206L210 170M12.700 199.100L15.300 212.900M208.700 163.100L211.300 176.900" /><path data-m="h" stroke="#1E2128" d="M236 104V166M243 104H229M243 166H229" /></svg>
+      <svg class="v1" viewBox="0 0 390 292" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-width="3" aria-hidden="true"><path data-m="w" stroke="#fff" d="M14 206L210 170M12.700 199.100L15.300 212.900M208.700 163.100L211.300 176.900" /><path data-m="h" stroke="#1E2128" d="M236 104V166M243 104H229M243 166H229" /></svg>
       <svg class="v2" viewBox="0 0 560 460" fill="none" stroke-linecap="round" stroke-width="4" aria-hidden="true"><path data-m="w" stroke="#fff" d="M15 330L323 273M13.200 320.200L16.800 339.800M321.200 263.200L324.800 282.800" /><path data-m="h" stroke="#1E2128" d="M364 164V261M374 164H354M374 261H354" /></svg>
       <figcaption><span class="t2" data-reveal="2" data-fx="fade">širina zida</span> <span class="t3" data-reveal="3" data-fx="fade">dokle je mokro</span></figcaption></figure>
   </div>
@@ -24,8 +24,8 @@ import Tel from './Tel.astro';
 .b1{left:1.6rem;top:50.8rem;width:35.8rem;height:5.6rem;font-size:1.8rem}
 .b2{display:none}
 .t2,.t3{position:absolute;height:3rem;padding:0 1rem;border-radius:.4rem;background:var(--ink);font:750 max(12px,1.5rem)/3rem var(--head);color:#fff;white-space:nowrap}
-.t2{left:20.5%;top:19.6rem}.t3{left:63.6%;top:11.8rem}
-@media(max-width:999px){.p1 :global(img){object-fit:fill}}
+/* the photo grows with a tablet, the labels stay at their lines */
+.t2,.t3{--r:tan(atan2(100vw,39rem))}.t2{left:20.5%;top:calc(14.6rem + 5rem*var(--r))}.t3{left:63.6%;top:calc(13.3rem - 1.5rem*var(--r))}
 @media(min-width:1000px){
 .s{height:62rem}
 .h1{left:8rem;top:9.6rem;width:68rem;font:900 7.2rem/1.02 var(--head);letter-spacing:-.144rem;white-space:nowrap;font-stretch:112%}

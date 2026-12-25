@@ -48,7 +48,7 @@ ready.then(() => {
       const phone = p.getAttribute('data-pull') === 'only-m';
       tl.fromTo(p, { strokeDasharray: '1 1', strokeDashoffset: phone ? 0.72 : 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0, duration: 1 }, 0);
     });
-    const at = d ? [0.14, 0.38, 0.62, 0.82] : [0.36, 0.52, 0.68, 0.82];
+    const at = d ? [0.23, 0.45, 0.67, 0.84] : [0.36, 0.52, 0.68, 0.82];
     steps.forEach((s, i) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, at[i]));
   }, d ? 'top 55%' : 'top 60%', d ? 'bottom 100%' : 'bottom 92%');
 });

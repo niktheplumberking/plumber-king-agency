@@ -22,7 +22,9 @@ ready.then(() => {
     const tl = gsap.timeline({ paused: true });
     // One path, drawn from both ends, so the ridge stays one clean corner.
     roof.forEach((p, i) => {
-      const L = p.getTotalLength(), o = { v: 0 }, set = () => { const a = (L / 2) * o.v; p.style.strokeDasharray = o.v >= 1 ? '' : `${a} ${L - 2 * a} ${a} 0`; };
+      const L = p.getTotalLength(), svg = p.closest('svg')!, unit = svg.viewBox.baseVal.width / svg.getBoundingClientRect().width;
+      // The slopes run on far past the window: the drawing starts at the window's edges.
+      const o = { v: Math.max(0, 1 - (innerWidth / 2 * unit + 20) / (p.getBBox().width / 2)) }, set = () => { const a = (L / 2) * o.v; p.style.strokeDasharray = o.v >= 1 ? '' : `${a} ${L - 2 * a} ${a} 0`; };
       set(); tl.to(o, { v: 1, duration: 1.15, ease: CustomEase.create('io', '0.65,0,0.35,1'), onUpdate: set }, i * 0.16);
     });
     ScrollTrigger.create({ trigger: view, start: 'clamp(top 80%)', once: true, onEnter: () => { started = true; tl.play(); } });

@@ -24,7 +24,7 @@ ready.then(() => {
   const wide = document.querySelector<HTMLElement>('[data-bare].only-d'), slim = document.querySelector<HTMLElement>('[data-bare].only-m');
   if (!wide || !slim) return;
   // Both are built: only the one of this screen is drawn.
-  scrollMoment(wide.parentElement!, (tl) => { tl.fromTo(wide, { '--x': '-18%' }, { '--x': '50%', ease: 'sine.inOut' }); }, 'top 60%', 'top -8%');
+  scrollMoment(wide.parentElement!, (tl) => { tl.fromTo(wide, { '--x': '-18%' }, { '--x': '50%', ease: 'sine.inOut' }); }, 'top 70%', 'top 2%');
   scrollMoment(slim.parentElement!, (tl) => {
     tl.fromTo(slim, { '--a': '0%' }, { '--a': '100%', ease: 'sine.inOut', duration: 1 }, 0)
       .fromTo(slim, { '--b': '0%' }, { '--b': '100%', ease: 'sine.inOut', duration: 1 }, 0.8)

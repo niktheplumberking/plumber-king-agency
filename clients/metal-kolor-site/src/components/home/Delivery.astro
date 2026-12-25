@@ -53,7 +53,7 @@ const HUBS = [
 .fill{position:absolute;inset:0;width:100%;height:100%}
 /* the van's own vanishing point: scaling around it is driving */
 .van{position:absolute;inset:0;transform-origin:-17.5% 45.574%}
-.body{position:absolute;left:0;top:38.525%;width:78.704%;height:59.016%}
+.body{position:absolute;left:0;top:38.525%;width:78.704%;height:59.016%;-webkit-mask:linear-gradient(90deg,transparent,#000 20%);mask:linear-gradient(90deg,transparent,#000 20%)} /* its shadow on the grass runs out softly */
 /* one photo px = --p */
 .photo{--p:calc(86.2rem / 2160)}
 .hub{position:absolute;width:calc(var(--p) * 60);height:calc(var(--p) * 60);margin:calc(var(--p) * -30) 0 0 calc(var(--p) * -30)}
@@ -84,23 +84,28 @@ const HUBS = [
 .n{margin-left:auto}
 .date{top:15.2rem;font-size:max(12px,1.4rem);line-height:1.6rem;color:var(--text)}
 @media(min-width:1000px){
-.s{height:107.5rem}
-.sky{height:50rem;background:linear-gradient(#5F9BD6,#84B2E0 55%,#8DB8E3)}
-.photo{left:calc(-1*var(--e));top:26.2rem;width:calc(144rem + 2*var(--e));height:81.3rem;--p:calc(144rem / 2160)}
-.haze{top:26.2rem;height:15rem;background:linear-gradient(#84B2E0,rgba(132,178,224,0))}
-.dusk{top:83.5rem;height:24rem;background:linear-gradient(rgba(29,44,66,0),rgba(29,44,66,.06) 20%,rgba(29,44,66,.26) 40%,rgba(29,44,66,.58) 60%,rgba(29,44,66,.88) 80%,#1D2C42 95%)}
+.s{height:94rem}
+/* --w: the road photo, always as wide as the window, and so wide that its place for the van (at 30 %) is right of the board. --t: its top, the horizon stays at 54.2rem.
+   The van keeps its size and stands in that place, on the same horizon. --q: the van's back, the board hangs beside it */
+.s{--w:max(144rem + 2*var(--e),123.3rem + 3.3333*var(--e));--t:calc(54.2rem - .2573*var(--w));--q:calc(.3*var(--w) - var(--e))}
+.sky{height:50rem;background:linear-gradient(#5F9BD6 min(8rem,var(--t)),#84B2E0 var(--t),#8DB8E3)}
+.photo{left:calc(-1*var(--e));top:var(--t);width:var(--w);height:calc(.56458*var(--w));--p:calc(144rem / 2160)}
+.van{inset:auto;left:calc(.3*var(--w) - 43.2rem);top:calc(.2573*var(--w) - 37.05rem);width:144rem;height:81.3rem}
+.s::after{content:'';position:absolute;left:0;right:0;top:0;height:2.2rem;background:linear-gradient(#2A2622,rgba(42,38,34,0));pointer-events:none}
+.haze{top:var(--t);height:15rem;background:linear-gradient(#84B2E0,rgba(132,178,224,0))}
+.dusk{top:77rem;height:17rem;background:linear-gradient(rgba(29,44,66,0),rgba(29,44,66,.06) 20%,rgba(29,44,66,.26) 40%,rgba(29,44,66,.58) 60%,rgba(29,44,66,.88) 80%,#1D2C42 95%)}
 .spill{height:13rem}
-.h{left:6rem;top:13.4rem;width:132rem;font-size:10rem}
-.lead{left:27rem;top:25.4rem;width:90rem;font-size:2.2rem;line-height:1.45}
-.ask{left:58rem;top:30.8rem;width:28rem}
+.h{left:6rem;top:11.4rem;width:132rem;font-size:9.2rem}
+.lead{left:27rem;top:22rem;width:90rem;font-size:2.2rem;line-height:1.45}
+.ask{left:58rem;top:26.8rem;width:28rem}
 .b{height:6rem;font-size:1.8rem}
-.pole{position:absolute;left:122.3rem;top:47.2rem;width:1.8rem;height:38.8rem}
-.foot{position:absolute;left:118.6rem;top:85rem;width:10rem;height:1.6rem;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,.35) 60%,rgba(0,0,0,0))}
-.steps{left:111.2rem;top:48.8rem;flex-direction:column;gap:1.2rem}
+.pole{position:absolute;left:122.3rem;top:38.2rem;width:1.8rem;height:38.8rem}
+.foot{position:absolute;left:118.6rem;top:76rem;width:10rem;height:1.6rem;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,.35) 60%,rgba(0,0,0,0))}
+.steps{left:111.2rem;top:39.8rem;flex-direction:column;gap:1.2rem}
 .steps li{width:24.8rem;height:7.2rem;font-size:2.8rem;line-height:7.2rem;font-stretch:112%}
 .steps span{left:2rem;width:19.6rem;text-align:left}
-.post{position:absolute;left:23.8rem;top:59.9rem;width:2rem;height:25rem}
-.board{left:8rem;top:44.8rem;width:33.6rem;height:21.1rem}
+.post{position:absolute;left:calc(var(--q) - 19.4rem);top:50.9rem;width:2rem;height:25rem}
+.board{left:calc(var(--q) - 35.2rem);top:35.8rem;width:33.6rem;height:21.1rem}
 .board p,.bars{left:2.6rem}
 .big{top:1.7rem;font-size:4.3rem}.sub{top:6.2rem;font-size:1.7rem}
 .bars{top:8.9rem;width:27.9rem;line-height:1.6rem}

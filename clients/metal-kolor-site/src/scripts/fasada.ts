@@ -13,7 +13,7 @@ const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize
 ready.then(() => {
   const sec = document.querySelector('[data-strips]')!, list = [...sec.querySelectorAll<HTMLElement>('[data-strip]')].filter(seen);
   scrollMoment(sec.querySelector('.mat [data-strip]')!, (tl) => list.forEach((s, i) => {
-    if (s.dataset.strip === 'plug') tl.fromTo(s, { x: () => -s.getBoundingClientRect().width * 0.42 }, { x: 0, duration: 1.4, ease: 'power1.out' }, i * 0.8);
+    if (s.dataset.strip === 'plug') tl.fromTo(s, { x: () => -s.getBoundingClientRect().width * 0.42 - Math.max(0, wide.matches ? innerWidth / 2 - 72 * rem() : 0) }, { x: 0, duration: 1.4, ease: 'power1.out' }, i * 0.8);
     else tl.fromTo(s, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power1.inOut' }, i * 0.8);
   }), 'top 82%', matchMedia('(min-width:1000px)').matches ? '+=62%' : '+=75%');
 });
@@ -22,7 +22,7 @@ ready.then(() => {
 ready.then(() => {
   const ex = document.querySelector<HTMLElement>('[data-ex]')!, ly = [...ex.querySelectorAll<HTMLElement>('[data-ly]')], st = [...document.querySelectorAll<HTMLElement>('[data-step]')];
   const at = [0, 0, 1, 2, 4, 5, 6], wide = matchMedia('(min-width:1000px)').matches;
-  const [vx, vy] = wide ? [15.35, 1.5] : [0.64, 10.2]; // from one layer to the next, in rem (measured on the picture)
+  const [vx, vy] = wide ? [13.2, 1.29] : [0.64, 10.2]; // from one layer to the next, in rem (measured on the picture)
   scrollMoment(ex, (tl) => {
     tl.fromTo(ly[0], { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.5); // the shadow on the floor
     ly.slice(1).forEach((l, i) => { const n = at[i + 1]; if (n) tl.fromTo(l, { x: () => -n * vx * 0.9 * rem(), y: () => -n * vy * 0.9 * rem() }, { x: 0, y: 0, duration: 1, ease: 'sine.inOut' }, 0); });
@@ -55,10 +55,10 @@ function fit() {
   const R = rem();
   nEl.style.transform = big.style.transform = fo.style.transform = '';
   if (wide.matches) {
-    const k = Math.min(1, (129.5 * R) / big.offsetWidth), f = Math.min(1, (41 * R * k) / fo.offsetWidth);
+    const k = Math.min(1, (129.5 * R) / big.offsetWidth), f = Math.min(1, (34.5 * R * k) / fo.offsetWidth);
     const m = uEl.offsetLeft + 0.2295 * parseFloat(getComputedStyle(uEl).fontSize); // left edge of the m, after its space
     big.style.transform = k < 1 ? `scale(${k})` : '';
-    fo.style.transform = `translate(${(6.2 * R + m * k - 75.7 * R).toFixed(1)}px,${(25.4 * R * (1 - k)).toFixed(1)}px) scale(${f})`;
+    fo.style.transform = `translate(${(6.5 * R + m * k - 64.9 * R).toFixed(1)}px,${(21.4 * R * (1 - k)).toFixed(1)}px) scale(${f})`;
   } else {
     const k = Math.min(1, (26.4 * R) / nEl.offsetWidth); nEl.style.transform = k < 1 ? `scale(${k})` : '';
     fo.style.transform = `scale(${Math.min(1, (9.2 * R) / fo.offsetWidth)})`;

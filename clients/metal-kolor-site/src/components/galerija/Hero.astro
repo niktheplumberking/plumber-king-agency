@@ -8,6 +8,7 @@ const DOOR = { d: 'in/galerija-v-vrata', m: 'in/galerija-v-vrata-m', w: 1440, mw
 <section class="sec s">
   <div class="stage">
     <Pic {...DOOR} alt="Otvorena klizna vrata magacina, unutra džakovi lepka na paleti" class="p1" />
+    {['sl', 'sr2'].map((s) => <Pic d={DOOR.d} w={1440} alt="" class={`p1 ${s}`} />)}
     <div class="hole only-m" aria-hidden="true"><Pic {...DOOR} alt="" /></div>
     <h1 data-enter="1" data-fx="lines">Galerija farbare <br class="bm" />Metal Kolor</h1>
     <p class="t2" data-enter="2">Pogledajte pre nego što dođete.<span> Levo radnja, desno teren.</span></p>
@@ -31,6 +32,7 @@ const DOOR = { d: 'in/galerija-v-vrata', m: 'in/galerija-v-vrata-m', w: 1440, mw
 .p1,.cut>*{width:100vw;height:84.6rem}.p1 :global(img),.cut :global(img){object-fit:fill}.p1{left:calc(19.5rem - 50vw);top:0}
 h1{left:1rem;top:11.6rem;width:37rem;font-size:3.8rem;color:#fff}
 .t2{left:2rem;top:20.2rem;width:35rem;font-size:1.7rem;font-weight:600;line-height:1.4;color:#fff;text-align:center}.t2 span{display:none}
+.sl,.sr2{display:none}
 /* wider than a phone the door is stretched, but what stands behind it is not */
 .hole{left:calc(19.5rem - 50vw);top:43.4rem;width:100vw;height:19.6rem;overflow:hidden}.hole>*{position:absolute;left:0;top:calc(9.8rem - 100vw * 1.3641);width:100vw;height:calc(100vw * 2.1692)}
 .cut{left:calc(19.5rem - 50vw);width:100vw;overflow:hidden;pointer-events:none!important}.cut>*{position:absolute;left:0}
@@ -42,15 +44,17 @@ h1{left:1rem;top:11.6rem;width:37rem;font-size:3.8rem;color:#fff}
 .l1 .t3{top:27.6rem}.l1 .t4{top:32.2rem}.l1 .b1{top:35.8rem}
 .l2 .t3{top:64.6rem}.l2 .t4{top:69.2rem}.l2 .b1{top:72.8rem}
 @media(min-width:1000px){
-.s{height:100rem}
-.p1,.cut>*{width:144rem;height:100rem}.p1{left:0}
-h1{left:8rem;top:17.2rem;width:128rem;font-size:7.6rem;white-space:nowrap}
-.t2{left:27rem;top:25.8rem;width:90rem;font-size:2.2rem;line-height:1.45}.t2 span{display:inline}
-.l1 .cut,.l2 .cut{-webkit-mask:none;mask:none;left:0;top:32rem;width:43rem;height:61rem}.l2 .cut{left:101rem}.l1 .cut>*,.l2 .cut>*{top:-32rem}.l2 .cut>*{left:-101rem}
+.s{height:93rem}
+.p1,.cut>*{width:144rem;height:100rem}.p1{left:0;top:-4rem}
+/* wide windows: the same wall goes on, mirrored */
+.p1:is(.sl,.sr2){display:block;transform:scaleX(-1)}.p1.sl{left:-143.9rem}.p1.sr2{left:143.9rem}
+h1{left:8rem;top:15.3rem;width:128rem;font-size:7.2rem;white-space:nowrap}
+.t2{left:27rem;top:23.3rem;width:90rem;font-size:2.2rem;line-height:1.45}.t2 span{display:inline}
+.l1 .cut,.l2 .cut{-webkit-mask:none;mask:none;left:0;top:28rem;width:43rem;height:61rem}.l2 .cut{left:101rem}.l1 .cut>*,.l2 .cut>*{top:-32rem}.l2 .cut>*{left:-101rem}
 :global(html.motion) .l1:not([data-open]){transform:translateX(29rem)}:global(html.motion) .l2:not([data-open]){transform:translateX(-29rem)}
 .t3{left:4.5rem;font-size:6.4rem;font-stretch:112%;letter-spacing:-.18rem}.t4{left:4.8rem;font-size:2rem}.b1{left:4.8rem;width:27rem;height:6rem}
 .l2 .t3{left:105.5rem}.l2 .t4,.l2 .b1{left:105.8rem}
-.l1 .t3,.l2 .t3{top:54.8rem}.l1 .t4,.l2 .t4{top:62.2rem}.l1 .b1,.l2 .b1{top:67.2rem}
+.l1 .t3,.l2 .t3{top:50.8rem}.l1 .t4,.l2 .t4{top:58.2rem}.l1 .b1,.l2 .b1{top:63.2rem}
 }
 /* narrow desktop windows cut a little off both sides: the words on the left leaf keep their distance */
 @media(min-width:1000px) and (max-width:1100px){.l1 .t3{left:7rem;font-size:5.4rem}.l1 .t4,.l1 .b1{left:7.2rem}}

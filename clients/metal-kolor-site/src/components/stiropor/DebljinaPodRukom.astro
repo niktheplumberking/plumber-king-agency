@@ -13,6 +13,7 @@ const L = [[824, 523, 718], [1015, 838, 818], [699, 924, 918]];
 <section class="sec s" id="debljina-pod-rukom" aria-labelledby="debljina-pod-rukom-h" data-thick>
   <div class="stage">
     <div class="pc">
+      <Pic d="in/stiropor-bg-d4" w={1440} alt="" class="mir" />
       <Pic d="in/stiropor-bg-d4" m="in/stiropor-bg-m4" w={1440} mw={390} alt="Presek zida sa stiroporom, solbankom, strehom i olukom" class="p1" />
       <canvas aria-hidden="true"></canvas>
       <span class="dot da only-m" aria-hidden="true">A</span><span class="dot db only-m" aria-hidden="true" data-mv>B</span><span class="dot dc only-m" aria-hidden="true" data-mv>C</span>
@@ -34,7 +35,8 @@ const L = [[824, 523, 718], [1015, 838, 818], [699, 924, 918]];
   </div>
 </section>
 <style>
-.s{height:108rem;background:#CFE4F5}.stage{height:100%}.stage>*{position:absolute}
+/* --g = how much lower the torn mesh lies on a tablet, where the picture is bigger: the text under it goes down with it */
+.s{--g:max(0rem,58.97vw - 23rem);height:calc(108rem + var(--g));background:#CFE4F5}.stage{height:100%}.stage>*{position:absolute}
 /* on a tablet the picture grows round the middle of the wall, with its letters */
 .pc{left:calc(19.5rem - 50vw);top:calc(52rem - 133.333vw);width:100vw;aspect-ratio:390/1080}
 .p1,canvas{position:absolute;inset:0;width:100%;height:100%}canvas{pointer-events:none;visibility:hidden}
@@ -47,26 +49,28 @@ label{position:relative;display:block;width:11.4rem;height:5.8rem;background:#ff
 label b{font:900 2.4rem/5.8rem var(--head);font-stretch:110%;letter-spacing:-.06rem}label small,.sw{display:none}
 input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 label:has(:checked){background:var(--btn);color:#fff}label:has(:focus-visible){outline:.3rem solid var(--ink);outline-offset:.3rem}
-.res{left:2rem;top:75.6rem;width:35rem;font:700 2.2rem/3.2rem var(--head);color:#fff;text-align:center;white-space:nowrap}.res b{font-weight:900}
-.t8{left:2rem;top:79rem;width:35rem;font:500 max(12px,1.5rem)/1.45 var(--head);color:#fff;text-align:center}
-.nm{left:2rem;top:82.6rem;width:36rem;color:#fff}.nm>div{height:8.2rem;padding-left:4.4rem;position:relative}
+.res{left:2rem;top:calc(75.6rem + var(--g));width:35rem;font:700 2.2rem/3.2rem var(--head);color:#fff;text-align:center;white-space:nowrap}.res b{font-weight:900}
+.t8{left:2rem;top:calc(79rem + var(--g));width:35rem;font:500 max(12px,1.5rem)/1.45 var(--head);color:#fff;text-align:center}
+.nm{left:2rem;top:calc(82.6rem + var(--g));width:36rem;color:#fff}.nm>div{height:8.2rem;padding-left:4.4rem;position:relative}
 dt{font:900 2.1rem/3.2rem var(--head);font-stretch:108%}dt .dot{position:absolute;left:0;top:.2rem}dd{margin:0;width:31rem;font:500 max(12px,1.6rem)/1.4 var(--head)}
 @media(hover:hover){label:not(:has(:checked)):hover{background:var(--pale);box-shadow:0 .8rem 2rem rgba(4,24,47,.18)}}
 @media(min-width:1000px){
 /* --c = how much of the stage a narrow desktop window cuts off on each side */
-.s{height:115rem;--c:max(0rem,72rem - 50vw)}
-.pc{left:calc(-1*var(--e));top:0;width:calc(144rem + 2*var(--e));aspect-ratio:auto;height:115rem}
-.h1{left:76rem;top:6rem;width:60rem;font-size:9.2rem;line-height:1;text-align:right}
-.t1{left:calc(4.8rem + var(--c)/2);top:45.2rem;width:29rem;font-size:2.1rem;line-height:1.45;text-align:left}
-.opts{left:calc(4.8rem + var(--c)/2);top:56.2rem;flex-direction:column;gap:1.2rem}
+.s{height:111.4rem;--c:max(0rem,72rem - 50vw);--l:max(4.8rem,var(--e) - 28rem)}
+/* the scene keeps its size and stands at the window's right edge, its names with it. What is left on the left side is the same roof, mirrored: a gable */
+.pc{left:var(--e);top:-3.6rem;width:144rem;aspect-ratio:auto;height:115rem}
+.mir{position:absolute;right:calc(100% - .1rem);top:0;width:144rem;height:115rem;transform:scaleX(-1)}
+.h1{left:calc(76rem + var(--e));top:3.6rem;width:60rem;font-size:8.6rem;line-height:1;text-align:right}
+.t1{left:calc(var(--l) + var(--c)/2);top:41.6rem;width:29rem;font-size:2.1rem;line-height:1.45;text-align:left}
+.opts{left:calc(var(--l) + var(--c)/2);top:52.6rem;flex-direction:column;gap:1.2rem}
 label{width:29rem;height:10rem;text-align:left;padding:1.2rem 0 0 12rem}label b{display:block;font-size:3.2rem;line-height:4rem;letter-spacing:-.08rem}
 label small{display:block;font:600 max(12px,1.5rem)/1.4 var(--head);color:var(--text);transition:color .5s var(--ease);white-space:nowrap}label:has(:checked) small{color:#fff}
 .sw{display:block;position:absolute;left:1.6rem;top:1.8rem;width:8.6rem;height:6.4rem;border-radius:.3rem;background:#DCE6F0;transition:background-color .5s var(--ease)}label:has(:checked) .sw{background:#0D4887}
 .sw :global(.im){height:100%}label:nth-child(1) .sw :global(.im){width:2.7rem}label:nth-child(2) .sw :global(.im){width:5.4rem}label:nth-child(3) .sw :global(.im){width:8.1rem}
-.t8{white-space:nowrap;left:calc(4.8rem + var(--c)/2);top:90.2rem;width:30rem;font:600 max(12px,1.4rem)/1.4 var(--head);color:var(--ink);text-align:left}
-.b1{left:calc(4.8rem + var(--c)/2);top:93.6rem;width:29rem;height:5.8rem;font-size:1.8rem;display:inline-flex!important}
-.v1{left:calc(-1*var(--e));top:0;width:calc(144rem + 2*var(--e));height:115rem;pointer-events:none}
-.nm{left:108.4rem;top:70rem;width:calc(33rem - var(--c)*.6);color:var(--ink)}.nm>div{height:10rem;padding:0}
+.t8{white-space:nowrap;left:calc(var(--l) + var(--c)/2);top:86.6rem;width:30rem;font:600 max(12px,1.4rem)/1.4 var(--head);color:var(--ink);text-align:left}
+.b1{left:calc(var(--l) + var(--c)/2);top:90rem;width:29rem;height:5.8rem;font-size:1.8rem;display:inline-flex!important}
+.v1{left:var(--e);top:-3.6rem;width:144rem;height:115rem;pointer-events:none}
+.nm{left:calc(108.4rem + var(--e));top:66.4rem;width:calc(33rem - var(--c)*.6);color:var(--ink)}.nm>div{height:10rem;padding:0}
 dt{font-size:3rem;line-height:4rem;letter-spacing:-.05rem;font-stretch:110%;margin-top:-.2rem}dd{width:auto;font:600 max(12px,1.7rem - var(--c)*.04)/1.45 var(--head);margin-top:.2rem}
 }
 </style>

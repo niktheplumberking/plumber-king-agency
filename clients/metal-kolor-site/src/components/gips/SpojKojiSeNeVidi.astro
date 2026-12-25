@@ -1,15 +1,16 @@
 ---
 // 6 The joint that disappears: the scroll pulls the knife along the tape and the compound stays behind it. At the end it is exactly the approved photo.
 //   gips-plate = the same wall before the compound, gips-knife = the knife with its shadow; both cut from the approved photo, only shown while it moves.
-import Pic from '../kit/Pic.astro'; import Labs from './Labs.astro';
+import Pic from '../kit/Pic.astro'; import Wide from '../vrata/Wide.astro'; import Labs from './Labs.astro';
 ---
 <section class="sec s" id="spoj-koji-se-ne-vidi" aria-labelledby="spoj-koji-se-ne-vidi-h">
   <div class="stage">
     <div class="ph" data-joint>
-      <div class="in"><Pic d="in/gips-joint-d" m="in/gips-spoj-m" w={1440} mw={390} alt="Spoj dve gips ploče: gladilica nanosi masu preko trake, vijci su sa obe strane spoja" class="p1" />
+      <div class="in"><Wide d="in/gips-joint-d" m="in/gips-spoj-m" w={1440} mw={390} alt="Spoj dve gips ploče: gladilica nanosi masu preko trake, vijci su sa obe strane spoja" class="p1" ls={30} rs={30} />
         <Pic d="in/gips-plate" m="in/gips-plate" w={860} mw={545} alt="" class="plate" data-plate /><Pic d="in/gips-knife" m="in/gips-knife" w={430} mw={272} alt="" class="knife" data-knife />
         <Labs class="only-d" w={1440} h={800} s={20} th={40} l={[['traka', 150, 196, 250, 307], ['vijci', 450, 196, 397, 272], ['masa', 1000, 484, 960, 372]]} />
-        <Labs class="only-m" w={390} h={300} s={16} th={32} l={[['vijci', 20, 30, 41, 115], ['traka', 20, 232, 28, 160], ['masa', 290, 240, 312, 180]]} /></div>
+        <Labs class="only-m nt" w={390} h={300} s={16} th={32} l={[['vijci', 20, 30, 41, 115], ['traka', 20, 232, 28, 160], ['masa', 290, 240, 312, 180]]} />
+        <Labs class="tl" w={390} h={300} s={11} th={22} l={[['vijci', 66, 82, 41, 115], ['traka', 50, 192, 28, 160], ['masa', 326, 196, 312, 180]]} /></div>
     </div>
     <h2 class="h1" id="spoj-koji-se-ne-vidi-h" data-reveal="1" data-fx="fade">Spoj koji <br class="bm" />se ne vidi</h2>
     <dl class="list">
@@ -27,9 +28,14 @@ import Pic from '../kit/Pic.astro'; import Labs from './Labs.astro';
 .h1{left:1.6rem;top:4.4rem;width:36.6rem;font-size:4.8rem;line-height:1;text-align:left}
 .list{left:1.6rem;top:48.6rem;width:36rem}.list>div{position:relative;height:6rem;padding-left:9.2rem}.list>div:nth-child(2){height:10.8rem}
 dt{position:absolute;left:0;top:0;font:900 2.1rem/2.8rem var(--head);font-stretch:108%}dd{padding-top:.1rem;width:26.6rem;font:550 1.65rem/1.45 var(--head)}
+.stage :global(.tl){display:none}
+/* tablet: the photo grows with the window, the tags do not */
+@media(min-width:600px) and (max-width:999.98px){.stage :global(.nt){display:none}.stage :global(.tl){display:block}}
+/* on a tablet the photo itself is as wide as the window */
+@media(max-width:999.98px){.p1 :global(.sd){display:none}}
 @media(min-width:1000px){
 .s{height:80rem;background:#E2E4E6}
-.ph{left:calc(-1*var(--e));top:0;width:calc(144rem + 2*var(--e));height:80rem}.in{top:0;height:100%;translate:none;aspect-ratio:auto}
+.ph{left:calc(-1*var(--e));top:0;width:calc(144rem + 2*var(--e));height:80rem}.in{left:var(--e);top:0;width:144rem;height:100%;translate:none;aspect-ratio:auto}.p1{--fw:144}
 .plate{left:20.833%;top:25%;width:59.72%;height:35.625%}.knife{left:20.833%;top:25.625%;width:29.86%;height:35%}
 .h1{left:8rem;top:6.4rem;width:128rem;font-size:8.4rem;white-space:nowrap}
 .list{left:8rem;top:59.6rem;width:134rem;display:flex}.list>div,.list>div:nth-child(2){width:44rem;height:auto;padding:0}

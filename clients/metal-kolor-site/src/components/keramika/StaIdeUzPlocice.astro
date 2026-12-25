@@ -1,20 +1,20 @@
 ---
 // 04 What goes with the tiles, shown on the wall. The scroll draws the lines down to the names (scripts/keramika.ts).
-import Pic from '../kit/Pic.astro';
+import Wide from '../vrata/Wide.astro';
 import Tel from './Tel.astro';
 import { SHOW } from '../../data/site';
 const L = [ // desktop x, y, name left · phone x, y, left; o = ring
-  { t: 'Lepak', p: 'Drži pločicu. Razvlači se nazubljenom gletaricom.', d: [23.6, 68.4, 8], m: [7, 33.5, 1.6, 0] },
-  { t: 'Krstići', p: 'Drže isti razmak. Vade se pre fugovanja.', d: [57.1, 74.3, 41], m: [27.9, 29.8, 20.2, 0], o: true },
-  { t: 'Fug masa', p: 'Zatvara spoj kad se lepak osuši.', d: [89.2, 65.4, 76], m: [13, 75.9, 1.6, 42.4] },
-  { t: 'Silikon', p: 'Ide u uglove i oko kade, gde bi fuga pukla.', d: [123.2, 61.4, 111], m: [24.5, 71.4, 20.2, 42.4] },
+  { t: 'Lepak', p: 'Drži pločicu. Razvlači se nazubljenom gletaricom.', d: [23.6, 52, 8], m: [7, 33.5, 1.6, 0] },
+  { t: 'Krstići', p: 'Drže isti razmak. Vade se pre fugovanja.', d: [57.1, 57.9, 41], m: [27.9, 29.8, 20.2, 0], o: true },
+  { t: 'Fug masa', p: 'Zatvara spoj kad se lepak osuši.', d: [89.2, 49, 76], m: [13, 75.9, 1.6, 42.4] },
+  { t: 'Silikon', p: 'Ide u uglove i oko kade, gde bi fuga pukla.', d: [123.2, 45, 111], m: [24.5, 71.4, 20.2, 42.4] },
 ];
 ---
 <section class="sec s on-dark" id="sta-ide-uz-plocice" aria-labelledby="sta-ide-uz-plocice-h">
   <div class="stage">
     <h2 class="h1" id="sta-ide-uz-plocice-h" data-reveal="1" data-fx="lines">Šta ide <br class="bm" />uz pločice?</h2>
-    <Pic d="in/keramika-wk" m="in/keramika-wk1-m" w={1440} mw={390} alt="Zid u radu: nanet lepak, pločice sa krstićima, gotove fuge i ugao" class="p1" />
-    <Pic m="in/keramika-wk2-m" mw={390} alt="" class="p2" />
+    <div class="ph"><Wide li={11.5} rs={9} d="in/keramika-wk" m="in/keramika-wk1-m" w={1440} mw={390} alt="Zid u radu: nanet lepak, pločice sa krstićima, gotove fuge i ugao" class="p1" /></div>
+    <Wide m="in/keramika-wk2-m" mw={390} alt="" class="p2" />
     <ul>
       {L.map((l) => (
         <li class="g" data-pin style={`--dx:${l.d[0]}rem;--dy:${l.d[1]}rem;--dl:${l.d[2]}rem;--mx:${l.m[0]}rem;--my:${l.m[1]}rem;--ml:${l.m[2]}rem;--mt:${l.m[3]}rem`}>
@@ -29,7 +29,7 @@ const L = [ // desktop x, y, name left · phone x, y, left; o = ring
 <style>
 .s{height:119.2rem;background:var(--ink);color:#fff}.stage{height:100%}.stage>:not(ul){position:absolute}
 .h1{left:1.6rem;top:5.2rem;width:36.6rem;font:900 4.6rem/1.04 var(--head);font-stretch:112%;letter-spacing:-.092rem;text-align:left}
-.p1{left:0;top:17.2rem;width:39rem;height:27rem}.p2{left:0;top:59.6rem;width:39rem;height:27rem}
+.ph{left:0;top:17.2rem;width:39rem;height:27rem}.p1{position:absolute;inset:0}.p2{left:0;top:59.6rem;width:39rem;height:27rem}
 .dot{left:calc(var(--mx) - .8rem);top:calc(var(--my) - .8rem);width:1.6rem;height:1.6rem;border-radius:50%;background:var(--btn);box-shadow:0 0 0 .35rem #fff}
 .dot.ring{left:calc(var(--mx) - 2rem);top:calc(var(--my) - 2rem);width:4rem;height:4rem;background:none;box-shadow:inset 0 0 0 .35rem #fff}
 .ln{left:calc(var(--mx) - .15rem);top:var(--my);width:.3rem;height:calc(45.4rem + var(--mt) - var(--my));background:#fff;transform-origin:50% 0}.ln.r{top:calc(var(--my) + 2rem);height:calc(43.4rem + var(--mt) - var(--my))}
@@ -39,15 +39,15 @@ h3{font:900 2.7rem/1.2 var(--head);font-stretch:108%;letter-spacing:-.05rem;whit
 .b1{left:1.6rem;top:108.4rem;width:35.8rem;height:5.6rem;font-size:1.8rem}
 @media(hover:hover){.t9 a:hover{color:#fff}}
 @media(min-width:1000px){
-.s{height:116.8rem}
+.s{height:88rem}
 .h1{left:8rem;top:7.6rem;width:90rem;font-size:8.4rem;line-height:1.02;letter-spacing:-.168rem}
 .b1{left:103rem;top:8.6rem;width:33rem;height:6.4rem;font-size:2rem}
-.p1{top:21.4rem;width:144rem;height:66rem}.p2{display:none}
+.ph{top:19rem;left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:43rem;overflow:clip}.p1{--fw:144;inset:-14rem auto auto var(--e);width:144rem;height:66rem}.p2{display:none}
 .dot{left:calc(var(--dx) - .9rem);top:calc(var(--dy) - .9rem);width:1.8rem;height:1.8rem;box-shadow:0 0 0 .3rem #fff}
 .dot.ring{left:calc(var(--dx) - 2.8rem);top:calc(var(--dy) - 2.8rem);width:5.6rem;height:5.6rem;box-shadow:inset 0 0 0 .4rem #fff}
-.ln{left:calc(var(--dx) - .15rem);top:var(--dy);height:calc(89.4rem - var(--dy))}.ln.r{top:calc(var(--dy) + 2.6rem);height:calc(86.8rem - var(--dy))}
-.tx{left:var(--dl);top:90.8rem;width:25rem}
+.ln{left:calc(var(--dx) - .15rem);top:var(--dy);height:calc(64.8rem - var(--dy))}.ln.r{top:calc(var(--dy) + 2.6rem);height:calc(62.2rem - var(--dy))}
+.tx{left:var(--dl);top:66.2rem;width:29rem}
 h3{font-size:3.8rem;line-height:1.15;letter-spacing:-.08rem;font-stretch:110%}.tx p{margin-top:.6rem;font-size:1.9rem;line-height:1.45}
-.t9{left:8rem;top:106rem;width:128rem;font-size:2.4rem;line-height:4.4rem}
+.t9{left:8rem;top:80.6rem;width:128rem;font-size:2.4rem;line-height:4.4rem}
 }
 </style>

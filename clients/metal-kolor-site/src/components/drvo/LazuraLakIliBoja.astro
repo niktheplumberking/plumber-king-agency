@@ -9,9 +9,9 @@ import Pic from '../kit/Pic.astro';
     <p class="t1" data-reveal="2">Lazura pušta da se vidi šara drveta, boja je pokriva, a lak je završna zaštita. Metal se prvo očisti od rđe i dobija osnovnu boju. Beton mora da bude suv i čist.</p>
     <div class="g1" data-boards>
       <Pic d="in/drvo-boards" w={1220} alt="Ista daska premazana lazurom, lakom i plavom bojom" class="p2" />
-      <Pic d="in/drvo-raw-lazura-d" w={642} alt="" class="raw r1" data-raw />
-      <Pic d="in/drvo-raw-lak-d" w={642} alt="" class="raw r2" data-raw />
-      <Pic d="in/drvo-raw-boja-d" w={642} alt="" class="raw r3" data-raw />
+      <div class="raw r1" data-raw><Pic d="in/drvo-raw-lazura-d" w={642} alt="" /><Pic d="in/drvo-raw-lazura-d" w={642} alt="" /></div>
+      <div class="raw r2" data-raw><Pic d="in/drvo-raw-lak-d" w={642} alt="" /><Pic d="in/drvo-raw-lak-d" w={642} alt="" /></div>
+      <div class="raw r3" data-raw><Pic d="in/drvo-raw-boja-d" w={642} alt="" /><Pic d="in/drvo-raw-boja-d" w={642} alt="" /></div>
     </div>
     <ul class="g">
       <li class="g">
@@ -67,28 +67,30 @@ import Pic from '../kit/Pic.astro';
 li b{color:var(--ink)}
 .raw{visibility:hidden}.live .raw{visibility:visible}
 @media(min-width:1000px){
-.s{height:100rem}
-.h1{left:8rem;top:4rem;width:128rem;font:900 8.4rem/1.02 var(--head);letter-spacing:-.168rem;font-stretch:112%}
-.t1{left:8.2rem;top:15.2rem;width:113rem;font:550 2.2rem/1.5 var(--head)}
+.s{height:88rem}
+.h1{left:8rem;top:3.6rem;width:128rem;font:900 8rem/1.02 var(--head);letter-spacing:-.168rem;font-stretch:112%}
+.t1{left:8.2rem;top:13.6rem;width:113rem;font:550 2.2rem/1.5 var(--head)}
 .p1{display:none}
 .p1 :global(img){object-fit:cover}
-.g1{left:53.9rem;top:26.1rem;width:90.1rem;height:66.5rem;overflow:hidden;display:block}
+.g1{left:54rem;top:22.6rem;width:122rem;height:66.5rem;overflow:visible;display:block;transform-origin:0 0;--b:max(1,tan(atan2(calc(90rem + var(--e)),107.36rem)));scale:calc(.88*var(--b)) .88}
 .p2{left:0;top:0;width:122rem;height:66.5rem;display:block}
-.r1{left:26rem;top:1rem;width:64.2rem;height:20.5rem}.r2{left:26rem;top:21.5rem;width:64.2rem;height:20.2rem}.r3{left:26rem;top:41.7rem;width:64.2rem;height:21.8rem}
-.t2{left:8rem;top:29.6rem;width:48rem;font:900 6rem/1 var(--head);letter-spacing:-.108rem;font-stretch:112%}
-.t3{left:8.2rem;top:36.6rem;width:46rem;font:550 2.1rem/1.4 var(--head)}
-.t4{left:8.2rem;top:43rem;width:46rem;font:550 1.8rem/2.6rem var(--head)}
+.r1{left:26rem;top:1rem;width:96rem;height:20.5rem}.r2{left:26rem;top:21.5rem;width:96rem;height:20.2rem}.r3{left:26rem;top:41.7rem;width:96rem;height:21.8rem}
+/* the board runs on to the window's edge, the bare wood with it: second copy mirrored, so the grain meets */
+.g1 .raw{overflow:hidden}.raw :global(.pic){position:absolute;left:0;top:0;width:64.2rem;height:100%}.raw :global(.pic+.pic){left:64.1rem;transform:scaleX(-1)}
+.t2{left:8rem;top:24.8rem;width:48rem;font:900 6rem/1 var(--head);letter-spacing:-.108rem;font-stretch:112%}
+.t3{left:8.2rem;top:31.8rem;width:46rem;font:550 2.1rem/1.4 var(--head)}
+.t4{left:8.2rem;top:38.2rem;width:46rem;font:550 1.8rem/2.6rem var(--head)}
 .p3{display:none}
 .p3 :global(img){object-fit:cover}
-.t5{left:8rem;top:50rem;width:48rem;font:900 6rem/1 var(--head);letter-spacing:-.108rem;font-stretch:112%}
-.t6{left:8.2rem;top:57rem;width:46rem;font:550 2.1rem/1.4 var(--head)}
-.t7{left:8.2rem;top:63.4rem;width:46rem;font:550 1.8rem/2.6rem var(--head)}
+.t5{left:8rem;top:42.8rem;width:48rem;font:900 6rem/1 var(--head);letter-spacing:-.108rem;font-stretch:112%}
+.t6{left:8.2rem;top:49.8rem;width:46rem;font:550 2.1rem/1.4 var(--head)}
+.t7{left:8.2rem;top:56.2rem;width:46rem;font:550 1.8rem/2.6rem var(--head)}
 .p4{display:none}
 .p4 :global(img){object-fit:cover}
-.t8{left:8rem;top:70.4rem;width:48rem;font:900 6rem/1 var(--head);letter-spacing:-.108rem;font-stretch:112%}
-.t9{left:8.2rem;top:77.4rem;width:46rem;font:550 2.1rem/1.4 var(--head)}
-.t10{left:8.2rem;top:80.8rem;width:46rem;font:550 1.8rem/2.6rem var(--head)}
-.b1{left:8rem;top:91.2rem;width:27rem;height:6rem;font-size:1.8rem}
-.t11{left:60rem;top:91.2rem;width:76rem;font:550 1.8rem/6rem var(--head);text-align:left}
+.t8{left:8rem;top:60.8rem;width:48rem;font:900 6rem/1 var(--head);letter-spacing:-.108rem;font-stretch:112%}
+.t9{left:8.2rem;top:67.8rem;width:46rem;font:550 2.1rem/1.4 var(--head)}
+.t10{left:8.2rem;top:71.2rem;width:46rem;font:550 1.8rem/2.6rem var(--head)}
+.b1{left:8rem;top:79rem;width:27rem;height:6rem;font-size:1.8rem}
+.t11{left:60rem;top:79rem;width:76rem;font:550 1.8rem/6rem var(--head);text-align:left}
 }
 </style>

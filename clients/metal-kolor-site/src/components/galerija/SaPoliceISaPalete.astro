@@ -7,6 +7,7 @@ import Pic from '../kit/Pic.astro';
   <div class="stage">
     <figure class="g">
       <Pic d="in/galerija-c-dfc1dc71" m="in/galerija-v-tins-m" w={1440} mw={390} alt="Limenke Lignoluks bajca složene u piramidu na pultu" class="p1" />
+      {['sl', 'sr2'].map((s) => <Pic d="in/galerija-c-dfc1dc71" w={1440} alt="" class={`p1 ${s}`} />)}
       <figcaption class="c t1">Bajc za drvo, na pultu.</figcaption>
     </figure>
     <h2 id="sa-police-i-sa-palete-h" data-reveal="1" data-fx="lines">Sa police <br />i sa palete</h2>
@@ -19,21 +20,24 @@ import Pic from '../kit/Pic.astro';
   </div>
 </section>
 <style>
-.s{height:130.8rem;background:var(--pale)}.stage{height:100%}.stage>*{position:absolute}ul{list-style:none}
+.s{height:120.8rem;background:var(--pale)}.stage{height:100%}.stage>*{position:absolute}ul{list-style:none}
 .stage :global(.pic img){width:100%;height:100%;object-fit:cover}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:34.2rem}.p1 :global(img){object-position:50% 0}
+.sl,.sr2{display:none}
 h2{left:1.6rem;top:41.2rem;font-size:4.6rem;text-align:left}
-.c{font-weight:750;font-size:1.7rem;line-height:1.35}.t1,.t2{left:1.6rem;font-size:1.8rem}.t1{top:35.4rem}.t2{top:82.4rem}.t3{left:1.6rem;top:114.8rem;width:19.6rem}.t4{left:22.8rem;top:114.8rem}
-.p2{left:calc(19.5rem - 50vw);top:52.4rem;width:100vw;height:29rem}
-.p4{left:calc(19.5rem - 50vw);top:86.8rem;width:calc(50vw + 2.1rem);height:27rem}
-.p5{left:22.8rem;top:86.8rem;width:calc(50vw - 3.3rem);height:27rem}
-.b1{left:1.6rem;top:121.2rem;width:35.8rem;height:5.6rem}
+.c{font-weight:750;font-size:1.7rem;line-height:1.35}.t1,.t2{left:1.6rem;font-size:1.8rem}.t1{top:35.4rem}.t2{top:77.4rem}.t3{left:1.6rem;top:104.8rem;width:19.6rem}.t4{left:22.8rem;top:104.8rem}
+.p2{left:calc(19.5rem - 50vw);top:52.4rem;width:100vw;height:24rem}
+.p4{left:calc(19.5rem - 50vw);top:81.8rem;width:calc(50vw + 2.1rem);height:22rem}
+.p5{left:22.8rem;top:81.8rem;width:calc(50vw - 3.3rem);height:22rem}
+.b1{left:1.6rem;top:111.2rem;width:35.8rem;height:5.6rem}
 @media(min-width:1000px){
-.s{height:129rem}
-.p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:65.6rem}
-h2{left:8rem;top:73.4rem;font-size:8.4rem}
-.c.c{font-size:2rem;width:auto;top:122rem}.t1.c{left:8rem;top:67.2rem;font-size:2.2rem}.t2{left:8rem}.t3{left:66.4rem}.t4{left:108.8rem}
-.p2{left:8rem;top:93.4rem;width:56rem;height:27.2rem}.p4{left:66.4rem;top:75.6rem;width:40rem;height:45rem}.p5{left:108.8rem;top:75.6rem;width:27.2rem;height:45rem}
-.b1{left:108.8rem;top:67.4rem;width:27.2rem;height:5.8rem;font-size:1.9rem}
+.s{height:112rem}
+/* picture and top tin (section above, same --q there) grow with the window; past 1.36 the shop goes on at the sides, mirrored */
+.p1{--q:min(var(--k),1.36);left:calc(72rem - 72rem*var(--q));width:calc(144rem*var(--q));height:60rem}
+.p1:is(.sl,.sr2){display:block;transform:scaleX(-1)}.p1.sl{left:calc(72.1rem - 216rem*var(--q))}.p1.sr2{left:calc(71.9rem + 72rem*var(--q))}
+h2{left:8rem;top:65.8rem;font-size:8rem}
+.c.c{font-size:2rem;width:auto;top:105.4rem}.t1.c{left:8rem;top:61.4rem;font-size:2.2rem}.t2{left:8rem}.t3{left:66.4rem}.t4{left:108.8rem}
+.p2{left:8rem;top:84.2rem;width:56rem;height:20rem}.p4{left:66.4rem;top:69rem;width:40rem;height:35.2rem}.p5{left:108.8rem;top:69rem;width:27.2rem;height:35.2rem}
+.b1{left:108.8rem;top:61.8rem;width:27.2rem;height:5.8rem;font-size:1.9rem}
 }
 </style>

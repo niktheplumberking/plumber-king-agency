@@ -2,6 +2,7 @@
 // 03 The way of the rain: while you scroll, water runs along the gutter, down the pipe, and every part it passes gets its name (scripts/oluci.ts).
 // m / w = phone / desktop: line to the part, its dot, place of the name [left, top, width, align] in the units of the picture (390 / 1440 wide, x 0.1)
 import Pic from '../kit/Pic.astro';
+import Edge from '../bager/Edge.astro'; import ground from '../../assets/in/oluci-run4.webp';
 type V = { l: string; c: [number, number]; n: [number, number, number, string]; t: number };
 const PARTS: { n: string; m?: V; w: V }[] = [
   { n: 'Završni deo', w: { l: 'M46 270V358', c: [46, 358], n: [2.4, 23.6, 20, 'left'], t: .05 } },
@@ -22,6 +23,7 @@ const box = (k: string, v?: V) => (v ? `--${k}x:${v.n[0]}em;--${k}y:${v.n[1]}em;
 ---
 <section class="sec s" id="put-kise" aria-labelledby="put-kise-h">
   <div class="stage" data-rain>
+    <Edge src={ground} side="left" s={.013} n={70} b={.81} class="run1" /><Edge src={ground} side="left" s={.066} n={14} a={.81} class="run1" />
     <Pic d="in/oluci-run4" m="in/oluci-run4-m" w={1440} mw={390} alt="Ugao kuće: oluk duž strehe i cev koja vodi vodu do zemlje" class="p1" />
     <div class="map">
       {(['m', 'w'] as const).map((k) => (
@@ -52,14 +54,16 @@ li{font:850 1.8em/1.2 var(--head);font-stretch:108%;letter-spacing:-.012em;color
 /* em inside a name is 1.8 of the picture's: scale its place back */
 li{left:calc(var(--mx)/1.8);top:calc(var(--my)/1.8);width:calc(var(--mw)/1.8)}
 .t9{position:absolute;left:11.8em;top:22.4em;width:7.3em;font:900 2em/1.15 var(--head);font-stretch:112%;letter-spacing:-.02em;color:var(--ink);text-align:left}
+@media(min-width:600px) and (max-width:999px){.s,.p1,.map{height:max(66.4rem,123vw)}.t9{left:.8em;top:21.6em;font-size:1.5em}}
 @media(min-width:1000px){
-.s{height:103rem;background:#EDEDEB}
-.p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:103rem}
-.map{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:103rem;font-size:1rem}
-.v-m{display:none}.v-w{display:block;width:144rem;height:103rem}
+/* the house stands at 93 % of the design at the window's right edge, names and water with it; on the left the sky runs on */
+.s{height:95.8rem;background:#EDEDEB}
+.p1,.map{left:auto;right:calc(-1*var(--e));width:133.92rem;height:95.8rem}.map{font-size:1rem}
+.run1{--w:133.92rem;left:calc(10.13rem + var(--e));top:0;width:0;height:95.8rem}
+.v-m{display:none}.v-w{display:block;width:133.92rem;height:95.79rem}
 .w1{stroke-width:15}.w2{stroke-width:4}.drop{stroke-width:4}
-li,li.wide{display:block;left:calc(var(--dx)/2.4);top:calc(var(--dy)/2.4);width:calc(var(--dw)/2.4);text-align:var(--da);font-size:2.4rem}
-.t9{left:15.6rem;top:49.2rem;width:86rem;font:900 9.2rem/1.04 var(--head);letter-spacing:-.184rem;font-stretch:112%}
+li,li.wide{display:block;left:calc(var(--dx)/2.4*.93);top:calc(var(--dy)/2.4*.93);width:calc(var(--dw)/2.4*.93);text-align:var(--da);font-size:2.4rem}
+.t9{left:14.5rem;top:45.8rem;width:84rem;font:900 8.6rem/1.04 var(--head);letter-spacing:-.184rem;font-stretch:112%}
 }
 @media(min-width:1000px) and (max-width:1359px){li.wide{margin-left:4.2rem}}
 </style>

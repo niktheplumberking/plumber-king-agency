@@ -1,6 +1,6 @@
 ---
 // 05 Three measures to fill in; the tape on the photo shows where each one is taken (scripts/vrata.ts). Section 06 shows and sends them.
-import Pic from '../kit/Pic.astro';
+import Wide from './Wide.astro';
 const FIELDS = [
   { k: 'w', label: 'Širina', v: 91, min: 40, max: 300 },
   { k: 'h', label: 'Visina', v: 205, min: 100, max: 350 },
@@ -9,7 +9,13 @@ const FIELDS = [
 ---
 <section class="sec s" id="tri-mere" aria-labelledby="tri-mere-h">
   <div class="stage">
-    <Pic d="in/vrata-n-open" m="in/vrata-n-open-m" w={720} mw={390} alt="Prazan otvor za vrata u omalterisanom zidu" class="p1" />
+    <div class="scene"><div class="in">
+      <Wide tl={11} tr={11} d="in/vrata-n-open" m="in/vrata-n-open-m" w={720} mw={390} alt="Prazan otvor za vrata u omalterisanom zidu" class="p1" />
+      <div class="photo" data-tape aria-hidden="true">
+          <i class="hh" data-on="h"></i><i class="dot d1"></i><i class="dot d2"></i><i class="ww" data-on="w"></i><i class="dd" data-on="d"></i>
+          <span class="lb lh" data-on="h">Visina</span><span class="lb lw" data-on="w">Širina</span><span class="lb ld" data-on="d">Debljina zida</span>
+        </div>
+    </div></div>
     <h2 class="h1" id="tri-mere-h" data-reveal="1" data-fx="lines">Tri mere</h2>
     <p class="t1" data-reveal="2" data-fx="fade">Mere su primer. Upišite svoje.</p>
     <div class="g">
@@ -20,16 +26,12 @@ const FIELDS = [
     </div>
     <p class="err" id="mera-e" role="alert" data-mere-err></p>
     <p class="t8">Visinu merite od gotovog poda. Ako pod tek dolazi, smanjiće otvor.</p>
-    <div class="photo" data-tape aria-hidden="true">
-      <i class="hh" data-on="h"></i><i class="dot d1"></i><i class="dot d2"></i><i class="ww" data-on="w"></i><i class="dd" data-on="d"></i>
-      <span class="lb lh" data-on="h">Visina</span><span class="lb lw" data-on="w">Širina</span><span class="lb ld" data-on="d">Debljina zida</span>
-    </div>
   </div>
 </section>
 <script>import '../../scripts/vrata';</script>
 <style>
 .s{height:75rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:26.8rem;width:100vw;height:36rem}
+.scene{left:calc(19.5rem - 50vw);top:26.8rem;width:100vw;height:36rem;overflow:clip}.in,.p1{position:absolute;inset:0}.in{left:calc(50% - 19.5rem);right:auto;width:39rem}
 .h1{left:2rem;top:4.8rem;width:36.6rem;font:900 5.6rem/1.04 var(--head);font-stretch:112%;letter-spacing:-.112rem;color:var(--ink);text-align:left}
 .t1{left:2rem;top:11.2rem;width:35rem;font:500 1.8rem/1.5 var(--head);color:var(--text);text-align:left}
 .t8{left:2rem;top:64.8rem;width:35rem;font:600 1.7rem/1.45 var(--head);color:var(--ink);text-align:left}
@@ -43,7 +45,7 @@ const FIELDS = [
 .val:has([aria-invalid]){border-color:#C0392B}
 .err{left:1.6rem;top:24.4rem;width:35.8rem;font:700 max(12px,1.5rem)/2rem var(--head);color:#B3261E}
 /* marks over the photo, in % of it, so they stay on the opening on every screen */
-.photo{left:calc(19.5rem - 50vw);top:26.8rem;width:100vw;height:36rem;pointer-events:none}.photo>*{position:absolute}
+.photo{position:absolute;inset:0;pointer-events:none}.photo>*{position:absolute}
 .hh,.ww,.dd{--c:#fff;--k:.24rem}
 .hh{--c:var(--btn);--k:.3rem;left:28.06%;top:7.8%;width:1.6rem;height:83.6%;margin-left:-.8rem;background:linear-gradient(var(--c),var(--c)) 50% 0/var(--k) 100% no-repeat,linear-gradient(var(--c),var(--c)) 0 0/100% var(--k) no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/100% var(--k) no-repeat}
 .dot{left:33.4%;width:33%;height:.2rem;background:radial-gradient(circle,#fff .1rem,transparent .11rem) 0 0/.7rem .2rem repeat-x}.d1{top:17.1%}.d2{top:84.6%}
@@ -54,7 +56,8 @@ const FIELDS = [
 .lh{right:74.1%;top:47.8%;width:6.4rem;padding:0}.lw{left:52.3%;top:40%;width:6.4rem;padding:0;margin-left:-3.2rem}.ld{left:40%;top:60.6%;width:10.6rem;padding:0}
 @media(min-width:1000px){
 .s{height:82rem}
-.p1{left:72rem;top:0;width:72rem;height:82rem}
+/* the opening stands in the middle of its half, the wall goes on to both sides; a very wide window makes the whole scene larger */
+.scene{left:72rem;top:0;width:calc(72rem + var(--e));height:82rem}.in{left:calc(50% - 36rem);width:72rem;scale:max(1,calc(var(--k)*.63));transform-origin:50% 60%}.p1{--fw:72;--x:22rem}
 .h1{left:8rem;top:8.4rem;width:60rem;font:900 9.6rem/1 var(--head);letter-spacing:-.192rem;font-stretch:112%}
 .t1{left:8.4rem;top:19.6rem;width:56rem;font:500 2.2rem/1.45 var(--head)}
 .t8{left:8.4rem;top:61.2rem;width:55.6rem;font:600 2.1rem/1.5 var(--head)}
@@ -62,7 +65,6 @@ const FIELDS = [
 .f{left:8.4rem;width:55.6rem;height:7.2rem}.f1{top:28rem}.f2{top:38rem}.f3{top:48rem}
 .f label{left:0;width:31.6rem;font:800 2.8rem/7.2rem var(--head);font-stretch:106%;letter-spacing:-.05rem}
 .val{left:31.6rem;top:0;width:24rem;height:7.2rem;font:900 3.2rem/6.8rem var(--head);font-stretch:106%;gap:.8rem}.val input{height:6.8rem}
-.photo{left:72rem;top:0;width:72rem;height:82rem}
 .hh{--k:.4rem;left:26.53%;top:17.3%;width:2.4rem;height:70.2%;margin-left:-1.2rem}
 .dot{left:32.6%;width:34.7%;height:.3rem;background:radial-gradient(circle,#fff .15rem,transparent .16rem) 0 0/.9rem .3rem repeat-x}.d1{top:25.7%}.d2{top:79.9%}
 .ww{--k:.3rem;left:32.4%;top:51.5%;width:35.1%;height:2.6rem;margin-top:-1.3rem}.dd{--k:.4rem;left:32.1%;top:71.3%;width:5.6%;height:2.5rem;margin-top:-1.25rem;transform:skewY(-7.5deg)}

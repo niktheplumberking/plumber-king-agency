@@ -14,14 +14,14 @@ import { SITE, SHOW } from '../../data/site';
         <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6D7178" /><stop offset=".5" stop-color="#8D9197" /><stop offset="1" stop-color="#A9AEB4" /></linearGradient>
         <linearGradient id="hc" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#04182F" stop-opacity="0" /><stop offset=".5" stop-color="#04182F" stop-opacity=".45" /><stop offset="1" stop-color="#04182F" stop-opacity="0" /></linearGradient>
         <pattern id="hr" x="-4" width="44" height="40" patternUnits="userSpaceOnUse"><rect width="9" height="40" fill="#000" opacity=".16" /><rect x="9" width="3" height="40" fill="#fff" opacity=".1" /></pattern>
-        <clipPath id="hk"><path d="M720 168L1440 348V1150H0V348Z" /></clipPath>
+        <clipPath id="hk"><path d="M720 168L2440 598V1010H-1000V598Z" /></clipPath>
       </defs>
-      <g clip-path="url(#hk)"><path fill="url(#hw)" d="M0 160H1440V1150H0z" /><path fill="url(#hr)" d="M0 168H1440V1150H0z" /><ellipse cx="720" cy="660" rx="760" ry="430" fill="url(#hg)" /></g>
-      <path fill="url(#hv)" d="M0 920H1440V1150H0z" />
-      <path class="roof-sh" data-in d="M-40 346L720 156L1480 346" stroke="#05070B" stroke-opacity=".3" stroke-width="64" transform="translate(0 26)" />
-      <g class="roof" data-in><path d="M-40 346L720 156L1480 346" stroke="#E4E9F0" stroke-width="30" /><path d="M-40 372L720 182L1480 372" stroke="#2FA3DC" stroke-width="8" /></g>
-      <path d="M112 334V478M240 302V478M1200 302V478M1328 334V478" stroke="#C3CAD6" stroke-width="2" />
-      <path fill="url(#hf)" d="M0 1082H1440V1270H0z" /><path fill="url(#hc)" d="M0 1070H1440V1096H0z" />
+      <g clip-path="url(#hk)"><path fill="url(#hw)" d="M-1000 160H2440V1010H-1000z" /><path fill="url(#hr)" d="M-1000 168H2440V1010H-1000z" /><ellipse cx="720" cy="600" rx="760" ry="430" fill="url(#hg)" /></g>
+      <path fill="url(#hv)" d="M-1000 790H2440V1010H-1000z" />
+      <path class="roof-sh" data-in d="M-1000 586L720 156L2440 586" stroke="#05070B" stroke-opacity=".3" stroke-width="64" transform="translate(0 26)" />
+      <g class="roof" data-in><path d="M-1000 586L720 156L2440 586" stroke="#E4E9F0" stroke-width="30" /><path d="M-1000 612L720 182L2440 612" stroke="#2FA3DC" stroke-width="8" /></g>
+      <path d="M112 334V438M240 302V438M1200 302V438M1328 334V438" stroke="#C3CAD6" stroke-width="2" />
+      <path fill="url(#hf)" d="M-1000 942H2440V1270H-1000z" /><path fill="url(#hc)" d="M-1000 930H2440V956H-1000z" />
     </svg>
     <svg class="wall only-m" viewBox="0 0 390 1200" fill="none" aria-hidden="true">
       <defs>
@@ -44,6 +44,7 @@ import { SITE, SHOW } from '../../data/site';
     <a class="card rate" href="/recenzije/"><b>{SITE.rating.value}</b><Stars n={4.8} class="st" /><span class="g">na Google-u</span><span class="t"><strong>Pročitajte {SITE.rating.count} ocene →</strong><span><span class="only-m-i">Google, </span>stanje {SITE.rating.date}</span></span></a>
     <div class="card hrs only-d"><strong>Ruma i okolina</strong><p>Pon–pet 7–16<br />Subota 7–13</p></div>
 
+    <div class="scene">
     <div class="door"><div class="view"><Pic d="hall" m="hall-m" w={772} mw={326} alt="Magacin sa otvorenim vratima: palete sa džakovima, kante boje i građevinski materijal" now class="hall" /></div><i class="jamb"></i></div>
     <svg class="wall only-d" viewBox="0 0 1440 1270" fill="none" aria-hidden="true"><defs>
       <linearGradient id="di" x1="0" y1="0" x2="0" y2="1"><stop stop-opacity=".5" /><stop offset="1" stop-opacity="0" /></linearGradient><linearGradient id="dl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7B7D7F" /><stop offset="1" stop-color="#8D9197" /></linearGradient><linearGradient id="dm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7B7D7F" stop-opacity="0" /><stop offset="1" stop-color="#7B7D7F" /></linearGradient>
@@ -54,7 +55,8 @@ import { SITE, SHOW } from '../../data/site';
     <Pic d="goods-buckets" m="goods-buckets" w={410} mw={186} alt="" class="pal l" now="low" />
     <Pic d="goods-boards" m="goods-boards" w={420} mw={186} alt="" class="pal r" now="low" />
     <div class="man" data-man><i class="msh"></i><Pic d="mwave" m="mwave" w={146} mw={96} alt="Maskota Metal Kolora maše sa praga magacina" class="mp" now="low" /></div>
-    <Art d="foam-steps-d" m="foam-steps-m" class="steps" />
+    </div>
+    <Art d="foam-steps-d" m="foam-steps-m" class="steps" />{['l', 'r'].map((s) => <Art d="foam-steps-d" m="foam-steps-m" class={`steps ${s}`} />)}
   </div>
 </section>
 <style>
@@ -81,13 +83,15 @@ import { SITE, SHOW } from '../../data/site';
 .man{position:absolute;left:17.2rem;top:63.6rem;width:9.6rem;height:17.2rem}.mp{position:absolute;inset:0;transform-origin:50% 100%}
 .msh{position:absolute;left:-1rem;bottom:-1.6rem;width:11.4rem;height:3.6rem;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.3) 60%,transparent)}
 .steps{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-@media(max-width:999px){.steps{left:50%;width:max(100vw,39rem);transform:translateX(-50%)}}
+.steps.l{left:-38.95rem}.steps.r{left:38.95rem} /* the row goes on to the window's edges */
 @media(min-width:1000px){
-.hero{background:#A9AEB4;height:127rem}.sky{height:40rem}
-.two{flex-direction:row;justify-content:center;gap:.19em}.h1{left:12rem;top:25.8rem;width:120rem;font-size:8.2rem;line-height:1.02}.only-d-i{display:inline}.only-m-i{display:none}
-.lead{left:37rem;top:44rem;width:70rem;font-size:2rem}
-.callw{left:44rem;top:52.4rem;width:56rem}
-.card{box-shadow:0 1.4rem 3rem rgba(0,0,0,.35);top:47.8rem;width:21.6rem;height:11.6rem}
+.hero{background:#A9AEB4;height:110.8rem}.sky{height:calc(40rem + .26*var(--e))}
+/* door, goods and helper are one picture: one size smaller, the floor under them stays one line */
+.scene{position:absolute;inset:0;scale:.8;transform-origin:50% 38.8rem}
+.two{flex-direction:row;justify-content:center;gap:.19em}.h1{left:12rem;top:23.2rem;width:120rem;font-size:7.5rem;line-height:1.02}.only-d-i{display:inline}.only-m-i{display:none}
+.lead{left:37rem;top:39.8rem;width:70rem;font-size:2rem}
+.callw{left:44rem;top:47.4rem;width:56rem}
+.card{box-shadow:0 1.4rem 3rem rgba(0,0,0,.35);top:43.8rem;width:21.6rem;height:11.6rem}
 .rate{left:8rem}.rate b{top:.8rem;font-size:4.6rem;line-height:1.1}.rate .st{left:10.6rem;top:2.2rem;font-size:max(12px,1.5rem)}.rate .g{display:block;left:10.6rem;top:4rem;font:600 max(12px,1.4rem)/1.45 var(--head)}
 .rate .t{left:1.8rem;top:6.2rem;font-weight:500;line-height:1.45}
 .hrs{left:114.4rem;padding:1.2rem 2rem}.hrs strong{font:800 1.7rem/1.45 var(--head);display:block}.hrs p{font-size:max(12px,1.5rem);color:var(--text);margin-top:.5rem}
@@ -96,6 +100,7 @@ import { SITE, SHOW } from '../../data/site';
 .jamb{display:block;position:absolute;right:0;top:3.4rem;width:1.6rem;bottom:0;background:#D5DBE4}
 .pal.l{left:-6.4rem;top:88rem;width:41rem;height:31.6rem}.pal.r{left:108.6rem;top:88.2rem;width:42rem;height:31.4rem}
 .man{left:80rem;top:86.6rem;width:14.6rem;height:26.2rem}.msh{left:-1.5rem;width:17.5rem}
+.steps{top:auto;bottom:0;height:127rem}.steps.l{left:-143.95rem}.steps.r{left:143.95rem}
 }
 @media(hover:hover){.rate strong{transition:color .3s var(--ease)}.rate:hover strong{color:var(--btn-d);text-decoration:underline;text-underline-offset:.3em}}
 </style>

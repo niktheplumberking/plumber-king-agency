@@ -49,6 +49,7 @@ if (mix) {
       o[i + 3] = cover * (from && to ? 1 : from ? 1 - k : k);
     }
     m.ctx.putImageData(img, 0, 0);
+    if (m.ctx.canvas === mix!.querySelectorAll('canvas')[0]) (mix!.querySelectorAll('canvas')[2] as HTMLCanvasElement).getContext('2d')!.putImageData(img, 0, 0); // the same grains again, on to the window's edge
   }
   async function next() {
     if (busy || !want) return;

@@ -7,6 +7,7 @@ import Pill from '../kit/Pill.astro';
 <section class="sec s" aria-labelledby="hero-h">
   <div class="stage">
     <Pic d="in/toniranje-bg-d1" m="in/toniranje-bg-m1" w={1440} mw={390} alt="Kap crvene boje pada u belu boju" class="p1" now />
+    <Pic d="in/toniranje-bg-d1" w={1440} alt="" class="p2" now="low" />
     <h1 class="h1" id="hero-h" data-enter="1" data-fx="lines">Toniranje <br class="bm" />boja <br class="bd" /> u Rumi</h1>
     <p class="t1" data-enter="2">Donesite broj nijanse ili je <br class="bm" />izaberite na ton karti.</p>
     <Pill kind="p" class="c1" data-enter="3">Pozovite pre dolaska<span class="only-d">: 064 852 0101</span></Pill>
@@ -21,13 +22,15 @@ import Pill from '../kit/Pill.astro';
 .t1{left:3rem;top:37.8rem;width:33rem;font:650 1.9rem/1.35 var(--head);color:var(--ink);text-align:center}
 .c1{left:2rem;top:44.2rem;width:35rem;height:6.2rem;font-size:2rem;font-stretch:108%}
 .b1{left:2rem;top:51.6rem;width:35rem;height:5.4rem;font-size:1.8rem}
+.p2{display:none}
 @media(max-width:999px){.p1 :global(img){object-fit:fill}} /* tablets: picture and text keep their heights */
 @media(min-width:1000px){
-.s{height:89rem}
-.p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:89rem}
-.h1{left:12rem;top:35.6rem;width:120rem;font:900 13.8rem/.96 var(--head);letter-spacing:-.276rem;font-stretch:112%}
-.t1{left:32rem;top:64.2rem;width:80rem;font:650 2.8rem/1.35 var(--head)}
-.c1{left:36.8rem;top:71.2rem;width:49.4rem;height:7.2rem;font-size:2.1rem;font-stretch:112%}
-.b1{left:87.8rem;top:71.2rem;width:19.4rem;height:7.2rem;font-size:1.9rem}
+.s{height:85rem}
+.p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:85rem}.p1 :global(img){object-fit:fill} /* its lower edge is the upper edge of the next picture */
+.p2{display:block;left:0;top:0;width:144rem;height:89rem;mask-image:radial-gradient(circle at 72rem 23.6rem,#000 14rem,transparent 26rem)} /* the drop itself stays round */
+.h1{left:12rem;top:33.4rem;width:120rem;font:900 13.4rem/.96 var(--head);letter-spacing:-.268rem;font-stretch:112%}
+.t1{left:32rem;top:60.8rem;width:80rem;font:650 2.8rem/1.35 var(--head)}
+.c1{left:36.8rem;top:67.6rem;width:49.4rem;height:7.2rem;font-size:2.1rem;font-stretch:112%}
+.b1{left:87.8rem;top:67.6rem;width:19.4rem;height:7.2rem;font-size:1.9rem}
 }
 </style>

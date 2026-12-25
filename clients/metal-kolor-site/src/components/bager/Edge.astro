@@ -1,0 +1,17 @@
+---
+// Beside the frame the ground runs on to the window's edge: the outer strip of the picture (share `s` of its width), mirrored again and again.
+// a / b: only from this to that share of the height (a strip can be wider where nothing stands in it, so nothing is seen to repeat).
+// Place it like the picture (top, height, --w = the picture's width) with a class; only on the desktop.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+interface Props { src: ImageMetadata; side: 'left' | 'right'; s: number; n: number; a?: number; b?: number; class?: string; [k: string]: any }
+const { src, side, s, n, a = -.1, b = 1.1, class: cls, ...rest } = Astro.props;
+const img = await getImage({ src, width: Math.round(src.width * s), height: src.height, fit: 'cover', position: side, format: 'webp', quality: 62 });
+---
+<div class:list={['run', side, 'only-d', cls]} style={`--s:${s};--a:${a * 100}%;--b:${b * 100}%;--u:url(${img.src})`} aria-hidden="true" {...rest}>{Array.from({ length: n }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
+<style>
+.run{position:absolute}.run i{-webkit-mask:var(--m);mask:var(--m);--m:linear-gradient(transparent calc(var(--a) - 1.5%),#000 calc(var(--a) + 1.5%) calc(var(--b) - 1.5%),transparent calc(var(--b) + 1.5%));position:absolute;top:0;height:100%;width:calc(var(--w)*var(--s) + .15rem)}
+.left i{right:calc(var(--w)*var(--s)*var(--i) - .15rem)}.right i{left:calc(var(--w)*var(--s)*var(--i) - .15rem)}
+.run i:nth-child(odd){transform:scaleX(-1)}
+@media(min-width:1000px){.run i{background:var(--u) 0 0/100% 100% no-repeat}}
+</style>

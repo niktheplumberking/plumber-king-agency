@@ -10,6 +10,7 @@ import { SITE } from '../../data/site';
   <div class="stage">
     <div class="house">
       <Pic d="in/onama-bg-d1" m="in/onama-bg-m1" w={1440} mw={390} alt="Farbara Metal Kolor u Rumi iznutra: prodavac za pultom, police sa bojama i alatom" class="photo" now />
+      {['sl', 'sr2'].map((s) => <Pic d="in/onama-bg-d1" m="in/onama-bg-m1" w={1440} mw={390} alt="" class={`photo ${s}`} />)}
       <div class="door" aria-hidden="true"><i data-shutter></i></div>
       <svg class="only-m" viewBox="0 0 390 1000" fill="none" aria-hidden="true"><path d="M5 527.5L195 480L385 527.5V543.5L195 496L5 543.5Z" fill="#E4E9F0"/><path d="M5 543.5L195 496L385 543.5V549.5L195 502L5 549.5Z" fill="#2FA3DC"/></svg>
       <svg class="only-d" viewBox="0 0 1440 1060" fill="none" aria-hidden="true"><path d="M316 441L720 340L1124 441V471L720 370L316 471Z" fill="#E4E9F0"/><path d="M316 471L720 370L1124 471V480L720 379L316 480Z" fill="#2FA3DC"/></svg>
@@ -24,6 +25,7 @@ import { SITE } from '../../data/site';
 .s{--u:calc(100vw / 39);height:calc(37.5rem + 58.7*var(--u));background:#fff;color:#fff}.stage{height:100%}.stage>*{position:absolute}
 .house{left:calc(19.5rem - 50vw);top:calc(37.5rem - 37.5*var(--u));width:100vw;height:calc(100*var(--u))}.house>*{position:absolute;left:0;top:0;width:100%;height:100%}
 .photo :global(img){width:100%;height:100%;object-fit:fill}
+.sl,.sr2{display:none}
 /* the opening in the wall, exactly as in the picture */
 .door{clip-path:polygon(7.18% 54.85%,50% 50.85%,92.95% 54.85%,92.95% 90.37%,7.18% 90.37%)}
 .door i{display:none;position:absolute;left:0;right:0;top:50%;bottom:9.6%;background:linear-gradient(transparent calc(100% - 1.6rem),#4C5563 0 calc(100% - 1.3rem),#7D8795 0),repeating-linear-gradient(#EEF1F5 0,#C6CDD7 1.3rem,#8B95A3 1.7rem,#5F6977 1.8rem,#EEF1F5 1.9rem);box-shadow:0 1.4rem 2.4rem rgba(4,12,26,.6)}
@@ -32,13 +34,18 @@ h1{left:.6rem;top:13rem;width:37.8rem;font-size:4.7rem}
 .lead{left:2rem;top:23.6rem;width:35rem;font-weight:600;text-align:center}
 .call,.way{top:30.4rem;width:17rem;height:5.6rem}.call{left:2rem}.way{left:20rem}
 .call :global(>span){display:flex;align-items:center;gap:1rem}.call :global(.ic){color:var(--btn);font-size:2.2rem}.call b{font-weight:inherit}.call .bd{display:none}
+/* tablet: the house grows to 1.4 at most, wall and sill are drawn out to the window's edge */
+@media(min-width:600px) and (max-width:999.98px){.s{--u:min(calc(100vw / 39),1.4rem)}.house{left:calc(19.5rem - 19.5*var(--u));width:calc(39*var(--u))}
+.house>.sl,.house>.sr2{display:block;transform:scaleX(-24);transform-origin:.05rem 50%}.house>.sr2{transform-origin:calc(100% - .05rem) 50%}}
 @media(min-width:1000px){
-.s{--u:1rem;height:106rem}
-.house{left:calc(-1*var(--e));top:0;width:calc(144rem + 2*var(--e));height:106rem}
+.s{--u:1rem;height:91rem}
+/* the whole house a little smaller, so that it stands in one screen; at the sides its outermost strip (bare wall and sill) is drawn out to the window's edge */
+.house{left:10.1rem;top:-.1rem;width:123.8rem;height:91.2rem}
+.house>.sl,.house>.sr2{display:block;transform:scaleX(-14);transform-origin:.05rem 50%;pointer-events:none}.house>.sr2{transform-origin:123.75rem 50%}
 .door{clip-path:polygon(27.78% 45.33%,50% 37.83%,72.22% 45.33%,72.22% 88.11%,27.78% 88.11%)}.door i{top:37%;bottom:11.8%}
-h1{left:6rem;top:17.2rem;width:132rem;font-size:9rem;white-space:nowrap}
-.lead{left:27rem;top:27.6rem;width:90rem;font-size:2.3rem}
-.call,.way{top:81.4rem;width:28.4rem;height:6.2rem}.call{left:8rem;font-size:2rem}.way{left:107.6rem;font-size:1.9rem}
+h1{left:6rem;top:14.6rem;width:132rem;font-size:8.2rem;white-space:nowrap}
+.lead{left:27rem;top:23.5rem;width:90rem;font-size:2.3rem}
+.call,.way{top:70.6rem;width:27.4rem;height:6.2rem}.call{left:15.4rem;font-size:2rem}.way{left:101.6rem;font-size:1.9rem}
 .call .bm{display:none}.call .bd{display:inline}
 }
 </style>

@@ -7,6 +7,7 @@ import Stars from '../kit/Stars.astro';
 ---
 <section class="sec s" aria-labelledby="hero-h">
   <div class="stage">
+    <div class="only-d more"><Pic d="in/zidovi-bg-d1" w={1440} alt="" class="pm" now="low" /></div>
     <Pic d="in/zidovi-bg-d1" m="in/zidovi-bg-m1" w={1440} mw={390} alt="Napola okrečen zid, valjak naslonjen na zid i kanta svetloplave boje" class="p1" now />
     <h1 class="h1" id="hero-h" data-enter="1" data-fx="lines">Boje za <br />zidove</h1>
     <p class="t1" data-enter="2">Bela za plafon, periva za hodnik, nijansa za dnevnu sobu. Recite koju prostoriju krečite.</p>
@@ -31,14 +32,18 @@ import Stars from '../kit/Stars.astro';
 .v1 :global(path){fill:var(--yellow)}
 .t2{display:none}
 @media(min-width:1000px){
-.s{height:104rem}
-.p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:104rem}
-.h1{left:10rem;top:20.6rem;width:78rem;font:900 15.2rem/.98 var(--head);letter-spacing:-.304rem;font-stretch:112%}
-.t1{left:10.6rem;top:52.8rem;width:64rem;font:600 2.6rem/1.42 var(--head)}
-.c1{left:10rem;top:63.6rem;width:46rem;height:7.2rem;font-size:2.6rem}
-.b1{left:57.6rem;top:63.6rem;width:25.4rem;height:7.2rem;font-size:1.8rem;display:inline-flex}
-.x1{left:10rem;top:73.4rem;width:59.4rem;height:4.8rem;background:var(--ink);border-radius:.6rem;display:block}
-.v1{left:12rem;top:74.8rem;width:11.5rem;height:2rem;display:block}
-.t2{left:24.8rem;top:74.3rem;width:44rem;font:600 max(12px,1.6rem)/3rem var(--head);color:#fff;text-align:left;white-space:nowrap;display:block}
+.s{height:88rem}
+.p1{left:auto;width:var(--w);height:calc(.7222*var(--w));right:calc(-1*var(--e));top:var(--t)}
+.h1{left:10rem;top:16rem;width:78rem;font:900 15.2rem/.98 var(--head);letter-spacing:-.304rem;font-stretch:112%}
+.t1{left:10.6rem;top:48.2rem;width:64rem;font:600 2.6rem/1.42 var(--head)}
+.c1{left:10rem;top:59rem;width:46rem;height:7.2rem;font-size:2.6rem}
+.b1{left:57.6rem;top:59rem;width:25.4rem;height:7.2rem;font-size:1.8rem;display:inline-flex}
+.x1{left:10rem;top:68.8rem;width:59.4rem;height:4.8rem;background:var(--ink);border-radius:.6rem;display:block}
+.v1{left:12rem;top:70.2rem;width:11.5rem;height:2rem;display:block}
+.t2{left:24.8rem;top:69.7rem;width:44rem;font:600 max(12px,1.6rem)/3rem var(--head);color:#fff;text-align:left;white-space:nowrap;display:block}
+/* very wide window: the side wall in the left corner gets wider, so the roller and the bucket both stay in the picture */
+.more{left:calc(-1*var(--e));top:var(--t);width:calc(144.6rem + 2*var(--e) - var(--w));height:calc(.7222*var(--w));overflow:hidden}
+.pm{position:absolute;left:100%;width:var(--w);height:100%;transform-origin:0 0;transform:scaleX(calc(-1*tan(atan2(calc(144.6rem + 2*var(--e) - var(--w)),4rem))))}
+.stage{--w:min(144rem + 2*var(--e),172rem);--t:calc((88rem - .7222*var(--w))*.86)}
 }
 </style>

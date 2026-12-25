@@ -1,10 +1,10 @@
 ---
 // 3 One room with three jobs in it. Desktop: one photo with name tags, the tag lights up with its column. Phone: a photo per job.
-import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro'; import Labs from './Labs.astro';
+import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro'; import Wide from '../vrata/Wide.astro'; import Labs from './Labs.astro';
 ---
 <section class="sec s" id="sta-pravite" aria-labelledby="sta-pravite-h">
   <div class="stage">
-    <div class="room"><Pic d="in/gips-room-d" m="in/gips-c-4ee3f9c3" w={1440} mw={390} alt="Soba u izgradnji: obloga na zidu od cigle, pregradni zid sa vunom i spušten plafon" class="p1" />
+    <div class="room"><Wide d="in/gips-room-d" m="in/gips-c-4ee3f9c3" w={1440} mw={390} alt="Soba u izgradnji: obloga na zidu od cigle, pregradni zid sa vunom i spušten plafon" class="p1" ls={8} rs={34} ri={19.2} rt={2} />
       <Labs class="only-d" w={1440} h={800} s={20} th={40} l={[['obloga', 166, 226, 302, 400], ['pregradni zid', 520, 330, 592, 452], ['spušten plafon', 790, 94, 712, 150]]} /></div>
     <i class="x4 only-d"></i>
     <h2 class="h1" id="sta-pravite-h" data-reveal="1" data-fx="up">Šta pravite?</h2>
@@ -26,12 +26,14 @@ import Btn from '../kit/Btn.astro'; import Pic from '../kit/Pic.astro'; import L
 .pm{position:absolute;left:calc(19.5rem - 50vw);top:0;width:100vw;height:19.6rem}
 h3{font:900 3.1rem/3.6rem var(--head);font-stretch:110%;letter-spacing:-.07rem}.pr{margin:.2rem 0 0 .1rem;font:900 2rem/2.8rem var(--head);font-stretch:108%;color:var(--btn)}.tx{margin:.4rem 0 0 .1rem;font:500 1.65rem/1.45 var(--head);color:var(--text)}
 .b1{left:1.6rem;top:124.6rem;width:35.8rem;height:5.6rem;font-size:1.7rem;display:inline-flex!important}
+/* on a tablet the photo itself is as wide as the window */
+@media(max-width:999.98px){.p1 :global(.sd){display:none}}
 @media(min-width:1000px){
-.s{height:112rem}
-.room{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:80rem}.x4{left:calc(-1*var(--e));top:69rem;width:calc(144rem + 2*var(--e));height:43rem;background:#F1F1EF}
-.h1{left:7.8rem;top:73.8rem;width:70rem;font-size:7.6rem;line-height:1}
-.t4{left:96rem;top:74.2rem;width:40rem;font:600 1.9rem/1.5 var(--head);color:var(--ink)}
-.list{left:8rem;top:87.2rem;width:134rem;display:flex}li,li:nth-child(n+2){width:44rem;height:auto;padding:0}.pm{display:none}
+.s{height:95rem}.p1{--fw:126.72;--x:calc(8.64rem + var(--e))}
+.room{left:8.64rem;width:126.72rem;height:70.4rem}.x4{left:calc(-1*var(--e));top:57rem;width:calc(144rem + 2*var(--e));height:38rem;background:#F1F1EF}
+.h1{left:7.8rem;top:60.6rem;width:70rem;font-size:7.6rem;line-height:1}
+.t4{left:96rem;top:61rem;width:40rem;font:600 1.9rem/1.5 var(--head);color:var(--ink)}
+.list{left:8rem;top:70.6rem;width:134rem;display:flex}li,li:nth-child(n+2){width:44rem;height:auto;padding:0}.pm{display:none}
 h3{font-size:4rem;line-height:4.6rem;letter-spacing:-.09rem;white-space:nowrap}.pr{margin:.6rem 0 0;font-size:2.5rem;line-height:3.4rem}.tx{margin:1rem 0 0;width:39rem;font-size:1.9rem;line-height:1.5}
 .b1{display:none!important}
 }

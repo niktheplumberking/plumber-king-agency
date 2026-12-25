@@ -18,7 +18,9 @@ ready.then(() => {
   const grow = (p: number) => (1 / (1 + FAR * (1 - brake(p))) - small) / (1 - small);
   const tl = gsap.timeline({ scrollTrigger: {
     trigger: road, scrub: 0.8,
-    start: () => (desk() ? 'top 44%' : 'top 50%'), end: () => (desk() ? 'bottom 78%' : 'top 4%'), // asked again after a resize
+    // Desktop: measured from the section, the photo reaches out of it. Asked again after a resize.
+    start: () => (desk() ? `top-=${road.getBoundingClientRect().top - root.getBoundingClientRect().top} 52%` : 'top 50%'),
+    end: () => (desk() ? `bottom-=${road.getBoundingClientRect().bottom - root.getBoundingClientRect().bottom} 92%` : 'top 4%'),
   } });
   tl.fromTo(van, { scale: small }, { scale: 1, duration: 1, ease: grow }, 0)
     .fromTo(hubs, { rotation: -ROLL * FAR }, { rotation: 0, duration: 1, ease: 'sine.out' }, 0);

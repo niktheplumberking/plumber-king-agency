@@ -68,6 +68,6 @@ ready.then(() => {
     scrollMoment(d ? s : s.querySelector('.room')!, (tl) => {
       tl.fromTo(s.querySelector('.veil'), { visibility: 'visible', xPercent: 8 }, { visibility: 'visible', xPercent: 101, duration: 6, ease: 'none' }, 0);
       steps.forEach((e, i) => tl.fromTo(e, { opacity: i ? 0.22 : 1 }, { opacity: 1, duration: 0.6 }, i * 0.95 + 0.1));
-    }, d ? 'top 25%' : 'top 62%', d ? 'bottom 100%' : 'top 12%');
+    }, d ? 'top 60%' : 'top 62%', d ? (innerHeight > 1.4 * s.offsetHeight ? 'top 25%' : 'bottom 92%') : 'top 12%');
   });
 });

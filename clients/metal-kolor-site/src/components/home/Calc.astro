@@ -16,6 +16,7 @@ const BANDS = [[0, 84.7], [15.3, 67.9], [32.1, 45.6], [54.4, 23], [77, 0]]; // r
     <h2 class="h" id="kalkulator-h">Koliko boje <br class="only-m" />treba za sobu?</h2>
     <p class="lead">Unesite mere zida i broj slojeva. Izdašnost prepišite sa kante.</p>
 
+    <div class="scene">
     <div class="rt" data-rt aria-hidden="true"><svg viewBox="0 0 2000 100" preserveAspectRatio="none"><path fill="#FBE79A" d={seg(20, 0).map((x) => `M${x} 0h50v100h-50z`).join('')} /><path fill="#F6D86B" d={seg(20, 1).map((x) => `M${x} 0h50v100h-50z`).join('')} /><path class="mk" d={marks(20, true).map((x) => `M${x} 100V50`).join('') + marks(20, false).map((x) => `M${x} 100V72`).join('')} /></svg></div>
     <div class="rl" data-rl aria-hidden="true"><svg viewBox="0 0 100 1000" preserveAspectRatio="none"><path fill="#FBE79A" d={seg(10, 0).map((y) => `M0 ${y}h100v50h-100z`).join('')} /><path fill="#F6D86B" d={seg(10, 1).map((y) => `M0 ${y}h100v50h-100z`).join('')} /><path class="mk" d={marks(10, true).map((y) => `M100 ${y}H50`).join('') + marks(10, false).map((y) => `M100 ${y}H72`).join('')} /></svg></div>
 
@@ -33,6 +34,7 @@ const BANDS = [[0, 84.7], [15.3, 67.9], [32.1, 45.6], [54.4, 23], [77, 0]]; // r
     </div>
     <div class="who only-d" data-who><i class="msh"></i><svg viewBox="0 0 176 100" aria-hidden="true"><path fill="#E2BB88" d="M0 0H176V100H0z" /><path fill="#D9AE78" d="M0 34H176V66H0z" /><path fill="#C99A62" d="M0 32H176V34H0zM0 66H176V68H0z" /><path fill="#B98148" d="M0 0H14V100H0zM162 0H176V100H162z" /></svg><div class="man" data-painter><Pic d="mpaint" w={346} alt="Maskota Metal Kolora valjkom kreči zid" /></div></div>
     <div class="grip only-d" data-grip role="slider" tabindex="0" aria-label="Veličina zida: strelice levo i desno menjaju širinu, gore i dole visinu" aria-valuemin="0.5" aria-valuemax="20" aria-valuenow="4" aria-valuetext="širina 4,0 m, visina 2,6 m" title="Povucite ugao zida"><svg viewBox="0 0 54 54" fill="none" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="#fff" stroke="#125FB4" stroke-width="5" /><path d="M18 36L36 18M27 17h10v10M27 37h-10v-10" stroke="#125FB4" stroke-width="3" /></svg></div>
+    </div>
 
     <div class="fields">
       {F.map((f) => (
@@ -55,7 +57,7 @@ const BANDS = [[0, 84.7], [15.3, 67.9], [32.1, 45.6], [54.4, 23], [77, 0]]; // r
 <style>
 .s{height:104rem;background:#D3E0EC linear-gradient(#EAF1F8,#D3E0EC) 0 0/100% 113rem no-repeat}
 .stage{height:100%;--L:5rem;--T:25.4rem;--W:31.2rem;--H:20.28rem}
-.stage>*{position:absolute}
+.stage>*,.scene>*{position:absolute}.scene{inset:0;pointer-events:none}.scene>*{pointer-events:auto}
 .only-d-i{display:none}
 .edge{position:absolute;left:0;top:0;width:100%;height:4.6rem;pointer-events:none}
 .h{left:1rem;top:4.8rem;width:37rem;font-size:4.2rem;white-space:nowrap}
@@ -98,18 +100,19 @@ label{position:absolute;inset:0;cursor:text}
 :global(html.motion) .s:not(.live) .base .band{opacity:0}
 :global(html.motion) .s:not(.live) .res{opacity:0}
 @media(min-width:1000px){
-.s{height:114rem;background-size:100% 121rem}
+.s{height:94rem;background-size:100% 101rem}
+.scene{scale:.8;transform-origin:50% 2.2rem} /* calc.ts reads this scale for the hand on the corner */
 .stage{--L:30rem;--T:33rem;--W:84rem;--H:54.6rem}
 .only-d-i{display:inline}.only-m-i{display:none}
 .edge{height:8rem}
-.h{left:12rem;top:8.8rem;width:120rem;font-size:7.6rem}
-.lead{left:27rem;top:18rem;width:90rem;font-size:2rem;line-height:1.45}
+.h{left:12rem;top:7.2rem;width:120rem;font-size:6.9rem}
+.lead{left:27rem;top:15.4rem;width:90rem;font-size:2rem;line-height:1.45}
 .rt{top:26.2rem;height:4rem}.rl{left:23.2rem;width:4rem}
 .door{right:2.6rem;width:19.8rem;height:43rem}
 .res{transform:translate(5rem,9rem)}
 .r1{font-size:2.4rem;line-height:1.45}.r1 br{display:none}
 .num{left:-.8rem;top:2.4rem}.num span{font-size:12.2rem;font-stretch:112%;letter-spacing:-.6rem}
-.r2{top:18.2rem;font-size:1.8rem}.r2 p{height:2.8rem}.fo{font-size:1.8rem;line-height:1.45}.fo :global(span){display:inline}
+.r2{top:18.2rem;font-size:2.2rem}.r2 p{height:3.2rem}.fo{font-size:2.2rem;line-height:1.45}.fo :global(span){display:inline}
 .who{left:114rem;top:87.6rem;width:0;height:0;transform-origin:0 0}.who>*{position:absolute}
 .msh{left:-1.4rem;top:-.8rem;width:26rem;height:2.4rem;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,.35) 60%,transparent)}
 .who svg{left:2.8rem;top:-10rem;width:17.6rem;height:10rem}
@@ -119,15 +122,15 @@ label{position:absolute;inset:0;cursor:text}
 .grip:focus-visible{border-radius:50%}
 .grip svg{transition:transform .35s var(--out)}
 .grip.on svg{transform:scale(1.1)}
-.fields{top:91.8rem}
+.fields{top:73.8rem}
 .f{width:24.4rem;height:8.6rem;top:0}.f-w{left:8rem}.f-h{left:33.9rem}.f-o{left:59.8rem}.f-n{left:85.7rem}.f-c{left:111.6rem;width:24.4rem}
 .t,.v{left:1.4rem}.t,.f:has([aria-invalid=true]) .t{top:1rem;font-size:max(12px,1.5rem)}.v,.f:has([aria-invalid=true]) .v{top:3.2rem;font-size:2.4rem}
 .err{left:.2rem;top:8.9rem;font-size:max(12px,1.4rem)}
 .st{position:absolute;right:.8rem;top:.8rem;opacity:0;transition:opacity .25s var(--ease)}
 .st button{display:block;width:3rem;height:3.2rem;border-radius:.4rem;font:800 2rem/1 var(--head);color:var(--btn);background:var(--pale);transition:background-color .25s var(--ease)}.st button+button{margin-top:.2rem}
 .f:hover .st,.f:focus-within .st{opacity:1}
-.b1,.b2,.b3{top:104.8rem;height:6rem;font-size:1.8rem;padding:0 1.6rem}.b1{left:31.3rem;width:33rem}.b2{left:65.7rem;width:25rem}.b3{left:92.1rem;width:20.6rem}
-.say{left:31.3rem;top:111.1rem;width:81.4rem;font-size:max(12px,1.5rem)}
+.b1,.b2,.b3{top:85.6rem;height:6rem;font-size:1.8rem;padding:0 1.6rem}.b1{left:31.3rem;width:33rem}.b2{left:65.7rem;width:25rem}.b3{left:92.1rem;width:20.6rem}
+.say{left:31.3rem;top:91.7rem;width:81.4rem;font-size:max(12px,1.5rem)}
 }
 @media(hover:hover){.f:hover{border-color:var(--btn)}.grip:hover svg{transform:scale(1.08)}.st button:hover{background:#CFE4F9}}
 @media(prefers-reduced-motion:reduce){.grip svg,.f,.st{transition:none}}

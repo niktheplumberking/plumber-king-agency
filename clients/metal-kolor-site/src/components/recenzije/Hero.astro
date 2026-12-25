@@ -8,6 +8,7 @@ const STAR = 'M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6
 <section class="sec s" data-painted>
   <div class="stage">
     <Pic d="in/recenzije-v-wall" m="in/recenzije-v-wallm" w={1440} mw={390} alt="" class="p1" now />
+    {['sl', 'sr2'].map((s) => <Pic d="in/recenzije-v-wall" w={1440} alt="" class={`p1 ${s}`} />)}
     <h1 class="h1" data-enter="3" data-fx="lines">Recenzije farbare <br class="bm" />Metal Kolor</h1>
     <!-- four stars and 0,8 of the fifth; the number says it in words -->
     <svg class="v" viewBox="0 0 590 112" fill="none" aria-hidden="true">
@@ -25,6 +26,7 @@ const STAR = 'M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6
 <style>
 .s{height:84rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
 .p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:84rem}
+.sl,.sr2{display:none}
 .h1{left:calc(19.5rem - 50vw);top:47.9rem;width:100vw;text-align:center;color:#fff;font:900 3.4rem/3.8rem var(--head);font-stretch:112%;white-space:nowrap;letter-spacing:-.07rem}
 .p2{left:2.3rem;top:13.5rem;width:35.3rem;height:31.9rem}
 .t2{left:2.4rem;top:56rem;width:34.2rem;font:600 1.7rem/1.45 var(--head);color:#fff;text-align:center}
@@ -40,17 +42,18 @@ const STAR = 'M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6
 .b2 :global(span){text-decoration:underline;text-underline-offset:.4rem;text-decoration-thickness:.15rem}
 @media(max-width:999px){.p1 :global(img){object-fit:fill}}
 @media(min-width:1000px){
-.s{height:98rem}
-.p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:98rem}
-.h1{left:12rem;top:66.5rem;width:120rem;font:900 5rem/6rem var(--head);letter-spacing:-.1rem;font-stretch:112%}
-.p2{left:27.1rem;top:15.8rem;width:90.5rem;height:48.6rem}
-.t2{left:32rem;top:74rem;width:80rem;font:600 2.1rem/1.45 var(--head)}
-.b1{left:42.4rem;top:79.2rem;width:28.6rem;height:6.2rem;font-size:1.9rem}
-.b2{left:73rem;top:79.2rem;width:28.6rem;height:6.2rem;font-size:1.9rem;background:rgba(10,50,100,.35);border-color:#fff}
-.v{left:42.5rem;top:15.8rem;width:59rem;height:11.2rem}
-.t1{left:12rem;top:26.4rem;width:120rem;font-size:39.6rem;line-height:31.7rem}
-.t1 span{display:inline;letter-spacing:-1.78rem}
-.t1 .od{padding:0;font-size:13.2rem;letter-spacing:-.4rem;margin-left:-4.4rem}
+.s{height:90rem}
+.p1{left:0;top:-8rem;width:144rem;height:98rem}
+.p1:is(.sl,.sr2){display:block;transform:scaleX(-1)}.p1.sl{left:-143.9rem}.p1.sr2{left:143.9rem} /* wide windows: the wall goes on, mirrored */
+.h1{left:12rem;top:58.1rem;width:120rem;font:900 5rem/6rem var(--head);letter-spacing:-.1rem;font-stretch:112%}
+.p2{left:29.8rem;top:8.3rem;width:85.1rem;height:45.7rem}
+.t2{left:32rem;top:65rem;width:80rem;font:600 2.1rem/1.45 var(--head)}
+.b1{left:42.4rem;top:70.2rem;width:28.6rem;height:6.2rem;font-size:1.9rem}
+.b2{left:73rem;top:70.2rem;width:28.6rem;height:6.2rem;font-size:1.9rem;background:rgba(10,50,100,.35);border-color:#fff}
+.v{left:44.3rem;top:13.4rem;width:55.5rem;height:10.5rem}
+.t1{left:12rem;top:22.8rem;width:120rem;font-size:37.2rem;line-height:29.8rem}
+.t1 span{display:inline;letter-spacing:-1.67rem}
+.t1 .od{padding:0;font-size:12.4rem;letter-spacing:-.38rem;margin-left:-4.1rem}
 .b2 :global(span){text-decoration:none}
 }
 </style>

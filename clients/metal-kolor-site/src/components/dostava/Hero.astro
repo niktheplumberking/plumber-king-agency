@@ -7,6 +7,7 @@ import Pic from '../kit/Pic.astro'; import Pill from '../kit/Pill.astro';
     <i class="x1"></i>
     <Pic d="in/dostava-cab" m="in/dostava-cab-m" w={1440} mw={486} alt="Pogled iz kabine kombija na ulicu sa kućama i gradilištem" class="cab" now mq={55} />
     <div class="cab glass" data-glass aria-hidden="true"><Pic d="in/dostava-cab" m="in/dostava-cab-m" w={1440} mw={486} alt="" class="view" mq={55} data-view /></div>
+    <div class="beam only-d" aria-hidden="true"><Pic d="in/dostava-cab" w={1440} alt="" class="bp" now="low" /></div>
     <h1><span class="a" data-enter="1" data-fx="lines">Dostava</span> <span class="b" data-enter="2" data-fx="lines">građevinskog <br class="bm" />materijala</span></h1>
     <p class="t1" data-enter="3">Recite šta vam treba i gde. <br class="bm" />Prevoz dogovaramo.</p>
     <div class="go" data-enter="4"><Pill kind="w" class="c1">Dogovorite prevoz</Pill></div>
@@ -31,15 +32,17 @@ h1 span{display:block}
 .c1 :global(span){padding:0 1.2rem 0 0}.c1 :global(i svg){width:56%;height:56%}
 .low{left:calc(19.5rem - 50vw);top:76.7rem;width:100vw;height:17rem;background:linear-gradient(rgba(4,6,15,0),rgba(4,6,15,.75) 70%,#04060F)}
 @media(min-width:1000px){
-.s{height:126rem}
+.s{height:96rem}
 .x1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:20rem}
-.cab{left:0;top:7rem;width:144rem;height:124.5rem}
+/* the picture grows with the window; the end of the road stays at 67rem. The dark edge above the glass is laid on again, it would be cropped */
+.cab,.beam{--P:calc(124.5rem*var(--k));left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:var(--P)}.cab{top:calc(67rem - var(--P)*.615 + max(0,var(--k) - 1.3)*30rem)}
+.beam{top:calc(17rem - var(--P)*.1);-webkit-mask:var(--b) 0 0/100% 100% no-repeat;mask:var(--b) 0 0/100% 100% no-repeat;--b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 1211' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M-60 -40H1460V117L700 107L-60 111Z'/%3E%3C/svg%3E")}.bp{width:100%;height:100%}
 .glass{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 1211' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-20%25' width='140%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M-60 122L700 118L1460 128V395H1388L1362 500L1330 625L1280 800L1226 936L1180 932L1000 914L840 916L580 902L420 928L380 945L186 950L130 800L74 620L38 500L16 400H-60Z'/%3E%3C/svg%3E")}
 .view{transform-origin:49.6% 61.5%}
-h1{left:12rem;top:18.6rem;width:120rem;font-size:18.4rem;letter-spacing:-.368rem}
-.b{font-size:7.8rem;line-height:8.4rem;letter-spacing:-.18rem;white-space:nowrap}
-.t1{left:32rem;top:47.6rem;width:80rem;font-size:2.4rem;line-height:1.45}
-.go{left:46rem;top:53.4rem;width:52rem;height:9.2rem}.c1{font-size:3.4rem}
-.low{left:calc(-1*var(--e));top:111rem;width:calc(144rem + 2*var(--e));height:15rem;background:linear-gradient(rgba(4,6,15,0),rgba(4,6,15,.35) 55%,rgba(4,6,15,.95) 88%,#04060F)}
+h1{left:12rem;top:15.6rem;width:120rem;font-size:16.4rem;letter-spacing:-.33rem}
+.b{font-size:7rem;line-height:7.4rem;letter-spacing:-.18rem;white-space:nowrap}
+.t1{left:32rem;top:41rem;width:80rem;font-size:2.4rem;line-height:1.45}
+.go{left:46rem;top:46rem;width:52rem;height:9.2rem}.c1{font-size:3.4rem}
+.low{left:calc(-1*var(--e));top:84rem;width:calc(144rem + 2*var(--e));height:12rem;background:linear-gradient(rgba(4,6,15,0),rgba(4,6,15,.3) 55%,rgba(4,6,15,.92) 90%,#04060F)}
 }
 </style>

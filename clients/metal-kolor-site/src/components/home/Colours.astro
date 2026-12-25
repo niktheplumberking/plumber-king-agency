@@ -7,15 +7,15 @@ import sleeve from '../../assets/home/colours-sleeve.webp'; import handle from '
 const SHADES = [['Kreda', '#F4F1E8'], ['Pesak', '#E4CFA6'], ['Glina', '#C79A74'], ['Žito', '#E9BE5F'], ['Terakota', '#C96F4C'], ['Cigla', '#9C4A36'],
   ['Kadulja', '#A9BD9C'], ['Maslina', '#7D8552'], ['Magla', '#C9D2DA'], ['Nebo', '#8CC4E6'], ['Grafit', '#5A616C'], ['Antracit', '#343A44']];
 const PARTS = [['fasada', 'Fasada', 'Terakota', '#C96F4C'], ['sokla', 'Sokla', 'Grafit', '#5A616C'], ['stolarija', 'Stolarija', 'Kreda', '#F4F1E8']];
-const urls = `--dusk:url(${dusk.src});--lit:url(${lit.src});--sleeve:url(${sleeve.src});--handle:url(${handle.src})`;
+const urls = `--white:url(${white.src});--dusk:url(${dusk.src});--lit:url(${lit.src});--sleeve:url(${sleeve.src});--handle:url(${handle.src})`;
 ---
 <section class="sec colours" id="boje" aria-labelledby="boje-h" data-colours data-white={white.src} data-masks={masks.src} data-pre={[dusk, lit, sleeve, handle].map((f) => f.src).join(' ')} style={urls}>
   <i class="sky"></i>
   <div class="stage">
-    <div class="box" data-box><Pic d="a_fac" m="a_fac" mw={720} alt="Ulična kuća sa crvenim crepom: fasada, sokla i stolarija u izabranim nijansama" class="fac" /><canvas data-paint width="1080" height="828" aria-hidden="true"></canvas></div>
+    <div class="box" data-box><Pic d="a_fac" m="a_fac" mw={720} alt="Ulična kuća sa crvenim crepom: fasada, sokla i stolarija u izabranim nijansama" class="fac" />{['l', 'r'].map((s) => <Pic d="a_fac" alt="" class={`fac side ${s} only-d`} aria-hidden="true" />)}<canvas data-paint width="1080" height="828" aria-hidden="true"></canvas></div>
     <i class="ft"></i><i class="fb"></i><i class="floor"></i>
-    <div class="dusk" aria-hidden="true"><i class="dsky"></i><i class="dbox"></i></div>
-    <div class="box lit" aria-hidden="true"><i></i></div>
+    <div class="dusk" aria-hidden="true"><i class="dsky"></i><i class="dbox"></i><i class="dbox side l only-d"></i><i class="dbox side r only-d"></i></div>
+    <div class="box lit" aria-hidden="true"><i></i><i class="side l only-d"></i><i class="side r only-d"></i></div>
 
     <h2 class="t" id="boje-h" data-reveal="1">Kako bi vaša kuća <br class="only-m" />izgledala?</h2>
     <p class="lead" data-reveal="2">Izaberite boju za fasadu, soklu i stolariju. Pogledajte je po danu i predveče.</p>
@@ -24,8 +24,8 @@ const urls = `--dusk:url(${dusk.src});--lit:url(${lit.src});--sleeve:url(${sleev
 
     <div class="who" data-reveal="2" data-fx="fade">
       <svg class="lines only-d" viewBox="0 0 1440 1420" fill="none" aria-hidden="true">
-        {['M300 540H390', 'M300 904H390', 'M1140 540H934'].map((d) => <g><path d={d} stroke="#fff" stroke-width="6" stroke-opacity=".8" /><path d={d} stroke="#1E2128" stroke-width="2.5" /></g>)}
-        {[[390, 540], [390, 904], [934, 540]].map(([x, y]) => <circle cx={x} cy={y} r="9" fill="#125FB4" stroke="#fff" stroke-width="3.5" />)}
+        {['M300 447H423', 'M300 775H423', 'M1140 447H913'].map((d) => <g><path d={d} stroke="#fff" stroke-width="6" stroke-opacity=".8" /><path d={d} stroke="#1E2128" stroke-width="2.5" /></g>)}
+        {[[423, 447], [423, 775], [913, 447]].map(([x, y]) => <circle cx={x} cy={y} r="9" fill="#125FB4" stroke="#fff" stroke-width="3.5" />)}
       </svg>
       <div role="group" aria-label="Deo kuće">
         {PARTS.map(([k, n, s, c], i) => <button type="button" class:list={['part', k]} data-part={k} aria-pressed={i === 0 ? 'true' : 'false'}><i class="sw" style={`background:${c}`}></i><b>{n}</b><span data-name>{s}</span></button>)}
@@ -100,22 +100,26 @@ canvas{position:absolute;left:25%;top:21.4815%;width:50%;height:68.1481%}
 .take,.how{position:absolute;left:2rem;width:35rem;height:5.6rem;padding:0;font-size:1.7rem}.take{top:101.4rem}.how{top:107.8rem}
 @media(hover:hover){.strip:not([aria-checked=true]):hover{transform:translateY(-1rem)}.part{transition:box-shadow .35s var(--ease)}.part:hover{box-shadow:0 .8rem 1.8rem rgba(4,24,47,.28)}}
 @media(min-width:1000px){
-.colours{height:142rem}.low{margin-left:-72rem}
+.colours{height:125rem}.low{margin-left:-72rem}
 .sky{height:52rem;background:linear-gradient(#BFE0F5,#DDEAF5 42%,#E2E9F3)}
-.box,.dbox{left:calc(-1*var(--e));top:21rem;width:calc(144rem + 2*var(--e));height:81rem}
-.ft{top:21rem;height:13rem}.fb{top:91.6rem;height:10.6rem;background:linear-gradient(rgba(30,33,40,0),rgba(30,33,40,.8) 70%,var(--ink))}.floor{top:101.6rem;height:40rem}
-.dsky{height:21.05rem}
-.t{left:12rem;top:4rem;width:120rem;font-size:7.2rem}.lead{left:27rem;top:12.4rem;width:90rem;font-size:2rem}
-.time{left:60rem;top:17.2rem;width:24rem;height:5.2rem;border-radius:2.6rem;padding:.4rem}.pill{left:.4rem;top:.4rem;width:11.6rem}
-.who{top:50.6rem;height:43.2rem}.lines{position:absolute;left:0;top:-50.6rem;width:100%}
+.box,.dbox{left:7.2rem;top:15rem;width:129.6rem;height:72.9rem}
+/* the street runs on to the window's edges: the same photo, mirrored, left and right */
+.side{transform:scaleX(-1)}.box>.side{inset:0 auto 0 auto;width:100%}.lit>.side{top:29.6296%;height:56.7901%}.box>.l{left:calc(-100% + 1px)}.box>.r{left:calc(100% - 1px)}
+.near .fac.side::after{content:'';position:absolute;left:25%;top:21.4815%;width:50%;height:68.1481%;background:var(--white) 0 0/100% 100%} /* the houses further down the street keep their white walls */
+.dbox.l{left:-122.35rem}.dbox.r{left:136.75rem}
+.ft{top:15rem;height:11.7rem}.fb{top:78.4rem;height:9.6rem;background:linear-gradient(rgba(30,33,40,0),rgba(30,33,40,.8) 70%,var(--ink))}.floor{top:87.6rem;height:40rem}
+.dsky{height:15.05rem}
+.t{left:12rem;top:3.2rem;width:120rem;font-size:7.2rem}.lead{left:27rem;top:11rem;width:90rem;font-size:2rem}
+.time{left:60rem;top:15.2rem;width:24rem;height:5.2rem;border-radius:2.6rem;padding:.4rem}.pill{left:.4rem;top:.4rem;width:11.6rem}
+.who{top:41.3rem;height:39.6rem}.lines{position:absolute;left:0;top:-41.3rem;width:100%}
 .part{width:22rem;height:6.8rem;box-shadow:inset 0 0 0 1px var(--mute)}.part::after{box-shadow:inset 0 0 0 .3rem var(--btn)}
-.part.fasada{left:8rem}.part.sokla{left:8rem;top:36.4rem}.part.stolarija{left:114rem}
+.part.fasada{left:8rem}.part.sokla{left:8rem;top:32.8rem}.part.stolarija{left:114rem}
 .sw{left:1.2rem;top:1.2rem;width:4.4rem;height:4.4rem;border-radius:.4rem;border-color:var(--mute)}
 .part b{left:6.8rem;top:1.1rem;font:800 1.7rem/1.3 var(--head)}.part span{left:6.8rem;top:3.4rem;width:auto;height:auto;clip-path:none;font-size:max(12px,1.5rem);line-height:1.3;color:var(--text)}
-.roller{width:30.6rem;height:26.39rem}
-.fan{--w:12.4rem;--r:74rem;--mid:5.5;top:100rem;height:42rem;touch-action:auto}.rotor{top:82.6rem}.arm:nth-child(10){--up:-2.2rem}
-.fz{top:127rem;height:15rem;background:linear-gradient(rgba(30,33,40,0),var(--ink) 80%)}
-.note{left:8rem;top:106rem;width:23.6rem;font-size:max(12px,1.5rem);line-height:1.5;text-align:left}
-.take,.how{left:112rem;width:24rem;font-size:max(12px,1.6rem)}.take{top:106rem}.how{top:112.8rem;height:4.8rem;font-size:max(12px,1.5rem)}
+.roller{width:27.54rem;height:23.75rem}
+.fan{--w:12.4rem;--r:74rem;--mid:5.5;top:84rem;height:41rem;touch-action:auto}.rotor{top:82.6rem}.arm:nth-child(10){--up:-2.2rem}
+.fz{top:110.5rem;height:14.5rem;background:linear-gradient(rgba(30,33,40,0),var(--ink) 80%)}
+.note{left:8rem;top:90rem;width:23.6rem;font-size:max(12px,1.5rem);line-height:1.5;text-align:left}
+.take,.how{left:112rem;width:24rem;font-size:max(12px,1.6rem)}.take{top:90rem}.how{top:96.8rem;height:4.8rem;font-size:max(12px,1.5rem)}
 }
 </style>

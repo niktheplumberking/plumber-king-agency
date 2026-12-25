@@ -3,13 +3,16 @@
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
 const T = [['t3', 'Kvadratne', 't4', ['stranica']], ['t5', 'Pravougaone', 't6', ['širina × visina']], ['t7', 'Okrugle', 't8', ['prečnik']]] as const;
+const SIDE = ['sl', 'sr2']; // wide windows: the same tubes go on, mirrored, to the window's edges
 ---
 <section class="sec s on-dark" id="cevi-i-profili" aria-labelledby="cevi-i-profili-h" data-tubes>
   <div class="stage">
     <Pic m="in/katalog-ktall7" mw={318} alt="" class="p1" />
     <Pic d="in/katalog-ktub" m="in/katalog-ktubrow3-m" w={1440} mw={390} alt="" class="p2" />
+    {SIDE.map((s) => <Pic d="in/katalog-ktub" w={1440} alt="" class={`p2 ${s}`} />)}
     <i class="dk"></i>
     <Pic d="in/katalog-ktubrow" w={1440} alt="" class="p3" />
+    {SIDE.map((s) => <Pic d="in/katalog-ktubrow" w={1440} alt="" class={`p3 ${s}`} />)}
     <h2 class="h1" id="cevi-i-profili-h" data-reveal="1" data-fx="fade">Cevi i profili</h2>
     <p class="t1" data-reveal="2"><span class="only-d-i">Kvadratne, pravougaone i okrugle. </span>Pošaljite dimenziju, debljinu<br class="bm" /> zida i&nbsp;dužinu.</p>
     <svg class="v2" data-measure viewBox="0 0 390 940" fill="none" aria-hidden="true"><path d="M116.0 396.1L274.0 396.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M116.0 387.1L116.0 405.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M274.0 387.1L274.0 405.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M111.0 570.4L279.0 570.4" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M111.0 561.4L111.0 579.4" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M279.0 561.4L279.0 579.4" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M114.0 747.1L276.0 747.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M114.0 738.1L114.0 756.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/><path d="M276.0 738.1L276.0 756.1" stroke="#8FD2F5" stroke-width="2.5" pathLength="1"/></svg>
@@ -39,18 +42,19 @@ const T = [['t3', 'Kvadratne', 't4', ['stranica']], ['t5', 'Pravougaone', 't6', 
 .t7{left:4.5rem;top:70.708rem;width:30rem;font:900 2.5rem/1.15 var(--head);font-stretch:110%;color:#fff;text-align:center;letter-spacing:-.06rem}
 .t8{left:4.5rem;top:75.908rem;width:30rem;font:600 max(12px,1.6rem)/1.4 var(--head);color:#fff;text-align:center}
 .b1{left:2rem;top:86.4rem;width:35rem;height:5.6rem;font-size:1.7rem}
+.sl,.sr2{display:none}
 @media(min-width:1000px){
 .s{height:87.2rem}
 .only-d-i{display:inline}
 .dk{display:block;left:calc(-1*var(--e));top:0;width:calc(144rem + 2*var(--e));height:36rem;background:linear-gradient(#14161B 20%,rgba(20,22,27,.88) 42%,rgba(20,22,27,.88) 64%,rgba(20,22,27,.35) 82%,rgba(20,22,27,0))}
 .p1{display:none}
-.p2{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:97.2rem}
+.p2{left:0;width:144rem;height:97.2rem}
 .p2 :global(img){object-fit:cover}
-.p3{left:calc(-1*var(--e));top:0;width:calc(144rem + 2*var(--e));height:7.4rem;display:block}
+.p3{left:0;top:0;width:144rem;height:7.4rem;display:block}
 .h1{left:11rem;top:10.2rem;width:122rem;font:900 10.4rem/1.02 var(--head);letter-spacing:-.208rem;font-stretch:112%}
 .t1{left:24rem;top:21.8rem;width:96rem;font:500 2rem/1.45 var(--head)}
 .v2{display:none}
-.v3{left:calc(-1*var(--e));top:0;width:calc(144rem + 2*var(--e));height:87.2rem;display:block}
+.v3{left:0;top:0;width:144rem;height:87.2rem;display:block}
 .t3{left:7.5rem;top:36rem;width:36rem;font:900 4rem/1.1 var(--head);letter-spacing:-.08rem;font-stretch:112%}
 .t4{left:7.5rem;top:41.2rem;width:36rem;font:600 1.9rem/1.5 var(--head)}
 .t5{left:56rem;top:38.4rem;width:39rem;font:900 4.4rem/1.1 var(--head);letter-spacing:-.08rem;font-stretch:112%}
@@ -58,5 +62,6 @@ const T = [['t3', 'Kvadratne', 't4', ['stranica']], ['t5', 'Pravougaone', 't6', 
 .t7{left:100.8rem;top:39.2rem;width:36rem;font:900 4rem/1.1 var(--head);letter-spacing:-.08rem;font-stretch:112%}
 .t8{left:100.8rem;top:50.6rem;width:36rem;font:600 1.9rem/1.5 var(--head)}
 .b1{left:57.5rem;top:74rem;width:29rem;height:6.4rem;font-size:1.9rem}
+.p2:is(.sl,.sr2),.p3:is(.sl,.sr2){display:block;transform:scaleX(-1)}.p2.sl,.p3.sl{left:-143.9rem}.p2.sr2,.p3.sr2{left:143.9rem}
 }
 </style>

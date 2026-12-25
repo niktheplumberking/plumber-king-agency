@@ -1,10 +1,12 @@
 ---
 // 01 Hero: the machine stands in its pit. Call for the digger, or send a picture of the plot.
 import Pic from '../kit/Pic.astro'; import Pill from '../kit/Pill.astro';
+import Edge from './Edge.astro'; import ground from '../../assets/in/bager-b-hero.webp';
 import { SITE, SHOW } from '../../data/site';
 ---
 <section class="sec s on-dark">
   <div class="stage">
+    <Edge src={ground} side="left" s={.022} n={34} class="run1" /><Edge src={ground} side="left" s={.1} n={8} b={.19} class="run1" /><Edge src={ground} side="left" s={.17} n={5} a={.47} class="run1" />
     <Pic d="in/bager-b-hero" m="in/bager-b-hero-m" w={1440} mw={390} alt="Žuti bager u iskopu, sa podignutom kašikom" class="p1" now />
     <h1 data-enter="1" data-fx="lines">Bager usluge<br /> u Rumi</h1>
     <p class="t1" data-enter="2">Temelji, kanali, bazeni, ravnanje, panjevi. <br class="bd" />Pokažite nam gde.</p>
@@ -26,13 +28,17 @@ b{display:block;font:900 3rem/1.12 var(--head);font-stretch:110%;letter-spacing:
 .send{left:2rem;top:89.4rem;width:35rem;height:5.6rem;display:flex;align-items:center;justify-content:center;border-radius:.6rem;font-size:1.7rem;font-weight:700;line-height:1;background:rgba(255,255,255,.08);border:.2rem solid #fff;transition:background-color .35s var(--ease),color .35s var(--ease)}
 @media(max-width:999px) and (hover:hover){.send:hover{background:#fff;color:var(--ink)}}
 @media(min-width:1000px){
-.s{height:118rem}
-.p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:118rem}
-h1{left:8rem;top:52.8rem;width:60rem;font-size:7.4rem;line-height:.98;text-align:left}
-.t1{left:8.2rem;top:68.4rem;width:52rem;font-size:2.2rem;text-align:left}
-.go{left:8rem;top:76.2rem;width:48rem;height:9.2rem}
+.s{height:96rem}
+/* the machine keeps its size and stands at the window's right edge; on the left the wall of earth runs on */
+.p1{left:auto;right:calc(-1*var(--e));top:-5rem;width:144rem;height:118rem}
+.run1{--w:144rem;left:calc(var(--e) - .05rem);top:-5rem;height:118rem;width:0}
+.stage::before{content:'';position:absolute;z-index:1;left:calc(-1*var(--e));top:0;width:calc(144rem + 2*var(--e));height:100%;pointer-events:none;background:linear-gradient(90deg,rgba(23,18,14,.75),rgba(23,18,14,0) calc(2*var(--e) + 4rem)),linear-gradient(rgba(23,18,14,0) 86%,#17120E 99%)}
+h1,.t1,.go,.send{z-index:2}
+h1{left:8rem;top:44.4rem;width:60rem;font-size:7.2rem;line-height:.98;text-align:left}
+.t1{left:8.2rem;top:59.4rem;width:52rem;font-size:2.2rem;text-align:left}
+.go{left:8rem;top:66.8rem;width:48rem;height:9rem}
 small{font-size:max(12px,1.6rem)}b{font-size:3.6rem}
-.send{left:8.2rem;top:86.6rem;width:auto;height:4.4rem;font-size:1.8rem;font-weight:800;color:var(--yellow);border:0;background:none;gap:.4rem;white-space:nowrap}
+.send{left:8.2rem;top:77rem;width:auto;height:4.4rem;font-size:1.8rem;font-weight:800;color:var(--yellow);border:0;background:none;gap:.4rem;white-space:nowrap}
 .send svg{width:1.6rem;height:1.6rem;transition:transform .35s var(--ease)}
 }
 @media(min-width:1000px) and (hover:hover){.send{transition:color .35s var(--ease)}.send:hover{color:#fff}.send:hover svg{transform:translateX(.5rem)}}

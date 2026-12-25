@@ -13,8 +13,8 @@ const SETS = [
 ---
 <section class="sec s on-dark" id="tabla" aria-label={JOBS[0].t} data-board="krecim">
   <div class="stage">
-    <div class="w w1"><i class="e"></i><Pic m="in/alat-peg-m1" mw={390} alt="" class="f photo" /></div>
-    <div class="w w2"><i class="e"></i><Pic d="in/alat-peg-d" m="in/alat-peg-m2" w={1440} mw={390} alt="" class="f photo" /></div>
+    <div class="w w1"><i class="e"></i><i class="e el"></i><i class="e er"></i><Pic m="in/alat-peg-m1" mw={390} alt="" class="f photo" /></div>
+    <div class="w w2"><i class="e"></i><i class="e el"></i><i class="e er"></i><Pic d="in/alat-peg-d" m="in/alat-peg-m2" w={1440} mw={390} alt="" class="f photo" /></div>
     <i class="band"></i>
     <ul class="g set" data-set="krecim">{PAINT.map(([t, s], i) => <li class={`k${i}`}><b>{t}</b><span>{s}</span></li>)}</ul>
     {SETS.map((s) => <ul class:list={['g set drawn', `n${s.l.length}`]} data-set={s.id} hidden>{s.l.map(([n, t], i) => <li style={`--i:${i}`}><Tool n={n} /><b>{t}</b></li>)}</ul>)}
@@ -30,6 +30,7 @@ const SETS = [
 .w1{top:0;height:44.5rem}.w2{top:44.5rem;height:37.6rem}
 .w .f{left:calc(50vw - 19.5rem);width:39rem;height:100%}.w .e{left:calc(50vw - 30.5rem);width:61rem;height:100%}
 .w .e{position:absolute;top:0;background:url(../../assets/in/alat-peg0-m2.webp) 0 0/100% 100%}
+.w .el,.w .er{transform:scaleX(-1)}.w .el{left:calc(50vw - 91.3rem)}.w .er{left:calc(50vw + 30.3rem)} /* the empty board goes on, mirrored, to the edges of a wide window */
 .w1 .f,.w1 .e{height:45.2rem}.w1 .e{background-image:url(../../assets/in/alat-peg0-m1.webp)}
 .photo{transition:opacity .5s var(--ease)}[data-board]:not([data-board=krecim]) .photo{opacity:0}
 .band{left:calc(19.5rem - 50vw);top:74rem;width:100vw;height:30rem;background:var(--btn)}
@@ -50,14 +51,14 @@ li{text-align:center;color:#fff}li b{display:block;font:850 2rem/1.2 var(--head)
 :global(html.motion) .picked :global(.tool){transform-origin:50% 4%;animation:hang .85s var(--out) calc(.15s + var(--i)*.09s) both}
 :global(html.motion) .picked b,:global(html.motion) .picked span{animation:say .5s ease .35s both}
 @media(min-width:1000px){
-.s{height:95.5rem}
+.s{height:88rem}
 .w1,.band,.floor,.edge{display:none}
-.w2{left:0;top:0;width:144rem;height:95.5rem}.w .f,.w .e{left:0;width:100%}.w .e{background-image:url(../../assets/in/alat-peg0-d.webp)}
-.set li{top:68rem;width:26rem}li b,.k2 b,.k3 b,.k4 b{font-size:2.6rem;letter-spacing:-.031rem}li span,.k2 span,.k3 span,.k4 span{margin-top:.5rem;font-size:1.8rem;line-height:1.45}
-.k0{left:10rem}.k1{left:38.5rem}.k2{left:61.1rem}.k3{left:81.8rem}.k4{left:109rem}
-.set.drawn li,.set.drawn li:nth-child(n+3){top:10.4rem;left:calc(8rem + var(--i)*32.4rem);width:30.8rem}.set.n3 li,.set.n3 li:nth-child(n+3){left:calc(16rem + var(--i)*40.6rem)}
-.drawn :global(.tool),.drawn li:nth-child(n+3) :global(.tool){height:49rem;margin:0 auto 9.8rem}
-.t1{left:8rem;top:78.4rem;width:85rem;font-size:2.1rem;line-height:5.6rem}
-.b1{left:106rem;top:78.4rem;width:30rem;font-size:1.8rem}
+.w2{left:calc(-1*var(--e));top:0;width:calc(144rem + 2*var(--e));height:88rem}.w .f,.w .e{left:calc(5.7rem + var(--e));width:132.6rem}.w .f{-webkit-mask:linear-gradient(90deg,transparent,#000 3rem calc(100% - 3rem),transparent);mask:linear-gradient(90deg,transparent,#000 3rem calc(100% - 3rem),transparent)}.w .el{left:calc(var(--e) - 126.7rem)}.w .er{left:calc(138.1rem + var(--e))}.w .e{background-image:url(../../assets/in/alat-peg0-d.webp)}
+.set li{top:62.6rem;width:26rem}li b,.k2 b,.k3 b,.k4 b{font-size:2.6rem;letter-spacing:-.031rem}li span,.k2 span,.k3 span,.k4 span{margin-top:.5rem;font-size:1.8rem;line-height:1.45}
+.k0{left:13.9rem}.k1{left:40.1rem}.k2{left:60.2rem}.k3{left:80.7rem}.k4{left:105rem}
+.set.drawn li,.set.drawn li:nth-child(n+3){top:9.6rem;left:calc(8rem + var(--i)*32.4rem);width:30.8rem}.set.n3 li,.set.n3 li:nth-child(n+3){left:calc(16rem + var(--i)*40.6rem)}
+.drawn :global(.tool),.drawn li:nth-child(n+3) :global(.tool){height:45rem;margin:0 auto 9rem}
+.t1{left:8rem;top:72.2rem;width:85rem;font-size:2.1rem;line-height:5.6rem}
+.b1{left:106rem;top:72.2rem;width:30rem;font-size:1.8rem}
 }
 </style>

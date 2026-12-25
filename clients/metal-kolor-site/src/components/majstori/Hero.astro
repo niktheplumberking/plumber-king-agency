@@ -2,11 +2,15 @@
 // 01 Hero: the loaded van before the shop opens
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
+import Edge from '../bager/Edge.astro'; import ground from '../../assets/in/majstori-bg-d1.webp';
 import Tel from '../keramika/Tel.astro';
 ---
 <section class="sec s on-dark" aria-labelledby="hero-h">
   <div class="stage">
-    <Pic d="in/majstori-bg-d1" m="in/majstori-bg-m1" w={1440} mw={390} alt="Kamionet sa spuštenom stranicom, natovaren džakovima, stiroporom i profilima, u zoru" class="p1" now data-enter="1" data-fx="settle" />
+    <div class="scene" data-enter="1" data-fx="settle">
+    <Edge src={ground} side="left" s={.25} n={5} class="run1" /><Edge src={ground} side="right" s={.24} n={5} class="run2" />
+    <Pic d="in/majstori-bg-d1" m="in/majstori-bg-m1" w={1440} mw={390} alt="Kamionet sa spuštenom stranicom, natovaren džakovima, stiroporom i profilima, u zoru" class="p1" now />
+    </div>
     <h1 class="h1" id="hero-h" data-enter="1" data-fx="lines">Za majstore</h1>
     <p class="t1" data-enter="2">Kod nas kupuju majstori! <br class="bm" />Radnja se otvara u 7. <br />Spisak može da stigne pre vas.</p>
     <Btn href="#upit" kind="p" class="b1" data-enter="3" data-to-list>Pošaljite spisak</Btn>
@@ -15,17 +19,19 @@ import Tel from '../keramika/Tel.astro';
 </section>
 <style>
 .s{height:81.2rem;background:var(--ink)}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:0;width:100vw;height:85rem;transform-origin:50% 100%}
+.scene{left:calc(19.5rem - 50vw);top:0;width:100vw;height:85rem;transform-origin:50% 100%}.p1{position:absolute;inset:0}
 .h1{left:calc(19.5rem - 50vw);top:14.4rem;width:100vw;font:900 5.6rem/1 var(--head);font-stretch:112%;letter-spacing:-.112rem;color:#fff;text-align:center}
 .t1{left:2rem;top:21.4rem;width:35rem;font:600 1.8rem/1.42 var(--head);color:#fff;text-align:center}
 .b1{left:1.6rem;top:30.8rem;width:35.8rem;height:5.6rem;font-size:1.8rem}
 .b2{left:1.6rem;top:37.4rem;width:35.8rem;height:5.6rem;font-size:1.8rem}
 @media(min-width:1000px){
-.s{height:110rem;background:#171C24}
-.p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:110rem}
-.h1{left:6rem;top:17rem;width:132rem;font:900 15rem/1 var(--head);letter-spacing:-.3rem;font-stretch:112%}
-.t1{left:27rem;top:34.2rem;width:90rem;font:600 2.3rem/1.42 var(--head)}
-.b1{left:42.3rem;top:43rem;width:27rem;height:6.2rem;font-size:1.9rem}
-.b2{left:70.9rem;top:43rem;width:30.8rem;height:6.2rem;font-size:1.9rem}
+.s{height:92rem;background:#171C24}
+/* the scene stands at 85 % of the design, the evening runs on to both sides */
+.scene{left:0;width:144rem;height:92rem}.p1,.run1,.run2{inset:auto;top:-.6rem;height:93.5rem}.p1{left:10.8rem;width:122.4rem}
+.run1,.run2{--w:122.4rem;width:0}.run1{left:10.85rem}.run2{left:133.15rem}
+.h1{left:6rem;top:13.6rem;width:132rem;font:900 13.4rem/1 var(--head);letter-spacing:-.27rem;font-stretch:112%}
+.t1{left:27rem;top:28.4rem;width:90rem;font:600 2.3rem/1.42 var(--head)}
+.b1{left:42.3rem;top:36.4rem;width:27rem;height:6.2rem;font-size:1.9rem}
+.b2{left:70.9rem;top:36.4rem;width:30.8rem;height:6.2rem;font-size:1.9rem}
 }
 </style>

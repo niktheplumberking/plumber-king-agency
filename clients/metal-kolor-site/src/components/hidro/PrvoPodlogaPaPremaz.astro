@@ -17,7 +17,7 @@ const S = [
     <Roll class="p1" />
     <h2 class="h1" id="prvo-podloga-pa-premaz-h" data-reveal="1" data-fx="lines">Prvo podloga, <br class="bm" />pa premaz</h2>
     <div class="ph"><Pic d="in/hidro-h4-steps" m="in/hidro-h4-steps-m" w={1280} mw={390} alt="Ugao kupatila sa slivnikom: levo goli beton, desno plavi premaz" class="p2" />
-      {S.map((x, i) => <span class="dot" style={`--mx:${x.m[0]}%;--my:${x.m[1]}%;--dx:${x.d[0]}%;--dy:${x.d[1]}%`} aria-hidden="true" data-reveal={i + 1} data-fx="fade">{i + 1}</span>)}</div>
+      {S.map((x, i) => <span class="dot" style={`--mx:${x.m[0]}%;--my:${x.m[1] / 100};--dx:${x.d[0]}%;--dy:${x.d[1]}%`} aria-hidden="true" data-reveal={i + 1} data-fx="fade">{i + 1}</span>)}</div>
     <ol class="g">
       {S.map((x, i) => <li class={`k k${i + 1}`} style={`--i:${i}`} data-reveal={i + 1} data-fx="fade"><h3><span class="n">{i + 1}</span>{x.n}</h3><p>{x.t}</p></li>)}
     </ol>
@@ -25,25 +25,26 @@ const S = [
   </div>
 </section>
 <style>
-.s{height:102.3rem;background:#fff}.stage{height:100%}.stage>*{position:absolute}
-.p1{left:calc(19.5rem - 50vw);top:-10rem;width:100vw;height:18rem}
+/* --g = the photo grows a little with a tablet */
+.s{--g:max(0rem,20vw - 7.8rem);height:calc(102.3rem + var(--g));background:#fff}.stage{height:100%}.stage>*{position:absolute}
+.p1{left:0;top:-10rem;width:calc(19.5rem + 50vw);height:18rem}
 .h1{left:1.6rem;top:8.8rem;width:36.6rem;font:900 4.2rem/1.02 var(--head);font-stretch:112%;letter-spacing:-.084rem;color:var(--ink);text-align:left}
-.ph{left:calc(19.5rem - 50vw);top:19.2rem;width:100vw;height:26rem}.p2{position:absolute;inset:0}
-.dot{position:absolute;left:var(--mx);top:var(--my);width:3rem;height:3rem;margin:-1.5rem 0 0 -1.5rem;border-radius:50%;background:#fff;border:.2rem solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 max(12px,1.5rem)/1 var(--head);color:var(--ink)}
-.k{left:1.6rem;width:36rem}.k1{top:47.2rem}.k2{top:56.1rem}.k3{top:67.5rem}.k4{top:76.4rem}.k5{top:83rem}
+.ph{left:calc(19.5rem - 50vw);top:19.2rem;width:100vw;height:calc(26rem + var(--g))}.p2{position:absolute;inset:0}
+.dot{position:absolute;left:var(--mx);top:calc(50% + (var(--my) - .5)*66.667vw);width:3rem;height:3rem;margin:-1.5rem 0 0 -1.5rem;border-radius:50%;background:#fff;border:.2rem solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 max(12px,1.5rem)/1 var(--head);color:var(--ink)}
+.k{left:1.6rem;width:36rem}.k1{top:calc(47.2rem + var(--g))}.k2{top:calc(56.1rem + var(--g))}.k3{top:calc(67.5rem + var(--g))}.k4{top:calc(76.4rem + var(--g))}.k5{top:calc(83rem + var(--g))}
 h3{height:3.3rem;padding-left:4.2rem;font:850 2.4rem/1.2 var(--head);font-stretch:108%;color:var(--ink);text-align:left;letter-spacing:-.029rem;white-space:nowrap}
 .n{position:absolute;left:0;top:-.3rem;font:900 3.4rem/4rem var(--head);font-stretch:112%;letter-spacing:0;color:var(--btn)}
 .k p{padding-left:4.2rem;font:500 1.7rem/1.42 var(--head);color:var(--text);text-align:left}
-.b1{left:1.6rem;top:93.1rem;width:35.8rem;height:5.6rem;font-size:1.8rem}
-@media(max-width:999px){.p2 :global(img){object-fit:fill}}
+.b1{left:1.6rem;top:calc(93.1rem + var(--g));width:35.8rem;height:5.6rem;font-size:1.8rem}
 @media(min-width:1000px){
-.s{height:110.8rem}
-.p1{left:calc(-1*var(--e));top:-16rem;width:calc(144rem + 2*var(--e));height:34.8rem}
-.h1{left:8rem;top:20.6rem;width:90rem;font:900 7.6rem/1.02 var(--head);letter-spacing:-.152rem;white-space:nowrap;font-stretch:112%}
-.b1{left:110rem;top:21.2rem;width:26rem;height:6.2rem}
-.ph{left:8rem;top:32.4rem;width:128rem;height:54rem}
-.dot{left:var(--dx);top:var(--dy);width:4.8rem;height:4.8rem;margin:-2.4rem 0 0 -2.4rem;border-width:.3rem;font:900 2.4rem/1 var(--head)}
-.k{left:calc(8rem + var(--i)*26.2rem);top:89.6rem;width:24rem}
+.s{height:95.4rem}
+.p1{left:var(--e);top:-16rem;width:144rem;height:34.8rem}
+.h1{left:8rem;top:19.2rem;width:90rem;font:900 7.6rem/1.02 var(--head);letter-spacing:-.152rem;white-space:nowrap;font-stretch:112%}
+.b1{left:110rem;top:19.8rem;width:26rem;height:6.2rem}
+/* 42 of the 54 rem of the photo: a little floor less above and below, the numbers stay on their spots */
+.ph{left:8rem;top:29rem;width:128rem;height:42rem;overflow:clip}.p2{inset:-3.4rem 0 auto;height:54rem}
+.dot{left:var(--dx);top:calc(var(--dy)*1.2857 - 3.4rem);width:4.8rem;height:4.8rem;margin:-2.4rem 0 0 -2.4rem;border-width:.3rem;font:900 2.4rem/1 var(--head)}
+.k,.k:nth-child(n){left:calc(8rem + var(--i)*26.2rem);top:73.8rem;width:24rem}
 h3{height:4.6rem;padding:0;font:850 2.8rem/1.2 var(--head);letter-spacing:-.034rem;font-stretch:108%}
 .n{position:static;margin-right:1.35rem;font:inherit;font-stretch:inherit;letter-spacing:inherit}
 .k p{width:22.6rem;padding:0;font:500 1.8rem/1.5 var(--head)}

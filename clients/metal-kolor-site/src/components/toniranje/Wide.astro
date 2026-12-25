@@ -1,0 +1,22 @@
+---
+// A picture as wide as the window: the middle keeps its proportions, only the outer strips are drawn out to the window's edges (desktop).
+//   <Wide d m w mw alt class l={45} r={45} />   l, r = width of the strips in rem (no object in them). The class places the frame part: 144rem wide.
+import Pic from '../kit/Pic.astro';
+interface Props { d?: string; m?: string; w?: number; mw?: number; alt: string; class?: string; now?: boolean | 'low'; l: number; r: number; [k: string]: any }
+const { class: cls, l, r, alt, d, m, w = 1440, mw, now, ...rest } = Astro.props;
+---
+<div class:list={['wide', cls]} {...rest}>
+  <Pic d={d} m={m} w={w} mw={mw} alt={alt} now={now} class="mid" />
+  <span class="wl" style={`--l:${l}`}><Pic d={d} w={w} alt="" class="sp" now={now && 'low'} /></span>
+  <span class="wr" style={`--l:${r}`}><Pic d={d} w={w} alt="" class="sp" now={now && 'low'} /></span>
+</div>
+<style>
+.mid{position:absolute;inset:0;width:100%;height:100%}
+.wl,.wr{display:none}
+.wide :global(img){object-fit:fill}
+@media(min-width:1000px){
+.wl,.wr{position:absolute;display:block;top:0;height:100%;width:calc(var(--l)*1rem + var(--e));overflow:hidden}
+.wl{left:calc(-1*var(--e))}.wr{right:calc(-1*var(--e))}
+.sp{position:absolute;top:0;height:100%;width:calc(100%*144/var(--l))}.wl .sp{left:0}.wr .sp{right:0}
+}
+</style>

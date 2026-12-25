@@ -36,8 +36,9 @@ export function entrance(cover: HTMLElement | null): gsap.core.Timeline {
     gsap.set([roof, name], { opacity: 1 });
     tl.fromTo(ground, { scaleX: 0, transformOrigin: '50% 50%' }, { scaleX: 1, duration: 0.55, ease: IO }, 0.05)
       .fromTo(letters, { y: 220 }, { y: 0, duration: 0.6, stagger: 0.0445 }, 0.6)
-      .fromTo(roof, { y: y0, scale, transformOrigin: '50% 50%' }, { y: 0, scale: 1, duration: 0.9, ease: ROOF, immediateRender: true }, T)
+      .fromTo(roof, { y: y0, scale, transformOrigin: `50% ${h / 2}px` }, { y: 0, scale: 1, duration: 0.9, ease: ROOF, immediateRender: true }, T)
       .fromTo(roof, { '--r': 0 }, { '--r': 100, duration: 0.65, ease: IO, immediateRender: true }, 0.4)
+      .fromTo(roof, { '--x': 0 }, { '--x': 1, duration: 0.9, ease: ROOF, immediateRender: true }, T) // wide windows: the slope runs on to the edges
       .fromTo(shutter, { y: 0 }, { y: -travel, duration: dur, ease: IO }, 1.6)
       .fromTo(tint, { opacity: 0 }, { opacity: 1, duration: 0.14, ease: 'none' }, T - 0.12)
       .fromTo(letters, { y: 0 }, { y: 220, duration: 0.36, stagger: 0.016, ease: IO, immediateRender: false }, T + 0.12)

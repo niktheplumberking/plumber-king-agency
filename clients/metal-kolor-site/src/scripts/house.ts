@@ -99,7 +99,7 @@ export function house() {
    * All numbers in design px. t = top of the section in the window, V = height of the window. */
   function wide() {
     root!.classList.add('grow');
-    const FULL = 900, FOOT = 1316, LEAD = 360, HEAD = 95, lerp = gsap.utils.interpolate, unit = (a: number, b: number, v: number) => gsap.utils.clamp(0, 1, (v - a) / (b - a));
+    const FULL = 900, FOOT = 1241, LEAD = 318, HEAD = 95, lerp = gsap.utils.interpolate, unit = (a: number, b: number, v: number) => gsap.utils.clamp(0, 1, (v - a) / (b - a));
     const pts = gsap.timeline({ paused: true });
     order(ORDER_D).forEach((k, i) => {
       pts.fromTo(pt(k), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out' }, i)
@@ -115,11 +115,11 @@ export function house() {
     let m = plan(), last = NaN;
     const draw = () => {
       const t = root!.getBoundingClientRect().top / m.rem; if (t === last) return; last = t;
-      photo.style.clipPath = edge(unit(m.V - 430, m.closed, t));
+      photo.style.clipPath = edge(unit(m.V - 388, m.closed, t));
       const s = lerp(m.fit, 1, soft(unit(m.near, m.home, t)));
-      frame.style.setProperty('--s', s.toFixed(4)); frame.style.setProperty('--c', (Math.min(1, s + 0.25) / s).toFixed(4)); frame.style.setProperty('--e', String(Math.min(1, (1 - s) * 20)));
+      frame.style.setProperty('--s', s.toFixed(4)); frame.style.setProperty('--c', (Math.min(1, s + 0.25) / s).toFixed(4)); frame.style.setProperty('--sd', String(Math.min(1, (1 - s) * 20)));
       pts.progress(unit(m.closed + 40, m.near, t));
-      const b = Math.min(m.V - 1370, m.near); cat.style.opacity = String(unit(b, b - 60, t));
+      const b = Math.min(m.V - 1295, m.near); cat.style.opacity = String(unit(b, b - 60, t));
     };
     const again = () => { m = plan(); last = NaN; draw(); };
     const st = follow(draw, again);

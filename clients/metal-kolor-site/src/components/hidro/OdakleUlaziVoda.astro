@@ -21,6 +21,8 @@ const T = [
   <div class="stage" data-water>
     <i class="x1"></i>
     <Pic d="in/hidro-h4-house" m="in/hidro-h4-house-m" w={1440} mw={390} alt="Presek kuće: terasa gore, kupatilo i soba u sredini, podrum u zemlji" class="p1" />
+    {[1, 2, 3].flatMap((n) => [<Pic d="in/hidro-h4-house" w={1152} alt="" class={`ex l${n}`} />, <Pic d="in/hidro-h4-house" w={1152} alt="" class={`ex r${n}`} />])}
+    <Pic m="in/hidro-h4-house" mw={768} alt="Presek kuće: terasa gore, kupatilo i soba u sredini, podrum u zemlji" class="pt" />
     <h2 class="h1" id="odakle-ulazi-voda-h" data-reveal="1" data-fx="lines">Odakle ulazi voda?</h2>
     <p class="t1" data-reveal="2" data-fx="fade">Slika je primer.</p>
     {(['m', 'd'] as const).map((v) => (
@@ -49,22 +51,29 @@ h3{height:3.4rem;font:850 2.5rem/3.2rem var(--head);font-stretch:106%;letter-spa
 .q p{font:500 1.7rem/1.45 var(--head);text-align:left}.q b{font-weight:800}
 .t14{left:1.7rem;top:107rem;width:35.6rem;font:650 1.7rem/1.45 var(--head);color:#fff;text-align:left}
 .b1{left:1.6rem;top:113.4rem;width:35.8rem;height:5.6rem;font-size:1.8rem}.b1 .bm{margin-right:-.55rem}
-.p2{left:calc(19.5rem - 50vw);top:121.6rem;width:100vw;height:18rem}
-@media(max-width:999px){.p1 :global(img){object-fit:fill}}
+.ex,.pt{display:none}
+.p2{left:0;top:121.6rem;width:calc(19.5rem + 50vw);height:18rem}
+/* a tablet shows the wide photo with its own arrows, at 53 % of the design: the house keeps its shape */
+@media(min-width:600px) and (max-width:999.98px){.p1,.v-m,.x1{display:none}
+.pt{display:block;left:-18.9rem;top:-3.2rem;width:76.8rem;height:69.1rem;-webkit-mask:linear-gradient(#000 88%,transparent 96%);mask:linear-gradient(#000 88%,transparent 96%)}
+.v-d{display:block;left:-18.9rem;top:0;width:76.8rem;height:66.1rem}}
 @media(min-width:1000px){
-.s{height:116rem}
+.s{height:96rem}
 .x1{display:none}
-.p1{left:calc(-1*var(--e));top:-6rem;width:calc(144rem + 2*var(--e));height:129.6rem}
-.h1{left:12rem;top:5.6rem;width:120rem;font:900 9.6rem/1.02 var(--head);letter-spacing:-.192rem;font-stretch:112%}
-.t1{left:42rem;top:16.6rem;width:60rem;font:600 1.8rem/1.45 var(--head)}
-.v-m{display:none}.v-d{left:calc(-1*var(--e));top:0;width:calc(144rem + 2*var(--e));height:124rem;display:block}
-.q{left:5.6rem;width:31rem;color:var(--text)}.q1{top:23.6rem}.q2{top:44rem;width:30rem}.q3{left:113rem;top:44rem;width:27rem}.q4{top:75.2rem;width:25.6rem;color:#fff}
+/* the house at 80 % of the design, its arrows with it; sky, grass and earth go on to the window's edge with the outer fifth of the same photo, mirrored and back */
+.p1,.ex{left:14.4rem;top:-4.3rem;width:115.2rem;height:103.7rem}.ex{display:block}
+.l1,.l2,.l3{clip-path:inset(0 78% 0 0)}.r1,.r2,.r3{clip-path:inset(0 0 0 78%)}
+.l1{transform:translateX(-99.9%) scaleX(-1)}.l2{transform:translateX(-43.8%)}.l3{transform:translateX(-143.7%) scaleX(-1)}
+.r1{transform:translateX(99.9%) scaleX(-1)}.r2{transform:translateX(43.8%)}.r3{transform:translateX(143.7%) scaleX(-1)}
+.h1{left:12rem;top:4.6rem;width:120rem;font:900 8.8rem/1.02 var(--head);letter-spacing:-.192rem;font-stretch:112%}
+.t1{left:42rem;top:14.2rem;width:60rem;font:600 1.8rem/1.45 var(--head)}
+.v-m{display:none}.v-d{left:14.4rem;top:.5rem;width:115.2rem;height:99.2rem;display:block}
+.q{left:8rem;width:34rem;color:var(--text)}.q1{top:18.6rem}.q2{top:36rem;width:33rem}.q3{left:109rem;top:32rem;width:29.6rem}.q4{top:59.4rem;width:28.6rem;color:#fff}
 h3{height:4.6rem;font:850 3.6rem/1.2 var(--head);letter-spacing:-.043rem;white-space:nowrap;font-stretch:108%;color:var(--btn)}
 .q p{font:550 1.8rem/1.45 var(--head)}.q b{display:block;height:3rem;font:800 2rem/1.45 var(--head);color:var(--ink)}
 .q4 h3{width:20rem;height:9.2rem;font-size:3.4rem;letter-spacing:-.041rem;white-space:normal;color:var(--light)}.q4 b{color:#fff}
-.t14{left:114rem;top:77.2rem;width:25rem;font:650 2rem/1.45 var(--head)}
-.b1{left:114rem;top:88.2rem;width:24rem;height:6rem;font-size:1.9rem}
-.p2{left:calc(-1*var(--e));top:100rem;width:calc(144rem + 2*var(--e));height:34.8rem}
+.t14{left:112.4rem;top:60.6rem;width:25rem;font:650 2rem/1.45 var(--head)}
+.b1{left:112.4rem;top:71.6rem;width:24rem;height:6rem;font-size:1.9rem}
+.p2{left:var(--e);top:80rem;width:144rem;height:34.8rem}
 }
-@media(min-width:1000px) and (max-width:1359px){.q1,.q2,.q4{left:6.6rem}.q3{top:41rem}.q3 p{width:24.4rem}.t14{width:23.4rem}}
 </style>

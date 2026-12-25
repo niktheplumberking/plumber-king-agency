@@ -3,9 +3,9 @@
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
 import { SITE, SHOW } from '../../data/site';
-// The corrugated edge under the picture: one wave, drawn wider than the screen for tablets.
+// The corrugated edge under the picture: one wave, drawn wider than the screen for tablets and wide windows.
 const wave = (n: number, step: number, x: number, y: number, up: number, top: number, side: number) => `M${x} ${y}` + Array.from({ length: n }, (_, i) => { const a = x + i * step; return `L${a + side} ${y - up}H${a + side + top}L${a + 2 * side + top} ${y}H${a + step}`; }).join('');
-const E = [{ c: 'v4', id: 'kh-m', w: 390, h: 40, d: wave(9, 126, -284, 28, 22, 40, 11) }, { c: 'v6', id: 'kh-d', w: 1440, h: 50, d: wave(10, 180, -46, 38, 30, 56, 16) }];
+const E = [{ c: 'v4', id: 'kh-m', w: 390, h: 40, d: wave(9, 126, -284, 28, 22, 40, 11) }, { c: 'v6', id: 'kh-d', w: 1440, h: 50, d: wave(30, 180, -1306, 38, 30, 56, 16) }];
 const [a, b, c] = SITE.phone.split(' ');
 ---
 <section class="sec s">
@@ -23,14 +23,14 @@ const [a, b, c] = SITE.phone.split(' ');
     <Btn href={SITE.nav} kind="w" class:list={['b2', !SHOW.viber && 'solo']} data-enter="4">Pokrenite navigaciju</Btn>
     {SHOW.viber && <Btn href={SITE.viber} kind="w" class="b3" data-enter="4">Viber</Btn>}
     <p class="t7" data-is-open data-enter="4"><i class="dot"></i><b data-open-day></b><span>pon–pet 7–16 · subota 7–13</span></p>
-    {E.map((e) => <svg class={e.c} viewBox={`0 0 ${e.w} ${e.h}`} fill="none" stroke-linejoin="round" aria-hidden="true"><defs><path id={e.id} d={e.d} /></defs><use href={`#${e.id}`} stroke="#0B1420" stroke-opacity=".10" stroke-width="22" y="-5" /><use href={`#${e.id}`} stroke="#0B1420" stroke-opacity=".16" stroke-width="13" y="-3" /><path d={`${e.d}V${e.h + 10}H-400Z`} fill="#E7F3FF" /><use href={`#${e.id}`} stroke="#fff" stroke-width="9" /><use href={`#${e.id}`} stroke="#2FA3DC" stroke-width="4" y="7" /></svg>)}
+    {E.map((e) => <svg class={e.c} viewBox={`0 0 ${e.w} ${e.h}`} fill="none" stroke-linejoin="round" aria-hidden="true"><defs><path id={e.id} d={e.d} /></defs><use href={`#${e.id}`} stroke="#0B1420" stroke-opacity=".10" stroke-width="22" y="-5" /><use href={`#${e.id}`} stroke="#0B1420" stroke-opacity=".16" stroke-width="13" y="-3" /><path d={`${e.d}V${e.h + 10}H${e.id === 'kh-m' ? -400 : -1400}Z`} fill="#E7F3FF" /><use href={`#${e.id}`} stroke="#fff" stroke-width="9" /><use href={`#${e.id}`} stroke="#2FA3DC" stroke-width="4" y="7" /></svg>)}
   </div>
 </section>
 <script>import '../../scripts/kontakt';</script>
 <style>
-.s{height:124rem;background:#E7F3FF}.stage{height:100%}.stage>*{position:absolute}
+.s{height:114rem;background:#E7F3FF}.stage{height:100%}.stage>*{position:absolute}
 /* wider than a phone: the picture grows around the tip of the drawn roof, where its painted shadow starts */
-.p1{--up:calc((100vw - 39rem) * 1.3);left:calc(19.5rem - 50vw);top:calc(8.2rem - var(--up));width:100vw;height:calc(114.8rem + var(--up));overflow:hidden}.p1 :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.p1{--up:calc((100vw - 39rem) * 1.3);left:calc(19.5rem - 50vw);top:calc(8.2rem - var(--up));width:100vw;height:calc(104.8rem + var(--up));overflow:hidden}.p1 :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 0}
 svg{overflow:visible}
 .v1{left:0;top:0;width:39rem;height:124rem}
 h1{left:1.6rem;top:12rem;font-size:3.7rem;text-align:left;white-space:nowrap}
@@ -46,7 +46,7 @@ h1{left:1.6rem;top:12rem;font-size:3.7rem;text-align:left;white-space:nowrap}
 .b1{left:1.6rem;top:41.6rem;width:35.8rem;height:6rem;font-size:2.1rem}
 .b2{left:1.6rem;top:48.4rem;width:23.6rem;height:5.4rem;font-size:1.7rem}.b2.solo{width:35.8rem}
 .b3{left:26.2rem;top:48.4rem;width:11.2rem;height:5.4rem;font-size:1.7rem}
-.v4{left:0;top:120rem;width:39rem;height:4rem}
+.v4{left:0;top:110rem;width:39rem;height:4rem}
 @media(min-width:1000px){
 .s{height:90rem}
 .p1{--up:0rem;left:calc(-1*var(--e));top:10rem;width:calc(144rem + 2*var(--e));height:79rem}

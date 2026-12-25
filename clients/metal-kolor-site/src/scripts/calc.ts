@@ -183,7 +183,7 @@ let drag: { x: number; y: number; w: number; h: number; px: number; room: number
 grip.addEventListener('pointerdown', (e) => {
   if (e.button) return; e.preventDefault(); grip.focus({ preventScroll: true }); grip.setPointerCapture(e.pointerId);
   const { W, W0 } = box(val.w, val.h); grip.classList.add('on');
-  drag = { x: e.clientX, y: e.clientY, w: val.w, h: val.h, px: W / val.w, room: W0 - W, rem: parseFloat(getComputedStyle(document.documentElement).fontSize) / 10 };
+  drag = { x: e.clientX, y: e.clientY, w: val.w, h: val.h, px: W / val.w, room: W0 - W, rem: el.wall.getBoundingClientRect().width / W0 };
 });
 grip.addEventListener('pointermove', (e) => {
   if (!drag) return;

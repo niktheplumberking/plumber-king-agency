@@ -2,10 +2,12 @@
 // 02 The sum for one room, row by row. When it comes in, the blue of the last row is rolled on and the litres count up to 6,5, once and on time.
 import Btn from '../kit/Btn.astro';
 import Pic from '../kit/Pic.astro';
+import Wide from '../toniranje/Wide.astro';
 ---
 <section class="sec s on-dark" id="koliko-boje-treba-za-sobu" aria-labelledby="koliko-boje-treba-za-sobu-h" data-sum>
   <div class="stage">
     <Pic d="in/saveti-bg-d2" m="in/saveti-bg-m2" w={1440} mw={390} alt="" class="p1" />
+    <Wide l={36} r={4.5} d="in/saveti-bg-d2" alt="" class="p2" />
     <h2 class="h1" id="koliko-boje-treba-za-sobu-h" data-reveal="1" data-fx="lines">Koliko boje<br />treba za sobu?</h2>
     <p class="t1" data-reveal="2">Izmerite zidove, oduzmite prozore i&nbsp;vrata, prepišite izdašnost sa kante.</p>
     <Btn href="/saveti/koliko-boje-treba/" kind="w" class="b1" data-reveal="3">Izračunajte za svoju sobu</Btn>
@@ -34,9 +36,11 @@ import Pic from '../kit/Pic.astro';
 .fill{position:absolute;inset:0;background:var(--btn)}
 .r4 dt span,.r4 dd{position:relative}
 .r4 dt{font:800 1.7rem/7.2rem var(--head)}.r4 dd{font:900 4rem/7rem var(--head);font-stretch:110%;letter-spacing:-.1rem}
+.p2{display:none}
 @media(min-width:1000px){
 .s{height:57rem}
-.p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:57rem}
+.p1{left:calc(-1*var(--e));width:calc(144rem + 2*var(--e));height:57rem}.p1 :global(img){object-fit:fill}
+.p2{display:block;left:0;top:0;width:144rem;height:57rem;clip-path:inset(0 calc(-1*var(--e)) 53rem)} /* the lower edge of the notebook meets the picture above */
 .h1{left:8rem;top:8.8rem;width:60rem;font:900 7.2rem/1.04 var(--head);letter-spacing:-.144rem;font-stretch:112%}
 .t1{left:8.2rem;top:26.2rem;width:52rem;font:500 2.1rem/1.5 var(--head)}
 .t11{left:70rem;top:41rem;width:66rem;font:500 1.7rem/2.8rem var(--head)}

@@ -109,12 +109,37 @@ const onFocus = (e: FocusEvent) => {
   while (el) { play(el); el = el.parentElement?.closest<HTMLElement>('[data-reveal]') ?? null; }
 };
 
+/** "top 75%" → the scroll position where that edge of el meets that line of the window. */
+function at(el: Element, mark: string) {
+  const [edge, line] = mark.split(' '), r = el.getBoundingClientRect(), p = parseFloat(line);
+  const part = (w: string) => (w === 'bottom' ? 1 : w === 'center' ? 0.5 : 0);
+  return r.top + scrollY + r.height * part(edge) - innerHeight * (Number.isNaN(p) ? part(line) : p / 100);
+}
+/**
+ * Nick, 25 Dec 2026: a scroll-driven moment runs a bit ahead of the scroll and is COMPLETE at about 85 to 90% of the way through its
+ * section, so the visitor sees the finished picture. start / end as numbers; use them for every scrub:
+ *   scrollTrigger: { trigger, ...span(trigger, 'top 75%', 'bottom 45%'), scrub: SCRUB }
+ */
+export const SCRUB = 0.5;
+export function span(trigger: Element, start = 'top 75%', end = 'bottom 45%') {
+  const range = () => {
+    const vh = innerHeight, sec = trigger.closest('.sec') ?? trigger, s = sec.getBoundingClientRect(), t = trigger.getBoundingClientRect();
+    const max = document.documentElement.scrollHeight - vh, top = s.top + scrollY, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    // the way through the section: from its first line in the window to the moment it stands under the header, or, taller than the window, to its end
+    const from = top - vh, to = Math.max(top - 6 * rem, top + s.height - vh);
+    const own = t.top + scrollY + Math.min(t.height, vh) / 2 - vh * 0.42; // and never later than the thing itself in the middle of the window
+    const e = Math.min(at(trigger, end), from + 0.88 * (to - from), Math.max(own, at(trigger, start) + vh * 0.2), max);
+    return [Math.max(0, Math.min(at(trigger, start), e - vh * 0.28)), e];
+  };
+  return { start: () => range()[0], end: () => Math.max(range()[1], range()[0] + 1), invalidateOnRefresh: false };
+}
+
 /** A moment the visitor drives by scrolling. Fill the timeline; it goes 0 to 100% with the scroll. Call after startMotion(). */
 export function scrollMoment(trigger: Element, build: (tl: gsap.core.Timeline) => void, start = 'top 75%', end = 'bottom 45%') {
   if (!isOn() || !ctx) return;
   const make = () => build(gsap.timeline({
     defaults: { ease: 'none' },
-    scrollTrigger: { trigger, start: `clamp(${start})`, end: `clamp(${end})`, scrub: 0.8 },
+    scrollTrigger: { trigger, ...span(trigger, start, end), scrub: SCRUB },
   }));
   // Called inside a gsap.matchMedia callback: that one owns the moment. ctx.add there would hand it the whole page, and turning
   // a tablet would then end every other moment too.

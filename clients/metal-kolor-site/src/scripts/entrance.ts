@@ -33,7 +33,8 @@ export function entrance(cover: HTMLElement | null): gsap.core.Timeline {
     let p = 0; while (p < 1 && vh - travel * IO(p) > roofTop - 0.8 * rem) p += 0.005;
     T = 1.6 + p * dur;
 
-    gsap.set([roof, name], { opacity: 1 });
+    gsap.set(name, { opacity: 1 });
+    tl.set(roof, { opacity: 1 }, 0.42); // not before it is drawn, else its two ends stand there as dots
     tl.fromTo(ground, { scaleX: 0, transformOrigin: '50% 50%' }, { scaleX: 1, duration: 0.55, ease: IO }, 0.05)
       .fromTo(letters, { y: 220 }, { y: 0, duration: 0.6, stagger: 0.0445 }, 0.6)
       .fromTo(roof, { y: y0, scale, transformOrigin: `50% ${h / 2}px` }, { y: 0, scale: 1, duration: 0.9, ease: ROOF, immediateRender: true }, T)

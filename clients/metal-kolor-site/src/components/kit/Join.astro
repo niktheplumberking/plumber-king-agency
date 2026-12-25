@@ -10,6 +10,7 @@ const css = `--dt:${r(dt)};--dh:${r(dh)};--dx:${L ? `calc(${r(dx)} - var(--e))` 
 <div class="join" aria-hidden="true" style={css}><Pic d={d} m={m} w={dw} mw={mw} alt="" class="jp" /></div>
 <style>
 .join{position:relative;z-index:3;height:0;pointer-events:none}
-.jp{position:absolute;left:var(--mx);top:var(--mt);width:var(--mw);height:var(--mh)}.jp :global(img){object-fit:fill}
-@media(min-width:1000px){.jp{left:calc(50% - 72rem + var(--dx));top:var(--dt);width:var(--dw);height:var(--dh)}}
+/* whole pixels: a picture that ends between two pixels lets the ground through as a thin line */
+.jp{position:absolute;left:var(--mx);top:var(--mt);top:round(down,var(--mt),1px);width:var(--mw);height:var(--mh);height:calc(round(up,var(--mt) + var(--mh),1px) - round(down,var(--mt),1px))}.jp :global(img){object-fit:fill}
+@media(min-width:1000px){.jp{left:calc(50% - 72rem + var(--dx));top:var(--dt);top:round(down,var(--dt),1px);width:var(--dw);height:var(--dh);height:calc(round(up,var(--dt) + var(--dh),1px) - round(down,var(--dt),1px))}}
 </style>

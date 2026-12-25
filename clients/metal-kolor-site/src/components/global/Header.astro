@@ -47,13 +47,13 @@ const PH: Record<string, string> = { '/dostava/': 'van', '/bager-usluge-ruma/': 
 .hd{position:fixed;inset:0 0 auto;z-index:50;height:0}
 .stage{height:100%}
 .hd-bar{position:relative;z-index:2}
-.fold,.bg,.lg,.board,.slog,.tel,.nav ul{transition:transform .5s var(--ease),opacity .3s var(--ease)}
+.fold,.bg,.lg,.board,.tel,.nav ul{transition:transform .5s var(--ease),opacity .3s var(--ease)}
 .strip{height:3.2rem;background:var(--deep);color:#fff;font-size:max(12px,1.4rem);font-weight:700}
 .s-open{position:absolute;left:17rem;top:0;line-height:3.2rem;white-space:nowrap;display:flex;align-items:center}
 .dot{width:.8rem;height:.8rem;border-radius:50%;background:var(--green);margin-right:.4rem;flex:none}:global(html:not(.clock)) .dot{visibility:hidden}.dot.off{background:#F0915A}
 .only-d-i2,.only-d-i2w{display:none}
 .s-rate::after{content:'';position:absolute;inset:0 -.4rem -1.2rem}.s-rate{position:absolute;left:30.5rem;top:0;line-height:3.2rem;white-space:nowrap}.s-rate .ic{display:inline-block;color:var(--star);font-size:max(12px,1.5rem);vertical-align:-.15em;margin-right:.2rem}
-.bar{height:6rem;position:relative;background:linear-gradient(rgba(4,24,47,.45),rgba(4,24,47,0) 1.4rem),repeating-linear-gradient(90deg,transparent 0 1.3rem,rgba(4,24,47,.17) 1.3rem 1.7rem,rgba(255,255,255,.1) 1.7rem 1.9rem,transparent 1.9rem 2.6rem),linear-gradient(#0F56A0,#1261B6 50%,#0E519A)}
+.bar{height:6rem;position:relative;background:linear-gradient(rgba(3,16,34,.5),rgba(3,16,34,0) 1.2rem),linear-gradient(#0D4582,#0B3B70 60%,#093460)}
 .bar::after{content:'';position:absolute;left:0;right:0;top:100%;height:2.3rem;background:linear-gradient(var(--trim) .6rem,var(--blue) .6rem .9rem,rgba(4,24,47,.34) .9rem,rgba(4,24,47,0));pointer-events:none}
 .wrap{position:absolute;inset:0;pointer-events:none}.wrap>*{pointer-events:auto}
 .tel{position:absolute;left:27.2rem;top:.7rem;width:4.6rem;height:4.6rem;background:#fff;border-radius:.6rem;color:var(--btn);display:grid;place-items:center;font-size:2.4rem}
@@ -70,10 +70,13 @@ const PH: Record<string, string> = { '/dostava/': 'van', '/bager-usluge-ruma/': 
 .slog{position:absolute;left:1.8rem;top:6.6rem;width:11.4rem;color:var(--ink)}
 /* scrolled */
 .stuck .fold{transform:translateY(-3.2rem)}
-.stuck .bg{transform:scaleY(.63)}.stuck .lg{transform:translateY(-.3rem)}:global(html:not(.menu-open)) .stuck .slog,:global(html.motion:not(.menu-open)) .stuck .slog{opacity:0!important}
+.stuck .bg{transform:scaleY(.63)}.stuck .lg{transform:translateY(-.3rem)}
+/* the slogan is written on the board: the board comes down first, then the words are drawn on the white; on the way up they leave before it folds */
+:global(html.entered) .slog{clip-path:inset(-10% 0 -10% 0);transition:clip-path .55s var(--ease) .4s}
+:global(html.entered:not(.menu-open)) .stuck .slog{clip-path:inset(-10% 100% -10% 0);transition:clip-path .16s var(--ease)}
 /* phone menu */
 :global(html.motion:not(.entered):not(.menu-open)) .mob{display:none}
-.mob{position:fixed;inset:0;z-index:1;background:repeating-linear-gradient(90deg,transparent 0 1.3rem,rgba(4,24,47,.17) 1.3rem 1.7rem,transparent 1.7rem 2.6rem) #0F56A0;padding-top:12.6rem;overflow:auto;overscroll-behavior:contain;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .6s var(--ease),visibility 0s .6s;color:#fff}
+.mob{position:fixed;inset:0;z-index:1;background:linear-gradient(#0D4582,#0B3B70 60%,#093460);padding-top:12.6rem;overflow:auto;overscroll-behavior:contain;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .6s var(--ease),visibility 0s .6s;color:#fff}
 :global(.menu-open) .mob{clip-path:inset(0);visibility:visible;transition:clip-path .6s var(--ease)}
 .mob li{margin:0 1.2rem .8rem;opacity:0;transform:translateY(1.6rem);transition:opacity .35s var(--ease),transform .5s var(--out)}
 :global(.menu-open) .mob li{opacity:1;transform:none;transition-delay:calc(.2s + var(--i,0)*.05s)}
@@ -91,7 +94,7 @@ const PH: Record<string, string> = { '/dostava/': 'van', '/bager-usluge-ruma/': 
 .s-open{left:60.8rem;line-height:4rem}.s-open b{margin-right:.4rem}.dot{width:1rem;height:1rem;margin-right:.8rem}.only-m-i2{display:none}.only-d-i2w{display:inline}.only-d-i2{display:inline;color:var(--mute)}
 .s-dig{position:absolute;left:103.6rem;top:0;width:32.4rem;height:4rem;color:var(--ink);font-weight:800;line-height:4rem}.s-dig::before{content:'';position:absolute;left:5.6rem;right:0;inset-block:0;background:var(--yellow);transition:background-color .3s var(--ease)}
 .s-dig span{position:absolute;left:10.4rem;white-space:nowrap}.dig{position:absolute;left:0;top:.1rem;width:4.9rem;height:4rem}
-.bar{height:7.6rem;background-image:linear-gradient(rgba(4,24,47,.45),rgba(4,24,47,0) 1.4rem),repeating-linear-gradient(90deg,transparent 0 1.5rem,rgba(4,24,47,.17) 1.5rem 1.9rem,rgba(255,255,255,.1) 1.9rem 2.1rem,transparent 2.1rem 3rem),linear-gradient(#0F56A0,#1261B6 50%,#0E519A)}
+.bar{height:7.6rem}
 .bar::after{height:2.6rem;background:linear-gradient(var(--trim) .8rem,var(--blue) .8rem 1.2rem,rgba(4,24,47,.34) 1.2rem,rgba(4,24,47,0))}
 .nav{position:absolute;left:35.2rem;top:0;height:100%}.nav ul{display:flex;height:100%;align-items:center;color:#fff;font:700 1.7rem/2.4rem var(--head);white-space:nowrap}
 .nav li+li{margin-left:3rem}.nav li:nth-child(2){margin-left:1.8rem}
@@ -126,7 +129,8 @@ const PH: Record<string, string> = { '/dostava/': 'van', '/bager-usluge-ruma/': 
 import { getLenis } from '../../scripts/motion';
 const hd = document.querySelector<HTMLElement>('[data-hd]')!, root = document.documentElement;
 // folded state
-const fold = () => hd.classList.toggle('stuck', scrollY > 90);
+// on the way back up the board unfolds a little earlier, so it is whole when the page stands at the top
+let was = scrollY; const fold = () => { const y = scrollY; hd.classList.toggle('stuck', y > (y < was ? 200 : 90)); was = y; };
 addEventListener('scroll', fold, { passive: true }); fold();
 // Katalog
 const kat = hd.querySelector<HTMLButtonElement>('[data-kat]')!, mega = hd.querySelector<HTMLElement>('[data-mega]')!, li = kat.parentElement!;
@@ -165,4 +169,4 @@ mob.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) s
 matchMedia('(min-width:1000px)').addEventListener('change', () => { setMob(false); setKat(false); });
 addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (isKat()) { setKat(false); kat.focus(); } if (root.classList.contains('menu-open')) { setMob(false); bur.focus(); } });
 </script>
-<style is:global>.menu-open .hd-board,.menu-open .hd-bar{z-index:5}.menu-open .fold{transform:none!important}.menu-open .stuck .bg,.menu-open .stuck .lg{transform:none!important}.menu-open .stuck .slog{opacity:1!important}</style>
+<style is:global>.menu-open .hd-board,.menu-open .hd-bar{z-index:5}.menu-open .fold{transform:none!important}.menu-open .stuck .bg,.menu-open .stuck .lg{transform:none!important}</style>

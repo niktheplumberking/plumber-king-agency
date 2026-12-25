@@ -90,7 +90,7 @@ function onLayout(tl: gsap.core.Timeline | undefined) {
   });
 }
 let marks: ScrollTrigger[] = [];
-const first = (el: Element): Element => { const c = [...el.children].filter((x) => x.getClientRects().length); const n = c.find((x) => !x.classList.contains('g')) ?? c[0]; return n ? (n.classList.contains('g') ? first(n) : n) : el; };
+const first = (el: Element): Element => { const c = [...el.children].filter((x) => x.getClientRects().length); if (!c.length) return el; return c.map((x) => (x.classList.contains('g') ? first(x) : x)).reduce((a, b) => (b.getBoundingClientRect().top < a.getBoundingClientRect().top - 1 ? b : a)); };
 
 /** Everything below: once, when well inside the window. clamp() so the last lines of a page also get their turn. */
 function reveals() {

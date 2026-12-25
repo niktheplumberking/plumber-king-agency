@@ -42,5 +42,5 @@ ready.then(() => {
   // 7. the tape is pulled off its roll, once
   const tapes = [...document.querySelectorAll<HTMLElement>('[data-tape]')].filter(shown);
   gsap.set(tapes, { clipPath: 'inset(0% 0% 48% 0%)' });
-  ScrollTrigger.batch(tapes, { start: 'top 70%', once: true, onEnter: (l) => { gsap.to(l, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'io', stagger: 0.12, clearProps: 'clipPath' }); } });
+  ScrollTrigger.batch(tapes, { start: 'top 94%', once: true, onEnter: (l) => { gsap.to(l, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'io', stagger: 0.12, clearProps: 'clipPath' }); } });
 });

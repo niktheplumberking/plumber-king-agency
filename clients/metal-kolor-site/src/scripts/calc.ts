@@ -25,9 +25,9 @@ function parse(s: string) {
   const t = s.replace(/\s|m²?$/g, '').replace(',', '.');
   return /^\d+\.?\d*$|^\.\d+$/.test(t) ? Number(t) : NaN;
 }
-/** 1 litar, 21 litar, 2 litra, 5 litara, 11 litara; a decimal always takes "litra": 2,2 litra */
+/** 1 litar, 21 litar, 2 litra, 5 litara, 11 litara; with a decimal the last digit decides: 2,2 litra, 2,5 litara. Same rule in vodic.ts. */
 function litres(l: number) {
-  if (!Number.isInteger(l)) return `${String(l).replace('.', ',')} litra`;
+  if (!Number.isInteger(l)) { const d = Number(String(l).slice(-1)); return `${String(l).replace('.', ',')} ${d < 5 ? 'litra' : 'litara'}`; }
   const a = l % 10, b = l % 100;
   return `${l} ${a === 1 && b !== 11 ? 'litar' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'litra' : 'litara'}`;
 }

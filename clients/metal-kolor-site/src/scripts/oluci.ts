@@ -14,11 +14,11 @@ if (box) {
   // A number outside the limits is never swapped for another one: the last good measure stays on the house, a line says what is possible.
   // On the way to 999 there was a 99, so the measure goes back to what it was before the typing (kept).
   const kept: Record<string, number> = {}, fields = [...box.querySelectorAll<HTMLInputElement>('input[data-m]')], err = box.querySelector<HTMLElement>('[data-err]')!; let late = 0;
-  const good = (i: HTMLInputElement) => { const v = Number(i.value.replace(',', '.')); return /\d/.test(i.value) && v >= Number(i.dataset.min) && v <= Number(i.dataset.max); };
+  const good = (i: HTMLInputElement) => { const v = Number(i.value.replace(',', '.')); return /\d/.test(i.value) && (i.dataset.dec !== undefined || !i.value.includes(',')) && v >= Number(i.dataset.min) && v <= Number(i.dataset.max); };
   const tell = () => {
     clearTimeout(late); const bad = fields.filter((i) => !good(i)); bad.forEach((i) => { const k = i.dataset.m!; val[k] = kept[k]; paint(k); });
     fields.forEach((i) => (bad.includes(i) ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')));
-    const t = bad[0] ? `${bad[0].dataset.name}: od ${bad[0].dataset.min} do ${bad[0].dataset.max}${bad[0].dataset.unit}` : ''; if (err.textContent !== t) err.textContent = t;
+    const t = bad[0] ? `${bad[0].dataset.name}: ${bad[0].dataset.dec === undefined && bad[0].value.includes(',') ? 'ceo broj ' : ''}od ${bad[0].dataset.min} do ${bad[0].dataset.max}${bad[0].dataset.unit}` : ''; if (err.textContent !== t) err.textContent = t;
     return bad[0];
   };
   const soon = () => { clearTimeout(late); if (fields.every(good)) tell(); else late = window.setTimeout(tell, 700); };
@@ -31,7 +31,7 @@ if (box) {
     i.addEventListener('focus', () => { i.select(); light(k, true); });
     i.addEventListener('blur', () => light(k, false));
     i.addEventListener('input', () => {
-      i.value = dec ? i.value.replace(/\./g, ',').replace(/[^\d,]/g, '').replace(/(,.*),/g, '$1') : i.value.replace(/\D/g, '');
+      i.value = i.value.replace(/\./g, ',').replace(/[^\d,]/g, '').replace(/(,.*),/g, '$1'); // 2,5 corners stay 2,5 and are refused, never 25
       wide(); if (good(i)) { val[k] = limit(read()); paint(k); } soon();
     });
     i.addEventListener('blur', () => { if (good(i)) { kept[k] = val[k]; show(); } tell(); });

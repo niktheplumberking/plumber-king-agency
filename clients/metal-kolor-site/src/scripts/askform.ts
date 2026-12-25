@@ -37,6 +37,7 @@ function form(sec: HTMLElement) {
   const tell = (t: string) => { say.textContent = t; say.scrollIntoView({ block: 'nearest' }); }; // on a phone the answer may be under the fold
   let busy = false;
   const work = (on: boolean) => { busy = on; label.textContent = on ? 'Šaljemo…' : TEXT; if (on) { go.setAttribute('aria-disabled', 'true'); f.setAttribute('aria-busy', 'true'); } else { go.removeAttribute('aria-disabled'); f.removeAttribute('aria-busy'); } };
+  addEventListener('pageshow', (e) => { if (e.persisted) work(false); }); // back from the thank-you page: the form is ready again
   f.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     if (busy) return;

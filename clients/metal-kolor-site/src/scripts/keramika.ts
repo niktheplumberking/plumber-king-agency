@@ -14,7 +14,7 @@ const shown = (e: Element) => e.getClientRects().length > 0;
   const sec = document.querySelector<HTMLElement>('[data-tiles]')!, q = <T extends HTMLElement = HTMLElement>(s: string) => sec.querySelector<T>(s)!;
   const inp = { l: q<HTMLInputElement>('[data-f=l]'), w: q<HTMLInputElement>('[data-f=w]') }, res = q<HTMLSelectElement>('[data-f=r]'), err = q('#pl-e'), total = q('[data-total]'), say = q('[data-say]');
   const MIN = 0.5, MAX = 20, show = (n: number) => String(Math.round((n + 1e-9) * 100) / 100).replace('.', ',');
-  const parse = (s: string) => { const t = s.replace(/\s|m$/g, '').replace(',', '.'); return /^\d+\.?\d*$|^\.\d+$/.test(t) ? Number(t) : NaN; };
+  const parse = (s: string) => { const t = s.replace(/\s|m$/g, '').replace(',', '.'); return /^\d+\.?\d*$|^\.\d+$/.test(t) ? Math.round(Number(t) * 100) / 100 : NaN; };
   const val = { l: 3, w: 2.4 }, KEYS = ['l', 'w'] as const; let sent = false, errT = 0;
   const area = () => val.l * val.w, all = () => area() * (1 + Number(res.value) / 100);
   const line = () => `Dužina ${show(val.l)} m, širina ${show(val.w)} m, rezerva ${res.value} odsto: ${show(all())} m² pločica`;
@@ -29,9 +29,9 @@ const shown = (e: Element) => e.getClientRects().length > 0;
     if (sent) addToAsk('plocice', line());
   };
   const read = (now: boolean) => {
-    clearTimeout(errT); let msg = '', bad: HTMLInputElement | null = null; const v = { ...val };
-    KEYS.forEach((k) => { const n = parse(inp[k].value), m = Number.isNaN(n) ? 'Upišite broj' : n < MIN || n > MAX ? `Od ${show(MIN)} do ${MAX} m` : ''; if (m && !msg) { msg = m; bad = inp[k]; } if (!m) { inp[k].removeAttribute('aria-invalid'); v[k] = n; } });
-    const tell = () => { err.textContent = msg; if (bad) bad.setAttribute('aria-invalid', 'true'); };
+    clearTimeout(errT); let msg = '', bad: HTMLInputElement | null = null; const all: HTMLInputElement[] = [], v = { ...val };
+    KEYS.forEach((k) => { const n = parse(inp[k].value), m = Number.isNaN(n) ? 'Upišite broj' : n < MIN || n > MAX ? `Od ${show(MIN)} do ${MAX} m` : ''; if (m) { all.push(inp[k]); if (!msg) { msg = m; bad = inp[k]; } } if (!m) { inp[k].removeAttribute('aria-invalid'); v[k] = n; } });
+    const tell = () => { err.textContent = msg; all.forEach((i) => i.setAttribute('aria-invalid', 'true')); };
     if (!msg || now) tell(); else errT = window.setTimeout(tell, 700);
     if (msg) return bad; // the last good drawing stays
     Object.assign(val, v); draw(); return null;

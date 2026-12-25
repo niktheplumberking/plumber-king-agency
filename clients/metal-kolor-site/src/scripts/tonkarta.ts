@@ -9,7 +9,7 @@ import { addToAsk, goToAsk } from './ask';
 document.querySelector('[data-ask-number]')?.addEventListener('click', (e) => {
   e.preventDefault(); addToAsk('nijansa', 'Broj nijanse: '); goToAsk();
   const t = document.querySelector<HTMLTextAreaElement>('[data-ask-msg]');
-  if (t) { const i = t.value.lastIndexOf('Broj nijanse: ') + 14; t.setSelectionRange(i, i); }
+  if (t && t.value.includes('Broj nijanse: ')) { const i = t.value.lastIndexOf('Broj nijanse: ') + 14, e = t.value.indexOf('\n', i), at = e < 0 ? t.value.length : e; t.setSelectionRange(at, at); }
 });
 
 ready.then(() => {

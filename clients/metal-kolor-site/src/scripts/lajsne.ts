@@ -44,17 +44,17 @@ if (box && wall) {
   }
   const limit = (i: HTMLInputElement, v: number) => Math.min(Number(i.dataset.max), Math.max(Number(i.dataset.min), i.dataset.k === 'n' ? Math.round(v) : Math.round(v * 10) / 10));
   const read = (i: HTMLInputElement) => Number(i.value.replace(',', '.'));
-  /** Digits, and for centimetres one decimal: 20,5. */
-  const clean = (i: HTMLInputElement) => (i.dataset.k === 'n' ? i.value.replace(/\D/g, '') : i.value.replace(/\./g, ',').replace(/[^\d,]/g, '').replace(/^(\d*,\d?).*$/, '$1'));
+  /** Digits, and for centimetres one decimal: 20,5. For a count 2,5 stays and is refused, it never turns into 25. */
+  const clean = (i: HTMLInputElement) => i.value.replace(/\./g, ',').replace(/[^\d,]/g, '').replace(/^(\d*,\d?).*$/, '$1');
   // A number outside the limits is never swapped for another one: the last good frame stays on the wall, a line says what is possible.
   // On the way to 999 there was a 99, so the frame goes back to what it was before the typing (kept).
   const kept: Record<string, number> = {};
   const err = q('[data-err]'); let late = 0;
-  const good = (i: HTMLInputElement) => i.value !== '' && read(i) === limit(i, read(i));
+  const good = (i: HTMLInputElement) => i.value !== '' && !(i.dataset.k === 'n' && i.value.includes(',')) && read(i) === limit(i, read(i));
   const tell = () => {
     clearTimeout(late); const bad = inputs.filter((i) => !good(i)); if (bad.length) { bad.forEach((i) => (val[i.dataset.k!] = kept[i.dataset.k!])); paint(); }
     inputs.forEach((i) => (bad.includes(i) ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')));
-    const t = bad[0] ? `${bad[0].dataset.name}: od ${bad[0].dataset.min} do ${bad[0].dataset.max}${bad[0].dataset.unit}` : ''; if (err.textContent !== t) err.textContent = t;
+    const t = bad[0] ? `${bad[0].dataset.name}: ${bad[0].dataset.k === 'n' && bad[0].value.includes(',') ? 'ceo broj ' : ''}od ${bad[0].dataset.min} do ${bad[0].dataset.max}${bad[0].dataset.unit}` : ''; if (err.textContent !== t) err.textContent = t;
     return bad[0];
   };
   const soon = () => { clearTimeout(late); if (inputs.every(good)) tell(); else late = window.setTimeout(tell, 700); };

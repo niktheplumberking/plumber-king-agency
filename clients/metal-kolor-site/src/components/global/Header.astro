@@ -135,12 +135,13 @@ addEventListener('scroll', fold, { passive: true }); fold();
 // Katalog
 const kat = hd.querySelector<HTMLButtonElement>('[data-kat]')!, mega = hd.querySelector<HTMLElement>('[data-mega]')!, li = kat.parentElement!;
 let timer = 0;
-const setKat = (o: boolean) => { clearTimeout(timer); if (o) { warm(); openY = scrollY; } mega.classList.toggle('open', o); mega.inert = !o; kat.setAttribute('aria-expanded', String(o)); };
+const setKat = (o: boolean) => { clearTimeout(timer); if (o) { warm(); openY = scrollY; } else if (mega.contains(document.activeElement)) kat.focus({ preventScroll: true }); mega.classList.toggle('open', o); mega.inert = !o; kat.setAttribute('aria-expanded', String(o)); };
 // Its pictures come once the page has settled, so the first opening is complete.
 const warm = () => mega.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; });
 kat.addEventListener('pointerenter', warm, { once: true });
 if (matchMedia('(min-width:1000px)').matches) addEventListener('load', () => setTimeout(warm, 5000));
 let openY = 0; addEventListener('scroll', () => { if (isKat() && Math.abs(scrollY - openY) > 40) setKat(false); }, { passive: true });
+addEventListener('pageshow', (e) => { if (e.persisted) setKat(false); }); // Back never shows the menu still open
 const isKat = () => mega.classList.contains('open');
 kat.addEventListener('click', (e) => { if (e.detail && matchMedia('(hover:hover)').matches && isKat() && Date.now() - openedAt < 500) return; setKat(!isKat()); });
 let openedAt = 0;

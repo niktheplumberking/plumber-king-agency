@@ -19,10 +19,10 @@ const all = <T extends Element = HTMLElement>(s: string, r: ParentNode = documen
 const say = (n: number, d = 1) => String(Math.round(n * 10 ** d) / 10 ** d).replace('.', ',');
 /** Never too little: up to the next tenth of a litre. */
 const up = (n: number) => Math.ceil(n * 10 - 1e-6) / 10;
-/** As the page says it: 6,5 litara, 2,4 litra, 1 litar. The last digit decides. */
+/** As the page says it: 6,5 litara, 2,4 litra, 1 litar, 0,1 litra. The last digit decides. Same rule in calc.ts. */
 function litres(n: number) {
   const t = say(n), last = Number(t.slice(-1)), teen = Number.isInteger(n) && n % 100 > 10 && n % 100 < 15;
-  return teen ? 'litara' : last === 1 ? 'litar' : last > 1 && last < 5 ? 'litra' : 'litara';
+  return teen ? 'litara' : last === 1 && Number.isInteger(n) ? 'litar' : last > 0 && last < 5 ? 'litra' : 'litara';
 }
 const COATS = ['', 'jedan sloj', 'dva sloja', 'tri sloja', 'četiri sloja', 'pet slojeva'];
 
@@ -38,7 +38,7 @@ function calc(sec: HTMLElement) {
   let val: Vals = { ...EXAMPLE, n: 2, c: 10 };
   const now: Dims = { ...EXAMPLE };
 
-  const parse = (s: string) => { const t = s.trim().replace(',', '.'); return /^\d+\.?\d*$|^\.\d+$/.test(t) ? Number(t) : NaN; };
+  const parse = (s: string) => { const t = s.replace(/\s|m²?$/g, '').replace(',', '.'); return /^\d+\.?\d*$|^\.\d+$/.test(t) ? Number(t) : NaN; };
   const name = (k: Key) => input[k].labels![0].querySelector<HTMLElement>(wide.matches ? '.bd' : '.bm')!.textContent!;
   const wrong = (k: Key, v: number) => { const [a, b] = LIM[k]; return Number.isNaN(v) || (WHOLE.includes(k) && !Number.isInteger(v)) || v < a || v > b ? `${k === 'c' ? 'Izdašnost' : name(k)}: upišite broj od ${say(a)} do ${b}.` : ''; };
   const walls = (v: Vals) => 2 * (v.l + v.w) * v.h, holes = (v: Vals) => v.pw * v.ph * v.pn + v.vw * v.vh * v.vn;
@@ -88,7 +88,7 @@ function calc(sec: HTMLElement) {
   all('[data-send]').forEach((b) => b.addEventListener('click', (e) => {
     e.preventDefault(); e.stopPropagation();
     if (!read(true)) { sec.querySelector<HTMLInputElement>('[aria-invalid=true]')?.focus(); return; }
-    addToAsk('boja', line()); goToAsk();
+    addToAsk('boja-soba', line()); goToAsk();
   }));
   if (keys.some((k) => input[k].value !== input[k].defaultValue)) { read(true); } // the browser kept what was typed before
 }
@@ -102,7 +102,7 @@ function list(sec: HTMLElement) {
   sec.querySelector('[data-send-list]')!.addEventListener('click', (e) => {
     e.preventDefault(); e.stopPropagation();
     const got = boxes.filter((b) => b.checked).map(key);
-    addToAsk('spisak', got.length ? `Treba mi: ${got.join('; ')}.` : ''); goToAsk();
+    addToAsk('spisak-soba', got.length ? `Treba mi: ${got.join('; ')}.` : ''); goToAsk();
   });
 }
 

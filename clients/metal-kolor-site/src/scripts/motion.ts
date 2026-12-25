@@ -107,6 +107,12 @@ function reveals() {
 const onFocus = (e: FocusEvent) => {
   let el = (e.target as HTMLElement).closest<HTMLElement>('[data-reveal]');
   while (el) { play(el); el = el.parentElement?.closest<HTMLElement>('[data-reveal]') ?? null; }
+  // Fast tabbing: a scroll that is still gliding swallows the browser's own jump to the new link. Then go there ourselves.
+  const now = e.target as HTMLElement;
+  if (now.matches(':focus-visible') && !now.closest('header, dialog, [role=dialog]')) setTimeout(() => {
+    const r = now.getBoundingClientRect();
+    if (document.activeElement === now && r.width > 1 && (r.bottom < 60 || r.top > innerHeight - 40)) lenis?.scrollTo(r.top + scrollY - innerHeight * 0.4, { immediate: true });
+  }, 150);
 };
 
 /** "top 75%" → the scroll position where that edge of el meets that line of the window. */

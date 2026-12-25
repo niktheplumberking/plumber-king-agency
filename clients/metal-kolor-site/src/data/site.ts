@@ -17,7 +17,7 @@ export const CLEARED = { bager: false, viber: false, hidroizolacija: false, vuna
 /** Days the shop is closed outside the weekly hours: '2027-01-01', ... Used by the sign and by the schema. */
 export const CLOSED_DAYS: string[] = [];
 export function launchCheck(pending: string[], form?: string) {
-  const open = [...Object.keys(SHOW).filter((k) => SHOW[k as keyof typeof SHOW] && !CLEARED[k as keyof typeof CLEARED]), ...(pending.length ? [`${pending.length} unbuilt pages`] : []), ...(form ? [] : ['PUBLIC_FORM_ENDPOINT'])];
+  const open = [...Object.keys(SHOW).filter((k) => SHOW[k as keyof typeof SHOW] && !CLEARED[k as keyof typeof CLEARED]), ...(pending.length ? [`${pending.length} unbuilt pages`] : []), ...(CLOSED_DAYS.length ? [] : ['CLOSED_DAYS (public holidays, from the owner)']), ...(form ? [] : ['PUBLIC_FORM_ENDPOINT'])];
   if (open.length) throw new Error(`Not ready for launch: ${open.join(', ')}`);
 }
 

@@ -17,9 +17,9 @@ ready.then(() => {
   // Plain tweens (no onUpdate): a new measurement after a resize then always leaves the right picture.
   const brake = gsap.parseEase('sine.out'), small = 1 / (1 + FAR);
   const grow = (p: number) => (1 / (1 + FAR * (1 - brake(p))) - small) / (1 - small);
-  // Not span(): the van must be seen driving, and it stands in the lower half of its section. So the drive starts when the section's top is in
-  // the middle of the window and is over just before the section stands under the header: about nine tenths of the way in, then the picture rests.
-  const tl = gsap.timeline({ scrollTrigger: { trigger: root, start: () => (desk() ? 'top 50%' : 'top 56%'), end: () => (desk() ? 'top 10%' : 'top 17%'), scrub: SCRUB } });
+  // Not span(): the van must be seen driving, and it stands in the lower half of its section. So the drive starts when the section's top is just under
+  // the middle of the window and is over just before the section stands under the header: about 88% of the way in, then the picture rests.
+  const tl = gsap.timeline({ scrollTrigger: { trigger: root, start: () => (desk() ? 'top 56%' : 'top 62%'), end: () => (desk() ? 'top 17%' : 'top 23%'), scrub: SCRUB } });
   tl.fromTo(van, { scale: small }, { scale: 1, duration: 1, ease: grow }, 0)
     .fromTo(hubs, { rotation: -ROLL * FAR }, { rotation: 0, duration: 1, ease: 'sine.out' }, 0);
   root.querySelectorAll('.steps li').forEach((li, i) =>

@@ -149,7 +149,7 @@ ready.then(() => {
   // 6. wallpaper unrolls, strip after strip, once
   const strips = [...document.querySelectorAll<HTMLElement>('[data-strip]')].filter(shown);
   gsap.set(strips, { clipPath: 'inset(0% -10% 100% 0%)' });
-  ScrollTrigger.create({ trigger: '[data-strips]', start: 'top 70%', once: true, onEnter: () => { gsap.fromTo(strips, { clipPath: 'inset(0% -10% 100% 0%)' }, { clipPath: 'inset(0% -10% -10% 0%)', duration: 1.3, ease: 'io', stagger: 0.16, clearProps: 'clipPath' }); } });
+  ScrollTrigger.create({ trigger: '[data-strips]', start: 'top 88%', once: true, onEnter: () => { gsap.fromTo(strips, { clipPath: 'inset(0% -10% 100% 0%)' }, { clipPath: 'inset(0% -10% -10% 0%)', duration: 0.95, ease: 'power2.out', stagger: 0.09, clearProps: 'clipPath' }); } });
   // 7. the measure lines draw themselves, once
   const lines = [...document.querySelectorAll<SVGPathElement>('[data-measure] path')].filter(shown);
   gsap.set(lines, { strokeDasharray: '1000 1010', strokeDashoffset: 1000 });

@@ -69,8 +69,8 @@ const FROM: Record<string, string> = { up: 'inset(100% 0% 0% 0%)', down: 'inset(
 ready.then(() => {
   if (!motion()) return;
   const pics = [...document.querySelectorAll<HTMLElement>('[data-spread]')];
-  pics.forEach((p, i) => gsap.fromTo(p, { clipPath: FROM[p.dataset.spread!] }, { clipPath: p.dataset.spread === 'pour' ? 'circle(130% at 50% 8%)' : 'inset(0% 0% 0% 0%)', duration: 1.2, delay: wide.matches ? i * 0.14 : 0, ease: 'power2.inOut', clearProps: 'clipPath',
-    scrollTrigger: { trigger: wide.matches ? pics[0] : p.parentElement!, start: wide.matches ? 'top 75%' : 'top 82%', once: true } }));
+  pics.forEach((p, i) => gsap.fromTo(p, { clipPath: FROM[p.dataset.spread!] }, { clipPath: p.dataset.spread === 'pour' ? 'circle(130% at 50% 8%)' : 'inset(0% 0% 0% 0%)', duration: 0.95, delay: wide.matches ? i * 0.09 : 0, ease: 'power2.out', clearProps: 'clipPath',
+    scrollTrigger: { trigger: wide.matches ? pics[0] : p.parentElement!, start: wide.matches ? 'top 92%' : 'top 88%', once: true } }));
 });
 
 /* ---------- 3 the trowel ---------- */

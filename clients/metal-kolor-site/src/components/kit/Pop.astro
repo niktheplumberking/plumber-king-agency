@@ -1,0 +1,18 @@
+---
+// A photo whose object breaks out of its frame at the top (like "Sa terena" on the digger page).
+//   Two pictures of exactly the same size lie on each other: the photo, cut at --t, and the cut-out object, shown only above --t.
+//   Place and size come from your CSS class, --t = how far the frame starts below the box. --t:0rem = an ordinary photo.
+//   d / m  photo, cd / cm  the cut-out (same pixels, transparent around the object)
+import Pic from './Pic.astro';
+interface Props { d: string; m: string; cd?: string; cm?: string; w: number; mw?: number; alt: string; class?: string; [k: string]: any }
+const { d, m, cd, cm, w, mw = 390, alt, class: cls, ...rest } = Astro.props;
+---
+<span class:list={['pop', cls]} {...rest}>
+  <Pic d={d} m={m} w={w} mw={mw} alt={alt} class="pop-a" />
+  <Pic d={cd} m={cm} w={w} mw={mw} alt="" class="pop-b" />
+</span>
+<style is:global>
+.pop{display:block;overflow:hidden}
+.pop .pic{position:absolute;inset:0;overflow:hidden}.pop .pic img{width:100%;height:100%;object-fit:cover}
+.pop .pop-a{clip-path:inset(var(--t,0rem) 0 0 0)}.pop .pop-b{clip-path:inset(0 0 calc(100% - var(--t,0rem) - 1px) 0);pointer-events:none}
+</style>

@@ -6,7 +6,11 @@ Astro, static. Figma (approved 24 Dec 2026) is the design, 1:1. No fact, word or
 - **1rem = 10 px of the design.** Desktop (from 1000 px) = the 1440 frame, scales with the window. Below = the 390 frame, capped at 640 px wide (tablets see it centred). Write `44px` in the design as `4.4rem`. Never px, except hairlines.
 - `<section class="sec s" id="...">` (full width, clips) > `<div class="stage">` (the frame, everything inside is placed in rem). Mobile first; desktop in `@media(min-width:1000px)`.
 - On tablets (640 to 999) the frame is narrower than the window: backgrounds and pictures that touch the edge must cover the window (class `bleed`, or put them outside `.stage`, or draw the SVG wider with `overflow:visible`).
-- Section height = the design height exactly (`scripts/sections.json`), so the joins between sections fit.
+- Section height (since 25 Dec 2026, Nick: at least 80% of sections fit one screen, 15 to 20% taller on purpose): desktop
+  target 88rem or less, max 96rem; only the chosen story sections are taller. Check with `scripts/fit.cjs`.
+- The rem follows width AND height of the window (`src/styles/global.css`): `--e` = free strip each side of the 144rem
+  frame, `--k` = window / frame. Full-width backgrounds: left `calc(-1 * var(--e))`, width `calc(144rem + 2 * var(--e))`,
+  original height, `object-fit: fill` for torn edges. Phones under 600 px follow width only.
 - **Text is in the page once.** One `<h2>` per section (`class="h"` sizes only), real `<a>`/`<button>`/`<ul>`. Art may differ per screen: `only-d` / `only-m`. Line breaks that differ: `<br class="...">` hidden by CSS.
 - Classes you pass to a kit component work in your scoped `<style>`; to reach INSIDE one use `:global(img)`.
 

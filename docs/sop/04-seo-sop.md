@@ -43,6 +43,8 @@ Public repo: process only. Client numbers, logins and prices stay in private pro
       some markets have no English data, so use a nearby English market only as a proxy and say so).
 - [ ] Check intent on the live SERP (`get_serp_results`): who ranks, People Also Ask questions, AI Overview present?
       Drop keywords whose page 1 wants something the client doesn't sell.
+- [ ] Check the "how much does [service] cost" searches in the market: one honest guide per real service, when the client agrees to talk
+      about cost (Nick's reel, 25 Dec 2026). Never a copy per city.
 - [ ] Map: one primary keyword + its questions per page. No two pages chase the same keyword (cannibalisation).
 - [ ] Priority score = searches x fit x (100 - difficulty). Low difficulty + strong fit first.
 
